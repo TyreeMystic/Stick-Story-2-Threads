@@ -18,7 +18,7 @@ NAMES.nl=['Nell','#e8b7a0'];NAMES.dn=['A woman at the table','#b9b2a8'];NAMES.gf
 const AT5={nl:()=>[SUP.nell,SUP.f-112],dn:()=>[SUP.tx-140,SUP.f-118],gf:()=>[SUP.tx+20,SUP.f-190],kr:()=>[MW.x-60,MW.f-228],vy:()=>[MW.x+80,MW.f-180],is:()=>[MW.x-330,MW.f-240],no:()=>[MW.x-190,MW.f-226]};
 // they are only visible where they are standing, so nobody talks out of an empty chair
 const nellIn=()=>{const m=S.sv.ms;return !!m&&(m.c>1||m.s>=0)};
-function supTick(){const p=S.p,sv=S.sv,free=!S.seq&&!S.talk&&!S.mode&&!S.dead;if(S.gl&&++S.gl.t>520)S.gl=null;
+function supTick(){const p=S.p,sv=S.sv,free=!S.seq&&!S.talk&&!S.mode&&!S.dead;if(S.gl&&++S.gl.t>520)S.gl=null;if(pressed('quest')&&!S.seq&&!S.mode&&!S.dead&&!S.in){const g=goal();if(g&&g[0]&&!S.lair&&!S.ar&&!S.pan&&!(S.bs&&S.bs.on)){S.gl=S.gl&&S.gl.t>26&&S.gl.t<470?{t:470}:{t:0};snd('paper',{v:.6,r:1.1})}else{sfx('blip');note(S.lair||S.ar||S.bs&&S.bs.on?'Get out of this alive':S.pan?'Keep going up':'Nowhere to be right now','That’s all there is to do')}}
  if(!sv.ms){if(!sv.pw||!free||!p.g)return;sv.ms={c:1,s:0};if(sv.bram)sv.ms.late=1;chapter(1);return}
  const m=sv.ms;if(free&&p.g&&Math.abs(p.vx)<.2&&!p.atk){S.idle5=(S.idle5||0)+1;if(S.idle5===260&&!S.gl)S.gl={t:60}}else S.idle5=0;
  if(m.c===1){
