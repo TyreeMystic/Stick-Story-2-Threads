@@ -1,0 +1,12 @@
+// sit down and get up: nobody appears on the screen, and they are all back once you have walked off.  node rest.cjs
+const {game,run,base,prep}=require('./lib.cjs');let bad=0,n=0,held=0,back=0,kept=0;
+const g=prep(game('A'));run([g],5);g.ev(`G.save.p5W2=${base({hp:20,max:20,ms:{c:4,s:9}})};Part5.start(null);1`);run([g],300);
+const J=x=>JSON.parse(g.ev(`JSON.stringify((()=>{const s=S5(),p=s.p;return ${x}})())`)||'null'),st=(k,n=1)=>{for(let i=0;i<n;i++){g.keys(k);run([g],1)}};
+const L=J("P5World.OBJ.filter(o=>o.k==='rest').map(o=>[o.x,o.y])"),all=J("P5World.SPAWN.length");
+for(const [x,y] of L){g.ev(`(()=>{const s=S5(),p=s.p;s.seq=s.talk=s.rb=null;s.mode='';p.x=${x};p.y=${y}-2;p.vx=p.vy=0;p.inv=0;s.cam.x=p.x;s.cam.y=p.y-90;s.near=null;let i=0;for(const e of s.en)if(!e.boss&&Math.abs(e.x-p.x)<900&&Math.abs(e.y-p.y)<560){if(i++%2===0)e.hp=0;else{e.x=Math.abs(e.x-p.x)<300?e.x+(e.x>p.x?300:-300):e.x}}return 1})()`);
+ const on="s.en.filter(e=>e.hp>0&&Math.abs(e.x-p.x)<720&&Math.abs(e.y-p.y)<440).map(e=>e.k+Math.round(e.hx)+','+Math.round(e.hy))";
+ st([],45);g.ev("S5().en.forEach(e=>{if(Math.abs(e.x-S5().p.x)<270&&Math.abs(e.y-S5().p.y)<130)e.hp=0});1");st([],1);const a=J(on);st(['up']);st([],4);if(J('s.mode')!=='rest'){console.log('no rest',x,y,J('[s.mode,!!s.seq,!!s.talk,!!s.in,s.dead|0,!!s.born,p.x,p.y,p.g,!!s.chim,!!s.lair,s.near&&s.near.filter(o=>o.k==="rest").length,s.en.length]'));continue}n++;const b=J(on),nw=b.filter(q=>!a.includes(q));if(nw.length){bad=1;console.log('BAD appeared at',x,y,nw)}kept+=b.length;held+=J("(s.hold5||[]).length");
+ for(let i=0;i<40&&J('s.mode');i++){st(['back']);st([],3)}st([],20);const c=J(on).filter(q=>!a.includes(q)&&!b.includes(q));if(c.length)console.log('later',c);
+ // now go a long way off
+ g.ev(`(()=>{const s=S5(),p=s.p,o=P5World.OBJ.find(o=>o.k==='rest'&&Math.abs(o.x-p.x)>3000);p.x=o.x;p.y=o.y-2;s.cam.x=p.x;s.cam.y=p.y;p.inv=99;return 1})()`);st([],40);const left=J("(s.hold5||[]).length");if(left)bad=1;if(J("s.en.filter(e=>e.hp>0).length")>=all-J("(s.sv.el||[]).length")-1)back++;else {bad=1;console.log("missing",x,y,all,J("[s.en.length,s.en.filter(e=>e.hp>0).length,s.mode,s.reg,!!s.lair,!!s.snk,!!s.pan,p.x,p.y,s.dead|0]"))}}
+console.log('rested',n,'times.',held,'waited off screen,',kept,'stayed where they were, everybody back',back,'times');if(n<5||!held)bad=1;console.log('errs:',g.errs.length?g.errs.slice(0,2).join().slice(0,400):'none');process.exit(bad);

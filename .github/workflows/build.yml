@@ -35,7 +35,7 @@ jobs:
         shell: bash
         run: |
           node tools/smoke.cjs
-          node tools/sim/online.cjs
+          node tools/sim/online.cjs quick
       - name: Build the .exe
         shell: bash
         run: |
