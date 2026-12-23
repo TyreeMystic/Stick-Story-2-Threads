@@ -1,0 +1,9 @@
+// versus over the net.  node v.cjs n lat jit loss rule map
+const {net,run,line,room,J,errs,say}=require('./lib.cjs');const [n,l,j,p,rule,map]=process.argv.slice(2);line(+l,+j,+p);
+const gs=room('ABCDEFGH'.slice(0,+n).split(''),{},'vs');for(const g of gs)g.ev("V5=Part5.V5;1");say('room',gs.map(g=>g.ev("[N5.role,N5.me,N5.list().length,V5.MAPS.length].join()")));
+gs[0].ev(`V5.start({map:V5.MAPS[${map||0}].id,rules:V5.RULES[${rule||0}].id,seed:77});1`);run(gs,60);
+const st=g=>g.ev("(()=>{const q=V5.s;if(!q||!q.F)return 'off '+V5.on;return q.ph+' '+(q.ck|0)+' '+JSON.stringify(q.sc||'')+' '+q.F.map(f=>[f.slot,f.lv!=null?f.lv:f.stk!=null?f.stk:f.st,(f.fr||0)|0,f.dead?'D':'',(f.p.x|0),(f.p.y|0)].join('/')).join('  ')+' stats '+JSON.stringify(q.stats).slice(0,160)})()");
+for(const g of gs)say(g.name,st(g));let rs=[],mx=0,la=gs.map(()=>null);net.bytes=0;const t0=process.hrtime.bigint();let N=+process.env.N||5400,done=0;
+run(gs,N,i=>{gs.forEach((g,k)=>{if(i%6===0)g.k5=JSON.parse(g.ev("(()=>{const p=S5()&&S5().p;if(!p)return '[]';let b=null,d=1e9;for(const q of N5.list()){const D=Math.hypot(q.x-p.x,q.y-p.y);if(!q.gone&&!q.dead&&D<d){d=D;b=q}}const k=[];if(b){const r=Math.random;if(d>90||r()<.2)k.push(b.x>p.x?'right':'left');if(b.y<p.y-60&&r()<.4)k.push('jump');if(d<170&&r()<.55)k.push('attack');if(r()<.06)k.push('dash');if(r()<.05)k.push('tool');if(r()<.05)k.push('parry')}return JSON.stringify(k)})()"));g.keys(g.k5||[])});
+ if(i%900===899)say('t'+(i+1)/60,gs.map(st))});
+say('kB/s',+(net.bytes/+n/(N/60)/1024).toFixed(1));say('ms/tick each',+(Number(process.hrtime.bigint()-t0)/1e6/N/+n).toFixed(2));say('errs',errs(gs));say('oops',gs.map(g=>g.ev('N5.oopsN')));gs[0].ev('N5.leave();1');gs[0].off=1;run(gs,240);say('after host left',gs.slice(1).map(g=>g.ev('[V5.on,N5.on,N5.role,N5.err,N5.list().filter(q=>!q.gone).length,V5.s.F.length,V5.s.ph,G.state,!!S5()].join()')));say('errs',errs(gs))

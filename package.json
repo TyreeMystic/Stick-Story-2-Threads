@@ -1,0 +1,18 @@
+{
+  "name": "stick-story-2-threads",
+  "productName": "Stick Story 2 Threads",
+  "version": "1.0.0",
+  "description": "Stick Story 2: Threads",
+  "main": "app/main.js",
+  "author": "TyreeMystic",
+  "scripts": { "build": "python tools/build_game.py", "start": "electron .", "test": "node tools/smoke.cjs", "dist": "electron-builder --win nsis portable --x64 --publish never" },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "com.tyreemystic.stickstory2", "productName": "Stick Story 2 Threads", "compression": "maximum",
+    "files": ["app/**", "game/index.html"],
+    "win": { "target": ["nsis", "portable"], "icon": "build/icon.ico" },
+    "portable": { "artifactName": "StickStory2.exe" },
+    "directories": { "output": "dist" },
+    "nsis": { "oneClick": false, "perMachine": false, "installerIcon": "build/icon.ico", "uninstallerIcon": "build/icon.ico", "installerHeaderIcon": "build/icon.ico", "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Stick Story 2 Threads", "runAfterFinish": true, "artifactName": "StickStory2-Setup.exe" }
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+out/
+game/index.html
+__pycache__/

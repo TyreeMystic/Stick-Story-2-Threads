@@ -1,0 +1,61 @@
+name: Build Stick Story 2
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-main
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the game page
+        shell: bash
+        run: |
+          APPREV=$(git log -1 --format=%ct -- app build package.json)
+          echo "{\"build\": ${{ github.run_number }}, \"app\": ${APPREV:-0}}" > app/build.json
+          python tools/build_game.py
+      - name: Test it
+        shell: bash
+        run: |
+          node tools/smoke.cjs
+          node tools/sim/online.cjs
+      - name: Build the .exe
+        shell: bash
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --win nsis portable --x64 --publish never
+          mkdir -p out
+          cp game/index.html dist/StickStory2.exe dist/StickStory2-Setup.exe out/
+          python tools/release.py
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "Stick Story 2: Threads (build ${{ github.run_number }})"
+          body: |
+            **StickStory2-Setup.exe** (recommended): installs the game with a desktop shortcut.
+            **StickStory2.exe**: the same game with no install.
+            The game updates itself: when there is a newer one, "Update now" shows in the main menu.
+          make_latest: true
+          files: |
+            out/StickStory2-Setup.exe
+            out/StickStory2.exe
+            out/index.html
+            out/version.json
