@@ -29,7 +29,7 @@ function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(G.save))}ca
 // ================= the screen. always 1280 x 720 to the game, drawn as sharp as the window is =================
 const cv=document.getElementById('c');let ctx=cv.getContext('2d'),RS=1;
 {const m=ctx.setTransform.bind(ctx);ctx.setTransform=function(a,b,c,d,e,f){return arguments.length===6?m(a*RS,b*RS,c*RS,d*RS,e*RS,f*RS):m(a)};ctx.resetTransform=()=>m(RS,0,0,RS,0,0);
-const fit=()=>{const s=Math.min(innerWidth/W,innerHeight/H)||1,q=G.save.set.res,want=q==='low'?1:q==='max'?2:Math.min(1.5,Math.max(1,s*(window.devicePixelRatio||1)));cv.style.width=W*s+'px';cv.style.height=H*s+'px';
+const fit=()=>{const s=Math.min(innerWidth/W,innerHeight/H)||1,q=G.save.set.res,gf=G.save.set.p5Gfx,want=gf==='low'?.75:gf==='mid'?1:q==='low'?1:q==='max'?2:Math.min(1.5,Math.max(1,s*(window.devicePixelRatio||1)));cv.style.width=W*s+'px';cv.style.height=H*s+'px';
  if(want!==RS||cv.width!==Math.round(W*want)){RS=want;cv.width=Math.round(W*RS);cv.height=Math.round(H*RS);m(RS,0,0,RS,0,0)}};
 addEventListener('resize',fit);window.fitScreen=fit;fit()}
 

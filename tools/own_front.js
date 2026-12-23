@@ -16,6 +16,7 @@ const updDraw=()=>{text('Version '+GAME_VERSION,W-22,26,14,'#a99db0','right',SF,
 const SCR5=[['Full screen',()=>app2?(UPD.full?'On':'Off'):document.fullscreenElement?'On':'Off',()=>{if(app2)app2.full().then(v=>{UPD.full=v});else if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}],
  ['Sharpness',s=>({low:'Low, for slow computers',max:'Highest'})[s.res]||'Normal',(s,d)=>{const L=['low','auto','max'];s.res=L[(Math.max(0,L.indexOf(s.res||'auto'))+(d||1)+3)%3];fitScreen()}],
  ['Frames a second',s=>s.fps?s.fps+'':'As many as the screen shows',(s,d)=>{const L=[0,30,60,120,144];s.fps=L[(Math.max(0,L.indexOf(s.fps||0))+(d||1)+5)%5]}],
+ ['Graphics',s=>({low:'Low, fastest',mid:'Medium'})[s.p5Gfx]||'High',(s,d)=>{const L=['low','mid','high'];s.p5Gfx=L[(Math.max(0,L.indexOf(s.p5Gfx||'high'))+(d||1)+3)%3];fitScreen()}],
  ['FPS counter',s=>s.p5Fps==='on'?'On':'Off',s=>{s.p5Fps=s.p5Fps==='on'?'off':'on'}],
  ['Hints along the bottom',s=>s.p5Hints==='off'?'Hidden':'Shown',s=>{s.p5Hints=s.p5Hints==='off'?'on':'off'}],
  ['Controls on the screen',s=>s.p5Ctl==='off'?'Hidden':'Shown',s=>{s.p5Ctl=s.p5Ctl==='off'?'on':'off'}],
@@ -24,19 +25,19 @@ const SCR5=[['Full screen',()=>app2?(UPD.full?'On':'Off'):document.fullscreenEle
 if(app2&&app2.isFull)app2.isFull().then(v=>{UPD.full=v}).catch(()=>{});
 const KEY5=[['jump','Jump'],['attack','Attack'],['dash','Dash'],['tool','Scarf'],['parry','Guard'],['heal','Mend'],['cycle','Gadget'],['swap','Next gadget'],['up','Up, talk'],['down','Down'],['left','Left'],['right','Right'],['pause','Pause']];
 const binds5=()=>{G.save.binds={kb:{},pad:{}};for(const [a] of KEY5){G.save.binds.kb[a]=KEYMAP[a].slice();G.save.binds.pad[a]=(PADMAP[a]||[]).slice()}saveGame()};
-const PGN5={scr:'Screen and hints',key:'Controls'};
-OPTS.push(['Screen and hints',()=>'Open',()=>{}],['Controls',()=>'Open',()=>{}]);
-{const s0=optStep;optStep=function(o,ud,lr,cf,bk){const n=OPTS[o.osel][0];if(!o.pg2){if((n==='Screen and hints'||n==='Controls')&&!o.old5&&(cf||lr>0)&&!ud){o.pg2=n==='Screen and hints'?'scr':'key';o.pi=0;o.wt=0;sfx('select');return false}return s0(o,ud,lr,cf,bk)}
+const PGN5={scr:'Screen and hints',key:'Change controls'};
+OPTS.push(['Screen and hints',()=>'Open',()=>{}],['Change controls',()=>'Open',()=>{}]);
+{const s0=optStep;optStep=function(o,ud,lr,cf,bk){const n=OPTS[o.osel][0];if(!o.pg2){if((n==='Screen and hints'||n==='Change controls')&&!o.old5&&(cf||lr>0)&&!ud){o.pg2=n==='Screen and hints'?'scr':'key';o.pi=0;o.wt=0;o.kc=pad()?1:0;sfx('select');return false}return s0(o,ud,lr,cf,bk)}
  if(o.pg2==='scr'){if(bk){o.pg2='';sfx('blip');return false}if(ud){o.pi=(o.pi+ud+SCR5.length)%SCR5.length;sfx('blip')}if(lr||cf){SCR5[o.pi][2](G.save.set,lr||1);saveGame();sfx('select')}return false}
  // controls: pick one, press the new key or button
- const N=KEY5.length+1,pd=pad();if(o.wt){o.wt++;if(o.wt<8){Input.lastTaps={};return false}const a=KEY5[o.pi][0],k=Object.keys(Input.lastTaps||{})[0];if(k==='Escape'||o.wt>420){o.wt=0;return false}
+ const N=KEY5.length+1,pd=o.kc;if(o.wt){o.wt++;if(o.wt<8){Input.lastTaps={};return false}const a=KEY5[o.pi][0],k=Object.keys(Input.lastTaps||{})[0];if(k==='Escape'||o.wt>420){o.wt=0;return false}
   if(k&&!pd){for(const [b] of KEY5)if(b!==a)KEYMAP[b]=KEYMAP[b].filter(q=>q!==k);KEYMAP[a]=[k].concat(KEYMAP[a].filter(q=>q!==k)).slice(0,2);binds5();o.wt=0;sfx('bell')}
   else if(pd&&padAny!=null){for(const [b] of KEY5)if(b!==a&&PADMAP[b])PADMAP[b]=PADMAP[b].filter(q=>q!==padAny);PADMAP[a]=[padAny];binds5();o.wt=0;sfx('bell')}return false}
- if(bk){o.pg2='';sfx('blip');return false}if(ud){o.pi=(o.pi+ud+N)%N;sfx('blip')}if(cf){sfx('select');if(o.pi===KEY5.length){delete G.save.binds;applyBinds();saveGame()}else o.wt=1}return false}}
+ if(bk){o.pg2='';sfx('blip');return false}if(ud){o.pi=(o.pi+ud+N)%N;sfx('blip')}if(lr){o.kc=o.kc?0:1;sfx('blip');return false}if(cf){sfx('select');if(o.pi===KEY5.length){delete G.save.binds;applyBinds();saveGame()}else o.wt=1}return false}}
 {const d0=optDraw;optDraw=function(o){if(!o.pg2)return d0.apply(this,arguments);ctx.fillStyle='rgba(10,7,14,.88)';ctx.fillRect(100,86,892,560);text(PGN5[o.pg2],130,130,50,'#fff3dc','left',SF,'700');
- if(o.pg2==='scr'){SCR5.forEach((q,i)=>{const on=o.pi===i,y=222+i*46;text(q[0],132+(on?8:0),y,27,on?'#fff':'#9d92a6','left',SF,on?'700':'500');text(q[1](G.save.set),960,y,24,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(132,y+20,830)});hint(['@left','@right','change','@back','back'],132,H-46,'left');return}
- const pd=pad();text(pd?'Your controller':'Your keyboard',132,180,20,'#c9bfd0','left',SF,'italic 500');[...KEY5,['','Put them all back']].forEach(([a,n],i)=>{const on=o.pi===i,x=132+(i>6?450:0),y=228+(i%7)*54;text(n,x+(on?8:0),y,24,on?'#fff':'#9d92a6','left',SF,on?'700':'500');
-  if(a)text(on&&o.wt?((o.wt>>4)%2?'Press it':''):pd?(PADMAP[a]||[]).map(b=>BTN_NAMES[b]||b).join(', ')||'None':KEYMAP[a].map(keyLabel).join(', ')||'None',x+390,y,20,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(x,y+18,390)});hint(o.wt?['press the new one']:['@up','@down','choose','@confirm','change','@back','back'],132,H-46,'left')}}
+ if(o.pg2==='scr'){SCR5.forEach((q,i)=>{const on=o.pi===i,y=214+i*43;text(q[0],132+(on?8:0),y,27,on?'#fff':'#9d92a6','left',SF,on?'700':'500');text(q[1](G.save.set),960,y,24,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(132,y+20,830)});hint(['@left','@right','change','@back','back'],132,H-46,'left');return}
+ const pd=o.kc;['Keyboard','Controller'].forEach((n,i)=>{const on=!!pd===!!i,x=742+i*160;if(on){ctx.fillStyle='#8d1626';ctx.beginPath();ctx.roundRect(x-74,112,148,38,9);ctx.fill()}text(n,x,132,21,on?'#fff':'#9d92a6','center',SF,on?'700':'500')});[...KEY5,['','Put them all back']].forEach(([a,n],i)=>{const on=o.pi===i,x=132+(i>6?450:0),y=228+(i%7)*54;text(n,x+(on?8:0),y,24,on?'#fff':'#9d92a6','left',SF,on?'700':'500');
+  if(a)text(on&&o.wt?((o.wt>>4)%2?pd?'Press a button':'Press a key':''):pd?(PADMAP[a]||[]).map(b=>BTN_NAMES[b]||b).join(', ')||'None':KEYMAP[a].map(keyLabel).join(', ')||'None',x+390,y,20,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(x,y+18,390)});hint(o.wt?[pd?'press the new button on your controller':'press the new key']:['@up','@down','choose','@confirm','change','@left','@right','keyboard or controller','@back','back'],132,H-46,'left')}}
 
 // ---- the version, small, in the corner of the main menu only
 {const d1=menuDraw;menuDraw=function(){d1.apply(this,arguments);const m=M5;if(m&&m.t>330&&!m.page)updDraw()}}

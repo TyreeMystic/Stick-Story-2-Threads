@@ -4,7 +4,7 @@ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;r
 const glows={};
 function glow(c){if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];if(glows[c])return glows[c];const k=mk(128,128),g=k.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64),q=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)).join();
  for(const [s,a] of [[0,1],[.12,.72],[.3,.32],[.6,.09],[1,0]])r.addColorStop(s,`rgba(${q},${a})`);g.fillStyle=r;g.fillRect(0,0,128,128);return glows[c]=k}
-const add=(x,y,r,c,a=1,sy=1)=>{ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r*sy,r*2,r*2*sy);ctx.restore()};
+const add=(x,y,r,c,a=1,sy=1)=>{if(!(a>.004))return;{const m=ctx.getTransform?ctx.getTransform():null;if(m&&m.b===0){const X=m.a*x+m.e,Y=m.d*y+m.f,rr=r*Math.abs(m.a);if(X<-rr||X>cv.width+rr||Y<-rr*sy||Y>cv.height+rr*sy)return}}ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r*sy,r*2,r*2*sy);ctx.restore()};
 const LW=320,LH=180,lm=mk(LW,LH),lg=lm.getContext('2d');
 function light(ambient,list){lg.globalCompositeOperation='source-over';lg.globalAlpha=1;lg.fillStyle=ambient;lg.fillRect(0,0,LW,LH);lg.globalCompositeOperation='lighter';
  for(const [x,y,r,c,a] of list){if(x<-r||x>W+r||y<-r||y>H+r)continue;lg.globalAlpha=a;lg.drawImage(glow(c),(x-r)/4,(y-r)/4,r/2,r/2)}
@@ -12,7 +12,7 @@ function light(ambient,list){lg.globalCompositeOperation='source-over';lg.global
 const b1=mk(320,180),g1=b1.getContext('2d'),b2=mk(80,45),g2=b2.getContext('2d');
 function bloom(a=.5){g1.globalCompositeOperation='copy';g1.drawImage(cv,0,0,cv.width,cv.height,0,0,320,180);g1.globalCompositeOperation='multiply';g1.drawImage(b1,0,0);g1.drawImage(b1,0,0);
  g2.globalCompositeOperation='copy';g2.imageSmoothingEnabled=true;g2.drawImage(b1,0,0,80,45);
- ctx.save();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.globalAlpha=a*.6;ctx.drawImage(b1,0,0,W,H);ctx.globalAlpha=a;ctx.drawImage(b2,0,0,W,H);ctx.restore()}
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';if(G.save.set.p5Gfx==='mid')a*=1.35;else{ctx.globalAlpha=a*.6;ctx.drawImage(b1,0,0,W,H)}ctx.globalAlpha=a;ctx.drawImage(b2,0,0,W,H);ctx.restore()}
 const wm=mk(640,360),wg=wm.getContext('2d');let vg=null;function vignette(c='4,6,16',a=.7){const k=c+a;if(!vg||vg.k!==k){vg=mk(320,180);vg.k=k;const g=vg.getContext('2d'),r=g.createRadialGradient(160,86,62,160,90,198);r.addColorStop(0,`rgba(${c},0)`);r.addColorStop(1,`rgba(${c},${a})`);g.fillStyle=r;g.fillRect(0,0,320,180)}ctx.drawImage(vg,0,0,W,H)}
 // mirror the lit picture above the waterline
 function water(y,t,tint,deep){if(y>=H)return;const k=cv.width/W,h=H-y;ctx.save();ctx.beginPath();ctx.rect(0,y,W,h);ctx.clip();

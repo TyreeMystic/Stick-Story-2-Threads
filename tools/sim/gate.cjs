@@ -1,0 +1,10 @@
+// the story waits until everybody is there; a fight that has started does not.  node gate.cjs
+const {net,run,line,idle,room,begin,put,J,errs}=require('./lib.cjs');line(80,15,.02);let bad=0;const ck=(n,v)=>{if(!v)bad=1;console.log(n,v?'ok':'BAD')};
+const C2={bram:'spare',c2:{t:{shoes:1,horse:1,whistle:1,letter:1,coat:1},pl:5},brM:1};
+{const gs=room(['A','B'],{max:20,c2:C2.c2,ms:{c:2,s:1,wait:0,nell:'true'}});begin(gs);const [A,B]=gs;put(A,900,598);put(B,900,598);run(gs,60);
+A.ev("(()=>{const b=P5World.BOSS.bram,p=S5().p;p.x=b.x1-20;p.y=b.f-2;S5().reg=1;return 1})()");for(let i=0;i<300;i++){A.keys(['left']);run(gs,1)}A.keys([]);ck('Bram waits for B',J(A,"!s.bs&&!s.seq"));
+B.ev("(()=>{const b=P5World.BOSS.bram,p=S5().p;p.x=b.x1+60;p.y=b.f-2;S5().reg=1;return 1})()");run(gs,60);let n=0;while(n++<3000&&!gs.every(g=>J(g,"!!(s.bs&&s.bs.on)"))){A.hold=n<200?['left']:[];idle(gs,1)}ck('Bram starts with both',n<3000);ck('errs',errs(gs)==='none')}
+{const gs=room(['A','B'],{max:20,...C2,ms:{c:3,s:0,wait:0,nell:'true'},c3:{k:4,up:1}});begin(gs);const [A,B]=gs;put(A,900,598);put(B,900,598);run(gs,60);A.ev("(()=>{const o=P5World.OBJ.find(o=>o.k==='lair'&&o.who==='harb')||P5World.OBJ.find(o=>o.k==='lair');globalThis.__o=o;S5().p.x=o.x;S5().p.y=o.y-2;S5().near=null;return 1})()");run(gs,60);idle(gs,900);console.log(J(A,"[p.x,p.y,p.g,s.near&&s.near.map(o=>o.k+(o.who||'')),s.talk&&1,s.mode,s.reg]"));const press=()=>{A.ev("S5().p.x=__o.x;S5().p.vx=0;1");for(const g of gs)g.ev("S5().en=[];1");run(gs,4);A.keys(['up']);run(gs,3);A.keys([]);run(gs,30)};press();console.log(J(A,"[s.note&&s.note.a,s.note&&s.note.b,s.talk&&1]"));ck('a lair waits for B',J(A,"!s.lair&&!s.seq&&!!s.note&&s.note.a==='Wait for everybody'"));
+B.ev("(()=>{S5().p.x="+A.ev("__o.x")+"+60;S5().p.y="+A.ev("__o.y-2")+";return 1})()");run(gs,60);press();console.log(J(A,"[p.x,s.seq&&1,s.lair&&s.lair.id,s.note&&s.note.a,s.talk&&1,s.mode]"));let n=0;while(n++<1500&&!gs.every(g=>J(g,"!!(s.lair&&s.lair.st===2)")))idle(gs,1);ck('and opens with both',n<1500);
+console.log('errs:',errs(gs))}
+process.exit(bad);
