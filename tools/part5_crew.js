@@ -184,7 +184,7 @@ const crew5Key=l=>[l.c,l.fit,...C5COL.map(q=>l.col[q[0]])].join('|');
 const crew5For=c=>crew5Clean({c,name:C5CH[c]?C5CH[c].n:''});
 function crew5Default(){return crew5Clean({c:'yellow',name:'Yellow'})}
 const c5pick=a=>a[Math.random()*a.length|0];
-function crew5Fits(c){const o=G.save.p5W2&&G.save.p5W2.fits||[],F=P5Rig.FITS;return [C5CH[c].fit,...new Set([...C5FREE,...o].filter(k=>F[k]&&k!==C5CH[c].fit&&c5fitOK(k,c)))]}
+function crew5Fits(c){const o=G.save.p5W2&&G.save.p5W2.fits||[],F=P5Rig.FITS;return [C5CH[c].fit,...new Set([...C5FREE,...Object.keys(F).filter(k=>!F[k].crew),...o].filter(k=>F[k]&&k!==C5CH[c].fit&&c5fitOK(k,c)))]}
 function crew5Random(){const c=c5pick(C5ID),L=crew5Fits(c),fit=Math.random()<.6?L[0]:c5pick(L),B=c5baseCol(c,fit),col={...B};if(Math.random()<.85){const br=C5PAL.filter(h=>c5lum(h)>.36);col.ring=c5pick(br);do col.scarf=c5pick(C5PAL.filter(h=>c5lum(h)>.22));while(col.scarf===col.ring);col.scarf2=c5pick(C5PAL.filter(h=>h!==col.scarf&&Math.abs(c5lum(h)-c5lum(col.scarf))>.16));col.coat=c5pick(C5PAL.filter(h=>h!==col.ring&&h!==col.scarf));col.leg=c5pick(C5PAL.filter(h=>c5lum(h)<.5&&h!==col.coat))}return crew5Clean({c,fit,col,name:'',win:c5pick(C5WIN)[0],ent:c5pick(C5ENT)[0]})}
 // no two people the same: the later one gets their colours turned until they are clearly somebody else
 const c5dist=(a,b)=>{const A=c5rgb(a),B=c5rgb(b);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])},c5same=(a,b)=>a.c===b.c&&c5dist(a.col.ring,b.col.ring)<70&&c5dist(a.col.scarf,b.col.scarf)<80;
@@ -224,6 +224,8 @@ const crew5K=()=>C5CH[crew5Mine().c].st;
 // the one who came later is the one who changes. everybody works this out for themselves and gets the same answer
 let c5ring=null;
 const l0=()=>c5save().look,c5twin=()=>N5.role?N5.list().find(q=>q.slot<N5.me&&q.look&&crew5Clean(q.look).c===l0().c):null,c5taken=h=>N5.list().some(q=>{if(!q.look)return false;const k=crew5Clean(q.look);return k.c===l0().c&&c5dist(k.col.ring,h)<70});
+const crew5With=k=>{const l=c5save().look;return crew5Clean({...l,fit:k,col:{ring:l.col.ring,scarf:l.col.scarf,scarf2:l.col.scarf2}})};
+function crew5Wear(k){const s=c5save();s.look=crew5With(k);c5me=null;const l=crew5Settle();if(S)crew5Apply(S.p.b,l);saveGame();sfx('select')}
 function crew5Settle(){const w0=c5save().look,want=c5ring&&N5.role&&c5ring.c===w0.c?{...w0,col:{...w0.col,ring:c5ring.h}}:w0,O=N5.on||N5.role?N5.list().filter(q=>q.slot<N5.me&&q.look).map(q=>q.look):[],n=crew5Apart(want,O),k=crew5Key(n)+n.name+n.win+n.ent;if(!c5me||k!==crew5Key(c5me)+c5me.name+c5me.win+c5me.ent||N5.role&&(!N5.look||crew5Key(crew5Clean(N5.look))+N5.look.name!==crew5Key(n)+n.name)){c5me=n;if(N5.role)N5.setLook(n)}return n}
 function crew5Look(){if(V5.on)return;const b=S.p.b;if(!N5.on){crew5Undo(b,S.sv.fit);c5me=null;return}if(S.t%30===1||!c5me)crew5Settle();const k=crew5Key(crew5Mine());if(b.cwk!==k||b.fit!==b.cwf||b.scarf!=='red')crew5Apply(b,c5me)}
 const c5MV=new WeakMap();
