@@ -1259,7 +1259,7 @@ let SHT=null;function sheet5(){if(SHT)return SHT;const q=2,mk=()=>{const c=docum
  return SHT=[base,top]}
 // how much of each place he has seen, and how much of what's in it he has found
 const FND5=/^(spool|charm|moth|memory|needle|trunk|gadget|petal|button|ink|lamp)$/;let RGN=null;
-function rgn5(){if(RGN)return RGN;const n=REG.length,cell=Array.from({length:n},()=>[]),thing=Array.from({length:n},()=>[]),box=[];for(const k in W5.LAIR){const L=W5.LAIR[k];box.push([L.x0/T-2,(L.y0==null?L.f-600:L.y0)/T-2,L.x1/T+2,L.f/T+3])}for(const a of W5.HARD)box.push([a.x/T-2,a.y/T-2,(a.x+a.w)/T+2,a.f/T+3]);for(const k of ['CHIM','FIRE','THR','SNK'])if(W5[k]&&W5[k].x0!=null)box.push([W5[k].x0/T-2,W5[k].y0/T-3,W5[k].x1/T+2,W5[k].f/T+5]);box.push([138,-256,308,-164]);
+function rgn5(){if(RGN)return RGN;const n=REG.length,cell=Array.from({length:n},()=>[]),thing=Array.from({length:n},()=>[]),box=[];for(const k in W5.LAIR){const L=W5.LAIR[k];box.push([L.x0/T-2,(L.y0==null?L.f-600:L.y0)/T-2,L.x1/T+2,L.f/T+3])}for(const a of W5.HARD.concat(W5.END))box.push([a.x/T-2,a.y/T-2,(a.x+a.w)/T+2,a.f/T+3]);for(const k of ['CHIM','FIRE','THR','SNK'])if(W5[k]&&W5[k].x0!=null)box.push([W5[k].x0/T-2,W5[k].y0/T-3,W5[k].x1/T+2,W5[k].f/T+5]);box.push([138,-256,308,-164]);
  const out=(x,y)=>box.some(b=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]),hid=(x,y)=>SEC.some(c=>x>=c.x0-1&&x<=c.x1&&y>=c.y-1&&y<=c.y+c.h);
  for(let i=0;i<S.fog.length;i++){const cx=(i%CW)*6,cy=Math.floor(i/CW)*6,x=Math.min(W5.GW-1,cx+3),y=Math.min(W5.GH-1,cy+3),X=x+W5.X0,Y=y+W5.Y0;if(out(X,Y)||airy(i)||hid(X,Y))continue;let o=0;for(let a=0;a<6;a+=1)for(let b=0;b<6;b+=1){const id=Math.min(W5.GH-1,cy+b)*W5.GW+Math.min(W5.GW-1,cx+a);if(BASE[id]===0)o++}if(o<8)continue;const q=W5.reg[y*W5.GW+x];if(q<n&&q!==11)cell[q].push(i)}
  for(const o of W5.OBJ)if(!o.pan&&!o.p5r&&o.r<n&&o.r!==11)if(FND5.test(o.k)||o.k==='skill'&&!/glide|ember|grip/.test(o.skill))thing[o.r].push(sv=>!!sv.got[o.id]);else if(o.k==='rest')thing[o.r].push(sv=>sv.rests.includes(o.id));else if(o.k==='lair')thing[o.r].push(sv=>!!(sv.mb&&sv.mb[o.who]));
@@ -1406,5 +1406,5 @@ const d0=draw;draw=function(){const r=d0.apply(this,arguments);if(G.state==='p5w
 /*GIFT5*/
 /*CH5*/
 /*NET5*/
-return {disc:()=>disc5(),joinRoom:c=>joinRoom5(c),N5,V5,crew:CREW5,start,menu:menuOpen,foe,die,_hurt:hurt,THING,TRUNK,ARM,MAT5,get folk(){return TW},get m(){return M5},MU,music,get s(){return S},foe,pan:r=>{panFrom=W5.OBJ.find(o=>o.k==="view"&&o.r===r);panGo(r)},FT,FOLK,song,bf:()=>BF5(),found:()=>found5(),get hp5(){return HPT},world:()=>W5,askT:f=>askOpen(f),unstick(all){if(!S)return;S.talk=null;S.ask=null;S.mode='';if(all){S.seq=null;S.in=null;S.fade=0}}};
+return {disc:()=>disc5(),joinRoom:c=>joinRoom5(c),N5,V5,crew:CREW5,start,menu:menuOpen,foe,die,_hurt:hurt,THING,TRUNK,ARM,MAT5,get folk(){return TW},get m(){return M5},edSolo:()=>edSolo(),MU,music,get s(){return S},foe,pan:r=>{panFrom=W5.OBJ.find(o=>o.k==="view"&&o.r===r);panGo(r)},FT,FOLK,song,bf:()=>BF5(),found:()=>found5(),get hp5(){return HPT},world:()=>W5,askT:f=>askOpen(f),unstick(all){if(!S)return;S.talk=null;S.ask=null;S.mode='';if(all){S.seq=null;S.in=null;S.fade=0}}};
 })();
