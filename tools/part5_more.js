@@ -57,7 +57,7 @@ const rushItem5=()=>[rushOpen5()?'Boss Rush':'Boss Rush  (locked)',()=>{if(!rush
 // ---- where you are is written down after everybody
 function rushSave5(){const r=RU5;if(!r)return;const sv=r.sv;rec5().run={k:r.k,t:r.t,hp:r.hp,mend:r.mend,deaths:r.deaths,d:r.d,rk:r.rk,df:dfOf5(sv),fit:sv.fit,eq:sv.eq,wep:sv.wep||null,rested:r.rested};saveGame()}
 function rushBegin5(cont){const src=G.save.p5W2,run=cont&&rec5().run,sv=JSON.parse(JSON.stringify(src));place();fixSave(sv);
- sv.mb={under:1};for(const k of MBN)sv.mb[k]=1;sv.mbs={...sv.mb,vey:1,kerr:1,issa:1,none:1,dad:1};for(const k of ['vey','kerr','issa','none','bram','dad','stay','drop'])delete sv[k];sv.brM=1;sv.pan=[0,1,2,3,4,5,6,7,8,9,10,11];sv.ms={...(sv.ms||{}),c:7,s:2};sv.c7={k:3};if(sv.q)sv.q.tea=0;sv.xm=2;sv.swn=9;sv.whU=sv.w7U=sv.w11U=0;
+ sv.mb={under:1};for(const k of MBN)sv.mb[k]=1;sv.mbs={...sv.mb,vey:1,kerr:1,issa:1,none:1,dad:1};for(const k of ['vey','kerr','issa','none','bram','dad','stay','drop'])delete sv[k];sv.brM=1;sv.pan=[0,1,2,3,4,5,6,7,8,9,10,11];sv.ms={...(sv.ms||{}),c:7,s:2};sv.c7={k:3};if(sv.q)sv.q.tea=0;sv.xm=2;sv.swn=9;sv.tuU=sv.whU=sv.w7U=sv.w11U=0;
  if(run){if(run.df&&run.df!=='normal')sv.df=run.df;else delete sv.df;if(sv.fits.includes(run.fit))sv.fit=run.fit;if(run.eq)sv.eq=run.eq.filter(c=>sv.ch.includes(c));if(run.wep)sv.wep=run.wep}
  RU5={sv,k:0,t:0,hp:null,mend:0,deaths:0,d:0,rk:[],hits:0,ft:0,ph:'',ik:0,rested:0,...(run?{k:run.k,t:run.t,hp:run.hp,mend:run.mend||0,deaths:run.deaths,d:run.d||0,rk:run.rk||[],rested:run.rested}:{})};
  HALF.splice(0,HALF.length,'Resume','Outfits','What you carry',AGAIN5,'Options','Main menu');M5=null;MU.stop();rushEnter5()}
@@ -68,7 +68,7 @@ function rushAt5(A5,x,h){const r=RU5;treeOut5();start0(null,{sv:r.sv,x,y:A5.f-2}
 const treeOut5=()=>{for(let i=W5.OBJ.length-1;i>=0;i--)if(W5.OBJ[i].p5r)W5.OBJ.splice(i,1)};
 function rushRest5(q){const r=RU5,A5=W5.LAIR[q.room];r.ph='rest';r.ik=q.ik;rushAt5(A5,(A5.x0+A5.x1)/2-190,r.hp);S.lair={id:q.room,ox:0,oy:0,A:A5,t:0,st:3,card:0};S.mbp=[];const o={k:'rest',x:(A5.x0+A5.x1)/2+90,y:A5.f,r:A5.r,id:'rest_p5r'+q.g,p5r:1};W5.OBJ.push(o);S.near=null;note(q.g?'That’s '+r.k+' of '+RL5.length:'Everybody, one more time','Rest if you want. The way on is the tear in the wall');S.note.long=1}
 function rushFight5(q){const r=RU5,id=q.id,A5=id==='bram'?{...BY,f:BY.f}:W5.LAIR[id];r.ph='fight';r.ik=q.ik;r.hits=0;r.ft=0;r.w=0;r.rested=1;const hp=r.d?S&&S.sv.max:r.hp;rushAt5(A5,id==='bram'?BY.x0+900:A5.x0+110,r.d?r.sv.max:hp);if(r.d)S.p.hp=S.sv.max;S.bs=null;
- const sv=S.sv;for(const k of ['vey','kerr','issa','none','bram','dad'])delete sv[k];sv.whU=sv.w7U=sv.w11U=0;
+ const sv=S.sv;for(const k of ['vey','kerr','issa','none','bram','dad'])delete sv[k];sv.tuU=sv.whU=sv.w7U=sv.w11U=0;
  if(id==='bram'){}else if(id==='dad')dad5r(0);else if(id==='vey')veyIn();else if(id==='kerr')kerrIn();else if(id==='issa')issaIn();else if(id==='none')noneIn();else lairIn({who:id,x:0,y:0});S.near=null;S.title=null}
 function dad5r(top){const h=S.p.hp,e=dadIn(top);if(top)S.p.hp=Math.min(S.sv.max,h+3);else S.p.hp=h;S.bk7=null;S.lair.st=2;S.lair.card=S.t;e.s=70;S.p.x=mid7()-(top?200:0);S.cam.x=S.p.x;S.fade=1}
 // ---- somebody's down. how did that go?
@@ -86,7 +86,7 @@ start=function(done,opt){if(!RU5){old5();fitsIn5(G.save.p5W2);return start0(done
 {const l0=leave;leave=function(){if(!RU5)return l0();if(RU5.ph==='fight'&&S.p.hp>0){RU5.d=RU5.d||0}rushSave5();rushLeave5()}}
 {const m0=menuOpen;menuOpen=function(){if(RU5){treeOut5();RU5=null;HALF.splice(0,HALF.length,...HALF0)}return m0.apply(this,arguments)}}
 {const o0=lairOut;lairOut=function(){if(!RU5)return o0();if(RU5.ph!=='rest'||RU5.fd)return;snd('tear',{v:.8});RU5.rested=1;RU5.hp=S.p.hp;RU5.mend=S.p.mend;RU5.fd=1}}
-{const s0=sitDown;sitDown=function(o){if(!RU5)return s0(o);const p=S.p;S.sv.whU=S.sv.w7U=S.sv.w11U=0;S.rb={o,t:0,hp:p.hp,first:false,f:FEEL[RU5.k%FEEL.length],i:0};p.vx=p.vy=0;p.th=p.zip=p.atk=null;p.b.lash=p.b.tether=p.b.grip=null;p.f=o.x>p.x?1:-1;S.mode='rest';snd('magic',{v:.7,r:.7});snd('leaves',{v:.7});snd('chimes',{v:.5,r:.9});buzz(300,.05,.25)}}
+{const s0=sitDown;sitDown=function(o){if(!RU5)return s0(o);const p=S.p;S.sv.tuU=S.sv.whU=S.sv.w7U=S.sv.w11U=0;S.rb={o,t:0,hp:p.hp,first:false,f:FEEL[RU5.k%FEEL.length],i:0};p.vx=p.vy=0;p.th=p.zip=p.atk=null;p.b.lash=p.b.tether=p.b.grip=null;p.f=o.x>p.x?1:-1;S.mode='rest';snd('magic',{v:.7,r:.7});snd('leaves',{v:.7});snd('chimes',{v:.5,r:.9});buzz(300,.05,.25)}}
 {const t0=talk5;talk5=function(e,q,done){if(RU5){done();return}return t0(e,q,done)}}
 {const w0=lairWon;lairWon=function(e){if(!RU5)return w0(e);const sv=S.sv,k=JSON.stringify([sv.ink,sv.fits,sv.ch,sv.eq,sv.pt,sv.ab]);w0(e);[sv.ink,sv.fits,sv.ch,sv.eq,sv.pt,sv.ab]=JSON.parse(k);S.note=null;S.noteQ=[];S.ink=[];rushWon5(e)}}
 {const a=[veyEnd,kerrEnd,noneEnd,issaGive,bramEnd,dadEnd],w=i=>function(e){if(!RU5)return a[i](e);e.fin=2;rushWon5(e)};veyEnd=w(0);kerrEnd=w(1);noneEnd=w(2);issaGive=w(3);bramEnd=w(4);dadEnd=w(5)}
