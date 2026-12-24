@@ -88,7 +88,7 @@ const huLerp=(e,To,k)=>{for(const i in To){const c=e.P[i];e.P[i]=c==null?To[i]:c
 const huSp=(e,k,to,st=.12,dm=.82)=>{const q=e.Z[k]||(e.Z[k]={x:to,v:0});q.v=(q.v+(to-q.x)*st)*dm;q.x+=q.v;return q.x};
 function huAct(e){const D=HUN[e.r];
  if(e.m==='act'){const M=D.mv[e.mv];if(e.act5!==e.tn){e.act5=e.tn;e.dk=-1;e.ax=e.ax==null?e.x:e.ax;e.sd=1+e.tn*7+e.r*131}const to=Math.min(M.len,e.k5);let g=0;while(e.dk<to&&g++<14){e.dk++;M.go(e,e.dk,e.R0||huRoom(e.r,e.st5))}}
- if(e.m!==e.pm){const was=e.pm;e.pm=e.m;if(e.m==='see'){S.hucd={t:0,n:D.n,s:D.s,c:D.c};snd('gong',{v:.5,r:.8});huSnd(e,D.cry[0],.9,D.cry[1])}
+ if(e.m!==e.pm){const was=e.pm;e.pm=e.m;if(e.m==='see'){S.note=null;S.hucd={t:0,n:D.n,s:D.s,c:D.c};snd('gong',{v:.5,r:.8});huSnd(e,D.cry[0],.9,D.cry[1])}
   if(e.m==='tell'){huSnd(e,(D.mv[e.mv]||{}).sn||D.cry[0],.8,(D.mv[e.mv]||{}).sr||D.cry[1])}
   if(e.m==='spook'){huSnd(e,D.cry[0],.7,D.cry[1]*1.2);if(!S.note){note('It saw you first','It won’t get far without leaving something');}}
   if(e.m==='hurt'){S.stop=16;S.white=4;punch(9,16);huSnd(e,'rock',1,.5);huSnd(e,D.cry[0],1,D.cry[1]*.8);ring(e.x,e.y-e.h*.5,D.c,300);if(D.crk)D.crk(e);S.hup=[]}
