@@ -391,14 +391,14 @@ const flat5=p=>{const d=sg(p.vx);for(const k of [36,80,130]){const x=p.x+d*k,y=f
  still5=()=>{const p=S.p;return p.g&&!p.sprint&&!close5(p)&&(Math.abs(p.vx)<2.6||flat5(p))},talkNext=()=>pressed('confirm')&&(S.tk||S.seq||S.in||still5()||!pressed('jump')&&!pressed('attack'))||(S.tk||S.seq||S.in)&&pressed('jump'),
 // holding dash to run into a scene must not skip it: he has to let go first
  holdSkip=()=>!!S.skR&&(held('back')||held('dash'));
-const WORDS={slow:[.34,1.6],normal:[.52,1],fast:[.85,.55],wait:[.6,1e9]},words=()=>WORDS[G.save.set.p5Words]||WORDS.normal,lineT=l=>{const [v,m]=words();return Math.min(1600,l.length/v+Math.max(160,95+l.length*4.2)*m)};
+const WORDS={slow:[.34,1.6],normal:[.52,1],fast:[.85,.55],wait:[.6,1e9]},words=()=>WORDS[G.save.set.p5Words]||WORDS.normal,lineT=(l,w)=>{let [v,m]=words();if(w==='da')v*=.42;return Math.min(1600,l.length/v+Math.max(160,95+l.length*4.2)*m)};
 // any talk can be skipped. if he's free to walk about, he has to be standing still for it
 const skipOk=()=>S.tk||S.seq||S.in||S.p.g&&Math.abs(moveX())<.3&&Math.abs(S.p.vx)<2.6&&!held('attack');
 function talkStep(){if(!S.seq&&!S.talk&&!S.in)S.skR=0;else if(!held('back')&&!held('dash'))S.skR=1;const t=S.talk;if(!t){
   // a scene with nobody saying anything just now can be skipped the same way
   if(S.seq&&!S.in&&!S.mode&&!S.dead&&S.seq.q.some(s=>s.talk)&&holdSkip()){S.skT=(S.skT||0)+1;if(S.skT>40){S.skT=0;sfx('blip');skipSeq()}}else S.skT=0;return}const [w,l]=t.q[t.i];t.a=(t.a||0)+1;
  if(skipOk()&&holdSkip()&&t.a>8){S.skT=(S.skT||0)+1;if(S.skT>40){S.skT=0;S.talk=null;sfx('blip');if(S.seq&&!S.in)skipSeq();t.done&&t.done();return}}else S.skT=0;
- const go=t.a>5&&talkNext();if(t.n<l.length){t.n+=words()[0];if(go)t.n=l.length;if((t.n|0)%4===0&&w!=='n')snd('tick',{v:w==='y'?.45:.4,r:w==='y'?.8:1+((NAMES[w]||['a'])[0].charCodeAt(0)%9)*.07,wet:.2})}else if(++t.h>Math.max(160,95+l.length*4.2)*words()[1]||go&&t.h>4){t.i++;t.n=t.h=0;if(t.i>=t.q.length){S.talk=null;if(go)S.tkq=S.t+16;t.done&&t.done()}}}
+ const go=t.a>5&&talkNext();if(t.n<l.length){t.n+=words()[0]*(w==='da'?.42:1);if(go)t.n=l.length;if((t.n|0)%4===0&&w!=='n')snd('tick',{v:w==='y'?.45:.4,r:w==='y'?.8:1+((NAMES[w]||['a'])[0].charCodeAt(0)%9)*.07,wet:.2})}else if(++t.h>Math.max(160,95+l.length*4.2)*words()[1]||go&&t.h>4){t.i++;t.n=t.h=0;if(t.i>=t.q.length){S.talk=null;if(go)S.tkq=S.t+16;t.done&&t.done()}}}
 // run what is left of a scene in one go: everything it would have done still happens, only faster
 function skipSeq(){const q=S.seq;let n=0;while(S&&S.seq===q&&n++<60){const s=q.q[q.i];if(s.choice)return;if(!q.t&&s.on)s.on();if(!S)return;S.talk=null;if(s.each)for(const k of s.beats||[s.d-1])s.each(k/s.d,k);q.i++;q.t=0;if(q.i>=q.q.length){S.seq=null;q.done&&q.done()}}S.fade=1}
 // nobody stops for a chat with something sharp in the room
@@ -449,7 +449,7 @@ function camAt(q){const s=q.q[q.i],k=clamp(q.t/(q.D||s.d),0,1),e=k*k*(3-2*k),a=t
  return [C[0]+q.ox,C[1]+q.oy,C[2],(s.roll||0)*(1-k*.4)]}
 function lean5(q){const t=S.talk;let X=0,Y=0;if(t){const [w,l]=t.q[t.i],s=spk5(w);if(s){const o=[q.ox,q.oy];q.ox=q.oy=0;const [cx,cy,z]=camAt(q);[q.ox,q.oy]=o;const h=W/2-250,x=(s[0]-cx)*z,ln=Math.ceil(l.length/36)*30+28,y=(s[1]-cy)*z+H/2-ln-10;X=x>h?(x-h)/z:x<-h?(x+h)/z:0;Y=y<112?(y-112)/z:0}}const e=q.t<2?1:.09;q.ox+=(X-q.ox)*e;q.oy+=(Y-q.oy)*e}
 function director(){const q=S.seq,s=q.q[q.i],p=S.p;
- if(!q.t){q.D=s.d;if(s.on){const x=p.x,y=p.y;s.on();if(Math.hypot(p.x-x,p.y-y)>80)p.b.warp(p.x-x,p.y-y)}if(S.talk)q.D=Math.max(s.d,Math.min(900,S.talk.q.reduce((a,l)=>a+lineT(l[1]),0)))}
+ if(!q.t){q.D=s.d;if(s.on){const x=p.x,y=p.y;s.on();if(Math.hypot(p.x-x,p.y-y)>80)p.b.warp(p.x-x,p.y-y)}if(S.talk)q.D=Math.max(s.d,Math.min(900,S.talk.q.reduce((a,l)=>a+lineT(l[1],l[0]),0)))}
  if(s.each)s.each(Math.min(1,q.t/s.d),q.t);if(S.seq!==q)return;lean5(q);q.t++;
  if(q.t>=s.d&&!(s.talk&&S.talk)||pressed('confirm')&&q.t>26&&!S.talk&&!s.keep){q.t=Math.min(q.t,q.D);const C=camAt(q);q.i++;q.t=0;if(q.i>=q.q.length){S.seq=null;if(Math.hypot(C[0]-p.x,C[1]-p.y)<700)[S.cam.x,S.cam.y,S.cam.z]=C;q.done&&q.done()}}}
 function arrive(){const p=S.p,b=p.b;p.x=230;p.y=600;S.reg=0;const fi=FROMINTRO;FROMINTRO=0;p.y=-900;shots([
