@@ -35,7 +35,7 @@ OPTS.push(['Screen and hints',()=>'Open',()=>{}],['Change controls',()=>'Open',(
   else if(pd&&padAny!=null){for(const [b] of KEY5)if(b!==a&&PADMAP[b])PADMAP[b]=PADMAP[b].filter(q=>q!==padAny);PADMAP[a]=[padAny];binds5();o.wt=0;sfx('bell')}return false}
  if(bk){o.pg2='';sfx('blip');return false}if(ud){o.pi=(o.pi+ud+N)%N;sfx('blip')}if(lr){o.kc=o.kc?0:1;sfx('blip');return false}if(cf){sfx('select');if(o.pi===KEY5.length){delete G.save.binds;applyBinds();saveGame()}else o.wt=1}return false}}
 {const d0=optDraw;optDraw=function(o){if(!o.pg2)return d0.apply(this,arguments);ctx.fillStyle='rgba(10,7,14,.88)';ctx.fillRect(100,86,892,560);text(PGN5[o.pg2],130,130,50,'#fff3dc','left',SF,'700');
- if(o.pg2==='scr'){SCR5.forEach((q,i)=>{const on=o.pi===i,y=214+i*43;text(q[0],132+(on?8:0),y,27,on?'#fff':'#9d92a6','left',SF,on?'700':'500');text(q[1](G.save.set),960,y,24,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(132,y+20,830)});hint(['@left','@right','change','@back','back'],132,H-46,'left');return}
+ if(o.pg2==='scr'){SCR5.forEach((q,i)=>{const on=o.pi===i,y=206+i*Math.min(43,406/(SCR5.length-1));text(q[0],132+(on?8:0),y,27,on?'#fff':'#9d92a6','left',SF,on?'700':'500');text(q[1](G.save.set),960,y,24,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(132,y+18,830)});hint(['@left','@right','change','@back','back'],132,H-46,'left');return}
  const pd=o.kc;['Keyboard','Controller'].forEach((n,i)=>{const on=!!pd===!!i,x=742+i*160;if(on){ctx.fillStyle='#8d1626';ctx.beginPath();ctx.roundRect(x-74,112,148,38,9);ctx.fill()}text(n,x,132,21,on?'#fff':'#9d92a6','center',SF,on?'700':'500')});[...KEY5,['','Put them all back']].forEach(([a,n],i)=>{const on=o.pi===i,x=132+(i>7?450:0),y=214+(i%8)*50;text(n,x+(on?8:0),y,24,on?'#fff':'#9d92a6','left',SF,on?'700':'500');
   if(a)text(on&&o.wt?((o.wt>>4)%2?pd?'Press a button':'Press a key':''):pd?(PADMAP[a]||[]).map(b=>BTN_NAMES[b]||b).join(', ')||'None':KEYMAP[a].map(keyLabel).join(', ')||'None',x+390,y,20,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(x,y+18,390)});hint(o.wt?[pd?'press the new button on your controller':'press the new key']:['@up','@down','choose','@confirm','change','@left','@right','keyboard or controller','@back','back'],132,H-46,'left')}}
 
@@ -44,3 +44,16 @@ OPTS.push(['Screen and hints',()=>'Open',()=>{}],['Change controls',()=>'Open',(
 // frames a second, top right
 {const d2=draw;draw=function(){d2.apply(this,arguments);if(G.save.set.p5Fps!=='on')return;const f=Math.min(999,fpsShow),y=G.state==='p5m'?86:20,s=f+' FPS';ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.font=`700 15px ${FONT}`;const w=ctx.measureText(s).width+16;ctx.fillStyle='rgba(8,5,14,.62)';ctx.beginPath();ctx.roundRect(W-14-w,y-12,w,24,7);ctx.fill();text(s,W-22,y+1,15,f>=50?'#8dffa8':f>=30?'#ffd36a':'#ff8a8a','right',FONT,'700');ctx.restore()}}
 setTimeout(()=>menuOpen(null),0);
+// what he is doing, for his Discord profile. never a name, a room code or anything from the save, and nothing that gives the end away
+const CHN8=['','Low Street','Nearly Done, Tam','The Laughing One','Kind Till He’s Cold','Where the Rain Goes Up','No One','The Marrow'];
+function disc5(){
+ const n=N5.role?Math.min(8,N5.list().length+(N5.list().some(q=>q.slot===N5.me)?0:1)):0,w=(details,state)=>({details,state,...(n>1?{party:[n,8]}:{})});
+ if(V5.on)return w('Versus',n>1?'Fighting friends':'Practising');
+ if(!S||G.state!=='p5w')return N5.role?w('Playing online',n>1?'In the lobby':'Waiting for a friend'):w('Threads','In the menu');
+ const c=S.sv&&S.sv.ms&&S.sv.ms.c,d=c>=1&&c<=7?'Chapter '+c+': '+CHN8[c]:'Under the ground',e=S.en.find(e=>(e.mb||e.k==='bram'&&S.bs&&S.bs.on)&&e.hp>0&&e.m!=='done');
+ if(S.mode==='pause')return w(d,'Paused');
+ if(e)return w(d,e.mb==='dad'||e.mb==='under'?'In a big fight':'Fighting '+(e.mb?MB[e.mb].n:'Bram'));
+ if(S.pan)return w(d,'Falling through the sky');
+ const r=REG[S.reg];return w(d,r?(/^The /.test(r.n)?'In t'+r.n.slice(1):S.reg===11?r.n:'In '+r.n):'Exploring')}
+if(app2&&app2.discord){let was='';const go=()=>{let v=null;try{v=G.save.set.p5Disc==='off'?null:disc5()}catch(e){return}const j=JSON.stringify(v);if(j!==was){was=j;app2.discord(v)}};
+ SCR5.push(['Show on Discord',s=>s.p5Disc==='off'?'Off':'On',s=>{s.p5Disc=s.p5Disc==='off'?'on':'off';go()}]);setInterval(go,3000)}

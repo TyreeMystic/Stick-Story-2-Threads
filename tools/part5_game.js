@@ -1406,5 +1406,5 @@ const d0=draw;draw=function(){const r=d0.apply(this,arguments);if(G.state==='p5w
 /*GIFT5*/
 /*CH5*/
 /*NET5*/
-return {N5,V5,crew:CREW5,start,menu:menuOpen,foe,die,_hurt:hurt,THING,TRUNK,ARM,MAT5,get folk(){return TW},get m(){return M5},MU,music,get s(){return S},foe,pan:r=>{panFrom=W5.OBJ.find(o=>o.k==="view"&&o.r===r);panGo(r)},FT,FOLK,song,bf:()=>BF5(),found:()=>found5(),world:()=>W5,askT:f=>askOpen(f),unstick(all){if(!S)return;S.talk=null;S.ask=null;S.mode='';if(all){S.seq=null;S.in=null;S.fade=0}}};
+return {disc:()=>disc5(),N5,V5,crew:CREW5,start,menu:menuOpen,foe,die,_hurt:hurt,THING,TRUNK,ARM,MAT5,get folk(){return TW},get m(){return M5},MU,music,get s(){return S},foe,pan:r=>{panFrom=W5.OBJ.find(o=>o.k==="view"&&o.r===r);panGo(r)},FT,FOLK,song,bf:()=>BF5(),found:()=>found5(),world:()=>W5,askT:f=>askOpen(f),unstick(all){if(!S)return;S.talk=null;S.ask=null;S.mode='';if(all){S.seq=null;S.in=null;S.fade=0}}};
 })();

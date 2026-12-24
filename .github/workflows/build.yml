@@ -34,6 +34,7 @@ jobs:
       - name: Test it
         shell: bash
         run: |
+          node tools/test_discord.cjs
           node tools/smoke.cjs
           node tools/sim/online.cjs quick
       - name: Build the .exe

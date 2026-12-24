@@ -30,6 +30,9 @@ const get = async f => { const r = await net.fetch(FEED + f + '?t=' + Date.now()
 const feed = async () => JSON.parse((await get('version.json')).toString('utf8'));
 
 let win;
+const discord = require('./discord')(); // what he is doing, on his Discord profile
+ipcMain.on('discord', (e, v) => { if (win && e.sender === win.webContents) discord.update(v); });
+app.on('before-quit', () => discord.clear());
 function open() {
   win = new BrowserWindow({ width: 1280, height: 720, useContentSize: true, backgroundColor: '#050308', title: 'Stick Story 2: Threads', autoHideMenuBar: true, show: false,
     icon: path.join(__dirname, 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, backgroundThrottling: false } });
@@ -40,6 +43,7 @@ function open() {
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('stick://')) e.preventDefault(); });
   // if the game itself ever dies, open it again rather than leaving a white window
   let died = 0;
+  win.webContents.on('render-process-gone', () => discord.clear());
   win.webContents.on('render-process-gone', (e, d) => { if (d.reason === 'clean-exit' || ++died > 3) return; if (died > 1) bad = true; setTimeout(() => win && win.loadURL('stick://game/index.html'), 300); });
   win.loadURL('stick://game/index.html');
 }
