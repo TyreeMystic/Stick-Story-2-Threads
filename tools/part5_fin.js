@@ -8,12 +8,12 @@ const gone9=()=>{const w=ORD5.slice(0,5).filter(k=>S.sv[k]);return w.length>=3&&
 {const w0=AT5.w;AT5.w=()=>{const e=S.lair&&S.lair.id==='nettle'&&S.en.find(e=>e.mb==='nettle');return e?[e.x,e.y-(e.lf||0)-(e.pose==='kneel'||e.pose==='heavy'?118:146)]:w0?w0():[nettle.X,nettle.Y-150]}}
 const pz9=(e,p)=>{if(e.pose!==p){e.pose=p;e.pk=0}else e.pk++};
 // she comes in at phase ph (1 to 5). also how a retry starts
-function nwIn(ph=1){const A5=W5.LAIR.nettle,p=S.p;S.snk=0;S.cl7=null;S.lair={id:'nettle',ox:91*T,oy:15*T,A:A5,t:0,st:2,card:S.t,sn:SN9[ph],hg:HG9[ph],ik:[],wolf:ph>3?1:0,crk:ph>=4?1:0};S.en=[];S.pr=[];S.mbp=[];S.bx=[];S.gone=[];S.hn6=S.sc6=S.eye6=S.ch6=null;go5((A5.x0+A5.x1)/2-320,A5.f-2);p.f=1;p.hp=HM();
- const m=MB.nettle,e=foe('mini',(A5.x0+A5.x1)/2+220,A5.f);Object.assign(e,{boss:1,mb:'nettle',hp:Math.round(m.hp*(1+.09*IK())),h:92,w:26,f:-1,m:'idle',s:60,k5:0,ph,po:0,hitd:0,vis:1,pose:'stand',pk:0,lf:0,hg:HG9[ph],ink:IN9[ph].slice()});e.max=e.hp;e.hp=e.max*HP9[ph];e.b=new Body(1);e.b.scarf=null;e.b.update(e.x,e.y,-1,{floor:A5.f});S.en=[e];return e}
+function nwIn(ph=1){const A5=W5.LAIR.nettle,p=S.p;S.snk=0;S.cl7=null;S.lair={id:'nettle',ox:91*T,oy:15*T,A:A5,t:0,st:2,card:S.t,sn:SN9[ph],hg:HG9[ph],ik:[],wolf:ph>3?1:0,crk:ph>=4?1:0};S.en=[];S.pr=[];S.mbp=[];S.bx=[];S.gone=[];S.hn6=S.sc6=S.eye6=S.ch6=null;S.talk=S.note=S.title=S.tk=null;S.noteQ=[];S.wx={k:'calm',p:0,r:11,left:1e9,n:0};go5((A5.x0+A5.x1)/2-320,A5.f-2);p.f=1;p.hp=HM();
+ const m=MB.nettle,e=foe('mini',(A5.x0+A5.x1)/2+220,A5.f);Object.assign(e,{boss:1,mb:'nettle',hp:Math.round(m.hp*(1+.09*IK())),h:92,w:26,f:-1,m:'idle',s:60,k5:0,ph,po:0,hitd:0,vis:1,on:true,pose:'stand',pk:0,lf:0,hg:HG9[ph],ink:IN9[ph].slice()});e.max=e.hp;e.hp=e.max*HP9[ph];e.b=new Body(1);e.b.scarf=null;e.b.update(e.x,e.y,-1,{floor:A5.f});S.en=[e];return e}
 const nwBack=()=>{const c=c7();if(!c.mt){nwMeet();return}nwIn(clamp(c.nw||1,1,5));S.fade=1;note('She’s still there','');};
 const nwSong=()=>{const e=S.en[0];return !e||S.lair.hush||S.lair.st===3||e.ph===5?SONG[6]:'giantB'};
 // ---- what the scenes share. the world carries on getting whiter while they talk
-function each9n(e,o={}){const Q=S.lair;pose5({wind:o.wind!=null?o.wind:-.5-Q.sn*1.4});e.t++;if(e.hit)e.hit--;e.vx=e.vy=0;for(const q of Q.ik)q.t++;Q.ik=Q.ik.filter(q=>q.t<q.l);if(o.pose)pz9(e,o.pose);else e.pk++;e.y=S.lair.A.f}
+function each9n(e,o={}){const Q=S.lair;pose5({wind:o.wind!=null?o.wind:-.5-Q.sn*1.4});e.t++;if(e.hit)e.hit--;e.vx=e.vy=0;for(const q of Q.ik)q.t++;Q.ik=Q.ik.filter(q=>q.t<q.l);if(o.pose)pz9(e,o.pose);else e.pk++;e.y=S.lair.A.f;e.on=true}
 const T9=(e,q,cam,to,o={})=>({d:60,talk:1,cam,to,each:()=>each9n(e,o),on:()=>{o.on&&o.on();say(q)}});
 // one line of ink. it runs over the snow, in or out. up is when it leaves her for good
 function ink9(e,k,out){const Q=S.lair,sd=['bram','kerr','none'].includes(k)?-1:1;Q.ik.push({k,c:INK9[k],sd,out:out?1:0,t:0,l:out?150:120,s:Math.random()*9});snd('ink',{v:.9,r:out?1.2:.6});if(out){e.ink=e.ink.filter(q=>q!==k);snd('chimes',{v:.35,r:.8})}}
