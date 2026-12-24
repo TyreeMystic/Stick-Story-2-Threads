@@ -16,3 +16,5 @@ A 2D action game by TyreeMystic, with one connected underground world, seven cha
 - Saves live under `threads2_save`. Never rename it.
 
 Sound and music credits: [SOUND_CREDITS.md](SOUND_CREDITS.md)
+
+[Terms of Service](TERMS.md) · [Privacy Policy](PRIVACY.md)
