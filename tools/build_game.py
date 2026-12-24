@@ -20,7 +20,7 @@ IN = {'NET5': ['part5_net.js', 'part5_crew.js', 'part5_vs.js'],
       'TREE5': ['part5_tree.js'],
       'LAIR5': ['part5_lair.js'],
       'GIFT5': ['part5_gifts.js'],
-      'CH5': ['part5_fire.js', 'part5_ch.js', 'part5_ch3.js', 'part5_ch4.js', 'part5_moves.js', 'part5_moves2.js', 'part5_ch5.js', 'part5_ch6.js', 'part5_bg6.js', 'part5_ch7.js', 'part5_hp.js', 'part5_guide.js', 'part5_coat.js', 'part5_skills.js', 'part5_foes.js', 'part5_pan.js', 'part5_weap.js', 'part5_under.js', 'part5_nell.js', 'part5_nfight.js', 'part5_fin.js', 'part5_viol.js', 'part5_more.js', 'part5_hard.js', 'part5_fight.js', 'part5_extra.js', 'part5_endless.js', 'part5_hunt.js', 'part5_hunt2.js', 'own_front.js'],
+      'CH5': ['part5_fire.js', 'part5_ch.js', 'part5_ch3.js', 'part5_ch4.js', 'part5_moves.js', 'part5_moves2.js', 'part5_ch5.js', 'part5_ch6.js', 'part5_bg6.js', 'part5_ch7.js', 'part5_hp.js', 'part5_guide.js', 'part5_coat.js', 'part5_skills.js', 'part5_foes.js', 'part5_pan.js', 'part5_weap.js', 'part5_under.js', 'part5_nell.js', 'part5_ntree.js', 'part5_nwfx.js', 'part5_nfight.js', 'part5_fin.js', 'part5_viol.js', 'part5_more.js', 'part5_hard.js', 'part5_fight.js', 'part5_extra.js', 'part5_endless.js', 'part5_hunt.js', 'part5_hunt2.js', 'own_front.js'],
       'ARTS5': ['part5_arts.js']}
 def load(f):
     s = rd(f)

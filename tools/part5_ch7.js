@@ -293,7 +293,7 @@ function stay7(X,F,T1,each){const p=S.p,b=p.b,sv=S.sv,M=mid5(),dA=[M,F-392,.64],
  {d:250,keep:1,cam:[M,F-380,.66],to:[M,F-300,.74],on:()=>{Q.aw=null;Q.sl=1;snd('v_big',{v:1,r:.3})},each:(k,n)=>{vv();const u=Math.max(0,(n-60)/190);Q.hd.y=130+u*u*1500;Q.hd.r=u*.16;Q.hd.hit=n>40&&n%14<4?9:0;S.shake=Math.max(S.shake,1+u*15);if([60,110,150,180,205,228].includes(n)){thud6(1+u*.5);snd('rock',{v:1,r:.35+u*.2});buzz(400,1,.8)}
    if(n>50)for(let i=0;i<2+u*4;i++)S.fx.push({k:'d',x:M+R(-900,900),y:F-R(500,900),vx:R(-1,1),vy:R(3,9),l:90,m:90,c:i%2?'#0b0810':'#3a2a34',s:R(4,15),g:.3});if(n>205)S.fade=Math.min(1,(n-205)/40)}}],()=>{S.vi7=0;S.yf='';black7([[20,250,'He doesn’t lie down.',34,-20,'#fff3dc'],[90,250,'He falls.',34,34,'#fff3dc'],[270,470,'Everything he was holding up goes with him.',28,0,'#b9adbf']],480,()=>street9())})}
 // words on nothing
-function black7(li,d,done){S.en7={t:0,li,names:[]};shots([{d,cam:[S.cam.x,S.cam.y,1],each:(k,n)=>{S.en7.t=n;S.fade=1}}],()=>{S.en7=null;S.fade=1;done()})}
+function black7(li,d,done){S.en7={t:0,li,names:[]};shots([{d,cam:[S.cam.x,S.cam.y,1],each:(k,n)=>{S.en7.t=n;S.fade=1;if(S.en7.wk)nwPaint(0)}}],()=>{S.en7=null;S.fade=1;done()})}
 const each9=()=>{pose5({wind:-.5});const s=S.st9;s.t++;s.nv+=(s.nw-s.nv)*.05;s.iv+=(s.iw-s.iv)*.03;if(s.go){s.nx+=1.15;s.ix+=1.15}};
 // what's left of Low Street. they're both there
 function street9(){const p=S.p,b=p.b,sv=S.sv,F=15*T,X=91*T,at0=[AT5.v7,AT5.w,AT5.is],done9=()=>{[AT5.v7,AT5.w,AT5.is]=at0};S.lair=null;S.en=[];S.bx=[];S.pr=[];S.gls=[];go5(X-60,F-2);S.reg=0;S.mix=1;S.fr7=null;
