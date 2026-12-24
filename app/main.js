@@ -30,7 +30,10 @@ const get = async f => { const r = await net.fetch(FEED + f + '?t=' + Date.now()
 const feed = async () => JSON.parse((await get('version.json')).toString('utf8'));
 
 let win;
-const discord = require('./discord')(); // what he is doing, on his Discord profile
+// what he is doing, on his Discord profile. somebody pressing Join there gets the room's code here, and the page asks for it
+let joinCode = '';
+const DID = '1585488045921280197', discord = require('./discord')(DID, code => { joinCode = code; if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+ipcMain.handle('discord:join', () => { const c = joinCode; joinCode = ''; return c; });
 ipcMain.on('discord', (e, v) => { if (win && e.sender === win.webContents) discord.update(v); });
 app.on('before-quit', () => discord.clear());
 function open() {
@@ -94,6 +97,8 @@ ipcMain.handle('shortcut', () => shortcut(true));
 app.whenReady().then(() => {
   if (process.platform === 'win32') app.setAppUserModelId(ID);
   shortcut(false);
+  // so Discord can open the game when it is shut
+  if (app.isPackaged && process.platform === 'win32') app.setAsDefaultProtocolClient('discord-' + DID, process.env.PORTABLE_EXECUTABLE_FILE || process.execPath);
   protocol.handle('stick', () => new Response(fs.readFileSync(current().file), { headers: { 'content-type': 'text/html; charset=utf-8' } }));
   open();
 });

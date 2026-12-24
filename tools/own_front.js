@@ -44,10 +44,15 @@ OPTS.push(['Screen and hints',()=>'Open',()=>{}],['Change controls',()=>'Open',(
 // frames a second, top right
 {const d2=draw;draw=function(){d2.apply(this,arguments);if(G.save.set.p5Fps!=='on')return;const f=Math.min(999,fpsShow),y=G.state==='p5m'?86:20,s=f+' FPS';ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.font=`700 15px ${FONT}`;const w=ctx.measureText(s).width+16;ctx.fillStyle='rgba(8,5,14,.62)';ctx.beginPath();ctx.roundRect(W-14-w,y-12,w,24,7);ctx.fill();text(s,W-22,y+1,15,f>=50?'#8dffa8':f>=30?'#ffd36a':'#ff8a8a','right',FONT,'700');ctx.restore()}}
 setTimeout(()=>menuOpen(null),0);
-// what he is doing, for his Discord profile. never a name, a room code or anything from the save, and nothing that gives the end away
+// what he is doing, for his Discord profile. never a name or anything from the save. the room code only goes with it for the Join button, and nothing that gives the end away
 const CHN8=['','Low Street','Nearly Done, Tam','The Laughing One','Kind Till He’s Cold','Where the Rain Goes Up','No One','The Marrow'];
+const dJ=()=>!!(app2&&app2.joining)&&G.save.set.p5Disc!=='nojoin';
+// somebody pressed Join on Discord: put down whatever he is doing, saved, and go in
+function joinRoom5(code){if(!/^[A-Z]{5}$/.test(code)||N5.role&&N5.code===code)return;
+ if(V5.on)V5.stop(true);if(S)leave();if(N5.role)N5.leave();if(!M5)menuOpen(null,true);
+ M5.t=Math.max(M5.t,400);M5.out=0;M5.page='on';M5.vs=0;const o=c5open(M5);o.code=code;c5try(o,'join')}
 function disc5(){
- const n=N5.role?Math.min(8,N5.list().length+(N5.list().some(q=>q.slot===N5.me)?0:1)):0,w=(details,state)=>({details,state,...(n>1?{party:[n,8]}:{})});
+ const n=N5.role?Math.min(8,N5.list().length+(N5.list().some(q=>q.slot===N5.me)?0:1)):0,w=(details,state)=>({details,state,...(n>1||n&&dJ()?{party:[n,8]}:{}),...(n&&n<8&&dJ()&&N5.on&&/^[A-Z]{5}$/.test(N5.code)?{join:N5.code}:{})});
  if(V5.on)return w('Versus',n>1?'Fighting friends':'Practising');
  if(!S||G.state!=='p5w')return N5.role?w('Playing online',n>1?'In the lobby':'Waiting for a friend'):w('Threads','In the menu');
  const c=S.sv&&S.sv.ms&&S.sv.ms.c,d=c>=1&&c<=7?'Chapter '+c+': '+CHN8[c]:'Under the ground',e=S.en.find(e=>(e.mb||e.k==='bram'&&S.bs&&S.bs.on)&&e.hp>0&&e.m!=='done');
@@ -56,4 +61,5 @@ function disc5(){
  if(S.pan)return w(d,'Falling through the sky');
  const r=REG[S.reg];return w(d,r?(/^The /.test(r.n)?'In t'+r.n.slice(1):S.reg===11?r.n:'In '+r.n):'Exploring')}
 if(app2&&app2.discord){let was='';const go=()=>{let v=null;try{v=G.save.set.p5Disc==='off'?null:disc5()}catch(e){return}const j=JSON.stringify(v);if(j!==was){was=j;app2.discord(v)}};
- SCR5.push(['Show on Discord',s=>s.p5Disc==='off'?'Off':'On',s=>{s.p5Disc=s.p5Disc==='off'?'on':'off';go()}]);setInterval(go,3000)}
+ SCR5.push(['Show on Discord',s=>({off:'Off',nojoin:'On, but no Join button'})[s.p5Disc]||'On, friends can join',(s,d)=>{const L=['on','nojoin','off'];s.p5Disc=L[(Math.max(0,L.indexOf(s.p5Disc||'on'))+(d||1)+3)%3];go()}]);setInterval(go,3000);
+ if(app2.joining)setInterval(()=>{if(M5||S)app2.joining().then(c=>{if(c)joinRoom5(c)}).catch(()=>{})},1000)}

@@ -16,7 +16,7 @@ These terms are between you and TyreeMystic, who makes Stick Story 2: Threads ("
 - Online play connects players to each other and relies on services run by other companies. It may be slow, stop working or be taken away.
 
 ## Discord
-The Windows game can show what you are playing on your Discord profile. You can turn this off in the game: Options, Screen and hints, Show on Discord. Your use of Discord is covered by Discord's own terms. Discord does not make or run this game.
+The Windows game can show what you are playing on your Discord profile. It can also show a Join button that lets people into your online room. You can turn off either one in the game: Options, Screen and hints, Show on Discord. Your use of Discord is covered by Discord's own terms. Discord does not make or run this game.
 
 ## Updates
 The game checks for new versions, and may change, add or remove things. I try never to break saves, but saves are kept on your own computer and can be lost, so I can't promise to get one back.

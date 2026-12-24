@@ -1,7 +1,7 @@
 // Discord desktop IPC. No account credentials, network service or native dependencies.
 const net = require('node:net');
 const applicationId = process.env.STICK2_DISCORD_ID || '1585488045921280197';
-function presence(id = applicationId) {
+function presence(id = applicationId, onJoin) {
   const configured = /^\d{17,20}$/.test(id);
   let socket, timer, ready = false, activity, last = '', sent = 0, nonce = 0;
   const partyId = require('node:crypto').randomUUID();
@@ -40,10 +40,14 @@ function presence(id = applicationId) {
         let msg;
         try{msg=JSON.parse(buf.subarray(8,8+len).toString())}catch{return s.destroy()}
         buf=buf.subarray(8+len);
+        if(op===1&&msg?.evt==='ERROR'&&msg.nonce==='join')continue; // no Join button then, but the rest still works
         if(op===2 || msg?.evt==='ERROR')return s.destroy();
+        if(op===1&&msg?.cmd==='DISPATCH'&&msg.evt==='ACTIVITY_JOIN'){
+          const m=/^ss2-([A-Z]{5})$/.exec(msg.data?.secret);if(m&&onJoin)onJoin(m[1]);continue;
+        }
         if(op===3)send(4,msg);
         if(op===1 && msg?.evt==='READY'){
-          connected=ready=true;s.setTimeout(0);flush();
+          connected=ready=true;s.setTimeout(0);if(onJoin)send(1,{cmd:'SUBSCRIBE',args:{},evt:'ACTIVITY_JOIN',nonce:'join'});flush();
         }
       }
     });
@@ -65,8 +69,13 @@ function presence(id = applicationId) {
     if(!configured || !value)return clear();
     if(![value.details,value.state].every(x=>typeof x==='string'&&x.length>=2&&Buffer.byteLength(x)<=128))return;
     activity={details:value.details,state:value.state,timestamps:{start}};
-    const p=value.party; // how many are playing together. the id is made up here, it is never the room code
+    const p=value.party;
     if(Array.isArray(p)&&p.length===2&&p.every(Number.isInteger)&&p[0]>0&&p[0]<=p[1]&&p[1]<=8)activity.party={id:partyId,size:[p[0],p[1]]};
+    // the Join button. everybody in one room needs the same party id, and it must not be the code itself
+    if(activity.party&&onJoin&&/^[A-Z]{5}$/.test(value.join)){
+      activity.party.id=require('node:crypto').createHash('sha256').update('ss2 '+value.join).digest('hex').slice(0,32);
+      activity.secrets={join:'ss2-'+value.join};activity.instance=true;
+    }
     if(!socket&&!timer)connect();
     flush();
   }
