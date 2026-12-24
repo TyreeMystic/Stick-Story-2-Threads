@@ -1,0 +1,13 @@
+// the last fight with two of you.  node nell2.cjs [phase] [lag]
+const L=require('./lib.cjs');const {run,line,idle,room,begin,put,J,errs}=L;line(+process.argv[3]||80,20,.03);const ph=+process.argv[2]||1;
+const k={bram:'kill',vey:'kill',kerr:'let',issa:'kill',none:'kill',dad:'kill'};
+const gs=room(['A','B'],{max:12,hp:12,sharp:3,...k,c7:{k:4,mt:1,nw:ph},ms:{c:7,s:1,wait:0,nell:'true'}});begin(gs);run(gs,60);const [A,B]=gs;
+A.ev("N5._enter('l:nettle');1");let i=0;const both=()=>gs.every(g=>J(g,"!!(s.lair&&s.lair.id==='nettle'&&s.lair.st===2&&!s.seq)"));while(i<3000&&!both()){idle(gs,6);i+=6}console.log('both in after',i,gs.map(g=>J(g,"[s.lair&&s.lair.id,s.lair&&s.lair.st,(s.en[0]||{}).ph,(s.en[0]||{}).m]")));
+if(!both()){B.ev("N5._enter('l:nettle');1");while(i<6000&&!both()){idle(gs,6);i+=6}console.log('B walked in after',i)}
+const X=g=>J(g,"(e=>e&&[e.x|0,e.m,e.mv||'',e.n5&&e.n5.ow,e.ph,+(e.hp/e.max).toFixed(3),e.hg])(s.en.find(e=>e.boss))");
+let n=0,ap=0,mx=0,hpd=0,same=0,all=0,t=0;const seen=[{},{}],turns=[[],[]];const act=(w)=>{for(const g of gs)g.ev("(()=>{const s=S5(),p=s.p;p.hp=12;return 1})()");
+ for(let q=0;q<w;q++){run(gs,1);t++;const e=gs.map(X);e.forEach((v,j)=>{if(!v)return;seen[j][v[2]]=1;const T=turns[j];if(T[T.length-1]!==v[4])T.push(v[4])});if(e[0]&&e[1]){if(!/turn|end/.test(e[0][1]+e[1][1])&&!gs.some(g=>J(g,"!!s.seq"))){all++;if(e[0][2]===e[1][2]&&e[0][1]===e[1][1])same++;const d=Math.abs(e[0][0]-e[1][0]);if(d>140)ap++;mx=Math.max(mx,d);hpd=Math.max(hpd,e[0][4]===e[1][4]?Math.abs(e[0][5]-e[1][5]):0)}}}};
+act(900);console.log('watching: far apart',ap,'of',all,'frames, worst',mx,'px, same move',same,'health differs by',hpd.toFixed(3),'moves',seen.map(q=>Object.keys(q).filter(Boolean).join()));
+// both hit her until it is over
+let end=0,f=0;while(f<26000&&!end){for(const g of gs){const b=J(g,"s.seq?1:s.talk?2:0");if(b)g.keys(b===2?(f%8<3?['confirm']:[]):(f%70<60?['back']:[]));else{const go=g.ev(`(()=>{const s=S5(),e=s.en.find(e=>e.boss);if(!e||s.dead||e.gon||/turn|end/.test(e.m))return 0;const p=s.p;p.hp=12;p.inv=30;const sd=${g===A?-1:1};p.x=e.x+sd*56;p.f=-sd;p.y=Math.min(p.y,e.y);if(e.lf>60)p.y=e.y-e.lf+20;return 1})()`);g.keys(go&&f%12<4?['attack']:[])}}act(1);f++;end=gs.every(g=>J(g,"(e=>!e||e.m==='end'||s.lair&&s.lair.st===3)(s.en.find(e=>e.boss))||!s.lair"))}
+console.log('fought',f,'frames. phases seen',JSON.stringify(turns),'over on both',!!end,gs.map(X));idle(gs,900);console.log('after',gs.map(g=>J(g,"[s.lair&&s.lair.id,!!s.seq,s.mode,s.sv.ms&&s.sv.ms.c]")));console.log('oops',gs.map(g=>g.ev('N5.oopsN')),'errs',JSON.stringify(errs(gs)));process.exit(0);
