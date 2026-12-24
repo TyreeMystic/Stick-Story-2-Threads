@@ -208,7 +208,7 @@ function nwGlare(g,s,d,F,k,t,rg){const f=1+.12*rg,P=[[d*2.6,6.2],[d*5,2.6-.4*k,d
  // it comes off the corners of them
  for(let i=0;i<3;i++){const u=(t*.035+i/3)%1,a=F(d*11.6,-1.6),b=nwGust(t)*(9+i*3);g.globalAlpha=k*(1-u)*.8;E5(g,i%2?'#ffffff':'#a8ecff',a[0]+b*u+d*2*u,a[1]-u*(9+i*4),2.2*(1-u)+.5,1.4*(1-u)+.4)}g.globalAlpha=1}
 // ---- the last day
-function nwDraw(e,L,sx,sy,z){if(e.gon||e.pose==='gone')return;const g=ctx,s=nwState(e),t=S.t,V=s.V,lf=e.lf||0,hg=clamp(e.hg||0,0,1),fc=(S.lair&&S.lair.A?S.lair.A.f:e.y)-(e.y+1-lf),P=S.lair&&S.lair.sn!=null?nwPos(S.lair):0,i=Math.min(4,Math.round(P));g.save();g.translate(e.x,e.y+1);
+function nwDraw(e,L,sx,sy,z){if(S.en[0]===e&&S.lair&&S.lair.id==='nettle'){nwHandsTick(e);ctx.save();nwHandsDraw(ctx,0);ctx.restore()}if(e.gon||e.pose==='gone')return;const g=ctx,s=nwState(e),t=S.t,V=s.V,lf=e.lf||0,hg=clamp(e.hg||0,0,1),fc=(S.lair&&S.lair.A?S.lair.A.f:e.y)-(e.y+1-lf),P=S.lair&&S.lair.sn!=null?nwPos(S.lair):0,i=Math.min(4,Math.round(P));g.save();g.translate(e.x,e.y+1);
  // what holds her up, or what she's stood in
  {const q=1-clamp(lf/260,0,.8);g.fillStyle=`rgba(40,66,104,${.3*q})`;g.beginPath();g.ellipse(V.bx,1,30*q+8,4.4*q,0,0,TAU);g.fill()}
  if(lf>4&&!s.ft){const a=nwE(lf/40);g.lineCap='round';for(let i=0;i<9;i++){const u=(t*.014+i/9)%1,y=-u*(lf-2),r=(30-14*u)*(1+.2*Math.sin(i*3)),q=t*.11+i*2.1;g.strokeStyle=`rgba(255,255,255,${a*.75*Math.sin(u*Math.PI)})`;g.lineWidth=2.6-u;g.beginPath();g.ellipse(0,y,r,r*.2,0,q,q+1.7);g.stroke()}}
@@ -381,6 +381,7 @@ function nwFloor(g,C,A5,F,X0,X1,Y1,two,P,sn,cx,z,R5,SP,sunX,lamp,af,t){const w=1
  g.lineCap='round';for(const f of R5.fp){const a=Math.min(1,(900-f.t)/500)*(.5+.5*Math.min(1,f.t/6)),y=F+5.5+f.s*4.5;g.globalAlpha=a*.8;g.fillStyle=C.sh;g.beginPath();g.ellipse(f.x,y,6.6*f.w,2.3*Math.min(1.5,f.w),0,0,TAU);g.fill();g.globalAlpha=a*.55;g.fillStyle=mix6(C.sh,C.rs,.5);g.beginPath();g.ellipse(f.x-1,y-.7,4.6*f.w,1.2,0,0,TAU);g.fill();g.globalAlpha=a;g.strokeStyle=C.sl;g.lineWidth=1.3;g.beginPath();g.ellipse(f.x,y+.6,7.4*f.w,2.9*Math.min(1.5,f.w),0,.25,2.9);g.stroke()}g.globalAlpha=1;
  // the edge
  g.fillStyle=nwCss(C.rs,.3);g.fillRect(X0,F-1.6,X1-X0,1.8);g.fillStyle=C.sl;g.beginPath();g.moveTo(X0,F);g.lineTo(X1,F);for(let x=Math.ceil(X1/14)*14;x>=X0-14;x-=14)g.lineTo(x,F+6.5+Math.sin(x*.021)*1.8+Math.sin(x*.057+1)*1.4);g.closePath();g.fill();
+ nwScars(g,X0,X1,C);
  // it glitters when you go past it
  for(let i=0;i<(nwLow()?40:110);i++){const x=X0+((H0(i,1,51)*2400-X0)%(X1-X0)+(X1-X0))%(X1-X0),v=Math.pow(H0(i,2,51),1.5),y=F+5+v*170,a=Math.pow(Math.max(0,Math.sin(t*(.02+.03*H0(i,3,51))+i*4.1+cx*.013)),14);if(a<.05)continue;const r=(1.6+H0(i,4,51)*2.6)*(.7+a*.5);g.globalAlpha=a;g.fillStyle=i%4?'#fff':C.sun;g.beginPath();g.moveTo(x-r*2,y);g.quadraticCurveTo(x,y,x,y-r*2);g.quadraticCurveTo(x,y,x+r*2,y);g.quadraticCurveTo(x,y,x,y+r*2);g.quadraticCurveTo(x,y,x-r*2,y);g.fill()}
  // powder coming off the top, going with the wind
