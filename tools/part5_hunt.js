@@ -1,8 +1,8 @@
 // ================= hunts: one big thing in every place, and the marks it leaves =================
 // what they are and how they look is in part5_hunt2.js. this is where they go, how they run, and what you get
 const HUN=[],HUT=40,huS=()=>S.sv.hu||(S.sv.hu={}),huR=r=>{const h=huS();return h[r]||(h[r]={})},
- // where it walks about, in tiles: three rooms, and then the nest
- HUST=[[[152,15],[98,24],[55,15],[40,25]],[[-34,14],[-151,-19],[-52,-35],[-95,-36]],[[62,-106],[91,-106],[41,-50],[77,-32]],[[236,-17],[288,12],[225,24],[298,-45]],
+ // where it walks about, in tiles: three rooms, and then the nest. (nothing lower than row 17 in the Undertow: that's under the ink)
+ HUST=[[[55,15],[91,15],[152,15],[126,15]],[[-34,14],[-151,-19],[-52,-35],[-95,-36]],[[62,-106],[91,-106],[41,-50],[77,-32]],[[236,-17],[288,12],[225,24],[298,-45]],
   [[-90,70],[-127,98],[48,68],[20,102]],[[112,87],[187,44],[87,77],[260,88]],[[-92,-145],[-147,-96],[-35,-70],[-65,-91]],[[478,51],[485,111],[400,80],[420,105]],
   [[494,14],[380,8],[382,28],[437,7]],[[151,-88],[316,-92],[176,-138],[211,-88]],[[94,168],[80,199],[-12,198],[37,168]]];
 FT.hunt={hp:100,w:60,h:120,ty:'boss',heavy:1,v:2,R:150};
@@ -43,7 +43,7 @@ const huPl=()=>{const o=S.dead||S.seq?[]:[{x:S.p.x,y:S.p.y,me:1,p:S.p}];if(N5.on
 const huTg=e=>{let b=null,bd=1e9;for(const p of huPl()){const d=Math.hypot(p.x-e.x,(p.y-e.y)*1.2);if(d<bd){bd=d;b=p}}e.td=bd;return b};
 const huSt=(e,m,s=0)=>{e.m=m;e.s=s;e.k5=0;e.hid=0;e.air=0};
 const huSay=(a,b)=>{S.note=null;note(a,b);S.note.long=1};
-function huThink(e){const D=HUN[e.r],q=huR(e.r),t=huTg(e),near=t&&e.td<(D.see||480),R0=huRoom(e.r,e.st5);e.R0=R0;e.s++;e.k5++;
+function huThink(e){if(e.cd==null)e.cd=30;const D=HUN[e.r],q=huR(e.r),t=huTg(e),near=t&&e.td<(D.see||480),R0=huRoom(e.r,e.st5);e.R0=R0;e.s++;e.k5++;
  if(t){e.tx=t.x;e.ty=t.y}
  if(e.m==='pace'){if(near&&Math.abs(e.ty-e.y)<300&&e.s>30&&!S.ar){if(e.ph===0&&huN(e.r)<3){e.m='spook';e.s=0;return}huSt(e,'see');return}
   e.hp=Math.min(huTop(e),e.hp+.05);const u=e.s%420;if(!D.fly){const w=u<230&&R0.w>300;const dst=R0.x+Math.sin((e.t+e.r*90)*.0023)*Math.min(300,(R0.x1-R0.x0)*.32);e.wv=w&&Math.abs(dst-e.x)>30?sg(dst-e.x)*(D.wk||1.1):0;if(e.wv)e.f=sg(e.wv)}else e.wv=0;
@@ -62,7 +62,7 @@ function huThink(e){const D=HUN[e.r],q=huR(e.r),t=huTg(e),near=t&&e.td<(D.see||4
  if(e.m==='hurt'){e.wv=0;if(e.s>44)huRun(e,e.ph===0?1:3,0)}}
 const huPick=e=>{const D=HUN[e.r],L=(e.ph===2?D.mvs.concat(D.fin,D.fin):D.mvs).filter(k=>!D.mv[k].ok||D.mv[k].ok(e)).map(k=>[k,(D.mv[k].w?D.mv[k].w(Math.abs(e.tx-e.x)):1)*(k===e.last?.12:1)/(1+((e.us||{})[k]|0)*1.4)]);if(e.ph===2&&!e.fn5){e.fn5=1;return D.fin}let r=H0(e.tn,Math.round(e.hp),e.r+40)*L.reduce((a,b)=>a+b[1],0);for(const q of L)if((r-=q[1])<=0)return q[0];return L[0][0]};
 function huRun(e,to,slow){e.fr=e.st5;e.to=to;e.pu=0;e.slow=slow?1:0;huSt(e,'run');const P=huPath(e.r,e.fr,e.to);let b=0,bd=1e9;for(let i=0;i<Math.min(P.length,40);i++){const d=Math.hypot(P[i][0]-e.x,P[i][1]-e.y);if(d<bd){bd=d;b=i}}e.pu=b;e.rx=e.x-P[b][0];e.ry=e.y-P[b][1]}
-function huRunT(e){const P=huPath(e.r,e.fr,e.to),n=P.length-1;let v=e.slow?2.2:clamp(11.5-(e.td-240)/70,4.6,11.5);if(!e.slow&&e.td>1100)v=Math.max(v,5.6);if(e.td>2300)v=26;v*=Math.min(1,e.s/16);e.pv=lerpn(e.pv||0,v,.12);e.pu=Math.min(n,e.pu+e.pv/20);const k=.9;e.rx*=k;e.ry*=k;
+function huRunT(e){const P=huPath(e.r,e.fr,e.to),n=P.length-1;let v=e.slow?2.2:clamp(11.5-(e.td-240)/70,4.6,11.5);if(!e.slow&&e.td>1100)v=Math.max(v,5.6);if(e.td>2300)v=26;v*=Math.min(1,e.s/16);e.pv=lerpn(e.pv||0,v,.12);e.pu=Math.min(n,e.pu+e.pv/20);const k=.9;e.rx=(e.rx||0)*k;e.ry=(e.ry||0)*k;
  const i=Math.floor(e.pu),u=e.pu-i,a=P[i],b=P[Math.min(n,i+1)];e.x=lerpn(a[0],b[0],u)+e.rx;e.y=lerpn(a[1],b[1],u)+e.ry;const c=P[Math.min(n,i+5)];if(Math.abs(c[0]-e.x)>14)e.f=sg(c[0]-e.x);
  if(e.pu>=n){e.st5=e.to;const q=huR(e.r);if(!(e.ph===0&&(e.to===2||huN(e.r)<3||e.hp>e.max*.601))){e.ph=e.to===3?2:1;q.h=Math.max(q.h|0,e.ph);e.hp=Math.min(e.hp,huTop(e));e.hp=Math.max(e.hp,huTop(e)*.9);saveGame()}huSt(e,'pace')}}
 // ---- everything it does to the world and to me, on every screen
@@ -89,7 +89,7 @@ const huSp=(e,k,to,st=.12,dm=.82)=>{const q=e.Z[k]||(e.Z[k]={x:to,v:0});q.v=(q.v
 function huAct(e){const D=HUN[e.r];
  if(e.m==='act'){const M=D.mv[e.mv];if(e.act5!==e.tn){e.act5=e.tn;e.dk=-1;e.ax=e.ax==null?e.x:e.ax;e.sd=1+e.tn*7+e.r*131}const to=Math.min(M.len,e.k5);let g=0;while(e.dk<to&&g++<14){e.dk++;M.go(e,e.dk,e.R0||huRoom(e.r,e.st5))}}
  if(e.m!==e.pm){const was=e.pm;e.pm=e.m;if(e.m==='see'){S.note=null;S.hucd={t:0,n:D.n,s:D.s,c:D.c};snd('gong',{v:.5,r:.8});huSnd(e,D.cry[0],.9,D.cry[1])}
-  if(e.m==='tell'){huSnd(e,(D.mv[e.mv]||{}).sn||D.cry[0],.8,(D.mv[e.mv]||{}).sr||D.cry[1])}
+  if(e.m==='tell'){const M=D.mv[e.mv];if(N5.on&&e.hu.ow!==N5.me&&M&&M.on)M.on(e,e.R0||huRoom(e.r,e.st5));huSnd(e,(D.mv[e.mv]||{}).sn||D.cry[0],.8,(D.mv[e.mv]||{}).sr||D.cry[1])}
   if(e.m==='spook'){huSnd(e,D.cry[0],.7,D.cry[1]*1.2);if(!S.note){note('It saw you first','It won’t get far without leaving something');}}
   if(e.m==='hurt'){S.stop=16;S.white=4;punch(9,16);huSnd(e,'rock',1,.5);huSnd(e,D.cry[0],1,D.cry[1]*.8);ring(e.x,e.y-e.h*.5,D.c,300);if(D.crk)D.crk(e);S.hup=[]}
   if(e.m==='run'&&was==='hurt'){S.note=null;note('It’s running',e.ph===0?'':'It’s going home')}
@@ -140,7 +140,7 @@ function huTick(){if(!S||!S.p)return;huIn();huShots();const old=huE();if(!huOk()
  if(huDone(e.r)&&e.m!=='die'&&!e.won){if(e.hu.me>0||e.td<1600)huSt(e,'die',90);else e.dead=1}if(e.dead){S.en=S.en.filter(q=>q.k!=='hunt');return}
  huTracks(e.r);const mine=huNet(e);e.t++;if(e.hit>0)e.hit--;e.stun=0;
  if(S.dead===1&&e.hu.ow<0||mine&&S.dead&&![...N5.pl.values()].some(q=>q.on&&!q.gone&&!q.dead&&!q.down)){if(!/pace|run|die/.test(e.m)){huSt(e,'pace')}if(e.m!=='run')e.hp=huTop(e)}
- const px=e.x,py=e.y;if(mine){huThink(e);huPhys(e)}else huGhost(e);const D=HUN[e.r];huTg(e);
+ const px=e.x,py=e.y;if(mine){huThink(e);huPhys(e)}else huGhost(e);if(!isFinite(e.x+e.y)){const q=huRoom(e.r,e.st5);e.x=q.x;e.y=HUN[e.r].fly?q.y-150:q.y;e.vx=e.vy=0}const D=HUN[e.r];huTg(e);
  if(mine)huCheck(e);
  if(/see|idle|tell|act/.test(e.m)&&S.t%20===0&&e.td<900&&!S.ar)for(const o of S.en)if(o.on&&o.hp>0&&!o.boss&&!o.el&&!o.ad&&o.k!=='hunt'&&(!N5.on||N5.mine(o))&&Math.hypot(o.x-e.x,o.y-e.y)<760){o.hp=0;puff(o.x,o.y-o.h*.5,14,['#120d18','#5a4a5e'],4,{vy:-2});if(!S.huSc){S.huSc=1;note('Everybody else has cleared off','Which tells you something')}} // the small ones don't stay to watch
  const nr=Math.hypot(e.x-S.p.x,e.y-S.p.y)<1700;e.on=nr;e.lx=px;e.ly=py;

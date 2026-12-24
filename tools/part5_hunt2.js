@@ -137,7 +137,7 @@ HUSK5.horn=(g,q)=>{g.rotate((q.an||0)+(q.vx?0:1.3+q.i*.2));g.translate(-16,0);hu
 
 // ================= 0 The Undertow. it's still stopping for people =================
 const HTR={g:'#3b7f7a',gd:'#1f4e50',gh:'#7cc4b4',c:'#eadfbe',cd:'#b3a077',r:'#9a4a2c',rd:'#5e2a1c'};
-HUN[0]={n:'The Last Tram',s:'still stopping for people',c:'#ffcf7a',ch:['#3b7f7a','#eadfbe','#9a4a2c'],bl:'#12303a',w:52,h:84,ink:180,fly:2,own:1,up:170,zm:1.02,ht:'clang',du:['#c4dcd8','#7f9a98'],cry:['bell',.7],far:[['bell',.55],['gear',.5]],nc:6,
+HUN[0]={n:'The Last Tram',s:'still stopping for people',c:'#ffcf7a',ch:['#3b7f7a','#eadfbe','#9a4a2c'],bl:'#12303a',w:52,h:84,ink:180,fly:2,own:1,up:170,see:700,zm:1.02,ht:'clang',du:['#c4dcd8','#7f9a98'],cry:['bell',.7],far:[['bell',.55],['gear',.5]],nc:6,
  tk:[['Two lines in the stone','Rails? There were never any rails here'],['The same two lines','They go straight into that wall'],['It’s close','You can hear the bell']],bye:[['y','The sign said “sorry” at the end. It never used to say that.']],
  ft:(g,f,i)=>{for(const y of [-1,3.4]){g.fillStyle='#07060b';g.fillRect(-34,y-1.6,68,3.6);g.fillStyle=y<0?'#ffcf7a':'#7f9a98';g.globalAlpha*=.8;g.fillRect(-34+(i%3)*9,y-1,40,1.2)}},
  mk(e){e.tr=null;e.va=0},
@@ -166,7 +166,7 @@ HUN[0]={n:'The Last Tram',s:'still stopping for people',c:'#ffcf7a',ch:['#3b7f7a
   if(e.m==='run'||e.hu.ow>=0&&e.hu.ow!==N5.me){const d=Math.hypot(e.dx||0,e.dy||0);if(d>1.5){const a=Math.atan2(e.dy,e.dx);e.va+=Math.atan2(Math.sin(a-e.va),Math.cos(a-e.va))*.3}}
   const d0=Math.hypot(T5[0][0]-px,T5[0][1]-py);if(d0>6){const k=Math.floor(d0/6),[ax,ay]=T5[0];for(let i=1;i<=k;i++)T5.unshift([lerpn(ax,px,i/k),lerpn(ay,py,i/k)]);T5.length=Math.min(T5.length,140)}
   // it sways when it isn't going anywhere, and it sinks when it's done
-  const lie=/knee|hurt|die/.test(e.m),sw=e.m==='run'||e.m==='act'?.4:1;for(let i=4;i<T5.length;i++){const p=T5[i];if(lie){const f=floorY(p[0],p[1]-20,7);if(f!=null&&p[1]<f-34)p[1]+=Math.min(6,1+i*.06)}else p[1]+=Math.sin(e.t*.06-i*.16)*.22*sw}
+  const lie=/knee|hurt|die/.test(e.m),sw=e.m==='run'||e.m==='act'?.4:1;for(let i=4;i<T5.length;i++){const p=T5[i];if(lie){p[0]=lerpn(p[0],px-Math.sign(Math.cos(e.va)||1)*i*6,.045);const f=floorY(p[0],Math.min(p[1],e.y-20)-10,16)??e.y;if(p[1]<f-36)p[1]=Math.min(f-36,p[1]+Math.min(11,2+e.s*.4));else p[1]=lerpn(p[1],f-36,.2)}else p[1]+=Math.sin(e.t*.06-i*.16)*.22*sw}
   const at5=d=>{let c=0;for(let i=1;i<T5.length;i++){const l=Math.hypot(T5[i][0]-T5[i-1][0],T5[i][1]-T5[i-1][1]);if(c+l>=d){const u=(d-c)/(l||1);return [lerpn(T5[i-1][0],T5[i][0],u),lerpn(T5[i-1][1],T5[i][1],u)]}c+=l}return T5[T5.length-1]};
   const hx=[px,py];e.cp=e.cp||[];for(let i=0;i<n;i++){const s0=i?46+(i-1)*88:-52,a=at5(Math.max(0,s0+5)),b=at5(s0+(i?84:98)),A5=i?a:[px+Math.cos(e.va)*46,py+Math.sin(e.va)*46],an=Math.atan2(A5[1]-b[1],A5[0]-b[0]),c=e.cp[i]||(e.cp[i]={rl:Math.cos(an)<0?-1:1,sw:0});c.x=(A5[0]+b[0])/2;c.y=(A5[1]+b[1])/2;c.a=an;const w=Math.cos(an);if(Math.abs(w)>.12)c.rl=lerpn(c.rl,w<0?-1:1,.16);c.fx=A5[0];c.fy=A5[1];c.bx=b[0];c.by=b[1];c.sw=lerpn(c.sw,clamp((c.la==null?0:Math.atan2(Math.sin(an-c.la),Math.cos(an-c.la)))*9,-1,1),.2);c.la=an}
   const P=e.P,m=e.m;huLerp(e,{jw:m==='tell'?.25+.12*Math.sin(e.t*.4):m==='act'?(e.mv==='lamps'?.2:.95):m==='see'?(e.s<40?.9:.1):m==='run'?.35:lie?.55:.08+.05*Math.sin(e.t*.05),li:m==='tell'||m==='act'?1:lie?.25+.2*(H0(e.t>>2,1,1)<.5?1:0):.75},m==='act'?.4:.16);if(e.hit===7)P.jw=.8;
@@ -219,7 +219,7 @@ HUSK5.win=(g,q)=>{g.rotate(q.an||0);huQ(g,[[-11,-13],[11,-13],[11,13],[-11,13]],
 
 // ================= 2 Skywell. somebody's sheets, and the line they were on =================
 const HWS=['#f4f1ea','#dfe8f6','#f7e6e4','#eef4ee'];
-HUN[2]={n:'The Washing',s:'came off the line, kept the shape of the wind',c:'#cfe4ff',ch:['#f4f1ea','#c9d8ee','#e8b0b4'],bl:'#5b6f96',w:66,h:120,ink:220,fly:1,up:190,zm:1.04,ht:'cloth',du:['#ffffff','#cfe4ff'],cry:['flag',.7],far:[['flag',.6],['wind',.7]],
+HUN[2]={n:'The Washing',s:'came off the line, kept the shape of the wind',c:'#cfe4ff',ch:['#f4f1ea','#c9d8ee','#e8b0b4'],bl:'#5b6f96',w:66,h:120,ink:220,fly:1,up:190,see:620,zm:1.04,ht:'cloth',du:['#ffffff','#cfe4ff'],cry:['flag',.7],far:[['flag',.6],['wind',.7]],
  tk:[['A sock','Somebody’s pegged it to nothing'],['Another sock','Not the same pair. It’s still wet'],['It’s close','You can hear it flapping']],bye:[['y','I folded it. I didn’t know what else to do.']],
  ft:(g,f,i)=>{if(i%2){for(const [w,c] of [[5,'#07060b'],[2,'#c9b48c']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(-20,0);g.quadraticCurveTo(0,4,20,0);g.stroke()}return}huQ(g,[[-9,-3],[-8,-9],[0,-9],[2,-4],[12,-3],[14,2],[-8,3]],i%4?'#e8b0b4':'#9fc0ee',2.4);g.fillStyle='#fff';g.fillRect(-8,-8,8,2.6)},
  mk(e){e.vx=e.vy=0},mvs:['swoop','blanket','pegs'],fin:'tight',
