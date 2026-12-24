@@ -12,7 +12,12 @@ const GOAL={1:[
   ['Take Tam’s things to a good spot','The edge with the view, in the big hollow',()=>pt(SPOT)],['','',null]],
  3:[['Vey is up in the antlers','This chapter is still being made. The rest of the underground is open.',null]]};
 function step5(s){const m=S.sv.ms;m.s=s;S.gl={t:0};snd('paper',{v:.8});saveGame()}
-function chapter(n,done){const m=S.sv.ms;m.c=n;m.s=0;m.wait=0;saveGame();S.p.vx=0;shots([{d:250,cam:[S.cam.x,S.cam.y,S.cam.z],each:(k,i)=>{S.card5={n,t:i};if(n===7)prep7();if(i===26){sfx('boom');snd('chain',{v:.5,r:.6})}}}],()=>{S.card5=null;S.gl={t:0};S.fade=1;done&&done();if(S&&n>1)S.noteQ=(S.noteQ||[]).concat([[160,()=>{note('The tree has grown','There’s new things to grow on it. Sit at any branch');S.note.long=1;snd('creak',{v:.6,r:.7})}]])})}
+// every chapter ends with somebody. if they're still standing, it hasn't ended
+const BOSS5={2:['harb','The Harbourmaster'],3:['bram','Bram'],4:['vey','Vey'],5:['kerr','Old Kerr'],6:['issa','Issa'],7:['none','No One']},AB5={vey:'glide',kerr:'ember',issa:'grip',none:'unseen'},
+ down5=(sv,n)=>{const b=BOSS5[n];return !b||(b[0]==='harb'?!!(sv.mb&&sv.mb.harb):!!sv[b[0]])};
+// a story that has got ahead of itself goes back to whoever it walked past
+function owed5(){const sv=S.sv,m=sv.ms;if(!m||N5.on||V5.on||sv!==G.save.p5W2||sv.fin||sv.stay||sv.dad||m.late&&m.c<4||S.seq||S.lair||S.talk||S.mode)return;for(let n=3;n<=Math.min(7,m.c);n++)if(!down5(sv,n)){sv.ms={...m,c:n-1,s:0,wait:0};for(const k in AB5)if(!sv[k])delete sv.ab[AB5[k]];S.gl={t:0};saveGame();note(BOSS5[n][1]+' is still down here','You can’t go round. Finish it first');S.note.long=1;return}}
+function chapter(n,done){if(!N5.on&&n>1&&!S.sv.ms.late&&!down5(S.sv,n)){S.fade=1;note(BOSS5[n][1]+' first','Then the next chapter');S.note.long=1;S.gl={t:0};saveGame();return}const m=S.sv.ms;m.c=n;m.s=0;m.wait=0;saveGame();S.p.vx=0;shots([{d:250,cam:[S.cam.x,S.cam.y,S.cam.z],each:(k,i)=>{S.card5={n,t:i};if(n===7)prep7();if(i===26){sfx('boom');snd('chain',{v:.5,r:.6})}}}],()=>{S.card5=null;S.gl={t:0};S.fade=1;done&&done();if(S&&n>1)S.noteQ=(S.noteQ||[]).concat([[160,()=>{note('The tree has grown','There’s new things to grow on it. Sit at any branch');S.note.long=1;snd('creak',{v:.6,r:.7})}]])})}
 K.RIG.guest={cyc:62};
 NAMES.nl=['Nell','#e8b7a0'];NAMES.dn=['A woman at the table','#b9b2a8'];NAMES.gf=['Something in his coat','#ff7a86'];NAMES.kr=['Old Kerr','#ffb066'];NAMES.vy=['Vey','#e08cff'];NAMES.is=['Issa','#9fd0ff'];NAMES.no=['No One','#f1e6d6'];
 const AT5={nl:()=>[SUP.nell,SUP.f-112],dn:()=>[SUP.tx-140,SUP.f-118],gf:()=>[SUP.tx+20,SUP.f-190],kr:()=>[MW.x-60,MW.f-228],vy:()=>[MW.x+80,MW.f-180],is:()=>[MW.x-330,MW.f-240],no:()=>[MW.x-190,MW.f-226]};
@@ -20,12 +25,12 @@ const AT5={nl:()=>[SUP.nell,SUP.f-112],dn:()=>[SUP.tx-140,SUP.f-118],gf:()=>[SUP
 const nellIn=()=>{const m=S.sv.ms;return !!m&&(m.c>1||m.s>=0)};
 function supTick(){const p=S.p,sv=S.sv,free=!S.seq&&!S.talk&&!S.mode&&!S.dead;if(S.gl&&++S.gl.t>520)S.gl=null;if(pressed('quest')&&!S.seq&&!S.mode&&!S.dead&&!S.in){const g=goal();if(g&&g[0]&&!S.lair&&!S.ar&&!S.pan&&!(S.bs&&S.bs.on)){S.gl=S.gl&&S.gl.t>26&&S.gl.t<470?{t:470}:{t:0};snd('paper',{v:.6,r:1.1})}else{sfx('blip');note(S.lair||S.ar||S.bs&&S.bs.on?'Get out of this alive':S.pan?'Keep going up':'Nowhere to be right now','That’s all there is to do')}}
  if(!sv.ms){if(!sv.pw||!free||!p.g)return;sv.ms={c:1,s:0};if(sv.bram)sv.ms.late=1;chapter(1);return}
- const m=sv.ms;if(free&&p.g&&Math.abs(p.vx)<.2&&!p.atk){S.idle5=(S.idle5||0)+1;if(S.idle5===260&&!S.gl)S.gl={t:60}}else S.idle5=0;
+ if(S.t%90===45)owed5();const m=sv.ms;if(free&&p.g&&Math.abs(p.vx)<.2&&!p.atk){S.idle5=(S.idle5||0)+1;if(S.idle5===260&&!S.gl)S.gl={t:60}}else S.idle5=0;
  if(m.c===1){
   chap1(free);if(!S||S.seq)return;
   if(m.s===1&&free&&p.g&&p.x>SUP.x0+60&&p.x<SUP.x1&&Math.abs(p.y-SUP.f)<30){supper();return}
   if(m.s===2&&!S.ar&&free&&p.x>SUP.x0+60&&p.x<SUP.x1&&Math.abs(p.y-SUP.f)<30)guests();
-  if(m.s===3&&(!c1()||c1().d>=4)&&free&&S.reg===1&&p.g&&!threat(p.x,p.y)&&Math.abs(p.y-15*T)<120){meanwhile();return}}
+  if(m.s===3&&(!c1()||c1().d>=4)&&(down5(sv,2)||sv.bram||N5.on)&&free&&S.reg===1&&p.g&&!threat(p.x,p.y)&&Math.abs(p.y-15*T)<120){meanwhile();return}}
  if(m.c===2)chap2(free);if(m.c===3)chap3(free);if(m.c===4)chap4(free);if(m.c===5)chap5(free);if(m.c===6)chap6(free);if(m.c===7)chap7(free);snkTick();chimTick();fireTick();thrTick();
 }
 // ---- things to press up on

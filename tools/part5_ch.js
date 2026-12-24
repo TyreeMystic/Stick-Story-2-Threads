@@ -17,6 +17,7 @@ function goal5(){const m=S.sv.ms;if(!m||m.wait)return null;const q=GOAL[m.c]&&GO
    else if(i===2&&c.kq){const k=KID.filter((k,j)=>!c.kd[j]);if(k.length){const w=nearest(k);sub='Find the children: '+(3-k.length)+' of 3. Listen for them on the roofs';P=pt(w)}else{sub='Knock on the door again';P=pt(DOOR5)}}
    else if(i===3&&c.oil&&!(S.sv.mb||{}).harb){const d=W5.OBJ.find(o=>o.k==='lair'&&o.who==='harb');sub='The Harbourmaster has the oil';if(d)P=pt(d)}
    return ['Light the four big lamps   '+litN()+' of 4',sub,()=>P,o.map(pt)]}
+ if(m.c===1&&m.s===3&&(!c1()||c1().d>=4)&&!down5(S.sv,2)&&!S.sv.bram){const d=W5.OBJ.find(o=>o.k==='lair'&&o.who==='harb');if(d)return ['The Harbourmaster is still down here','Finish it before you go',()=>pt(d)]}
  if(m.c===1&&m.s===3&&c1()&&c1().d<4){const x=DRG[c1().d];return ['Follow the drag marks','West along Low Street',()=>[x,15*T]]}
  if(m.c===2&&m.s===0&&c2()){const o=HOL.filter(h=>!had(h.k)),n=nearest(had('shoes')?o:[HOL[0]]);if(!n)return q;if(!had('shoes'))return ['Find whoever is digging','Under the shovel, by the first lamp in Rootlight',()=>pt(HOL[0])];
    let sub=n.n,P=pt(n);if(n.k==='horse'&&c2().hb&&!(S.sv.mb||{}).hob){const d=W5.OBJ.find(o=>o.k==='lair'&&o.who==='hob');sub='Old Hob took it';if(d)P=pt(d)}return ['Find what he left behind   '+haveN()+' of 5',sub,()=>P,o.map(pt)]}
