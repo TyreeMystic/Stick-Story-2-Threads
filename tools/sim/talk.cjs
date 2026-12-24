@@ -1,0 +1,6 @@
+// pressing jump to get through what somebody is saying must not make him jump.  node talk.cjs
+const {game,run,base,prep}=require('./lib.cjs');let bad=0;const ck=(n,v,x)=>{if(!v)bad=1;console.log(n,v?'ok':'BAD',x)};
+const g=prep(game('A'));run([g],5);g.ev(`G.save.p5W2=${base({hp:20,max:20,ms:{c:4,s:9},pt:0,tr:{}})};Part5.start(null);1`);run([g],300);const J=x=>JSON.parse(g.ev(`JSON.stringify((()=>{const s=S5(),p=s.p;return ${x}})())`)||'null');
+const go=(k,n)=>{for(let i=0;i<n;i++){g.keys(k);run([g],1)}},set=tk=>{g.ev(`(()=>{const s=S5(),p=s.p;s.seq=null;s.mode='';s.en=[];p.x=110;p.y=598;p.vx=p.vy=0;p.buf=0;s.tk=${tk?'{x:110,y:600}':'null'};s.talk={q:[['y','One line here.'],['y','And another one.'],['y','Done.']],i:0,n:0,h:0,done:null};return 1})()`)};
+for(const tk of [1,0]){set(tk);go([],8);let hi=598,n=0;while(J('!!s.talk')&&n<30){for(const k of [['jump','confirm'],[],[],[],[],[],[]]){go(k,1);hi=Math.min(hi,J('p.y'))}n++}for(const k of [['jump','confirm'],[],[]]){go(k,1);hi=Math.min(hi,J('p.y'))}ck(tk?'talking to somebody':'talking to himself',n<30&&hi>590,[n,hi]);go([],30);go(['jump','confirm'],1);go(['jump'],8);ck('  and he can jump after',J('p.y')<560,J('p.y'));go([],60)}
+set(0);go(['right'],25);go(['right','jump','confirm'],8);ck('running, it is still a jump',J('p.y')<575,J('p.y'));process.exit(bad);
