@@ -4,7 +4,7 @@ const mk=(o,n='A')=>{const g=prep(game(n));run([g],5);g.ev(`G.save.p5W2=${base({
 const J=(g,x)=>JSON.parse(g.ev(`JSON.stringify((()=>{const s=S5(),p=s.p;return ${x}})())`));
 let g=mk({});g.ev('Part5.go7();1');run([g],30);ck('goes back into the third part',J(g,'s.en[0].ph')===3&&J(g,'s.lair.id')==='nettle',J(g,'[s.en[0].ph,s.lair.id,s.en[0].hp/s.en[0].max]'));
 g.ev('(()=>{const s=S5();s.p.inv=0;s.p.hp=1;return 1})()');for(let i=0;i<4000&&!J(g,'!!s.dead');i++){g.keys([]);run([g],1)}ck('she can kill him',J(g,'!!s.dead'),J(g,'s.p.hp'));
-for(let i=0;i<900&&J(g,'!!s.dead||!!s.lair');i++){g.keys(i%8<3?['confirm']:[]);run([g],1)}run([g],60);ck('and he wakes up at a branch, whole',!J(g,'!!s.lair')&&J(g,'p.hp')===12,J(g,'[p.hp,s.sv.c7]'));
+for(let i=0;i<900&&J(g,'!!s.dead||!!s.lair');i++){g.keys(i%8<3?['confirm']:[]);run([g],1)}run([g],60);ck('and he wakes up at a branch, whole',!J(g,'!!s.lair')&&J(g,'p.hp===s.sv.max'),J(g,'[p.hp,s.sv.max,s.sv.c7]'));
 g.ev('Part5.go7();1');run([g],30);ck('and it is still the third part',J(g,'s.en[0]&&s.en[0].ph')===3,J(g,'s.sv.c7'));
 g=mk({c7:{k:3},issa:1,none:1},'B');g.ev('Part5.go7();1');run([g],30);g.ev('Part5.dadEnd(S5().en[0]);1');let asked=0;for(let i=0;i<3000&&!J(g,'!!s.sv.fin');i++){if(J(g,"s.mode==='ask'"))asked=1;g.keys(i%70<60?['back']:[]);run([g],1)}ck('an old save with the old two in it is not asked',!asked&&J(g,'!!s.sv.fin'),asked);
 g=mk({ms:{c:3,s:1},c7:undefined,kerr:undefined,issa:undefined,none:undefined,rests:['rest_10_15','rest_48_15']},'C');run([g],200);ck('two kills, she still sells things',J(g,'!s.lair'),0);

@@ -125,7 +125,7 @@ NF.nwlast={tell:50,rec:1,last:1,ph:[],pose:'curl',go(e,k){const p=S.p,A5=S.lair.
  if(k>=90&&Math.abs(p.x-e.x)>30)Z.sd=e.x>=p.x?1:-1;const s=Z.sd||(e.x>=p.x?1:-1);e.f=-s;const tg=clamp(p.x+s*760,A5.x0+150,A5.x1-150);if(k<90||(e.x-p.x)*s>860){e.vx=lerpn(e.vx,clamp((tg-e.x)*.06,-13,13),.12);nfP(e,'curl')}else{e.vx*=.8;nfP(e,k%400<340?'hum':'heavy')}
  const bk=(p.x-e.x)*-s,G=190,g0=(k-120)%G,gu=k>120&&g0>G-64,wn=k>120&&g0>G-96;if(bk>0){const pw=gu?1.25:.56;if(!p.dash)p.vx-=s*(p.guard?.2:p.g?pw:pw*.62)}e.gu=gu?1:0;if(k%40===0)snd('wind',{v:gu?1:.6,r:gu?.9:.65});if(k===120+G-96||wn&&g0===G-95){snd('wind',{v:1,r:1.3});glnt5(e.x-s*20,e.y-70,0)}
  for(let i=0;i<(gu?5:2);i++)S.fx.push({k:'d',x:S.cam.x+s*R(300,760),y:A5.f-R(0,480),vx:-s*R(gu?20:11,gu?32:19),vy:R(0,2.4),l:60,m:60,c:i%3?'#fff':'#c4e2f0',s:R(2,gu?6:4),g:.01});
- if(k>130&&k%96===30&&!gu)nfBall({x:e.x-s*40,y:A5.f-25,vx:-s*7.6,r:17,kx:-s,l:320,draw:(g,q)=>nfLump(g,q.X(q.t),q.Y(q.t),19,-q.t*.14*s)});return false}};
+ if(k>130&&k%116===30&&!gu)nfBall({x:e.x-s*40,y:A5.f-25,vx:-s*7.6,r:17,kx:-s,l:320,draw:(g,q)=>nfLump(g,q.X(q.t),q.Y(q.t),19,-q.t*.14*s)});return false}};
 
 for(const k in NF)MV[k]=NF[k];
 const nfPool=e=>Object.keys(NF).filter(k=>NF[k].ph.includes(e.ph)&&!NF[k].sig),nfSig=e=>Object.keys(NF).find(k=>NF[k].sig&&NF[k].ph.includes(e.ph));

@@ -73,7 +73,7 @@ function nwEnd(e){const p=S.p,b=p.b,Q=S.lair,F=Q.A.f,X=clamp(e.x,Q.A.x0+560,Q.A.
  T9(e,[['w','It’s too tight.'],['y','It isn’t.'],['w','…No. It isn’t.']],[X+sd*24,F-54,3],[X+sd*24,F-56,3.4],o),
  T9(e,[['w','Are you cold?'],['y','Yeah.'],['w','Good. That means you’re still there.']],N1,N2,o),
  T9(e,[['w','You should go home.'],['y','There isn’t one.'],['w','…'],['w','Go that way, then.']],N1,N2,{...o,pose:'kneel'}),
- {d:210,keep:1,cam:[X+sd*20,F-64,2.6],to:[X,F-210,.95],each:(k,n)=>{each9n(e,{pose:n<120?'hum':'gone',wind:-.15});if(n===20)snd('chimes',{v:.5,r:.5});if(n>50&&n<150)for(let i=0;i<5;i++)S.fx.push({k:'d',x:X+R(-26,26),y:F-R(0,100),vx:R(-.8,.8)-.6,vy:R(-1.6,-.2),l:R(70,150)|0,m:150,c:i%3?'#fff':'#bfe8f4',s:R(1.4,4),g:-.004});if(n===120){Q.stump=S.t;S.shake=3;snd('creak',{v:.7,r:.4});e.gon=1;snd('soft',{v:.9,r:.7});puff(X,F-50,70,['#fff','#eef6fc'],5,{vy:-1.2,g:.02})}if(n===150)b.play('sigh')}},
+ {d:210,keep:1,cam:[X+sd*20,F-64,2.6],to:[X,F-210,.95],each:(k,n)=>{each9n(e,{pose:n<120?'hum':'gone',wind:-.15});if(n===20)snd('chimes',{v:.5,r:.5});if(n>50&&n<150)for(let i=0;i<5;i++)S.fx.push({k:'d',x:X+R(-26,26),y:F-R(0,100),vx:R(-.8,.8)-.6,vy:R(-1.6,-.2),l:R(70,150)|0,m:150,c:i%3?'#fff':'#bfe8f4',s:R(1.4,4),g:-.004});if(n===112||n===119)nfCl(X,F-40,30,{w:400,h:230,v:3,up:3,r:74,l:100});if(n===120){Q.stump=S.t;for(let i=0;i<6;i++)nfScar(X+(i-2.5)*150,'drift',{w:90,h:26,l:4000});S.shake=3;snd('creak',{v:.7,r:.4});e.gon=1;snd('soft',{v:.9,r:.7});puff(X,F-50,70,['#fff','#eef6fc'],5,{vy:-1.2,g:.02})}if(n===150)b.play('sigh')}},
  T9(e,[['y','…Nettle?'],['n','It’s only snow.']],[PX,F-60,2.7],[PX,F-62,3],{wind:-.15}),
  {d:50,keep:1,cam:[PX,F-62,3],each:k=>{each9n(e,{wind:-.15});S.fade=k}}],()=>after9(e))}
 // he goes that way
