@@ -1,5 +1,7 @@
 const S5=require('./sim.cjs'),{net,game,run}=S5;
-const base=o=>JSON.stringify({hp:6,max:6,rest:'rest_10_15',rests:['rest_10_15'],got:{},ab:{},ch:[],ink:0,seen:'',fit:'wanderer',fits:['jumper','wanderer'],talk:{},lamps:0,moths:0,kills:0,v2:1,v3:1,pw:1,intro:1,ms:{c:1,s:9},...o});
+// health is worked out from what has been found now, so a strong test save has to have found it: thirteen
+const strong=o=>o&&o.max>14&&!o.nt?{hpv:1,pet:11,fl5:1,...o,got:{...Object.fromEntries('abcdefghijklmnop'.split('').map(c=>['spool_'+c,1])),...o.got},buy:{sp:2,hb:2,...o.buy},q:{pip:2,moss:2,...o.q}}:o;
+const base=o0=>{const o=strong(o0);return JSON.stringify({hp:6,max:6,rest:'rest_10_15',rests:['rest_10_15'],got:{},ab:{},ch:[],ink:0,seen:'',fit:'wanderer',fits:['jumper','wanderer'],talk:{},lamps:0,moths:0,kills:0,v2:1,v3:1,pw:1,intro:1,ms:{c:1,s:9},...o})};
 const prep=g=>{g.ev("Part5.menu({});N5=Part5.N5;S5=()=>Part5.s;1");return g};
 const line=(l,j,p)=>{net.lat=l;net.jit=j;net.loss=p};
 const idle=(gs,n,each)=>run(gs,n,i=>{for(const g of gs)if(!g.off){const b=g.ev("(()=>{const s=S5();return s&&(s.seq||s.in)?1:s&&(s.talk||s.born)?2:0})()");g.keys(b===2?(i%8<3?['confirm']:[]):b?(i%70<60?['back']:[]):g.hold||[])}each&&each(i)});
