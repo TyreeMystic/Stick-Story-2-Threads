@@ -35,7 +35,7 @@ function moDraw(L,sx,sy,z){const sv=S.sv,p=S.p,g=ctx,c=sv.coc;if(!c||S.in)return
  for(const s of [-1,1]){E5(g,'#c4182e',s*(18*(.35+f*.75)),-9,3.4);E5(g,'#2a2030',s*(18*(.35+f*.75)),-9,1.5)}L5(g,INK,9,[[0,-7],[0,12]]);L5(g,'#5a4636',5,[[0,-6],[0,11]]);E5(g,INK,0,-11,6);E5(g,'#7d6248',0,-11,4);for(const s of [-1,1])L5(g,INK,1.8,[[s*2,-14],[s*8,-22]]);E5(g,'#fff',1.8,-11.6,1.3);g.restore()}
 // ---- the whole thing again. they remember, a bit
 const NGK=['fits','fit','ch','eq','slots','tr','pt','gad','gs','wx2','wxp','wpn','wep','sharp','buy','nd','swn','coc','shv','br5','sw5','df','hw5','tm5'];
-const ngCan=()=>{const s=G.save.p5W2;return !!s&&!!(s.dad||s.fin||s.stay)},ngKeep=s=>{const o={};for(const k of NGK)if(s[k]!=null)o[k]=JSON.parse(JSON.stringify(s[k]));o.ngw=WK.filter(k=>k!=='none'&&WEP[k].ok(s));o.ng=(s.ng||0)+1;return o};
+const ngCan=()=>{const s=G.save.p5W2;return !!s&&!!(s.dad||s.fin||s.stay||s.vh||s.c7&&s.c7.k>=3)},ngKeep=s=>{const o={};for(const k of NGK)if(s[k]!=null)o[k]=JSON.parse(JSON.stringify(s[k]));o.ngw=WK.filter(k=>k!=='none'&&WEP[k].ok(s));o.ng=(s.ng||0)+1;return o};
 const ngItem5=()=>ngCan()?[['New game plus',()=>{M5.page='ng5';M5.sel=1}]]:[];
 PG5.ng5=m=>[['Yes, all of it again',()=>{const s=G.save.p5W2;G.save.p5ng0=JSON.parse(JSON.stringify(s));G.save.p5ngk=ngKeep(s);saveGame();diffPg5(fresh)}],['No, keep my story',()=>{m.page='';m.sel=0}]];
 {const h0=pgHead5;pgHead5=function(m){if(m.page==='ng5'){text('From the beginning. You keep your outfits, charms, weapons and moves.',120,300,20,'#ffb056','left',SF,'600');text('They’ve learned a few things as well. Your finished story is kept safe.',120,326,18,'#c9bfd0','left',SF,'italic 500');return}h0(m)}}
