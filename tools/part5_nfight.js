@@ -147,6 +147,13 @@ const nfSet=(e,h)=>{if(e.n5)e.n5.hp+=h-e.hp;e.hp=h};
 // a phase is over. whatever she was doing, she stops
 function nfCross(e){const L=S.lair,Z=nfZ();nfClear();e.m='turn';e.s=0;e.gon=0;e.bm=null;e.vx=0;e.po=0;e.cb=0;e.nx5='';e.hitd=0;e.wt=e.w8=0;nfP(e,'land');Z.tn=0;Z.th=NFL[e.ph];Z.tp=Math.min(5,e.ph+1);nfSet(e,e.max*Z.th);S.stop=16;S.white=4;punch(10,16);snd('glass',{v:1,r:.6});snd('bell',{v:.9,r:.5});ring(e.x,e.y-e.lf-50,'#fff',240);nfSnow(e.x,e.y-50,40,9);const p=S.p;p.th=p.zip=null;p.inv=Math.max(p.inv,60)}
 function nfOn(e,ph){e.ph=ph;e.m='idle';e.s=ph===5?70:46;e.mc=0;e.sgn=0;e.last=e.l2='';e.po=0;e.gon=0;e.vx=0;nfSet(e,e.max*NFL[ph-1]);nfP(e,ph===5?'heavy':'float')}
+// online: somebody else is running her. a phase ends on both screens or on neither, and nobody is ever sent back one
+function nfNet(e,m,P){const L=S.lair,ph=P.ph|0;if(!L||L.id!=='nettle'||/turn|end/.test(e.m))return false;
+ if(ph>e.ph&&L.t<150){nfOn2(e,ph);return true}
+ if(ph>e.ph||m==='turn'&&ph===e.ph){nfCross(e);return true}
+ return ph<e.ph||m==='turn'}
+// came in late: straight to where they've got to
+function nfOn2(e,ph){const Q=S.lair,q=nwIn(ph);Q.sn=S.lair.sn;for(const k of ['hg','ink'])e[k]=q[k];S.en=[e];e.x=q.x;nfOn(e,ph)}
 function nwTick(e){const p=S.p,L=S.lair,A5=L.A,Z=nfZ(),m=NF[e.mv];if(L.st<2||S.seq||Z.lt===S.t)return;Z.lt=S.t;e.t++;e.pk=(e.pk||0)+1;if(e.hit)e.hit--;if(e.hitd>0)e.hitd--;if(e.sl&&++e.sl.t>14)e.sl=null;
  if(e.m==='end'){e.vx=0;if(!Z.end&&++Z.et>2){Z.end=1;nfClear();nwEnd(e)}return}
  if(e.m==='turn'){e.lf=lerpn(e.lf||0,0,.16);if(Z.th==null){Z.th=NFL[e.ph];Z.tp=Math.min(5,e.ph+1)}nfSet(e,e.max*Z.th);if(++e.s>20&&!Z.tn){Z.tn=1;const n=Z.tp;nwTurn(e,n,()=>{if(S&&S.lair===L&&S.en.includes(e))nfOn(e,n)})}return}
