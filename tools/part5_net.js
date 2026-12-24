@@ -474,4 +474,4 @@ function n5TeamHud(sx,sy){if(S.seq||S.in||S.talk||n5Busy()||!n5Can5('tie')&&!n5C
  if(threat(p.x,p.y,420)&&!n5t.got)return;let h=null;const g=n5t.got&&N5.pl.get(n5t.got.s);if(t){if(n5t.hang)h=['@up','@down','climb the scarf'];else if(p.guard&&p.g)h=['@tool',b&&n5t.nd<N5MV.throw.near?'throw them':'swing them round','@up','@down','pull in, let out'];else if(t.t<420)h=['@up','hold to untie','@parry','hold your ground']}
  else if(g)h=['@up','hold: tie yourself to '+g.name];else if(n5t.ask)h=['waiting for '+((N5.pl.get(n5t.ask.s)||{}).name||'them')];else if(b&&p.g&&!prompt&&(n5t.hn=(n5t.hn||0)+1)<1500){if(p.guard)h=['@tool','throw them'];else if(n5TieOk(b))h=['@up','hold: tie together']}if(h)hint(h,x,y,'center','#fff3dc',15)}
 const guard100=guard10;guard10=function(){if(N5.on&&S.p.guard&&pressed('tool')&&n5Can5('throw')&&(N5.tie||n5t.near&&n5t.nd<N5MV.throw.near))return false;return guard100()};
-N5._t=n5t;N5._busy=n5Busy;N5._pr=()=>prompt&&prompt.l;
+N5._t=n5t;N5._msg=n5Msg;N5._out=n5Out;N5._busy=n5Busy;N5._pr=()=>prompt&&prompt.l;
