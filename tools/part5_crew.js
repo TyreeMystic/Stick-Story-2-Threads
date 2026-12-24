@@ -165,7 +165,7 @@ for(const k in c5L)P5Rig.LOOP[k]=c5L[k];
 // ================= a look: {v,c,fit,name,win,ent,col:{ring,scarf,scarf2,coat,leg}} =================
 const C5COL=[['ring','Head'],['scarf','Carries'],['scarf2','Trim'],['coat','Clothes'],['leg','Legs']],
  C5PAL=['#ffc21a','#f2913a','#e2643c','#e8293f','#ff6f9f','#c55fc4','#8f6fe8','#5b78f0','#4fb8f2','#24b5a2','#4aa860','#9ccb58','#efe4c8','#f6f4ee','#aab2c4','#6b7288','#3b3f58','#2b2636','#8b5e3c','#5a3626'],
- C5FREE=['wanderer','jumper','raincoat','hoodie','denim','varsity','track','puffer','techwear'],
+ 
  C5WIN=[['up','Arms up'],['bow','A bow'],['point','You, next time'],['sit','Sit down'],['whirl','Whirl'],['back','Turn away']],
  C5ENT=[['drop','Drop in'],['walk','Walk on'],['rest','Already there'],['flip','Over the top']];
 const c5rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),c5hx=a=>'#'+a.map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join(''),c5lum=h=>{const a=c5rgb(h);return (a[0]*.3+a[1]*.59+a[2]*.11)/255},
@@ -184,7 +184,10 @@ const crew5Key=l=>[l.c,l.fit,...C5COL.map(q=>l.col[q[0]])].join('|');
 const crew5For=c=>crew5Clean({c,name:C5CH[c]?C5CH[c].n:''});
 function crew5Default(){return crew5Clean({c:'yellow',name:'Yellow'})}
 const c5pick=a=>a[Math.random()*a.length|0];
-function crew5Fits(c){const o=G.save.p5W2&&G.save.p5W2.fits||[],F=P5Rig.FITS;return [C5CH[c].fit,...new Set([...C5FREE,...Object.keys(F).filter(k=>!F[k].crew),...o].filter(k=>F[k]&&k!==C5CH[c].fit&&c5fitOK(k,c)))]}
+// an outfit has to be found before it can be worn, in the story or in one of the stories you joined
+function c5own(){const b=G.save.p5co||{},L=[G.save.p5W2,b.sv,...Object.values(b.g||{}).map(q=>q&&q.sv)],F=P5Rig.FITS,o=new Set(['wanderer','jumper']);for(const s of L)if(s&&Array.isArray(s.fits))for(const k of s.fits)if(F[k]&&!F[k].crew)o.add(k);return o}
+const c5allFits=()=>Object.keys(P5Rig.FITS).filter(k=>!P5Rig.FITS[k].crew&&!/~/.test(k)).length;
+function crew5Fits(c){return [C5CH[c].fit,...[...c5own()].filter(k=>k!==C5CH[c].fit&&c5fitOK(k,c))]}
 function crew5Random(){const c=c5pick(C5ID),L=crew5Fits(c),fit=Math.random()<.6?L[0]:c5pick(L),B=c5baseCol(c,fit),col={...B};if(Math.random()<.85){const br=C5PAL.filter(h=>c5lum(h)>.36);col.ring=c5pick(br);do col.scarf=c5pick(C5PAL.filter(h=>c5lum(h)>.22));while(col.scarf===col.ring);col.scarf2=c5pick(C5PAL.filter(h=>h!==col.scarf&&Math.abs(c5lum(h)-c5lum(col.scarf))>.16));col.coat=c5pick(C5PAL.filter(h=>h!==col.ring&&h!==col.scarf));col.leg=c5pick(C5PAL.filter(h=>c5lum(h)<.5&&h!==col.coat))}return crew5Clean({c,fit,col,name:'',win:c5pick(C5WIN)[0],ent:c5pick(C5ENT)[0]})}
 // no two people the same: the later one gets their colours turned until they are clearly somebody else
 const c5dist=(a,b)=>{const A=c5rgb(a),B=c5rgb(b);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])},c5same=(a,b)=>a.c===b.c&&c5dist(a.col.ring,b.col.ring)<70&&c5dist(a.col.scarf,b.col.scarf)<80;
@@ -217,7 +220,7 @@ const c5teth={ida:function(g,P,s){c5chain(g,P,s,this.dye)},morrow:function(g,P,s
 const crew5Stats=l=>{const C=C5CH[l&&C5CH[l.c]?l.c:'yellow'],s=C.st;return {hp:s.hp,run:s.run,jump:s.jump,reach:s.reach,dmg:s.dmg,weight:s.weight,spd:s.spd,glide:!!s.glide,air:s.air||0,dash:s.dash||0,special:C.sp[0],text:C.sp[1]}};
 // ================= in play: what is different about each of them, and the one thing only they can do =================
 let c5me=null,c5cd=0,c5cm=1,c5hot=0,c5seen=0,c5air=0,c5won=0;
-const c5save=()=>{const s=G.save.p5on&&typeof G.save.p5on==='object'?G.save.p5on:(G.save.p5on={});s.look=crew5Clean(s.look||crew5Default());return s};
+const c5save=()=>{const s=G.save.p5on&&typeof G.save.p5on==='object'?G.save.p5on:(G.save.p5on={});s.look=crew5Clean(s.look||crew5Default());if(!crew5Fits(s.look.c).includes(s.look.fit))s.look=crew5Clean({...s.look,fit:C5CH[s.look.c].fit,col:{ring:s.look.col.ring,scarf:s.look.col.scarf,scarf2:s.look.col.scarf2}});return s};
 // who I am right now. in a room the colours can be turned a little so that nobody is the same as somebody already there
 function crew5Mine(){if(!c5me)c5me=crew5Clean(N5.on&&N5.look||c5save().look);return c5me}
 const crew5K=()=>C5CH[crew5Mine().c].st;
@@ -301,22 +304,24 @@ const c5try=(o,kind)=>{o.kind=kind;o.wt=0;c5myrd=false;c5rd.clear();o.bs.clear()
 const c5need=o=>{const L=c5all();return L.length<2?'Give somebody the code. Two is plenty, eight fit.':L.some(q=>!q.ready)?L.filter(q=>!q.ready).length>3?'Waiting for '+L.filter(q=>!q.ready).length+' of you to be ready.':'Waiting for '+L.filter(q=>!q.ready).map(q=>q.me?'you':q.name).join(', ').replace(/, ([^,]*)$/,' and $1')+' to be ready.':N5.role==='host'?'Everybody is ready.':'Everybody is ready. The host starts it.'};
 function c5begin(o){const L=c5all();if(L.length<2||L.some(q=>!q.ready)){sfx('clang');o.say=[c5need(o),130];return}const seed=(Math.random()*1e9)|0;o.go5=1;
  if(o.mode==='vs'){const M=c5maps(),Q=c5rules(),op=Q.some(c5opt),rules=op?Object.fromEntries(Q.map((r,i)=>[r.id,c5opt(r)?c5vv(r.v[(o.rv[i]||0)%r.v.length]):r.v])):Q.length?Q[o.rule%Q.length].id:null;sfx('heavy');V5.start({map:M.length?M[o.map%M.length].id:null,rules,seed,players:L.map(q=>({slot:q.slot,name:q.name,look:q.look}))})}
- else{const d={mode:'coop',seed,...(o.end5?{end5:1}:{})};sfx('heavy');if(typeof N5.start==='function')N5.start(d);else{N5.send('start',d);N5.emit('start',N5.me,d)}}}
+ else{const d={mode:'coop',seed,...(o.end5?{end5:1}:{}),...(o.old5?{old:1}:{})};sfx('heavy');if(typeof N5.start==='function')N5.start(d);else{N5.send('start',d);N5.emit('start',N5.me,d)}}}
 // ---- the lines on each page: {n name, v value, go, lr, dim}
 const c5cyc=(L,v,d)=>L[(Math.max(0,L.indexOf(v))+d+L.length)%L.length];
+// what to put on, right there before you go in. only what has been found is in the drawer
+function c5fitRow(o){const s=c5save(),l=s.look,F=crew5Fits(l.c),mine=l.c!=='yellow',nm=k=>k===C5CH[l.c].fit&&mine?'Their own':P5Rig.FITS[k].name;return {n:'Outfit',v:nm(l.fit),lr:F.length<2?null:d=>{s.look=crew5Clean({...l,fit:c5cyc(F,l.fit,d),col:{ring:l.col.ring,scarf:l.col.scarf,scarf2:l.col.scarf2}});c5fresh(o);o.dirty=1;sfx('blip')},d:c5own().size+' of '+c5allFits()+' found. The rest have to be found first.'}}
 function c5items(o){const s=c5save(),l=s.look,back={n:'Back',go:()=>c5back(o)};
- if(o.pg==='home')return [{n:'Story together',go:()=>{o.end5=0;o.mode='coop';c5go(o,'mode')},d:'The same story, with somebody next to you.'},{n:'Fight each other',go:()=>{o.end5=0;o.mode='vs';c5go(o,'mode')},d:'Against a friend, or up to eight of you.'},{n:'Endless',go:()=>{o.end5=1;o.mode='coop';c5go(o,'mode')},d:'They keep coming. After every round, pick one of three things.'+(G.save.p5End?'  Best: round '+G.save.p5End.best:'')},{n:'Your character',go:()=>{o.ret='home';c5go(o,'char')},d:'Who you are, what you wear, what you carry.'},back];
- if(o.pg==='mode')return [...(o.end5?[{n:'On your own',go:()=>{sfx('heavy');edSolo()},d:'Just you, and whatever comes.'}]:[]),{n:'Host',go:()=>c5try(o,'host'),d:'Open a room. You get a code to give to the others.'},{n:'Join',go:()=>c5go(o,'code'),d:'Somebody gave you a code.'},{n:'Your character',go:()=>{o.ret='mode';c5go(o,'char')},d:'Who you are, what you wear, what you carry.'},back];
+ if(o.pg==='home')return [{n:'Story together',go:()=>{o.end5=0;o.mode='coop';c5go(o,'mode')},d:'The host’s own story, with somebody next to you.'},{n:'Fight each other',go:()=>{o.end5=0;o.mode='vs';c5go(o,'mode')},d:'Against a friend, or up to eight of you.'},{n:'Endless',go:()=>{o.end5=1;o.mode='coop';c5go(o,'mode')},d:'They keep coming. After every round, pick one of three things.'+(G.save.p5End?'  Best: round '+G.save.p5End.best:'')},{n:'Your character',go:()=>{o.ret='home';c5go(o,'char')},d:'Who you are, what you wear, what you carry.'},back];
+ if(o.pg==='mode')return [...(o.end5?[{n:'On your own',go:()=>{sfx('heavy');edSolo()},d:'Just you, and whatever comes.'}]:[]),{n:'Host',go:()=>c5try(o,'host'),d:'Open a room. You get a code to give to the others.'},{n:'Join',go:()=>c5go(o,'code'),d:'Somebody gave you a code.'},c5fitRow(o),{n:'Your character',go:()=>{o.ret='mode';c5go(o,'char')},d:'Who you are, what you wear, what you carry.'},back];
  if(o.pg==='wait')return [{n:'Cancel',go:()=>c5back(o)}];
  if(o.pg==='err')return [{n:'Try again',go:()=>o.kind==='join'?c5go(o,'code'):c5try(o,'host')},{n:'Back',go:()=>c5go(o,'mode')}];
  if(o.pg==='leave')return [{n:'Stay',go:()=>c5go(o,'room')},{n:'Leave the room',go:()=>{c5bye(o);c5go(o,'mode');sfx('clang')}}];
  if(o.pg==='room'){const H=N5.role==='host',L=[{n:c5myrd?'Ready':'Not ready',tick:c5myrd,go:()=>{c5ready(!c5myrd);sfx(c5myrd?'bell':'blip')}}];
   if(o.mode==='vs'){const M=c5maps(),Q=c5rules(),ch=(k,n)=>d=>{o[k]=(o[k]+d+n)%n;c5tell();sfx('blip')};if(M.length)L.push({n:'Place',v:M[o.map%M.length].n,lr:H&&M.length>1?ch('map',M.length):null,lock:!H});if(Q.some(c5opt))Q.forEach((r,i)=>{if(c5opt(r))L.push({n:r.n,v:c5vn(r.v[(o.rv[i]||0)%r.v.length]),lr:H?d=>{for(let j=0;j<=i;j++)o.rv[j]=o.rv[j]||0;o.rv[i]=(o.rv[i]+d+r.v.length)%r.v.length;c5tell();sfx('blip')}:null,lock:!H})});else if(Q.length)L.push({n:'Rules',v:Q[o.rule%Q.length].n,lr:H&&Q.length>1?ch('rule',Q.length):null,lock:!H,d:Q[o.rule%Q.length].d})}
   const tw=c5twin();if(tw){const D=C5CH[l.c].col.ring,P=[D,...C5PAL.filter(h=>c5lum(h)>.36&&h!==D)],me=crew5Mine().col.ring,at=P.reduce((b,h,i)=>c5dist(h,me)<c5dist(P[b],me)?i:b,0),no=P.map(c5taken);L.splice(1,0,{n:'Your colour',sw:P,at,base:D,no,set:(i,d=1)=>{let n=0;while(no[i]&&n++<P.length)i=(i+d+P.length)%P.length;c5ring={c:l.c,h:P[i]};crew5Settle();sfx('blip')}})}
-  L.push({n:'Your character',go:()=>{if(c5myrd)c5ready(false);o.ret='room';c5go(o,'char')}});if(H)L.push({n:'Start',go:()=>c5begin(o),dim:/^(Give|Waiting)/.test(c5need(o))});if(c5code())L.push({n:o.cp>0?'Copied':o.cp<0?'Couldn’t copy it. Read it out':'Copy the code',go:()=>{c5copy(c5code());sfx('select')}});L.push({n:'Leave',go:()=>c5go(o,'leave')});return L}
+  L.push(c5fitRow(o));if(H&&o.mode==='coop'&&!o.end5&&G.save.p5co&&G.save.p5co.sv&&G.save.p5co.sv.ms)L.push({n:'Story',v:o.old5?'The old online one':'Yours',lr:()=>{o.old5=!o.old5;sfx('blip')}});L.push({n:'Your character',go:()=>{if(c5myrd)c5ready(false);o.ret='room';c5go(o,'char')}});if(H)L.push({n:'Start',go:()=>c5begin(o),dim:/^(Give|Waiting)/.test(c5need(o))});if(c5code())L.push({n:o.cp>0?'Copied':o.cp<0?'Couldn’t copy it. Read it out':'Copy the code',go:()=>{c5copy(c5code());sfx('select')}});L.push({n:'Leave',go:()=>c5go(o,'leave')});return L}
  if(o.pg==='char'){const F=crew5Fits(l.c),B=c5baseCol(l.c,l.fit),put=()=>{s.look=crew5Clean(s.look);c5fresh(o);o.dirty=1;sfx('blip')},P5=[null,...C5PAL];
   return [{n:'',ch:1,lr:d=>{const c=c5cyc(C5ID,l.c,d),old=C5CH[l.c].n,nm=l.name===old?'':l.name;s.cs=s.cs||{};s.cs[l.c]={fit:l.fit,col:l.col,win:l.win,ent:l.ent};s.look=crew5Clean({...(s.cs[c]||{win:l.win,ent:l.ent}),c,name:nm});o.bt=0;put()}},
-   {n:'Outfit',v:l.fit===C5CH[l.c].fit&&l.c!=='yellow'?'Their own':P5Rig.FITS[l.fit].name,lr:d=>{const f=c5cyc(F,l.fit,d);s.look={...l,fit:f,col:{ring:l.col.ring,scarf:l.col.scarf,scarf2:l.col.scarf2}};put()}},
+   c5fitRow(o),
    ...C5COL.map(([k,n])=>({n:k==='scarf'?C5CH[l.c].arm.split(' ').pop().replace(/^./,q=>q.toUpperCase()):n,sw:P5,at:Math.max(0,P5.indexOf(l.col[k]===B[k].toLowerCase()?null:l.col[k])),base:B[k],set:i=>{const c=P5[i];s.look={...l,col:{...l.col,[k]:c||B[k]}};put()}})),
    {n:'Name',v:l.name,go:()=>c5go(o,'name'),lr:null},
    {n:'If you win',v:C5WIN.find(q=>q[0]===l.win)[1],lr:d=>{s.look={...l,win:c5cyc(C5WIN.map(q=>q[0]),l.win,d)};put()}},

@@ -79,6 +79,7 @@ const puffless=(g,x,y,t,i)=>{g.fillStyle='#fff6c0';const a=8+H0(i,t>>2,2)*10;g.f
 
 const PNK=Object.keys(PNS).map(Number);
 let panCells=[];const panSet=V=>{for(const [x,y] of panCells)W5.set(x,y,0);panCells=[];for(const [x,y,w,h] of V.wall||[])for(let i=0;i<w;i++)for(let j=0;j<h;j++){const c=[PNB.x0+x+i,PNB.y0+y+j];if(c[1]<PNB.y0+1)continue;W5.set(c[0],c[1],1);panCells.push(c)}for(const [x,y,w] of V.pl)for(let i=0;i<w;i++){const c=[PNB.x0+x+i,PNB.y0+y];W5.set(c[0],c[1],1);panCells.push(c)}};
+const panRe=()=>{if(S&&S.pan)for(const [x,y] of panCells)W5.set(x,y,1)},panClr=()=>panSet({pl:[]});
 const panArt=r=>get6('pan'+r,()=>{const V=PNS[r],L=[];if(V.far!=='none')for(let l=0;l<3;l++)L.push(panSil(V,l,r));if(r===2)skyArt();if(r===4)for(let i=0;i<4;i++)BG6['K'+i]=cum6(150+i,[150,60,36],[58,20,20],[14,6,8],{tall:1.2});if(r===9)bookT();if(r===2)stoneT();return L});
 // the storm, and what is on top of it
 const skyArt=()=>get6('skyart',()=>{for(let i=0;i<4;i++){BG6['S'+i]=cum6(160+i,[132,146,178],[60,70,96],[16,20,34],{tall:1.15});BG6['D'+i]=cum6(170+i,[74,84,112],[32,38,56],[8,10,20],{tall:1.15});BG6['G'+i]=cum6(180+i,[255,250,232],[255,206,164],[176,132,190],{tall:1.05})}for(let i=0;i<2;i++)BG6['H'+i]=cir6(20+i,[255,236,222]);return 1});
