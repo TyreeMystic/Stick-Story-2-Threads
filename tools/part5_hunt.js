@@ -88,7 +88,7 @@ const huLerp=(e,To,k)=>{for(const i in To){const c=e.P[i];e.P[i]=c==null?To[i]:c
 const huSp=(e,k,to,st=.12,dm=.82)=>{const q=e.Z[k]||(e.Z[k]={x:to,v:0});q.v=(q.v+(to-q.x)*st)*dm;q.x+=q.v;return q.x};
 function huAct(e){const D=HUN[e.r];
  if(e.m==='act'){const M=D.mv[e.mv];if(e.act5!==e.tn){e.act5=e.tn;e.dk=-1;e.ax=e.ax==null?e.x:e.ax;e.sd=1+e.tn*7+e.r*131}const to=Math.min(M.len,e.k5);let g=0;while(e.dk<to&&g++<14){e.dk++;M.go(e,e.dk,e.R0||huRoom(e.r,e.st5))}}
- if(e.m!==e.pm){const was=e.pm;e.pm=e.m;if(e.m==='see'){S.hucd={t:0,n:D.n,s:D.s,c:D.c};snd('gong',{v:.5,r:.8});huSnd(e,D.cry[0],.9,D.cry[1])}
+ if(e.m!==e.pm){const was=e.pm;e.pm=e.m;if(e.m==='see'){S.note=null;S.hucd={t:0,n:D.n,s:D.s,c:D.c};snd('gong',{v:.5,r:.8});huSnd(e,D.cry[0],.9,D.cry[1])}
   if(e.m==='tell'){huSnd(e,(D.mv[e.mv]||{}).sn||D.cry[0],.8,(D.mv[e.mv]||{}).sr||D.cry[1])}
   if(e.m==='spook'){huSnd(e,D.cry[0],.7,D.cry[1]*1.2);if(!S.note){note('It saw you first','It won’t get far without leaving something');}}
   if(e.m==='hurt'){S.stop=16;S.white=4;punch(9,16);huSnd(e,'rock',1,.5);huSnd(e,D.cry[0],1,D.cry[1]*.8);ring(e.x,e.y-e.h*.5,D.c,300);if(D.crk)D.crk(e);S.hup=[]}
@@ -117,15 +117,15 @@ const huNear=(x,y)=>Math.hypot(S.p.x-x,S.p.y-y)<2500;
 function huNet(e){const hu=e.hu;if(!(N5.on&&N5.mode==='coop'&&N5.play)){hu.ow=N5.on?N5.me:-1;return true}const me=N5.me,now=N5.time(),fit=!S.dead&&!S.seq&&!S.mode&&!N5.dn&&!document.hidden;huIn();
  if(hu.me!==hu.sent){N5._out('_hh',[e.r,n5R(hu.me,100),n5R(hu.po||0,10),e.hu.life||0]);hu.sent=hu.me;if(hu.ow!==me)hu.po=0}
  const alone=![...N5.pl.values()].some(q=>q.on&&!q.gone&&Math.hypot(q.x-e.x,q.y-e.y)<2600);
- if(hu.ow===me){if(!fit&&!alone){if(!hu.off){hu.off=1;N5._out('_ho',[e.r,hu.ep])}hu.ow=-1;hu.rx=S.t+25;return false}hu.off=0}else if(S.t-hu.rx>30+me*8&&(fit||alone)&&(e.td==null||e.td<2600)){hu.ow=me;hu.ep++;hu.off=0}
+ const far=Math.hypot(e.x-S.p.x,e.y-S.p.y)>2300;if(hu.ow===me){if((!fit||far)&&!alone){if(!hu.off){hu.off=1;N5._out('_ho',[e.r,hu.ep])}hu.ow=-1;hu.rx=S.t+25;return false}hu.off=0}else if(S.t-hu.rx>30+me*8&&(fit&&!far||alone)&&(e.td==null||e.td<2600)){hu.ow=me;hu.ep++;hu.off=0}
  return hu.ow===me}
-function huOut(e){if(S.t%3||!N5.on)return;const o=[e.r,e.hu.ep,Math.round(N5.time()),n5R(e.x,10),n5R(e.y,10),e.f,e.m,e.mv,e.s,e.k5,e.ph,n5R(e.hp,100),e.st5,e.tn,n5R(e.gx||0,1),n5R(e.gy||0,1),n5R(e.tx||0,1),n5R(e.ty||0,1),n5R(e.va||0,100),n5R(e.pu||0,10),e.fr|0,e.to|0,n5R(e.ax||0,1),n5R(e.ay||0,1),e.max,e.slow|0];N5._out('_hu',o,null,1)}
+function huOut(e){if(S.t%3||!N5.on)return;const o=[e.r,e.hu.ep,Math.round(N5.time()),n5R(e.x,10),n5R(e.y,10),e.f,e.m,e.mv,e.s,e.k5,e.ph,n5R(e.hp,100),e.st5,e.tn,n5R(e.gx||0,1),n5R(e.gy||0,1),n5R(e.tx||0,1),n5R(e.ty||0,1),n5R(e.va||0,100),n5R(e.pu||0,10),e.fr|0,e.to|0,n5R(e.ax||0,1),n5R(e.ay||0,1),e.max,e.slow|0,[0,1,2,3,4,5,6,7].map(i=>n5R(e.hu.dm[i]||0,100))];N5._out('_hu',o,null,1)}
 function huIn(){if(!N5._msg||N5._msg._hu)return;const E=r=>{const e=huE();return e&&e.r===r?e:null},ok=d=>S&&Array.isArray(d)&&Number.isInteger(d[0])&&d[0]>=0&&d[0]<11;
  N5._msg._hu=(d,f)=>{if(!ok(d)||d.length<26||!d.slice(1,6).every(v=>typeof v==='number'&&isFinite(v))||!/^(pace|spook|see|idle|tell|act|rec|knee|hurt|run|die)$/.test(d[6]))return;S.huh={r:d[0],t:S.t,x:d[3],y:d[4],m:d[6]};const D=HUN[d[0]],e=E(d[0]);if(!e||d[7]&&!Object.prototype.hasOwnProperty.call(D.mv,d[7]))return;const hu=e.hu;if(d[1]<hu.ep||d[1]===hu.ep&&hu.ow>=0&&hu.ow!==f&&hu.ow<f)return;if(hu.ow!==f){hu.ow=f;hu.buf=[]}hu.ep=d[1];hu.rx=S.t;hu.dl=lerpn(hu.dl==null?N5.time()-d[2]+70:hu.dl,Math.max(50,N5.time()-d[2]+70),.05);hu.buf.push(d);if(hu.buf.length>20)hu.buf.shift()};
  N5._msg._hh=(d,f)=>{if(!ok(d)||typeof d[1]!=='number'||!isFinite(d[1]))return;const e=E(d[0]);if(!e)return;const hu=e.hu,was=hu.dm[f]||0,dl=clamp(d[1]-was,0,200);hu.dm[f]=d[1];if(!dl&&!(d[2]>0))return;if(hu.ow===N5.me){e.hp-=dl;hu.po=(hu.po||0)+clamp(+d[2]||0,0,60)}if(dl&&Math.hypot(e.x-S.p.x,e.y-S.p.y)<900)huFx(e,Math.min(3,dl),1,e.x+R(-30,30),e.y-e.h*.5)};
  N5._msg._ho=(d,f)=>{if(!ok(d))return;const e=E(d[0]);if(e&&e.hu.ow===f){e.hu.ow=-1;e.hu.rx=S.t-26}}}
 function huGhost(e){const hu=e.hu,B=hu.buf;if(!B.length)return;const now=N5.time()-hu.dl;while(B.length>2&&B[1][2]<=now)B.shift();const a=B[0],b=B[1],u=b?clamp((now-a[2])/Math.max(1,b[2]-a[2]),0,1):0,far=b&&Math.hypot(b[3]-a[3],b[4]-a[4])>260,age=clamp(Math.round((now-a[2])/16.667),0,12),X=b&&!far?lerpn(a[3],b[3],u):a[3],Y=b&&!far?lerpn(a[4],b[4],u):a[4];
- const px=e.x,py=e.y;if(Math.hypot(X-e.x,Y-e.y)>300){e.x=X;e.y=Y}else{e.x=lerpn(e.x,X,.55);e.y=lerpn(e.y,Y,.55)}e.vx=e.x-px;e.vy=e.y-py;e.f=a[5]<0?-1:1;if(e.m!==a[6]||e.tn!==a[13]){e.k5=0}e.m=a[6];e.mv=a[7];e.s=a[8]+age;e.k5=a[9]+age;e.ph=clamp(a[10]|0,0,2);if(S.t-hu.lh>40)e.hp=a[11];e.st5=clamp(a[12]|0,0,3);e.tn=a[13];e.gx=a[14];e.gy=a[15];e.tx=a[16];e.ty=a[17];e.va=a[18];e.pu=a[19];e.fr=clamp(a[20]|0,0,3);e.to=clamp(a[21]|0,0,3);e.ax=a[22];e.ay=a[23];e.max=a[24];e.slow=a[25];e.R0=huRoom(e.r,e.st5)}
+ const px=e.x,py=e.y;if(Math.hypot(X-e.x,Y-e.y)>300){e.x=X;e.y=Y}else{e.x=lerpn(e.x,X,.55);e.y=lerpn(e.y,Y,.55)}e.vx=e.x-px;e.vy=e.y-py;e.f=a[5]<0?-1:1;if(e.m!==a[6]||e.tn!==a[13]){e.k5=0}e.m=a[6];e.mv=a[7];e.s=a[8]+age;e.k5=a[9]+age;e.ph=clamp(a[10]|0,0,2);{const k=B[B.length-1],ak=Array.isArray(k[26])&&+k[26][N5.me]||0;e.hp=k[11]-clamp(hu.me-ak,0,80)}e.st5=clamp(a[12]|0,0,3);e.tn=a[13];e.gx=a[14];e.gy=a[15];e.tx=a[16];e.ty=a[17];e.va=a[18];e.pu=a[19];e.fr=clamp(a[20]|0,0,3);e.to=clamp(a[21]|0,0,3);e.ax=a[22];e.ay=a[23];e.max=a[24];e.slow=a[25];e.R0=huRoom(e.r,e.st5)}
 // ---- finding the marks
 function huTracks(r){const q=huR(r),p=S.p;if(q.d||q.h||huN(r)>=3||!p.g||S.seq||S.talk)return;for(const o of huSpots(r))if(!(q.t>>o.i&1)&&Math.hypot(o.x-p.x,o.y-p.y)<64){q.t=(q.t|0)|1<<o.i;const n=huN(r),D=HUN[r];snd('scrape',{v:.5,r:.7});huFar(D,.7);puff(o.x,o.y,12,[D.c,'#fff'],3,{vy:-2,g:-.01});ring(o.x,o.y-6,D.c,70);S.note=null;note(D.tk[n-1][0],D.tk[n-1][1]);S.note.long=1;saveGame();return}}
 const huFar=(D,v)=>{for(const [k,r] of D.far)snd(k,{v:v*.55,r,lp:900})};
@@ -136,7 +136,7 @@ function huWon(e){const D=HUN[e.r],q=huR(e.r),sv=S.sv,rw=HURW[e.r],first=!q.pd;q
 // ---- every tick
 function huTick(){if(!S||!S.p)return;huIn();huShots();const old=huE();if(!huOk()){if(old)S.en=S.en.filter(e=>e.k!=='hunt'),S.hup=[];S.huf=0;return}
  let r=S.reg;if(old&&(old.m==='run'||old.m==='die'))r=old.r;if(!HUN[r]||huDone(r)&&!old){if(old)S.en=S.en.filter(e=>e.k!=='hunt');S.huf=0;return}
- let e=old;if(e&&e.r!==r&&!(e.td<1200&&!/pace/.test(e.m))){S.en=S.en.filter(q=>q.k!=='hunt');e=null}if(!e){e=huMake(r);S.en.push(e)}else if(!S.en.includes(e))S.en.push(e);
+ let e=old;if(e&&e.r!==r&&!(Math.hypot(e.x-S.p.x,e.y-S.p.y)<1300&&!/pace/.test(e.m))){S.en=S.en.filter(q=>q.k!=='hunt');e=null}if(!e){e=huMake(r);S.en.push(e)}else if(!S.en.includes(e))S.en.push(e);
  if(huDone(e.r)&&e.m!=='die'&&!e.won){if(e.hu.me>0||e.td<1600)huSt(e,'die',90);else e.dead=1}if(e.dead){S.en=S.en.filter(q=>q.k!=='hunt');return}
  huTracks(e.r);const mine=huNet(e);e.t++;if(e.hit>0)e.hit--;e.stun=0;
  if(S.dead===1&&e.hu.ow<0||mine&&S.dead&&![...N5.pl.values()].some(q=>q.on&&!q.gone&&!q.dead&&!q.down)){if(!/pace|run|die/.test(e.m)){huSt(e,'pace')}if(e.m!=='run')e.hp=huTop(e)}
