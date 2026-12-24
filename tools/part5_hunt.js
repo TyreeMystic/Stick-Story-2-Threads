@@ -2,19 +2,20 @@
 // what they are and how they look is in part5_hunt2.js. this is where they go, how they run, and what you get
 const HUN=[],HUT=40,huS=()=>S.sv.hu||(S.sv.hu={}),huR=r=>{const h=huS();return h[r]||(h[r]={})},
  // where it walks about, in tiles: three rooms, and then the nest
- HUST=[[[138,15],[55,15],[91,15],[98,24]],[[-34,14],[-151,-19],[-52,-35],[-95,-36]],[[52,-106],[91,-106],[41,-50],[77,-32]],[[236,-17],[288,12],[225,24],[298,-45]],
-  [[40,68],[-90,70],[-127,98],[20,102]],[[187,44],[112,87],[87,77],[260,88]],[[-92,-145],[-35,-70],[-147,-96],[-65,-91]],[[478,51],[485,111],[400,80],[420,105]],
-  [[494,14],[382,28],[380,8],[437,7]],[[151,-88],[316,-92],[211,-88],[245,-142]],[[94,168],[165,136],[-12,198],[37,168]]];
+ HUST=[[[152,15],[98,24],[55,15],[40,25]],[[-34,14],[-151,-19],[-52,-35],[-95,-36]],[[62,-106],[91,-106],[41,-50],[77,-32]],[[236,-17],[288,12],[225,24],[298,-45]],
+  [[-90,70],[-127,98],[48,68],[20,102]],[[112,87],[187,44],[87,77],[260,88]],[[-92,-145],[-147,-96],[-35,-70],[-65,-91]],[[478,51],[485,111],[400,80],[420,105]],
+  [[494,14],[380,8],[382,28],[437,7]],[[151,-88],[316,-92],[176,-138],[211,-88]],[[94,168],[80,199],[-12,198],[37,168]]];
 FT.hunt={hp:100,w:60,h:120,ty:'boss',heavy:1,v:2,R:150};
 const huClear=c=>c===0||c===2,huOk=()=>!!S&&!S.in&&!RU5&&!V5.on&&S.sv.ms&&S.sv.ms.c>=2&&!S.lair&&!S.hr&&!S.pan&&!S.cl7&&!S.fs7&&!S.mem&&!S.snk&&!S.chim&&!S.fir&&!S.thr&&!(N5.on&&N5.mode==='vs'),
  huNow=()=>N5.on&&N5.time?N5.time():Date.now(),huN=r=>{let n=0,t=(huS()[r]||{}).t|0;for(;t;t>>=1)n+=t&1;return n},huDone=(r,sv=S.sv)=>!!(sv.hu&&sv.hu[r]&&sv.hu[r].d);
 // ---- the room it is in: how far it can walk each way before the floor or the roof stops it
 const HUBD={};
-function huRoom(r,i){const k=r+'_'+i;if(HUBD[k])return HUBD[k];const [cx,cy]=HUST[r][i],D=HUN[r]||{},need=D.clr||5,fl=(x,y)=>{for(const d of [0,-1,1,-2,2]){const c=at(x,y+d);if((c===1||c===2||c===4)&&huClear(at(x,y+d-1))){let q=1;for(let j=1;j<=need;j++)if(!huClear(at(x,y+d-j)))q=0;if(q)return y+d}}return null};
+function huRoom(r,i){const k=r+'_'+i;if(HUBD[k])return HUBD[k];const [cx,cy]=HUST[r][i],D=HUN[r]||{},need=D.clr||5,fl=(x,y)=>{for(const d of [0,-1,1,-2,2]){const c=at(x,y+d);if((c===1||c===2&&d>=0||c===4)&&huClear(at(x,y+d-1))){let q=1;for(let j=1;j<=need;j++)if(!huClear(at(x,y+d-j)))q=0;if(q)return y+d}}return null};
  let y0=null;for(let d=0;d<8&&y0==null;d++)for(const s of [0,d,-d])if(y0==null){const y=fl(cx,cy+s);if(y!=null)y0=y}if(y0==null)y0=cy;
  const go=s=>{let x=cx,y=y0,n=0;while(n<23){const q=fl(x+s,y);if(q==null)break;x+=s;y=q;n++}return x};const a=go(-1),b=go(1);let top=y0-1;while(top>y0-40&&huClear(at(cx,top)))top--;
  return HUBD[k]={r,i,x0:(a+.6)*T,x1:(b+.4)*T,x:(cx+.5)*T,y:y0*T,top:(top+1)*T,w:(b-a)*T}}
-const huF=(x,y)=>{const f=floorY(x,y-90,9);return f==null?y:f};
+// the floor it would stand on: rock up to two steps higher than it is, but never a thin ledge above its feet
+const huGf=(x,y,u=90,m=9)=>{const c=Math.floor(x/T);for(let r=Math.floor((y-u)/T),n=0;n<m;r++,n++){const k=at(c,r);if((k===1||k===4||k===7||k===8)||k===2&&r*T>=y-14)return r*T}return null},huF=(x,y)=>{const f=huGf(x,y);return f==null?y:f};
 // ---- the way from one room to another, through the holes a person could get through, away from the walls where there's room
 const HUPT={};
 function huPath(r,a,b){const k=r+'_'+a+'_'+b;if(HUPT[k])return HUPT[k];const A0=huRoom(r,a),B0=huRoom(r,b),D=HUN[r]||{},hc=D.fly?3:2,sx=Math.floor(A0.x/T),sy=Math.floor(A0.y/T)-hc,ex=Math.floor(B0.x/T),ey=Math.floor(B0.y/T)-hc,
@@ -26,7 +27,7 @@ function huPath(r,a,b){const k=r+'_'+a+'_'+b;if(HUPT[k])return HUPT[k];const A0=
  // even steps, then the floor if there is one near, then the corners rubbed off
  const sm5=(L,n)=>{for(let q=0;q<n;q++)L=L.map((p,i)=>i&&i<L.length-1?[(L[i-1][0]+p[0]*2+L[i+1][0])/4,(L[i-1][1]+p[1]*2+L[i+1][1])/4]:p);return L},st=L=>{const o=[L[0]];let c=0;for(let i=1;i<L.length;i++){let [ax,ay]=L[i-1];const [bx,by]=L[i];let d=Math.hypot(bx-ax,by-ay);while(c+d>=20){const u=(20-c)/d;ax+=(bx-ax)*u;ay+=(by-ay)*u;o.push([ax,ay]);d=Math.hypot(bx-ax,by-ay);c=0}c+=d}o.push(L[L.length-1]);return o};
  P=st(sm5(P,3));const ft=P.map(([x,y])=>{const f=floorY(x,y,5);return D.fly?y+70:f!=null&&f-y<190?f:y+64});let F=P.map((p,i)=>[p[0],ft[i]]);F=sm5(F,5);F[0]=[A0.x,A0.y];F[F.length-1]=[B0.x,B0.y];
- F=st(F);F.gr=F.map(([x,y])=>{const f=floorY(x,y-30,3);return f!=null&&Math.abs(f-y)<44?f:null});return HUPT[k]=F}
+ F=st(F);F.gr=F.map(([x,y])=>{if(D.fly){const f=floorY(x,y-70,12);return f}const f=floorY(x,y-30,3);return f!=null&&Math.abs(f-y)<44?f:null});return HUPT[k]=F}
 // where the marks are: along the ways it walks. any three of the five will do
 const HUTS={};
 function huSpots(r){if(HUTS[r])return HUTS[r];const o=[],add=(a,b,u)=>{const P=huPath(r,a,b),n=P.length;for(let d=0;d<n;d++)for(const s of [1,-1]){const i=Math.round(u*n)+d*s;if(i<6||i>n-6)continue;const f=P.gr[i];if(f==null||P.gr[i-3]!==f||P.gr[i+3]!==f||at(Math.floor(P[i][0]/T),Math.round(f/T)-1)!==0)continue;if(o.some(q=>Math.hypot(q.x-P[i][0],q.y-f)<420))continue;o.push({i:o.length,x:P[i][0],y:f,a,b,n:i,f:sg(P[Math.min(n-1,i+8)][0]-P[i][0])||1});return}};
@@ -34,7 +35,7 @@ function huSpots(r){if(HUTS[r])return HUTS[r];const o=[],add=(a,b,u)=>{const P=h
 // ---- making one
 const HUHP=[100,104,106,112,118,120,122,126,130,132,140];
 function huMake(r){const q=huR(r),D=HUN[r],st=q.h|0,tr=huN(r)>=3,i=st===2?3:st===1?1:tr?0:Math.floor(huNow()/150000)%3,m=huRoom(r,i),e=foe('hunt',m.x,D.fly?m.y-(D.up||150):m.y),k=N5.on&&N5.mode==='coop'?1+.5*Math.pow([...N5.pl.values()].filter(q=>!q.gone).length,.75):1;
- e.r=r;e.fly=1;e.w=D.w;e.h=D.h;e.max=Math.round(HUHP[r]*1.22*(1+.09*IK())*k);e.hp=e.max*[1,.6,.3][st];e.ph=st;e.st5=i;e.m='pace';e.s=0;e.k5=0;e.mv='';e.tn=0;e.po=0;e.f=1;e.ff=1;e.va=0;e.P={};e.Z={};e.t=0;e.hid=0;e.lx=e.x;e.ly=e.y;e.hu={ow:-1,ep:0,buf:[],me:0,dm:{},sent:0,rx:0,lh:-999};if(D.mk)D.mk(e);return e}
+ e.r=r;e.fly=1;e.w=D.w;e.h=D.h;e.max=Math.round(HUHP[r]*1.6*(1+.09*IK())*k);e.hp=e.max*[1,.6,.3][st];e.ph=st;e.st5=i;e.m='pace';e.s=0;e.k5=0;e.mv='';e.tn=0;e.po=0;e.f=1;e.ff=1;e.va=0;e.P={};e.Z={};e.t=0;e.hid=0;e.lx=e.x;e.ly=e.y;e.hu={ow:-1,ep:0,buf:[],me:0,dm:{},sent:0,rx:0,lh:-999};if(D.mk)D.mk(e);return e}
 const huE=()=>S&&S.en.find(e=>e.k==='hunt'),huHN=e=>[.6,.3,0][e.ph],huTop=e=>e.max*[1,.6,.3][e.ph];
 // ---- the owner decides. everybody else is shown it
 const huPl=()=>{const o=S.dead||S.seq?[]:[{x:S.p.x,y:S.p.y,me:1,p:S.p}];if(N5.on&&N5.mode==='coop')for(const q of N5.pl.values())if(q.on&&!q.gone&&!q.dead&&!q.down)o.push({x:q.x,y:q.y,q});return o};
@@ -52,13 +53,13 @@ function huThink(e){const D=HUN[e.r],q=huR(e.r),t=huTg(e),near=t&&e.td<(D.see||4
  if(e.m==='die')return;
  if(!t||e.td>1500){e.lost=(e.lost|0)+1;if(e.lost>260){e.lost=0;huSt(e,'pace');return}}else e.lost=0;
  if(e.m==='idle'){if(!t){e.wv=0;return}if(D.idle)D.idle(e,R0);else{e.f=e.tx>e.x?1:-1;const d=Math.abs(e.tx-e.x),k=D.kp||170;e.wv=d>k+50?e.f*(D.wk||1.1)*2.1:d<k-70?-e.f*(D.wk||1.1)*1.5:0}
-  if(e.s>e.cd&&t&&e.td<1050){e.mv=huPick(e);e.last=e.mv;e.tn++;huSt(e,'tell');e.wv=0;const M=D.mv[e.mv];if(M.on)M.on(e,R0)}return}
+  if(e.s>e.cd&&t&&e.td<1050){e.mv=huPick(e);e.last=e.mv;(e.us||(e.us={}))[e.mv]=(e.us[e.mv]|0)+1;e.tn++;huSt(e,'tell');e.wv=0;const M=D.mv[e.mv];if(M.on)M.on(e,R0)}return}
  if(e.m==='tell'){const M=D.mv[e.mv];if(M.aim!==0&&e.s<(M.tell*.7))e.f=e.tx>e.x?1:-1;if(e.s>=M.tell*[1,.92,.84][e.ph]){huSt(e,'act');e.k5=-1;e.ax=e.x;e.ay=e.y;e.gx=clamp(e.tx,R0.x0,R0.x1);e.gy=e.ty}return}
  if(e.m==='act'){const M=D.mv[e.mv];if(e.k5>=M.len){huSt(e,'rec');e.cd=M.rec||46}return}
  if(e.m==='rec'){e.wv=0;if(e.s>e.cd){huSt(e,'idle');e.cd=[34,24,14][e.ph]+(H0(e.tn,3,e.r)*26|0)}return}
  if(e.m==='knee'){e.wv=0;if(e.s>96){huSt(e,'idle');e.cd=16}return}
  if(e.m==='hurt'){e.wv=0;if(e.s>44)huRun(e,e.ph===0?1:3,0)}}
-const huPick=e=>{const D=HUN[e.r],L=(e.ph===2?D.mvs.concat(D.fin,D.fin):D.mvs).filter(k=>!D.mv[k].ok||D.mv[k].ok(e)).map(k=>[k,(D.mv[k].w?D.mv[k].w(Math.abs(e.tx-e.x)):1)*(k===e.last?.15:1)]);if(e.ph===2&&!e.fn5){e.fn5=1;return D.fin}let r=H0(e.tn,Math.round(e.hp),e.r+40)*L.reduce((a,b)=>a+b[1],0);for(const q of L)if((r-=q[1])<=0)return q[0];return L[0][0]};
+const huPick=e=>{const D=HUN[e.r],L=(e.ph===2?D.mvs.concat(D.fin,D.fin):D.mvs).filter(k=>!D.mv[k].ok||D.mv[k].ok(e)).map(k=>[k,(D.mv[k].w?D.mv[k].w(Math.abs(e.tx-e.x)):1)*(k===e.last?.12:1)/(1+((e.us||{})[k]|0)*1.4)]);if(e.ph===2&&!e.fn5){e.fn5=1;return D.fin}let r=H0(e.tn,Math.round(e.hp),e.r+40)*L.reduce((a,b)=>a+b[1],0);for(const q of L)if((r-=q[1])<=0)return q[0];return L[0][0]};
 function huRun(e,to,slow){e.fr=e.st5;e.to=to;e.pu=0;e.slow=slow?1:0;huSt(e,'run');const P=huPath(e.r,e.fr,e.to);let b=0,bd=1e9;for(let i=0;i<Math.min(P.length,40);i++){const d=Math.hypot(P[i][0]-e.x,P[i][1]-e.y);if(d<bd){bd=d;b=i}}e.pu=b;e.rx=e.x-P[b][0];e.ry=e.y-P[b][1]}
 function huRunT(e){const P=huPath(e.r,e.fr,e.to),n=P.length-1;let v=e.slow?2.2:clamp(11.5-(e.td-240)/70,4.6,11.5);if(!e.slow&&e.td>1100)v=Math.max(v,5.6);if(e.td>2300)v=26;v*=Math.min(1,e.s/16);e.pv=lerpn(e.pv||0,v,.12);e.pu=Math.min(n,e.pu+e.pv/20);const k=.9;e.rx*=k;e.ry*=k;
  const i=Math.floor(e.pu),u=e.pu-i,a=P[i],b=P[Math.min(n,i+1)];e.x=lerpn(a[0],b[0],u)+e.rx;e.y=lerpn(a[1],b[1],u)+e.ry;const c=P[Math.min(n,i+5)];if(Math.abs(c[0]-e.x)>14)e.f=sg(c[0]-e.x);
@@ -104,10 +105,10 @@ function huFx(e,d,kx,x,y){const p=S.p,D=HUN[e.r];x=x==null?clamp(p.x+sg(e.x-p.x)
 const hitFoe5u=hitFoe;hitFoe=function(e,d,kx,ku,kind){if(e.k==='hunt'){if(S)huHit(e,d,kx,kind);return}return hitFoe5u(e,d,kx,ku,kind)};
 const foes5u=foes;foes=function(){const L=S.en,H5=L.filter(e=>e.k==='hunt');if(!H5.length)return foes5u();S.en=L.filter(e=>e.k!=='hunt');const M=S.en;try{foes5u()}finally{if(S){S.en=S.en.concat(H5)}}};
 // ---- what the owner does about how hurt it is
-function huCheck(e){const hu=e.hu;if(hu.po>0){e.po+=hu.po;hu.po=0}if(e.po>0)e.po-=.02;if(/pace|spook|see|hurt|die/.test(e.m)){if(e.m==='pace'&&e.hp<huTop(e)-2&&huN(e.r)>=3)huSt(e,'idle'),e.cd=10;return}const th=e.max*huHN(e);
+function huCheck(e){const hu=e.hu;if(hu.po>0){e.po+=hu.po;hu.po=0}if(e.po>0)e.po-=.03;if(/pace|spook|see|hurt|die/.test(e.m)){if(e.m==='pace'&&e.hp<huTop(e)-2&&huN(e.r)>=3)huSt(e,'idle'),e.cd=10;return}const th=e.max*huHN(e);
  if(e.m==='run'){e.hp=Math.max(e.hp,e.max*Math.max(.04,huHN(e)-.08));return}
  if(e.ph===2&&e.hp<=0){e.hp=.5;huSt(e,'die');return}if(e.ph<2&&e.hp<=th){e.hp=Math.max(e.hp,th-e.max*.02);e.po=0;huSt(e,'hurt');return}
- if(e.po>=36&&e.m!=='knee'&&!(HUN[e.r].mv[e.mv]&&e.m==='act'&&HUN[e.r].mv[e.mv].arm)){e.po=0;huSt(e,'knee')}}
+ if(e.po>=58*(N5.on?1.4:1)&&e.m!=='knee'&&!(HUN[e.r].mv[e.mv]&&e.m==='act'&&HUN[e.r].mv[e.mv].arm)){e.po=0;huSt(e,'knee')}}
 // ---- the bit where it moves, for things with feet
 function huPhys(e){const D=HUN[e.r],R0=e.R0||huRoom(e.r,e.st5);if(e.m==='run')return;if(D.move){D.move(e,R0);return}if(e.m!=='act'){e.vx=lerpn(e.vx,e.wv||0,.1);e.x+=e.vx}e.x=clamp(e.x,R0.x0+e.w*.5,R0.x1-e.w*.5);if(!D.fly&&!e.air){const f=huF(e.x,e.y);e.y=Math.abs(f-e.y)>90?f:lerpn(e.y,f,.22)}}
 // ---- online. one of us runs it, says where it is, and the rest add up what they've done to it
@@ -133,9 +134,9 @@ const HURW=[['Return Ticket','Spikes and long drops cost you nothing, once every
 function huWon(e){const D=HUN[e.r],q=huR(e.r),sv=S.sv,rw=HURW[e.r],first=!q.pd;q.d=1;q.h=2;sv.ink+=0;S.white=5;snd('chimes',{v:.8});snd('magic',{v:.6,r:.8});dropInk(e.x,e.y-60,26);sv.ink+=D.ink;S.inkT=30;S.p.hp=Math.min(sv.max,S.p.hp+3);huSay(rw[0],rw[1]);(S.noteQ||(S.noteQ=[])).push([90,()=>{note(D.n,D.ink+' ink. '+Object.values(sv.hu).filter(h=>h&&h.d).length+' of 11');S.note.long=1}]);if(D.bye)(S.noteQ).push([60,()=>{if(!S.talk&&!S.seq&&!S.en.some(e=>e.on&&e.hp>0&&Math.abs(e.x-S.p.x)<400))say(D.bye)}]);ring(e.x,e.y-60,'#fff',260);ring(e.x,e.y-60,D.c,180);saveGame()}
 // ---- every tick
 function huTick(){if(!S||!S.p)return;huIn();huShots();const old=huE();if(!huOk()){if(old)S.en=S.en.filter(e=>e.k!=='hunt'),S.hup=[];S.huf=0;return}
- let r=S.reg;if(old&&(old.m==='run'||old.m==='die'))r=old.r;if(!HUN[r]||huDone(r)&&!(old&&old.m==='die')){if(old)S.en=S.en.filter(e=>e.k!=='hunt');S.huf=0;return}
+ let r=S.reg;if(old&&(old.m==='run'||old.m==='die'))r=old.r;if(!HUN[r]||huDone(r)&&!old){if(old)S.en=S.en.filter(e=>e.k!=='hunt');S.huf=0;return}
  let e=old;if(e&&e.r!==r&&!(e.td<1200&&!/pace/.test(e.m))){S.en=S.en.filter(q=>q.k!=='hunt');e=null}if(!e){e=huMake(r);S.en.push(e)}else if(!S.en.includes(e))S.en.push(e);
- if(e.dead||huDone(e.r)&&e.m!=='die'){S.en=S.en.filter(q=>q.k!=='hunt');return}
+ if(huDone(e.r)&&e.m!=='die'&&!e.won){if(e.hu.me>0||e.td<1600)huSt(e,'die',90);else e.dead=1}if(e.dead){S.en=S.en.filter(q=>q.k!=='hunt');return}
  huTracks(e.r);const mine=huNet(e);e.t++;if(e.hit>0)e.hit--;e.stun=0;
  if(S.dead===1&&e.hu.ow<0||mine&&S.dead&&![...N5.pl.values()].some(q=>q.on&&!q.gone&&!q.dead&&!q.down)){if(!/pace|run|die/.test(e.m)){huSt(e,'pace')}if(e.m!=='run')e.hp=huTop(e)}
  const px=e.x,py=e.y;if(mine){huThink(e);huPhys(e)}else huGhost(e);const D=HUN[e.r];huTg(e);
