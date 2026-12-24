@@ -168,12 +168,15 @@ function vlOut3(k,n){const V=S.vl,Q=S.lair,c=vlFace(770,850),F=V.F;
  // all of it, up and out, like something let out of a loft
  if(n<190&&n%2===0)for(let i=0;i<(n<90?3:1);i++)V.B.push({x:c[0]+R(-60,60),y:c[1]+R(-40,30),vx:R(-5,5),vy:R(-7,-1.5),t:0,s:R(0,6),z:R(7,16)});if(n<150&&n%16===0)snd('flap',{v:.5,r:R(.7,1.2)});if(n===30)snd('birds',{v:1});
  if(n>90){V.sk=Math.min(1,V.sk+.006);if(n%2===0&&n<420)S.fx.push({k:'d',x:V.M+R(-900,900),y:F-R(500,800),vx:-.3,vy:R(7,10),l:70,m:70,c:n%4?'#cfeaff':'#ffffff',s:R(1,2.2),g:.05});if(n%60===0)snd('drops',{v:.35})}
+ // it was black when it came out. it's been through all of those hands, and it goes back in clean
+ if(n>=232&&n<400){const k=(n-232)/168;V.sk=Math.max(V.sk,k);if(n===232){snd('chimes',{v:.8,r:.6});snd('eerie',{v:.4,r:1.6})}for(let i=0;i<4;i++){const a=V.A[(n*3+i*5)%V.A.length],x=a?a.x+R(-20,20):V.M,y=a?a.y-R(20,60):V.F-60,l=R(38,58)|0;S.fx.push({k:'d',x,y,vx:(c[0]+R(-70,70)-x)/l,vy:(c[1]+R(-50,50)-y)/l,l,m:l,c:['#ffffff','#bfe8ff','#ffe9b0'][i%3],s:R(2.4,5.6),g:0})}if(n%28===0){Q.hd.hit=Math.max(Q.hd.hit||0,12+k*16);snd('magic',{v:.35,r:.8+k*.6});S.shake=Math.max(S.shake,k*2)}if(n===398){V.ring=1;S.white=8;snd('gong',{v:.7,r:.9});Q.hd.hit=30}}
  if(n===120){vlPlaces();V.fell=0;for(const a of V.A)if(!a.big)a.fl=Math.min(a.fl,10)}if(n>150)vlFace5()}
 function vl3(){const V=S.vl,M=V.M,F=V.F,Q=S.lair,dA=[M,F-392,.64],dB=[M,F-396,.68],lo=[M-120,F-130,1.35],lp=[M-116,F-136,1.5],ev={each:()=>{vlTick();vlFace5()}};V.wide=0;V.p0=0;V.hint=null;
  vlSh([vlS(430,[M-120,F-250,.7],[M,F-380,.62],null,vlOut3,{beats:[1,40,120,429]}),
+ vlT([['n','It was black when it came out of him. It’s been through everybody’s hands, and it’s gone back in clean.']],dA,dA,()=>{V.gr=0;V.ring=0},ev),
  vlS(150,dA,dA,()=>{V.gr=0;V.ring=0;V.sk=1;V.fell=0;Q.sl=0;Q.aw=0;vlPlaces(1);vlTownOff();V.R=[]},(k,n)=>{vlFace5();if(n===84){Q.aw=1;snd('soft',{v:.8,r:.6});snd('chimes',{v:.6,r:.7})}},{beats:[84,149]}),
  vlT([['da','…'],['da','Oh. That’s better.'],['da','Did I squash anybody?'],['y','A bit.'],['da','I tried to lie very still.'],['y','I know you did.']],dA,dB,null,ev),
- vlT([['da','I can’t stop long. It was only the ink that was holding me up.'],['y','…We took it out.'],['da','I know. Thank you.']],[M-50,F-370,.7],[M-50,F-366,.74],null,ev),
+ vlT([['da','It doesn’t hurt. It’s always hurt.'],['y','It was the ink. We got it clean. It’s still yours.'],['da','All of you did that?'],['p','I brought STRING!']],[M-90,F-300,.86],[M-90,F-290,.9],null,ev),
  vlT([['da','There were two little ones. I said, get in underneath me, and don’t look.'],['da','Are they warm?']],dB,[M,F-372,.7],null,ev),
  vlS(150,[M-140,F-70,1.9],[M-190,F-74,2.1],()=>{const a=vlA('me');a.an='turnlook'},(k,n)=>{const a=vlA('me'),w=vlA('nettle');if(n===40)a.an=null;if(n===46){a.fc=0;a.sp=1.2;a.tx=M-258;w.sp=1.1;w.tx=M-96;vlA('lark').tx=M-318;vlA('pip').tx=M-360;vlA('bram').tx=M-432;vlA('eyelet').tx=M-500;vlA('vey').tx=M-580}if(n>110)a.f=1},{beats:[46,149]}),
  vlT([['w','I didn’t look.'],['da','…'],['w','You said don’t look. So I didn’t.'],['da','You can look now.']],[M-110,F-96,1.9],[M-110,F-110,1.7],()=>{const a=vlA('me');a.f=1;a.fc=1;a.x=a.tx;vlA('nettle').x=vlA('nettle').tx},ev),
@@ -187,13 +190,13 @@ function vl3(){const V=S.vl,M=V.M,F=V.F,Q=S.lair,dA=[M,F-392,.64],dB=[M,F-396,.6
  vlT([['da','What would you like?'],['y','Nothing. I’m alright. Thank you.'],['w','He always says that.'],['b','He’s lying.'],['p','He’s a really bad liar.']],[M-250,F-120,1.35],[M-256,F-126,1.45],()=>{vlA('nettle').f=-1;vlA('nettle').fc=-1},ev),
  vlT([['y','It’s fine. Honest. You should have a rest.'],['l','Yellow.'],['y','Don’t.'],['w','He wants the lady in the branches.'],['y','Nettle.'],['w','Well, you DO.']],[M-230,F-86,1.9],[M-226,F-90,2.2],null,ev),
  vlT([['da','The one who hums?'],['y','…You’ve heard her?'],['da','She’s been in my antlers for seven years. I didn’t like to say anything.']],dA,[M,F-430,.72],()=>{vlA('nettle').fc=1},ev),
- vlT([['da','She isn’t far. She’s only cold.'],['da','I’ve got a bit of warm left. It’ll only go to waste.']],[M,F-420,.74],[M,F-410,.82],null,ev),
- vlT([['y','No. No. It’s yours.'],['da','I won’t need it.']],[M-250,F-76,2.2],[M-248,F-80,2.4],null,ev),
+ vlT([['da','She isn’t far. She’s only cold.'],['da','I’ve got plenty of warm. You’ve all only just given it me.']],[M,F-420,.74],[M,F-410,.82],null,ev),
+ vlT([['y','No. No, it’s yours. We’ve only just got you back.'],['da','I know. So it’s mine to give.'],['y','What happens to you?']],[M-250,F-76,2.2],[M-248,F-80,2.4],null,ev),
  vlT([['da','I go to sleep. The proper sort.'],['da','There’s two of them waiting for me. I’d like to not be late.']],dA,[M,F-400,.76],null,ev)],()=>vl4())}
 // ================= four: Nettle and her dad =================
 function vl4(){const V=S.vl,M=V.M,F=V.F,Q=S.lair,ev={each:()=>{vlTick();vlFace5()}},nx=M-60,cl=[nx+60,F-110,1.7];V.fx=nx+44;const g0=()=>{const w=vlA('nettle'),a=vlA('me');w.fc=1;w.look=0;w.lt=0;w.tx=nx;w.sp=1.2;a.fc=1;a.tx=M-262};
  vlSh([vlS(130,[M,F-330,.8],[nx+90,F-170,1.25],g0,(k,n)=>{vlFace5();V.fing=Math.min(1,n/96);Q.hd.y=130+e7(k)*60;if(n===92){snd('ld_grass',{v:.8,r:.6});S.shake=3;puff(V.fx+60,F,14,['#fff3df','#ffd6b8'],4,{vy:-2,g:.02,s:1.6})}}),
- vlT([['da','I’ve only got a minute, love.'],['w','I know. I can hear it.']],cl,[nx+56,F-114,1.85],null,ev),
+ vlT([['da','I could stop here, if you’d like. They’ve mended me.'],['w','Do you want to?'],['da','…I’m ever so tired, love.']],cl,[nx+56,F-114,1.85],null,ev),
  vlS(170,[nx+40,F-90,2.1],[nx+44,F-84,2.4],()=>{const w=vlA('nettle');w.nc=1;V.case=w.x+6},(k,n)=>{const w=vlA('nettle');if(n===50){w.sp=.9;w.tx=nx+34}if(n>84){w.fx=1;w.lt=.1;w.f=1}}),
  vlT([['da','Will you be alright?'],['w','I’ve got people. I counted. One of them’s got a village on his back.'],['w','You can go.']],[nx+44,F-84,2.4],[nx+44,F-88,2.6],()=>{const w=vlA('nettle');w.x=w.tx=nx+34;w.fx=1;w.f=1;w.lt=.1},ev),
  vlT([['da','Who’ll do your buttons?'],['w','I can do the bottom ones.'],['s','I’ll do the top one, dear.'],['w','She says it’s not too tight as well.'],['da','Good.']],[nx+110,F-110,1.7],[nx+100,F-114,1.8],null,ev),
