@@ -232,7 +232,7 @@ HUN[2]={n:'The Washing',s:'came off the line, kept the shape of the wind',c:'#cf
   else if(m==='idle'){const s=e.x<e.tx?-1:1;go(clamp(e.tx+s*(210+40*Math.sin(t*.03)),R0.x0+40,R0.x1-40),Math.max(R0.top+120,e.ty-170+Math.sin(t*.06)*22),.0034)}
   else if(m==='tell'){if(e.mv==='blanket'){go(clamp(e.tx,R0.x0+110,R0.x1-110),Math.max(R0.top+90,R0.y-300),.012,.84);e.gx=e.x}else if(e.mv==='swoop'){const s=e.x<e.tx?-1:1;go(clamp(e.tx+s*300,R0.x0+20,R0.x1-20),Math.max(R0.top+100,e.ty-210),.007,.88)}else go(e.x,e.y-(e.s<20?3:0),.004,.9)}
   else if(m==='act'){if(e.mv==='swoop'){const u=clamp(k/54,0,1),x1=clamp(e.gx*2-e.ax,R0.x0+20,R0.x1-20),low=huF(clamp(e.gx,R0.x0+20,R0.x1-20),R0.y)-4;const ox=e.x,oy=e.y;e.x=lerpn(e.ax,x1,huEz(u)*.4+u*.6);e.y=lerpn(e.ay,Math.min(e.ay,low-150),u)+Math.sin(u*Math.PI)*(low-lerpn(e.ay,Math.min(e.ay,low-150),.5));e.vx=e.x-ox;e.vy=e.y-oy}
-   else if(e.mv==='blanket'){const f=huF(e.x,R0.y);if(k<13){e.y=lerpn(e.ay,f,Math.pow(k/12,2.2));e.vy=0;e.vx=0}else if(k<58)e.y=f;else{e.vy=(e.vy||0)-.35;e.vy*=.94;e.y+=e.vy}}
+   else if(e.mv==='blanket'){const f=huF(e.x,R0.y);if(k<13){e.y=lerpn(e.ay,f,Math.pow(Math.max(0,k)/12,2.2));e.vy=0;e.vx=0}else if(k<58)e.y=f;else{e.vy=(e.vy||0)-.35;e.vy*=.94;e.y+=e.vy}}
    else if(e.mv==='tight')go(R0.x,cy-30,.004,.9);else go(e.x,e.y-1,.003,.9)}
   else if(m==='rec')go(clamp(e.tx+(e.x<e.tx?-130:130),R0.x0+60,R0.x1-60),R0.y-60+Math.sin(t*.07)*10,.005,.88);
   else{const f=huF(clamp(e.x,R0.x0,R0.x1),R0.y);e.vx*=.92;e.vy=Math.min(7,(e.vy||0)+.35);e.x+=e.vx;e.y=Math.min(f,e.y+e.vy)}},
@@ -528,9 +528,10 @@ HUN[9]={n:'The Unfinished',s:'it has got as far as page nine hundred',c:'#ff9a5a
   let To={op:.12+.06*Math.sin(t*.05),hy:-62,hx:0,ha:0,tw:0,fl:.2,rs:0},r=.13;if(m==='see')To={...To,op:s>12&&s<46?1:.2,hy:-120,ha:-.4,fl:1,rs:1},r=.2;if(m==='spook')To={...To,hy:-90,op:.6},r=.3;if(m==='run')To={...To,fl:.8,op:.3},r=.2;if(m==='pace'&&t%600>470)To={...To,hy:-34,ha:.4,op:.05};
   if(m==='tell'){if(e.mv==='clap')To={...To,hy:-142,hx:-26,ha:-.55,op:1.25,rs:1};if(e.mv==='pages')To={...To,hy:-112,ha:-.7,op:.7+.2*Math.sin(t*1.1),fl:1,rs:.7};if(e.mv==='ceil')To={...To,hy:-42,ha:-.8,op:.1};if(e.mv==='dash')To={...To,hy:-44,hx:-18,op:.1+.1*Math.sin(t*1.4)};if(e.mv==='write')To={...To,hy:-132,ha:-.2,op:.3,rs:1,fl:1}}
   if(m==='act'){if(e.mv==='clap')To=k<9?{...To,hy:-112,hx:54,ha:.1,op:1.5}:{...To,hy:k<30?-40:-62,hx:k<30?60:0,ha:.3,op:0},r=k<9?.4:.6;if(e.mv==='pages')To={...To,hy:-104,ha:-.2,op:k%7<4?1:.4,fl:1,rs:.6},r=.45;if(e.mv==='dash')To={...To,hy:-46,op:.4,fl:.8},r=.3;if(e.mv==='ceil')To={...To,op:k>86&&k<118?1:.25,fl:.7},r=.3;if(e.mv==='write')To={...To,hy:-118+Math.sin(k*.5)*16,hx:Math.sin(k*.33)*24,ha:.2+Math.sin(k*.5)*.3,op:.2,rs:1,fl:1},r=.4}
-  if(m==='rec')To={...To,hy:-40,ha:.3,op:.5};if(m==='knee'||m==='hurt'||m==='die')To={...To,hy:-24,hx:12,ha:.35,op:m==='die'?1.6:.9,fl:m==='die'?1:.4},r=.12;
+  if(m==='rec')To={...To,hy:-40,ha:.3,op:.5};if(m==='knee'||m==='hurt'||m==='die')To={...To,hy:-50,hx:8,ha:-.06,op:m==='die'?.85:.6,fl:m==='die'?1:.4},r=.12;
   huLerp(e,To,r);huSp(e,'op',P.op,.32,.62);huSp(e,'hy',P.hy,.18,.76);huSp(e,'cl',e.cl?1:0,.14,.78);if(e.hit===7){e.Z.hy.v+=6;e.Z.op.v+=.12}e.ds=(e.ds||0)+Math.hypot(e.dx||0,e.dy||0);
   let T5=e.tr;if(!T5||Math.hypot(T5[0][0]-e.x,T5[0][1]-e.y)>300)T5=e.tr=Array.from({length:60},(_,i)=>[e.x-e.f*i*6,huF(e.x-e.f*i*6,e.y)]);const d0=Math.hypot(T5[0][0]-e.x,T5[0][1]-e.y);if(d0>5){const n=Math.floor(d0/5),[ax,ay]=T5[0];for(let i=1;i<=n;i++)T5.unshift([lerpn(ax,e.x,i/n),lerpn(ay,e.y,i/n)]);T5.length=Math.min(T5.length,70)}
+  if(m!=='run'&&!e.cl){const wr=Math.abs(e.dx||0)<1&&(T5[Math.min(30,T5.length-1)][0]-e.x)*e.f>0&&!/knee|hurt|die/.test(m);for(let i=1;i<T5.length;i++){const p=T5[i];if(wr)p[0]=lerpn(p[0],e.x-e.f*i*5,.11);const f=huF(p[0],e.y);p[1]=p[1]<f?Math.min(f,p[1]+13):lerpn(p[1],f,.3)}}else if(e.cl&&m==='act')for(let i=1;i<T5.length;i++)if(e.k5>20&&e.k5<104)T5[i][1]=lerpn(T5[i][1],e.y,.16);
   const at5=d=>{let c=0;for(let i=1;i<T5.length;i++){const l=Math.hypot(T5[i][0]-T5[i-1][0],T5[i][1]-T5[i-1][1]);if(c+l>=d){const u=(d-c)/(l||1);return [lerpn(T5[i-1][0],T5[i][0],u),lerpn(T5[i-1][1],T5[i][1],u)]}c+=l}return T5[T5.length-1]};e.sg5=[];for(let i=0;i<D.nc;i++){const a=at5(26+i*45),b=at5(26+i*45+38);let an=Math.atan2(a[1]-b[1],a[0]-b[0]);e.sg5.push({x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,a:an})}
   if(S.t%6===0&&Math.abs(e.dx||0)>1.2&&e.td<800)huSnd(e,'tick',.35,1.2+H0(S.t,1,1)*.5)},
  front(e,g){if(e.mv!=='ceil'||e.m!=='act'||e.k5<70||e.k5>104)return;const R0=e.R0,f=huF(e.x,R0?R0.y:e.y),u=(e.k5-70)/34;g.save();g.globalAlpha=.3+.45*u;huE5(g,'#0b0810',e.x,f,70*(1.5-u*.5),6);g.strokeStyle='#ff9a5a';g.lineWidth=2;g.beginPath();g.ellipse(e.x,f,72,7,0,0,TAU);g.stroke();g.restore()},
@@ -587,7 +588,7 @@ HUN[10]={n:'The Empty Chest',s:'it’s tried a clock. it’s tried a lamp',c:'#f
   for(const i of [1,6,3,4])rib(i,1);
   // skin, a few strings of it
   for(let i=0;i<4;i++){const a=bp(-50+i*33,8),b=bp(-30+i*22,64+i%2*16);huL(g,INK,4,[a,[(a[0]+b[0])/2+8,(a[1]+b[1])/2+10+Math.sin(t*.05+i)*3,b[0],b[1]]],.7);huL(g,'#a83a4e',1.8,[a,[(a[0]+b[0])/2+8,(a[1]+b[1])/2+10+Math.sin(t*.05+i)*3,b[0],b[1]]],.9)}
-  {const q=Z.sw.x+Math.sin(t*.045)*.08,h=bp(0,0),ln=52,hx=h[0]+Math.sin(q)*ln,hy=h[1]+Math.cos(q)*ln,ht=clamp(P.ht,0,1.7);
+  {const q=Z.sw.x+Math.sin(t*.045)*.08,h=bp(0,0),ln=clamp(-cy-64,16,52),hx=h[0]+Math.sin(q)*ln,hy=h[1]+Math.cos(q)*ln,ht=clamp(P.ht,0,1.7);
    // things it has tried. the lamp is on because it's the only one that ever did anything
    const hang=(x,l,dx,fn)=>{const a=bp(x,-2),w=q*(1+dx*.3);g.save();g.translate(...a);g.rotate(-w+dx*.1);huL(g,INK,4,[[0,0],[0,l]]);huL(g,'#c94a5e',2,[[0,0],[0,l]]);g.translate(0,l);fn();g.restore()};
    hang(-34,44,-1,()=>{huE5(g,'#c9b48c',0,12,13,13,0,3);huE5(g,'#fbf3da',0,12,9.6);huL(g,INK,2,[[0,12],[0,5]]);huL(g,INK,2,[[0,12],[5,14]]);huL(g,'#8aa',1.2,[[-7,6],[1,13],[-2,19]])});

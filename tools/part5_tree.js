@@ -1,5 +1,5 @@
 // ================= Violet's tree. the branches come up everywhere, but there is only one tree =================
-const MC=()=>Math.round((S.sv.tr.w1?9:12)*DF5().mend),p5up=()=>{S.p.hp=S.sv.max;S.p.b.heal();S.p.b.play('idle')};
+const MC=()=>Math.round((S.sv.tr.w1?9:12)*DF5().mend)-(huHas(6)?1:0),p5up=()=>{S.p.hp=S.sv.max;S.p.b.heal();S.p.b.play('idle')};
 const BLO={r:['#ff5a6e','#ffd0d4'],g:['#ffc53a','#fff2c0'],w:['#c79bff','#fff']},MX=()=>S.sv.tr.w3?36:24,tr=k=>S.sv.tr[k];
 const TREE={
  r1:['Long Thread','The scarf and every strike reach further.',1,0,366,412],
