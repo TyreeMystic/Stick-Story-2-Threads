@@ -387,7 +387,7 @@ function say(q,done){q=(Array.isArray(q)?q:[]).filter(l=>Array.isArray(l)&&typeo
 // the same button jumps. stood still with words up it's for the words, and only them; on the move it's a jump, and the words wait
 // walking on flat ground counts too. he only jumps through words if there is something to jump over, or something to jump away from
 const flat5=p=>{const d=sg(p.vx);for(const k of [36,80,130]){const x=p.x+d*k,y=floorY(x,p.y-12,2);if(y==null||Math.abs(y-p.y)>14||solidAt(x,p.y-30))return false}return true},
- close5=p=>!!S.ar||S.en.some(e=>e.on&&e.hp>0&&!e.tame&&Math.abs(e.x-p.x)<(e.boss?900:250)&&Math.abs(e.y-p.y)<230),
+ close5=p=>!!S.ar||S.huf>.3||S.en.some(e=>e.on&&e.hp>0&&!e.tame&&Math.abs(e.x-p.x)<(e.boss?900:250)&&Math.abs(e.y-p.y)<230),
  still5=()=>{const p=S.p;return p.g&&!p.sprint&&!close5(p)&&(Math.abs(p.vx)<2.6||flat5(p))},talkNext=()=>pressed('confirm')&&(S.tk||S.seq||S.in||still5()||!pressed('jump')&&!pressed('attack'))||(S.tk||S.seq||S.in)&&pressed('jump'),
 // holding dash to run into a scene must not skip it: he has to let go first
  holdSkip=()=>!!S.skR&&(held('back')||held('dash'));
@@ -433,7 +433,7 @@ function world(){const p=S.p,sv=S.sv;if(S.t%12===0||!S.near){S.near=W5.OBJ.filte
  for(const f of FOLK){f.on=Math.abs(f.X-p.x)<900&&Math.abs(f.Y-p.y)<600&&(!f.when||f.when())&&!gone7(f);if(!f.on)continue;const q=K.FOLKS[f.id];if(q){if(!f.b){f.b=new Body(q.s);f.b.scarf=null;f.b.dress(q.fit)}f.f=p.x>f.X?1:-1;f.b.update(f.X,f.Y,f.f,{floor:f.Y,wind:S.wind*.3})}if(Math.abs(p.x-f.X)<64&&Math.abs(p.y-f.Y)<34)prompt={x:f.X,y:f.Y-(f.id==='bram'?178:q?112*q.s:120),l:0?'':'Talk to '+f.n+(QU[f.id]&&sv.q[f.id]===1&&QU[f.id].c()[0]>=QU[f.id].c()[1]?'  ✓':''),go:()=>npcTalk(f)}}
  if(prompt&&S.en.some(e=>e.on&&e.hp>0&&Math.abs(e.x-p.x)<260&&Math.abs(e.y-p.y)<120))prompt=null;
  lifeTick();supProps();chProps();c3Props();c4Props();c5Props();c6Props();c7Props();panTick();
- if(prompt&&/^(Talk to|Knock)/.test(prompt.l)&&threat(prompt.x,p.y))prompt={x:prompt.x,y:prompt.y,l:'Not with that about',dim:1,go:()=>sfx('clang')};
+ if(prompt&&/^(Talk to|Knock)/.test(prompt.l)&&(S.huf>.4||threat(prompt.x,p.y)))prompt={x:prompt.x,y:prompt.y,l:'Not with that about',dim:1,go:()=>sfx('clang')};
  if(prompt&&p.g&&pressed('up')&&!S.talk&&Math.abs(aimv()[0])<.7)prompt.go();
  for(const q of S.ink){q.t++;const dx=p.x-q.x,dy=p.y-40-q.y,d=Math.hypot(dx,dy);if(q.t>26&&d<(has('Magnet Pin')?420:110)){q.vx+=dx/d*1.6;q.vy+=dy/d*1.6;q.vx*=.9;q.vy*=.9;q.x+=q.vx;q.y+=q.vy}else{q.vy+=.4;q.vx*=.97;q.x+=q.vx;q.y+=q.vy;const y=floorY(q.x,q.y-10,2);if(y!=null&&q.y>y-5){q.y=y-5;q.vy*=-.35;q.vx*=.7}}if(d<26&&q.t>14){q.gone=1;snd('ink',{v:.4,r:1+Math.random()*.35,gap:.05});sv.ink++;S.inkT=20}}S.ink=S.ink.filter(q=>!q.gone&&q.t<1500);
  if(S.t%14===0)explore()}
