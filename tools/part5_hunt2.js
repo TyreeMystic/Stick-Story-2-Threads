@@ -137,7 +137,7 @@ HUSK5.horn=(g,q)=>{g.rotate((q.an||0)+(q.vx?0:1.3+q.i*.2));g.translate(-16,0);hu
 
 // ================= 0 The Undertow. it's still stopping for people =================
 const HTR={g:'#3b7f7a',gd:'#1f4e50',gh:'#7cc4b4',c:'#eadfbe',cd:'#b3a077',r:'#9a4a2c',rd:'#5e2a1c'};
-HUN[0]={n:'The Last Tram',s:'still stopping for people',c:'#ffcf7a',ch:['#3b7f7a','#eadfbe','#9a4a2c'],bl:'#12303a',w:52,h:84,ink:180,fly:2,own:1,up:170,zm:1.02,ht:'clang',du:['#c4dcd8','#7f9a98'],cry:['bell',.7],far:[['bell',.55],['gear',.5]],nc:6,
+HUN[0]={n:'The Last Tram',s:'still stopping for people',c:'#ffcf7a',ch:['#3b7f7a','#eadfbe','#9a4a2c'],bl:'#12303a',w:52,h:84,ink:180,fly:2,own:1,up:170,see:700,zm:1.02,ht:'clang',du:['#c4dcd8','#7f9a98'],cry:['bell',.7],far:[['bell',.55],['gear',.5]],nc:6,
  tk:[['Two lines in the stone','Rails? There were never any rails here'],['The same two lines','They go straight into that wall'],['It’s close','You can hear the bell']],bye:[['y','The sign said “sorry” at the end. It never used to say that.']],
  ft:(g,f,i)=>{for(const y of [-1,3.4]){g.fillStyle='#07060b';g.fillRect(-34,y-1.6,68,3.6);g.fillStyle=y<0?'#ffcf7a':'#7f9a98';g.globalAlpha*=.8;g.fillRect(-34+(i%3)*9,y-1,40,1.2)}},
  mk(e){e.tr=null;e.va=0},
@@ -219,7 +219,7 @@ HUSK5.win=(g,q)=>{g.rotate(q.an||0);huQ(g,[[-11,-13],[11,-13],[11,13],[-11,13]],
 
 // ================= 2 Skywell. somebody's sheets, and the line they were on =================
 const HWS=['#f4f1ea','#dfe8f6','#f7e6e4','#eef4ee'];
-HUN[2]={n:'The Washing',s:'came off the line, kept the shape of the wind',c:'#cfe4ff',ch:['#f4f1ea','#c9d8ee','#e8b0b4'],bl:'#5b6f96',w:66,h:120,ink:220,fly:1,up:190,zm:1.04,ht:'cloth',du:['#ffffff','#cfe4ff'],cry:['flag',.7],far:[['flag',.6],['wind',.7]],
+HUN[2]={n:'The Washing',s:'came off the line, kept the shape of the wind',c:'#cfe4ff',ch:['#f4f1ea','#c9d8ee','#e8b0b4'],bl:'#5b6f96',w:66,h:120,ink:220,fly:1,up:190,see:620,zm:1.04,ht:'cloth',du:['#ffffff','#cfe4ff'],cry:['flag',.7],far:[['flag',.6],['wind',.7]],
  tk:[['A sock','Somebody’s pegged it to nothing'],['Another sock','Not the same pair. It’s still wet'],['It’s close','You can hear it flapping']],bye:[['y','I folded it. I didn’t know what else to do.']],
  ft:(g,f,i)=>{if(i%2){for(const [w,c] of [[5,'#07060b'],[2,'#c9b48c']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(-20,0);g.quadraticCurveTo(0,4,20,0);g.stroke()}return}huQ(g,[[-9,-3],[-8,-9],[0,-9],[2,-4],[12,-3],[14,2],[-8,3]],i%4?'#e8b0b4':'#9fc0ee',2.4);g.fillStyle='#fff';g.fillRect(-8,-8,8,2.6)},
  mk(e){e.vx=e.vy=0},mvs:['swoop','blanket','pegs'],fin:'tight',
