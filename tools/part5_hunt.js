@@ -110,7 +110,7 @@ function huCheck(e){const hu=e.hu;if(hu.po>0){e.po+=hu.po;hu.po=0}if(e.po>0)e.po
  if(e.ph===2&&e.hp<=0){e.hp=.5;huSt(e,'die');return}if(e.ph<2&&e.hp<=th){e.hp=Math.max(e.hp,th-e.max*.02);e.po=0;huSt(e,'hurt');return}
  if(e.po>=58*(N5.on?1.4:1)&&e.m!=='knee'&&!(HUN[e.r].mv[e.mv]&&e.m==='act'&&HUN[e.r].mv[e.mv].arm)){e.po=0;huSt(e,'knee')}}
 // ---- the bit where it moves, for things with feet
-function huPhys(e){const D=HUN[e.r],R0=e.R0||huRoom(e.r,e.st5);if(e.m==='run')return;if(D.move){D.move(e,R0);return}if(e.m!=='act'){e.vx=lerpn(e.vx,e.wv||0,.1);e.x+=e.vx}e.x=clamp(e.x,R0.x0+e.w*.5,R0.x1-e.w*.5);if(!D.fly&&!e.air){const f=huF(e.x,e.y);e.y=Math.abs(f-e.y)>90?f:lerpn(e.y,f,.22)}}
+function huPhys(e){const D=HUN[e.r],R0=e.R0||huRoom(e.r,e.st5);if(e.m==='run')return;if(D.move){D.move(e,R0);return}if(e.m!=='act'){e.vx=lerpn(e.vx,e.wv||0,.1);e.x+=e.vx}e.x=clamp(e.x,R0.x0+e.w*.5,R0.x1-e.w*.5);if(!D.fly&&!e.air){let f=huGf(e.x,e.y);if(f==null||Math.abs(f-R0.y)>420)f=huF(e.x,R0.y);e.y=Math.abs(f-e.y)>90?f:lerpn(e.y,f,.22)}}
 // ---- online. one of us runs it, says where it is, and the rest add up what they've done to it
 const huNear=(x,y)=>Math.hypot(S.p.x-x,S.p.y-y)<2500;
 function huNet(e){const hu=e.hu;if(!(N5.on&&N5.mode==='coop'&&N5.play)){hu.ow=N5.on?N5.me:-1;return true}const me=N5.me,now=N5.time(),fit=!S.dead&&!S.seq&&!S.mode&&!N5.dn&&!document.hidden;huIn();
