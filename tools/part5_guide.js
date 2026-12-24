@@ -130,9 +130,10 @@ function gdOwed(){const d=gd5(),sv=S.sv;for(const i in d.o||{}){const q=GDP[i];i
 function gdGive(i){const sv=S.sv,k=GDP[i][0],d=gd5();d.f[i]=1;if(gdLate(k)){(d.o||(d.o={}))[i]=1;sv.ink+=gdInkN(i)}else if(P5Rig.FITS[k]){if(!sv.fits.includes(k))sv.fits.push(k)}else{if(!sv.ch.includes(k))sv.ch.push(k);if(!sv.eq.includes(k)&&sv.eq.length<sv.slots)sv.eq.push(k)}saveGame()}
 const gdGot=i=>!!S.sv.gd&&!!S.sv.gd.f&&!!S.sv.gd.f[i],GDL=560;
 function gdStart(i){gdGive(i);const k=GDP[i][0];let b=null;if(P5Rig.FITS[k]){b=new Body(1);b.dress(k);b.scarf='red'}S.gdS={i,t:0,b};S.gl=null;snd('paper',{v:.9});snd('page',{v:.6})}
-function gdStampTick(){const q=S.gdS;if(!q)return;q.t++;S.title=null;if(q.b){q.b.play('idle');q.b.update(0,0,1,{floor:0,wind:-.5-.5*Math.sin(q.t*.05)})}
+function gdStampTick(){const q=S.gdS;if(!q)return;q.t++;S.title=null;if(S.gl){S.gl=null;if(q.t>150&&q.t<GDL-30)q.t=GDL-30} // the goal is behind the card. asking for it puts the card away
+ if(q.b){q.b.play('idle');q.b.update(0,0,1,{floor:0,wind:-.5-.5*Math.sin(q.t*.05)})}
  if(q.t===46){snd('knock',{v:1,r:.6});snd('thunk',{v:.9,r:.7});punch(0,5);buzz(130,.5,.4)}if(q.t===58){snd('chimes',{v:.8,r:q.i===11?.7:1});ring(S.p.x,S.p.y-46,'#ffe28a',q.i===11?300:170)}
- if((S.lair||S.ar||S.bs&&S.bs.on)&&q.t<GDL-30&&q.t>60)q.t=GDL-30;if(q.t>GDL)S.gdS=null}
+ if((S.lair||S.ar||S.bs&&S.bs.on)&&q.t<GDL-30&&q.t>60)q.t=GDL-30;if(q.t>GDL){S.gdS=null;GDV.gp=1300}}
 // a rubber stamp, a bit dry on one side
 function gdInk(x,y,r,k=1,a=1,ro=-.2){const g=ctx;g.save();g.translate(x,y);g.rotate(ro);g.scale(k,k);g.globalAlpha*=a;g.strokeStyle='#b3202c';g.fillStyle='#b3202c';g.lineCap='round';for(const [q,w] of [[r,r*.09],[r*.8,r*.04]]){g.lineWidth=w;for(let i=0;i<9;i++){const s=i/9*TAU+.1;g.beginPath();g.arc(0,0,q,s,s+TAU/9*(H0(i,q|0,5)>.2?1:.72));g.stroke()}}
  // a needle and one stitch through it
@@ -152,6 +153,8 @@ function gdStampDraw(){const q=S.gdS;if(!q||S.seq||S.talk||S.mode)return;const g
  {const u=clamp((t-95)/24,0,1);g.globalAlpha=a*u;const L=gdWrap('“'+line+'”',R5,`italic 600 16px ${SF}`);L.forEach((s,i)=>text(s,X,y+(L.length>1?139:144)+i*18,16,'#2a1c24','left',SF,'italic 600'));text(who,x+w-20,y+h-9,13,'#7a5a3c','right',SF,'600')}
  g.globalAlpha=a;if(t>38){const u=clamp((t-38)/8,0,1);gdInk(x+w-62,y+50,37,2.3-1.3*u*u,u*.92,-.24)}g.restore()}
 // on the map: the stamp next to the name, and what was written there if you point at it
+// the goal on the map, on its slip. a long one goes onto a second line, so that it never reaches the title
+function gdSlip(g){const L=gdWrap(g[1]||'',470,`italic 500 14px ${SF}`);tornBox(20,84,Math.max(300,g[0].length*11.5+50,...L.map(q=>ctx.measureText(q).width+48)),58+(L.length-1)*18,'rgba(250,238,210,.92)',4);text(g[0],40,108,20,'#8a1624','left',SF,'700');L.forEach((q,i)=>text(q,40,129+i*18,14,'#5a4030','left',SF,'italic 500'))}
 const gdMapS=(i,lx,ly,s)=>{if(!gdGot(i))return;const wd=ctx.measureText('100%').width/2;const x=lx+wd+18*s,y=ly+18*s;ctx.save();ctx.fillStyle='rgba(236,220,180,.86)';ctx.beginPath();ctx.arc(x,y,15*s,0,TAU);ctx.fill();ctx.restore();gdInk(x,y,13*s,1,1,-.2)},gdTip=(i,n)=>gdGot(i)?gdPl(i)+':  “'+GDP[i][1]+'”':n;
 {const m0=goalMap;goalMap=function(mx,my){m0(mx,my);if(gdGot(11))gdInk(W/2+210,60,25,1,.92,-.24)}}
 
@@ -179,7 +182,8 @@ function gdTick(){const sv=S.sv;if(!sv.ms||V5.on||RU5)return;const V=GDV,d=gd5()
  const key=g&&g[0]?sv.ms.c+'.'+sv.ms.s+g[0]:'';if(key!==V.k){V.k=key;V.t=V.n=0}
  if(key&&calm){if(S.gl){if(!S.gl.rm&&S.gl.t>0)V.t=0}else if(++V.t>(V.n?GDR2:GDR1)&&!S.note&&!S.title&&!S.gdS&&!gdOff()){V.t=0;V.n++;S.gl={t:0,rm:1};snd('paper',{v:.35,r:1.1})}}
  if(calm&&!S.note&&S.t%30===0)gdBell();
- if(calm&&!S.note&&!S.gdS&&!S.title&&S.t%120===60&&!gdOwed())for(let i=0;i<12;i++)if(!d.f[i]&&gdDone(i)){gdStart(i);break}}
+ if(V.gp>0)V.gp--; // somebody who had already done it all gets them one at a time, with a bit of walking about in between
+ if(!V.gp&&calm&&!S.note&&!S.gdS&&!S.title&&S.t%120===60&&!gdOwed())for(let i=0;i<12;i++)if(!d.f[i]&&gdDone(i)){gdStart(i);break}}
 {const s0=supTick;supTick=function(){s0();if(S&&!S.seq)gdTick()};
  const d0=goalDraw;goalDraw=function(sx,sy){d0(sx,sy);if(V5.on||RU5||!S.sv.ms)return;const q=S.gl,y=S.sv.gad.length?186:134,V=GDV;
   if(q&&q.t>0&&(q.rm||S.sv.gd&&S.sv.gd.q<GDQ)&&!gdOff()&&gdFree()&&!S.lair&&!S.ar&&!S.pan&&!(S.bs&&S.bs.on)){const g=goal();if(g&&g[0]){ctx.save();ctx.globalAlpha=.8*clamp(Math.min(q.t/26,(520-q.t)/50),0,1);hint(['@quest','shows you this'],74,y+(g[1]?49:28),'left','#d8cbb8',14);ctx.restore()}}
