@@ -2,7 +2,7 @@
 // everybody he met on the way down is dead, and he did it. so she comes
 W5.LAIR.nettle=W5.LAIR.dad;
 MB.nettle={hard:1,vh:1,n:'Nettle',s:'nobody has told it to stop',fit:'bone',sc:1,hp:620,c:'#c9dbe8',d:'#4a86a8',e:'#8fe4f0',h:'slits',w:0,pc:'#dff4ff',ps:'ice',mv:[],ink:0,z:[''],a:[['w','…']],q:[['w','…']]};
-const SN9=[0,.12,.38,.64,.88,1],HG9=[0,.05,.25,.5,.8,1],HP9=[1,1,.8,.6,.4,.16],LF9=[0,84,116,150,190,0];
+const SN9=[0,.12,.38,.64,.88,1],HG9=[0,.4,.55,.7,.9,1],HP9=[1,1,.8,.6,.4,.16],LF9=[0,84,116,150,190,0];
 // if you've killed every one of them so far, she isn't anywhere. not even to sell you things
 const gone9=()=>{const w=ORD5.slice(0,5).filter(k=>S.sv[k]);return w.length>=3&&w.every(slain5)};
 {const w0=AT5.w;AT5.w=()=>{const e=S.lair&&S.lair.id==='nettle'&&S.en.find(e=>e.mb==='nettle');return e?[e.x,e.y-(e.lf||0)-(e.pose==='kneel'||e.pose==='heavy'?118:146)]:w0?w0():[nettle.X,nettle.Y-150]}}
