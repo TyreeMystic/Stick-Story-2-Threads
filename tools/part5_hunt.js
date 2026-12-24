@@ -16,6 +16,7 @@ function huRoom(r,i){const k=r+'_'+i;if(HUBD[k])return HUBD[k];const [cx,cy]=HUS
  return HUBD[k]={r,i,x0:(a+.6)*T,x1:(b+.4)*T,x:(cx+.5)*T,y:y0*T,top:(top+1)*T,w:(b-a)*T}}
 // the floor it would stand on: rock up to two steps higher than it is, but never a thin ledge above its feet
 const huGf=(x,y,u=90,m=9)=>{const c=Math.floor(x/T);for(let r=Math.floor((y-u)/T),n=0;n<m;r++,n++){const k=at(c,r);if((k===1||k===4||k===7||k===8)||k===2&&r*T>=y-14)return r*T}return null},huF=(x,y)=>{const f=huGf(x,y);return f==null?y:f};
+const huCl=(x,y,m=640)=>{let v=y-70;while(v>y-m&&!solidAt(x,v))v-=20;return solidAt(x,v)?(Math.floor(v/T)+1)*T:null};
 // ---- the way from one room to another, through the holes a person could get through, away from the walls where there's room
 const HUPT={};
 function huPath(r,a,b){const k=r+'_'+a+'_'+b;if(HUPT[k])return HUPT[k];const A0=huRoom(r,a),B0=huRoom(r,b),D=HUN[r]||{},hc=D.fly?3:2,sx=Math.floor(A0.x/T),sy=Math.floor(A0.y/T)-hc,ex=Math.floor(B0.x/T),ey=Math.floor(B0.y/T)-hc,
@@ -141,6 +142,7 @@ function huTick(){if(!S||!S.p)return;huIn();huShots();const old=huE();if(!huOk()
  if(S.dead===1&&e.hu.ow<0||mine&&S.dead&&![...N5.pl.values()].some(q=>q.on&&!q.gone&&!q.dead&&!q.down)){if(!/pace|run|die/.test(e.m)){huSt(e,'pace')}if(e.m!=='run')e.hp=huTop(e)}
  const px=e.x,py=e.y;if(mine){huThink(e);huPhys(e)}else huGhost(e);const D=HUN[e.r];huTg(e);
  if(mine)huCheck(e);
+ if(/see|idle|tell|act/.test(e.m)&&S.t%20===0&&e.td<900&&!S.ar)for(const o of S.en)if(o.on&&o.hp>0&&!o.boss&&!o.el&&!o.ad&&o.k!=='hunt'&&(!N5.on||N5.mine(o))&&Math.hypot(o.x-e.x,o.y-e.y)<760){o.hp=0;puff(o.x,o.y-o.h*.5,14,['#120d18','#5a4a5e'],4,{vy:-2});if(!S.huSc){S.huSc=1;note('Everybody else has cleared off','Which tells you something')}} // the small ones don't stay to watch
  const nr=Math.hypot(e.x-S.p.x,e.y-S.p.y)<1700;e.on=nr;e.lx=px;e.ly=py;
  if(nr||e.m==='act'){huAct(e);if(e.m==='act'&&mine&&!D.own&&D.fly!==1&&!e.air){const f=huF(e.x,e.y);if(Math.abs(f-e.y)<90)e.y=lerpn(e.y,f,.3)}
   const tgf=e.f;e.ff+=(tgf-e.ff)*.18;if(Math.abs(e.ff-tgf)<.02)e.ff=tgf;e.dx=e.x-px;e.dy=e.y-py;if(Math.hypot(e.dx,e.dy)>200)e.dx=e.dy=0;D.tick(e)}
