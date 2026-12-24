@@ -144,7 +144,7 @@ function nlBody(g,s,o){const K='#22314f',{t,f=1,own,fc=1,hg=0,ink=[],live}=o,V=s
  if(o.case)nwCase(g,s,f>0?1:0,hand,f,ss);
  // ---- horns. they don't get there when her head does
  if(e9&&s.ft&&live){for(const i of [0,1])if(s.am)nwArm5(g,e9,s,i,ox+tr,oy);for(const i of [2,3])nwLeg(g,e9,s,i,ox+tr,oy)}
- const ha=s.ha,yb=cy>=0?Math.max(.12,(cy+.35)/1.25):-Math.max(.12,(-cy+.35)/1.25);{g.save();if(hg>.2){g.beginPath();g.rect(-2000,-3000,4000,3000+fc+1);g.clip()}g.translate(hx,hy);g.rotate(ha);const pt=nwHorns(g,hg,{t,sw:clamp(-(s.hv||0)*5+(V.hr+V.hs-ha)*-.6,-.5,.5),ic:s.ic,rot:ha,ice:nwR(hg,.1,.3),yc:Math.min(1,yb),ink,rim});g.restore();const c=Math.cos(ha),q=Math.sin(ha);s.pts=pt.map(([x,y])=>[ox+hx+x*c-y*q,oy+hy+x*q+y*c]);
+ const ha=s.ha,yb=cy>=0?Math.max(.12,(cy+.35)/1.25):-Math.max(.12,(-cy+.35)/1.25);{g.save();if(hg>.2){g.beginPath();g.rect(-2000,-3000,4000,3000+fc+1);g.clip()}g.translate(hx,hy);g.rotate(ha);const pt=(live&&hg>.2?nwHornsC:nwHorns)(g,hg,{t,sw:clamp(-(s.hv||0)*5+(V.hr+V.hs-ha)*-.6,-.5,.5),ic:s.ic,rot:ha,ice:nwR(hg,.1,.3),yc:Math.min(1,yb),ink,rim},s);g.restore();const c=Math.cos(ha),q=Math.sin(ha);s.pts=pt.map(([x,y])=>[ox+hx+x*c-y*q,oy+hy+x*q+y*c]);
   // where they've come down, they've gone in
   let lx=-1e9;if(hg>.2)for(const [x,y] of pt.tips.map(([x,y])=>[hx+x*c-y*q,hy+x*q+y*c]).filter(p=>p[1]>fc-5).sort((a,b)=>a[0]-b[0])){if(x-lx<34)continue;lx=x;const w=26+H0(x/30|0,1,5)*16;for(const [c5,o5] of [['#b7cfe4',0],['#fbfdff',2.6]]){g.fillStyle=c5;g.beginPath();g.moveTo(x-w,fc+1);g.bezierCurveTo(x-w*.5,fc+1,x-w*.4,fc-9+o5,x-2,fc-10+o5);g.bezierCurveTo(x+w*.45,fc-9+o5,x+w*.5,fc+1,x+w,fc+1);g.fill()}}}
  for(const i of [0,1])if(up[i])sleeve(i);
