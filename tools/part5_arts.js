@@ -53,7 +53,21 @@ ASK.nettle=[
  ['know','How do you know all this?','what',[['y','How do you know the things you know?'],['w','Somebody tells me. He talks in his sleep.'],['y','Who does?'],['w','You’re stood on him.']]],
  ['case','Where do you find this stuff?',()=>nt().sh,[['y','Where does all this come from?'],['w','People put things down and don’t come back. I’m only looking after it.'],['y','And charging for it.'],['w','They might want the money.']]],
  ['wake','What happens when he wakes up?','know',[['y','What happens if he wakes up?'],['w','You’d get to go home, I think. Everybody would.'],['y','And you?'],['w','I’d rather not say. You’ll only be nice about it.']]]];
+// under the counter. it comes out from the fourth chapter on, it costs a stupid amount, and she won't say where any of it is from
+const under5=()=>{const m=S.sv.ms;return !!m&&(m.c>=4||S.sv.fin||S.sv.stay)};
+const wear5=(k,c,d)=>({fit:k,n:P5Rig.FITS[k].name,d,c:()=>c,ok:()=>under5()&&!S.sv.fits.includes(k),go:()=>{S.sv.fits.push(k);note(P5Rig.FITS[k].name,'New outfit. Change at any branch');S.note.long=1}}),
+ DSN5={n_scarves:['cloth',1.3],n_wool:['bell',1.4],n_snow:['ld_snow',1],n_lake:['glass',.8],n_ski:['ld_snow',1.4],n_walk:['whip',1.1],n_sword:['swing',1.5],n_crow:['cloth',1.7]},dashSnd5=()=>{const q=DSN5[S.sv.fit];if(q&&!(N5.on&&S.p.b.cw&&S.p.b.cw.neck!==1))snd(q[0],{v:.55,r:q[1]})};
 ITEMS.nettle=[
+ {n:'The Bit of Moon',d:'Weapon. Throws itself at the end of a combo, hangs there cutting, then comes home.',c:()=>9000,ok:()=>under5()&&!S.sv.buy.moon,go:()=>{S.sv.buy.moon=1}},
+ wear5('n_scarves',4000,'Outfit. She made it. She says finding them was the hard part.'),
+ wear5('n_wool',3500,'Outfit. She made it. Don’t ask her whose.'),
+ wear5('n_snow',7000,'Outfit. She made it. It shouldn’t hold together.'),
+ wear5('n_crow',6000,'Outfit. She made it. Feathers where the scarf goes.'),
+ wear5('n_walk',5000,'Outfit. She found it. It was walking.'),
+ wear5('n_lake',5500,'Outfit. She found it. Some of the lake came too.'),
+ wear5('n_ski',4500,'Outfit. She found it. Halfway up something.'),
+ wear5('n_sword',9000,'Outfit. She found it. The sword wouldn’t stay behind.'),
+ {n:'Nettle’s Way of Walking',d:'Down twice leaves some snow. Down twice again and you’re back there. Anybody near it freezes.',c:()=>12000,ok:()=>under5()&&!S.sv.buy.snow,go:()=>{S.sv.buy.snow=1}},
  {n:'Snow in a Jar',d:'Charm. Everything near you moves a little slower.',c:()=>1800,ok:()=>!S.sv.ch.includes('Snow in a Jar'),go:()=>charm5('Snow in a Jar')},
  {n:'Two Pockets',d:'Charm. Fall again, and the old ink joins the new pile.',c:()=>1500,ok:()=>!S.sv.ch.includes('Two Pockets'),go:()=>charm5('Two Pockets')},
  {n:'The names on the doors',d:'Marks every room that was sewn shut, anywhere you have a map.',c:()=>1200,ok:()=>!S.sv.buy.doors,go:()=>{S.sv.buy.doors=1}},

@@ -203,7 +203,7 @@ const c5collar=f=>{const a=f.coat||'#6b7288',d=f.shade||C5SH(a,-.3);return (g,fr
 function c5dress(l){const F=P5Rig.FITS,C=C5CH[l.c],B=c5baseCol(l.c,l.fit),base=F[l.fit],same=l.col.coat===B.coat.toLowerCase()&&l.col.leg===B.leg.toLowerCase(),own=l.fit===C.fit,rope=l.c==='morrow'&&l.col.scarf!==C.col.scarf;if(same&&!rope&&(c5round(l.c)||own))return l.fit;
  const id='c5~'+[l.fit,l.c,l.col.coat,l.col.leg,rope?l.col.scarf:''].join('~');if(C5MADE.has(id))return id;if(C5MADE.size>1200)return C.fit;
  const f=base.flat,m0=c5map(B.coat,l.col.coat),m=rope&&own?c=>c==='#e6cb98'?l.col.scarf:c==='#a8885a'?C5SH(l.col.scarf,-.34):m0?m0(c):c:m0,q=c=>c&&m?m(c):c,n={...f,coat:q(f.coat),shade:q(f.shade),inner:q(f.inner),trim:q(f.trim),sleeve:q(f.sleeve),shirt:q(f.shirt),glove:q(f.glove),sock:q(f.sock),under:q(f.under),leg:l.col.leg===B.leg.toLowerCase()?f.leg:l.col.leg};
- for(const k of ['deco','over','behind','top','topB','legd','face'])if(typeof f[k]==='function')n[k]=c5tint(m,f[k]);
+ for(const k of ['deco','over','behind','top','topB','legd','sld','face'])if(typeof f[k]==='function')n[k]=c5tint(m,f[k]);
  if(!own&&!c5round(l.c)){const h=C5HAT[l.c],k=C5MOUNT[l.c];n.top=c5hat(h,n.top);n.topB=c5hat(h,n.topB);if(!n.top)delete n.top;if(!n.topB)delete n.topB;if(k){const w=F[C.fit].flat[k];n[k]=c5both(n[k],rope?c5tint(c=>c==='#e6cb98'?l.col.scarf:c==='#a8885a'?C5SH(l.col.scarf,-.34):c,w):w)}}
  const v={...base,flat:n,shirt:n.shirt};Object.defineProperty(F,id,{enumerable:false,configurable:true,value:v});C5MADE.set(id,1);return id}
 // dress any body as this person. safe with anything
