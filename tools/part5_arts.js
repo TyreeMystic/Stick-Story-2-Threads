@@ -16,7 +16,7 @@ const NQ=[
  {n:'Is he cold?',w:'Sit and look at five of the big things. Tell Nettle if he’s cold.',c:()=>[S.sv.vw.length,5],
   ask:[['w','Somebody big lives under everything. Will you check if he’s cold?'],['y','How do you check a thing like that?'],['w','Sit down. Look at him. Five different bits. You’ll know.']],
   mid:[['w','You haven’t looked at enough of him. It’s rude to guess.']],
-  fin:[['y','I don’t think he’s cold. He’s just very still.'],['w','He’s pretending. He does that when he’s frightened.'],['y','What’s somebody that size got to be frightened of?'],['w','Being woken up.']],give:()=>{S.sv.max++;S.p.hp=S.sv.max;note('Thread spool','One more stitch of health')}},
+  fin:[['y','I don’t think he’s cold. He’s just very still.'],['w','He’s pretending. He does that when he’s frightened.'],['y','What’s somebody that size got to be frightened of?'],['w','Being woken up.']],give:()=>hpGot('Thread spool',1)},
  {n:'Six bits of a lady',w:'Find six of Violet’s petals.',c:()=>[cnt('petal'),6],
   ask:[['w','The lady dropped six flowers. Well, more than six. She’d like you to have them, but she’s shy about saying.'],['y','She was never shy in her life.'],['w','People get shy after.']],
   mid:[['w','She says you walked right past one.'],['y','Course she does.']],
@@ -78,8 +78,8 @@ ITEMS.nettle=[
  {n:'More Scarf Than There Was',d:'The scarf reaches a lot further. Don’t measure it.',c:()=>10000,ok:()=>under5()&&!S.sv.buy.scarf,go:()=>{S.sv.buy.scarf=1}},
  {n:'Next Tuesday',d:'Once per rest, the hit that would kill you hasn’t happened yet.',c:()=>15000,ok:()=>under5()&&!S.sv.buy.tue,go:()=>{S.sv.buy.tue=1}},
  {n:'Somebody Else’s Shadow',d:'When you’re nearly dead it gets up and helps. It won’t say whose.',c:()=>9000,ok:()=>under5()&&!S.sv.buy.shad,go:()=>{S.sv.buy.shad=1}},
- {n:'A Tooth That Isn’t Hers',d:'Hitting people heals you a bit. You can carry three stitches less. She’ll take it back any time.',c:()=>S.sv.buy.tooth?0:12000,ok:()=>under5()&&!S.sv.tth,go:()=>{S.sv.buy.tooth=1;S.sv.tth=1;S.p.hp=Math.min(S.p.hp,HM())}},
- {n:'Give the tooth back',d:'You get your three stitches back. She keeps it for you.',c:()=>0,ok:()=>!!S.sv.tth,go:()=>{S.sv.tth=0}},
+ {n:'A Tooth That Isn’t Hers',d:'Hitting people heals you a bit. You can carry two health less. She’ll take it back any time.',c:()=>S.sv.buy.tooth?0:12000,ok:()=>under5()&&!S.sv.tth,go:()=>{S.sv.buy.tooth=1;S.sv.tth=1;S.p.hp=Math.min(S.p.hp,HM())}},
+ {n:'Give the tooth back',d:'You get your two health back. She keeps it for you.',c:()=>0,ok:()=>!!S.sv.tth,go:()=>{S.sv.tth=0}},
  {n:'A Bell Like Hers',d:'Goes on the end of your scarf. It rings when you run. That’s all it does.',c:()=>S.sv.buy.bell?0:3000,ok:()=>under5()&&!S.sv.bl5,go:()=>{S.sv.buy.bell=1;S.sv.bl5=1}},
  {n:'Take the bell off',d:'She looks at you like she knew you would.',c:()=>0,ok:()=>!!S.sv.bl5,go:()=>{S.sv.bl5=0}},
  {n:'Goat Horns',d:'For you. She says they look bad on you. She says it twice.',c:()=>S.sv.buy.horns?0:6000,ok:()=>under5()&&!S.sv.hn5,go:()=>{S.sv.buy.horns=1;S.sv.hn5=1}},
@@ -89,7 +89,7 @@ ITEMS.nettle=[
  {n:'The names on the doors',d:'Marks every room that was sewn shut, anywhere you have a map.',c:()=>1200,ok:()=>!S.sv.buy.doors,go:()=>{S.sv.buy.doors=1}},
  {n:'A bell for a goat',d:'She wears it. You can always find her on the map. She isn’t happy about it.',c:()=>700,ok:()=>!S.sv.buy.goat,go:()=>{S.sv.buy.goat=1}},
  {n:'Two old needles',d:'Stitch would know what to do with these.',c:()=>900,ok:()=>(S.sv.buy.ndl||0)<3,go:()=>{S.sv.buy.ndl=(S.sv.buy.ndl||0)+1;S.sv.nd+=2}},
- {n:'Somebody’s heartbeat',d:'One more stitch of health. It’s still warm.',c:()=>(S.sv.buy.hb||0)?4200:2800,ok:()=>(S.sv.buy.hb||0)<2,go:()=>{S.sv.buy.hb=(S.sv.buy.hb||0)+1;S.sv.max++;S.p.hp=S.sv.max}},
+ {n:'Somebody’s heartbeat',get d(){return hpD(1)},c:()=>(S.sv.buy.hb||0)?1700:1100,ok:()=>(S.sv.buy.hb||0)<2&&hpLeft(),go:()=>{S.sv.buy.hb=(S.sv.buy.hb||0)+1;hpFix(1)}},
  {n:'A pocket with no coat',d:'Wear one more charm at once.',c:()=>3500,ok:()=>!S.sv.buy.sl2,go:()=>{S.sv.buy.sl2=1;S.sv.slots++}}];
 const NSP=W5.NETT;
 function nettleMove(r,near){const n=nt();let L=NSP.map((q,i)=>i).filter(i=>i!==n.at&&Math.hypot(NSP[i][0]-S.p.x,NSP[i][1]-S.p.y)>520);if(near)L.sort((a,b)=>Math.hypot(NSP[a][0]-S.p.x,NSP[a][1]-S.p.y)-Math.hypot(NSP[b][0]-S.p.x,NSP[b][1]-S.p.y));else{const k=L.filter(i=>NSP[i][2]===r);if(k.length&&Math.random()<.6)L=k}n.at=near?L[0]:L[Math.random()*L.length|0];n.new=1;n.go=0}

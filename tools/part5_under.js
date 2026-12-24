@@ -1,6 +1,6 @@
 // ================= under the counter =================
 // the rest of what Nettle has. none of it is explained. all of it costs too much
-const has5=k=>!!(S.sv.buy&&S.sv.buy[k]),HM=()=>Math.max(1,S.sv.max-(S.sv.tth?3:0));
+const has5=k=>!!(S.sv.buy&&S.sv.buy[k]),HM=()=>Math.max(1,S.sv.max-(S.sv.tth?2:0));
 // a hit that isn't his own hand: it must not stop the clock for everybody
 function soft5(e,d,kx,ku,n){const o=[S.stop,S.shake,S.cam.kx,S.cam.ky],m=e.m;hitFoe(e,d,kx,ku,n);if(S&&e.hp>0&&e.m===m)[S.stop,S.shake,S.cam.kx,S.cam.ky]=o}
 // four, and then the next one
