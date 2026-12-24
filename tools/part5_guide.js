@@ -65,6 +65,48 @@ function gdBell(){const d=gd5(),n=nt(),D=Math.hypot(nettle.X-S.p.x,nettle.Y-S.p.
 const gdShelf=(n,c,own)=>{const it=ITEMS.nettle.find(i=>i.n===n);if(it)it.ok=()=>{const m=S.sv.ms;return (under5()||!!m&&m.c>=c)&&!own()}};
 gdShelf('A Bell Like Hers',2,()=>S.sv.bl5);gdShelf(P5Rig.FITS.n_wool.name,2,()=>S.sv.fits.includes('n_wool'));gdShelf(P5Rig.FITS.n_scarves.name,3,()=>S.sv.fits.includes('n_scarves'));
 
+// ---- six outfits to go with six of them. one idea each, and thin. he hasn't picked yet: they don't exist until GDFITS is true, and whoever was owed one gets it then
+const GDFITS=false;
+function gdFits(){const F=P5Rig.FITS,INK5='#150f1e',{pend}=P5Rig,
+ P=(g,c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?(q.length>2?g.quadraticCurveTo(...q):g.lineTo(...q)):g.moveTo(...q));g.closePath();g.fill()},
+ L5=(g,c,w,p)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();p.forEach((q,i)=>i?(q.length>2?g.quadraticCurveTo(...q):g.lineTo(...q)):g.moveTo(...q));g.stroke()},
+ dot=(g,c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()},
+ at5=(g,x,y,a,fn)=>{g.save();g.translate(x,y);g.rotate(a);fn(g);g.restore()},ang=(p,i)=>Math.atan2(p[i][1]-p[i-1][1],p[i][0]-p[i-1][0]),
+ // a strip of cloth off the hip: w is how wide it is all the way down
+ strip=(g,p,w,c,hem)=>{const n=p.length,A=[],B=[];for(let i=0;i<n;i++){const q=p[Math.min(n-1,i+1)],r=p[Math.max(0,i-1)],dx=q[0]-r[0],dy=q[1]-r[1],m=Math.hypot(dx,dy)||1,k=w[i];A.push([p[i][0]-dy/m*k,p[i][1]+dx/m*k]);B.unshift([p[i][0]+dy/m*k,p[i][1]-dx/m*k])}
+  g.strokeStyle=INK5;g.lineWidth=2.2;g.lineJoin='round';g.beginPath();[...A,...B].forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.stroke();P(g,c,[...A,...B]);if(hem){const a=A[n-1],b=B[0],u=A[n-2],v=B[1],m=(s,t,k)=>[s[0]+(t[0]-s[0])*k,s[1]+(t[1]-s[1])*k];P(g,hem,[a,b,m(b,v,.3),m(a,u,.3)])}},
+ add=(id,name,how,flat,body)=>{F[id]={name,how:'Find everything in '+how,shirt:flat.shirt,body,cols:F.raincoat.cols,flat}},
+ // a collar that stands up, cut to two points
+ collar=(g,c,hi,h=6)=>{P(g,INK5,[[-6.8,3.8],[-8,-h-1.6],[-2,-2.4],[1.4,1.6],[4.4,-2.6],[8.6,-h-.6],[8.2,3.8],[1.6,6.8]]);P(g,c,[[-5.8,3],[-6.8,-h+.4],[-1.8,-.8],[1.2,3.2],[1,5.2]]);P(g,hi,[[1.9,5.2],[1.7,3],[4.8,-1],[7.5,-h+1.2],[7.2,3]])};
+// the undertow: a boat jacket, and the rope that was for the boat
+add('g_cork','Man Overboard','The Undertow',{coat:'#1f5f68',shade:'#123f49',inner:'#0c2b33',trim:'#1f5f68',sleeve:'#1f5f68',arm:.78,cuff:7.4,leg:'#f0e6d0',len:.72,flare:7,shoe:'#7a4a2a',sole:'#fff',shirt:'#f0e6d0',scarf:['#f0e6d0','#c2b08c','#1f5f68'],
+ behind:g=>{const p=pend('fl',-6.6,21,15,6,{heavy:.8,drag:.9}),e=p[5];L5(g,INK5,4.2,p);L5(g,'#e2c07a',2.3,p);at5(g,e[0],e[1],ang(p,5)-1.57,g=>{P(g,INK5,[[-3.6,-1],[3.6,-1],[4.2,8.6],[-4.2,8.6]]);P(g,'#c98d50',[[-2.6,0],[2.6,0],[3.1,7.6],[-3.1,7.6]]);P(g,'#e8b67a',[[.8,0],[2.6,0],[3.1,7.6],[1,7.6]])})},
+ deco:g=>collar(g,'#174d56','#2b7580',5),
+ over:g=>{for(const [c,w] of [[INK5,5],['#e2c07a',2.9]])L5(g,c,w,[[-6.6,21.4],[1,23.6,7,21]]);for(let i=0;i<5;i++)L5(g,'#9c7434',.9,[[-5.4+i*2.6,21+i%4*.5],[-4.2+i*2.6,23.4]])}},[0,360,23,8.4,5,.9]);
+// the glass orchard: plain and dark, and one sleeve that isn't
+const GL=['#ff8fc8','#8fead6','#b48cff','#ffd890','#86c4ff'];
+add('g_glass','One Glass Sleeve','The Glass Orchard',{coat:'#2a1b3d',shade:'#180e26',inner:'#180e26',trim:'#2a1b3d',sleeve:'#2a1b3d',arm:.98,cuff:7.4,leg:'#1d132c',len:.98,flare:6.4,shoe:'#120b1c',boot:1,shirt:'#2a1b3d',scarf:['#ff8fc8','#b04a90','#c8fff0'],
+ sld:(g,L,q)=>{if(q)return;const w=4.8,k=L>13.2?0:2;g.save();g.beginPath();g.rect(-3,-4.5,L+3.4,9);g.clip();[[-1,.3,.5],[.3,.72,.42],[.72,1.1,.5]].forEach(([a,b,m],i)=>{a=Math.max(-.12,a)*L;b*=L;const o=i%2?2.6:-2.6;P(g,GL[(i+k)%5],[[a+(i?-o:0),-w],[b+o,-w],[b-o,w],[a+(i?o:0),w]]);P(g,GL[(i+k+3)%5],[[a+(i?o:0),w],[b-o,w],[a+(b-a)*m,.4]]);L5(g,'#2a1b3d',1.1,[[b+o,-w],[b-o,w]])});L5(g,'#fff',1.2,[[L*.08,-2.6],[L*.24,-2.6]]);g.restore()},
+ deco:g=>collar(g,'#1d132c','#3c2856',6)},[0,360,25,8.4,5,.9]);
+// the quiet: black, buttoned, and what's left of the curtain behind
+add('g_curtain','Last Curtain','The Quiet',{coat:'#17131e',shade:'#0c0912',inner:'#b01c30',trim:'#17131e',sleeve:'#17131e',arm:.74,cuff:6.8,leg:'#17131e',len:.98,flare:6.4,shoe:'#0c0912',shirt:'#f6efe0',glove:'#f6efe0',scarf:['#e3b341','#a3741a','#fff0b8'],
+ behind:g=>{strip(g,pend('cuB',-2.6,20,31,6,{heavy:.62,drag:.9}),[3,3.6,4.2,4.8,5.2,5.4],'#7a1022','#a3741a');strip(g,pend('cuA',-5.2,19,33,6,{heavy:.5,drag:.9}),[3,3.8,4.6,5.2,5.7,6],'#c4213a','#e3b341')},
+ deco:g=>{P(g,'#f6efe0',[[0,1],[7,0],[5.6,13],[3.6,16]]);P(g,'#c4213a',[[1.6,3],[4.2,4.4],[6.8,3],[6.8,7],[4.2,5.6],[1.6,7]])}},[0,360,22,8.2,5,.9]);
+// the long afternoon: his sleeves rolled up, and the tail of the kite. the rest of it got away
+add('g_kite','The Kite Got Away','The Long Afternoon',{coat:'#fbf3df',shade:'#d3c4a0',inner:'#d3c4a0',trim:'#fbf3df',sleeve:'#fbf3df',arm:-.2,cuff:8.6,leg:'#2f4568',len:.62,flare:7.2,shoe:'#fbf3df',sole:'#e4572e',shirt:'#fbf3df',scarf:['#4aa3dc','#2a6ea6','#fbf3df'],
+ behind:g=>{const p=pend('kq',-6.4,20,36,10,{heavy:.26,drag:.9});L5(g,INK5,3.2,p);L5(g,'#fbf3df',1.6,p);[3,6,9].forEach((i,k)=>at5(g,p[i][0],p[i][1],ang(p,i),g=>{for(const f of [-1,1]){P(g,INK5,[[0,0],[-4.4,f*7],[4.4,f*7]]);P(g,'#ff7a2e',[[0,f*.8],[-3,f*5.9],[3,f*5.9]])}}))},
+ deco:g=>{P(g,'#ffc21a',[[2.4,-1],[7,-1],[4.6,8]]);L5(g,'#d3c4a0',1.1,[[2.2,-1],[4.6,8.4],[4.8,23]])}},[0,360,24,8.8,5,.85]);
+// the last carnival: the blazer off the man who ran the stalls
+const ST='#d42f3a';
+add('g_prize','Prize Every Time','The Last Carnival',{coat:'#fbeed2',shade:'#fbeed2',inner:'#8a1a26',trim:'#fbeed2',sleeve:'#fbeed2',arm:.9,cuff:7.2,leg:'#2b2338',len:.94,flare:6.6,shoe:'#1a1424',shirt:'#fbeed2',scarf:['#2b2338','#171020','#ffc93c'],
+ sld:(g,L)=>L5(g,ST,2.5,[[0,0],[L-1.2,0]]),
+ deco:g=>{for(const x of [-3.4,1,5.4])L5(g,ST,2.2,[[x,1],[x*1.1,26]]);collar(g,'#d42f3a','#ee5058',3)}},[0,360,27,9,6,.85]);
+// all of it: paper, and the way he went
+add('g_map','The Way I Went','the whole underground',{coat:'#efe0b8',shade:'#cfb988',inner:'#6a2430',trim:'#efe0b8',sleeve:'#efe0b8',arm:.9,cuff:7.2,leg:'#2c2430',len:.98,flare:6.4,shoe:'#1c1620',boot:1,shirt:'#efe0b8',glove:'#2c2430',scarf:['#b81f33','#6e0d1e','#efe0b8'],
+ behind:g=>{const p=pend('mp',-5,20,34,8,{heavy:.45,drag:.9});strip(g,p,[3.4,4.4,5.2,5.8,6.2,6.5,6.7,6.8],'#efe0b8');g.save();g.setLineDash([3,3]);L5(g,'#c4213a',2,p.slice(0,7).map((q,i)=>[q[0]+Math.sin(i*1.9)*2,q[1]]));g.restore();at5(g,p[7][0],p[7][1],ang(p,7),g=>{L5(g,'#c4213a',2.1,[[-6,-2.4],[-1.4,2.4]]);L5(g,'#c4213a',2.1,[[-6,2.4],[-1.4,-2.4]])})},
+ sld:(g,L,q)=>{if(q)return;g.save();g.setLineDash([3,3]);L5(g,'#c4213a',2,[[1,0],[L*.5,1.4,L-1,0]]);g.restore()}},[0,360,25,8.6,5,.9])}
+if(GDFITS)gdFits();
+
 // ---- twelve finished places. what was left there, and what somebody who lived there had to say
 CHB.push(['Slow Moss','Stand still and health grows back, up to half'],['Rain, Going Up','Get hit in the air, and you can jump again'],['Night Shift Coal','After ten quiet seconds, your next hit is harder'],['The Other Mitten','Most people who hit you go slow for a while'],['Page 212','A page turns when something’s near to be found'],['Slow Drum','With one health left, your mending fills itself']);
 const GDP=[
@@ -143,5 +185,5 @@ function gdTick(){const sv=S.sv;if(!sv.ms||V5.on||RU5)return;const V=GDV,d=gd5()
   if(q&&q.t>0&&(q.rm||S.sv.gd&&S.sv.gd.q<GDQ)&&!gdOff()&&gdFree()&&!S.lair&&!S.ar&&!S.pan&&!(S.bs&&S.bs.on)){const g=goal();if(g&&g[0]){ctx.save();ctx.globalAlpha=.8*clamp(Math.min(q.t/26,(520-q.t)/50),0,1);hint(['@quest','shows you this'],74,y+(g[1]?49:28),'left','#d8cbb8',14);ctx.restore()}}
   if(V.h>.02&&!q&&gdFree()){ctx.save();ctx.globalAlpha=V.h*.72;ctx.shadowColor='#000';ctx.shadowBlur=8;hint(['@quest','where to go next'],36,y,'left','#e9dcc4',15);ctx.restore()}
   gdStampDraw()}}
-const GDT={rgn:()=>rgn5(),hid:()=>SEC,no:GDNO,V:()=>GDV,last:()=>gdLast(),goal:()=>goal(),give:i=>gdStart(i),P:GDP,near:()=>gdNear(),
+const GDT={fits:()=>gdFits(),rgn:()=>rgn5(),hid:()=>SEC,no:GDNO,V:()=>GDV,last:()=>gdLast(),goal:()=>goal(),give:i=>gdStart(i),P:GDP,near:()=>gdNear(),
  shelf:()=>ITEMS.nettle.filter(i=>i.ok()).map(i=>i.n),stamp:()=>S.gdS};
