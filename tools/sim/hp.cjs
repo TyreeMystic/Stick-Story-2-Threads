@@ -2,7 +2,7 @@
 const {game,run,base,prep,room,begin,idle,J,errs,line}=require('./lib.cjs');let bad=0;const ck=(n,v,x)=>{if(!v)bad=1;console.log(v?'ok ':'BAD',n,x===undefined?'':JSON.stringify(x))};
 const g=prep(game('A'));run([g],5);const Q=x=>JSON.parse(g.ev(`JSON.stringify((()=>{const s=S5(),sv=s.sv,p=s.p,H=Part5.hp5;return ${x}})())`)||'null');
 const go=(o,n=60)=>{g.ev(`G.save.p5W2=${base({hp:6,max:6,ms:{c:4,s:9},bram:'spare',vey:'spare',xm:2,fits:['jumper','wanderer','xmas','elf','tree'],...o})};Part5.start(null);1`);run([g],n)};
-const world=Q0=>JSON.parse(g.ev("JSON.stringify([P5World.OBJ.filter(o=>o.k==='spool').map(o=>[o.id,o.x,o.y]),P5World.ARENA.filter(a=>a.prize!=='charm').map(a=>a.id),P5World.OBJ.filter(o=>o.k==='petal').map(o=>o.id)])"));
+const world=Q0=>JSON.parse(g.ev("JSON.stringify([P5World.OBJ.filter(o=>o.k==='spool').map(o=>[o.id,o.x,o.y]),P5World.ARENA.filter(a=>a.prize!=='charm'&&a.prize!=='story').map(a=>a.id),P5World.OBJ.filter(o=>o.k==='petal').map(o=>o.id)])"));
 const [SP,AR,PE]=world();ck('sixteen spools, two rooms, eleven petals',SP.length===16&&AR.length===2&&PE.length===11,[SP.length,AR.length,PE.length]);
 // a new one
 g.ev("delete G.save.p5W2;Part5.start(null);1");run([g],30);g.ev(`G.save.p5W2.intro=1;1`);ck('a new save has six',Q('[sv.max,sv.hpv,sv.hpn||0,sv.ink]').join()==='6,1,0,0',Q('[sv.max,sv.hpv,sv.ink]'));

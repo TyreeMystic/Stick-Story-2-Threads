@@ -2,7 +2,7 @@
 // joined into part5_game.js by build_game.py. sv.max is never added to: it is worked out from what the save says he has found, so nothing can count twice and nobody can lose any
 // everything that used to be a whole stitch is a piece of one now, and four pieces make one. all the petals and the grave are a whole one each. a cup takes one away
 const HP0=6,HPM=14,HPL=3,HPR=250;
-const hpP=sv=>{const g=sv.got||{},b=sv.buy||{},q=sv.q||{};let n=0;for(const k in g)if(g[k]&&k.startsWith('spool_'))n++;n=Math.min(16,n);for(const a of W5.ARENA)if(g[a.id]&&a.prize!=='charm')n++;
+const hpP=sv=>{const g=sv.got||{},b=sv.buy||{},q=sv.q||{};let n=0;for(const k in g)if(g[k]&&k.startsWith('spool_'))n++;n=Math.min(16,n);for(const a of W5.ARENA)if(g[a.id]&&a.prize!=='charm'&&a.prize!=='story')n++;
  return n+(q.pip===2?1:0)+(q.moss===2?1:0)+(sv.nt&&sv.nt.q>=3?1:0)+Math.max(0,Math.min(2,b.sp|0))+Math.max(0,Math.min(2,b.hb|0))},
  hpPet=sv=>{let n=0;for(const k in sv.got||{})if(k.startsWith('petal_'))n++;return Math.max(n,sv.pet|0)>=11},
  hpCup=sv=>Array.isArray(sv.cup)?new Set(sv.cup).size:0,
