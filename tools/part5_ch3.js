@@ -95,7 +95,7 @@ function veySpare(e,X,sd,each){const p=S.p,b=p.b,F=S.lair.A.f,mid=X+sd*110;shots
  {d:60,talk:1,cam:[p.x,F-62,2.8],to:[p.x,F-66,3.1],each,on:()=>say([['y','…'],['y','Ha.'],['vy','You laughed.'],['y','It’s a really good one.']])},
  {d:70,talk:1,cam:[X+sd*60,F-84,2.4],to:[X+sd*60,F-88,2.7],each,on:()=>{e.m='sit';e.cry=1;say([['vy','She’s not coming to see what’s so funny. Is she.'],['y','No.'],['vy','…No.']])}},
  {d:80,talk:1,cam:[mid,F-80,2],to:[mid,F-84,2.2],each,on:()=>{snd('cloth',{v:1});say([['vy','Have this. It catches the air. I made it so she could jump off the wardrobe.'],['vy','Hold on to it and you don’t fall. You sort of… argue.'],['y','It’s warm.'],['vy','Kerr’s down in the fires. He thinks he’s keeping him comfy. Go down the chimney. You can’t fall it. You have to float it.']])}},
- {d:70,talk:1,cam:[mid,F-80,2.1],to:[mid,F-86,2.4],each,on:()=>say([['y','There’s a kid down there. Pip. He’ll laugh at anything.'],['vy','He laughed at the cow.'],['y','He’s still laughing at the cow.'],['vy','…Is he?']])},
+ {d:70,talk:1,cam:[mid,F-80,2.1],to:[mid,F-86,2.4],each,on:()=>say([['y','There’s a kid down there. Pip. She’ll laugh at anything.'],['vy','She laughed at the cow.'],['y','She’s still laughing at the cow.'],['vy','…Is she?']])},
  {d:60,keep:1,cam:[mid,F-90,1.6],to:[mid,F-110,1.3],each:(k,n)=>{each();S.fade=clamp((n-14)/40,0,1)}}],()=>veyDone('spare',e))}
 function veyKill(e,X,sd,each){const p=S.p,b=p.b,F=S.lair.A.f;shots([
  {d:60,talk:1,cam:[X+sd*60,F-80,2.4],to:[X+sd*60,F-84,2.7],each,on:()=>say([['vy','Do a face when you do it. Any face. I don’t mind which.']])},

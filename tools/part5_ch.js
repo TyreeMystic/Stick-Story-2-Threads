@@ -47,7 +47,7 @@ function chap1(free){const p=S.p,sv=S.sv,m=sv.ms,c=c1();
 const R5=[[-61,-43],[-56.5,-36],[-84,-41],[-111,-42],[-100,-36],[-76,-37]].map(([x,y])=>[x*T+20,y*T-54]);
 function race5(){const c=c2();S.rc5={i:0,t:0,m:(c.rf||0)>1?3300:2700,w:100};const p=S.p;p.vx=0;snd('tick',{v:1})}
 function raceTick(){const r=S.rc5,p=S.p;if(!r)return;if(S.dead||S.reg!==1){S.rc5=null;return}if(r.w>0){r.w--;if(r.w%32===0)snd(r.w?'tick':'bell',{v:1,r:r.w?1:1.3});if(r.w)p.vx*=.5;return}r.t++;const q=R5[r.i];if(Math.hypot(p.x-q[0],p.y-46-q[1])<74){r.i++;snd('chimes',{v:.7,r:.8+r.i*.1});ring(q[0],q[1],'#ff5a6a',110);puff(q[0],q[1],26,['#ff6f7c','#ffe3d2'],6,{g:.05});buzz(70,.3,.3);if(r.i>=R5.length){S.rc5=null;c2().rw=1;saveGame();return}}
- if(r.t>r.m){S.rc5=null;c2().rf=(c2().rf||0)+1;note('Pip wins','Talk to him to go again');snd('v_laugh',{v:.5,r:1.7})}}
+ if(r.t>r.m){S.rc5=null;c2().rf=(c2().rf||0)+1;note('Pip wins','Talk to her to go again');snd('v_laugh',{v:.5,r:1.7})}}
 const INK5={x0:-31,x1:-21,top:-34*T};
 function rise5(){S.ris={y:9.4*T,v:.75,t:0};snd('ink',{v:1,r:.6});snd('creak',{v:1,r:.5});punch(3,16);buzz(400,.6,.6)}
 function riseTick(){const r=S.ris,p=S.p;if(!r)return;if(r.off){r.y+=7;if(r.y>12*T)S.ris=null;return}r.t++;r.v=Math.min(2.15,r.v+.0019);const gap=r.y-p.y;r.y-=r.v*(gap>520?2.1:gap>330?1.35:1);if(r.t%50===0)snd('ink',{v:.5,r:.6});if(r.t%26===0)punch(0,2);
@@ -125,6 +125,8 @@ function chDraw(vis,L,sx,sy,z){const m=S.sv.ms,p=S.p,t=S.t;if(!m)return;const c=
  const f=S.flm;if(f&&p.b.j){const h=p.b.j.aF[2],k=clamp(f.t/f.m,0,1);flame5(h[0]+p.f*3,h[1]+2,.45+k*.75);L.push([sx(h[0]),sy(h[1]-14),(120+230*k)*z*.7,'#ff9a45',1])}}
 // over the top of everything: how long the flame has, and what he is carrying
 function chHud(){const f=S.flm,r=S.rc5;if(S.mode||S.seq)return;const bar=(k,c,l)=>{const w=250,x=W/2-w/2,y=46;ctx.fillStyle='rgba(10,6,14,.72)';ctx.fillRect(x-4,y-4,w+8,14);ctx.fillStyle=k<.25&&S.t%20<10?'#fff':c;ctx.fillRect(x,y,w*k,6);text(l,W/2,y+30,17,'#fff3dc','center',SF,'600')};
+ // which way the next ribbon is, right beside him, from the moment Pip starts counting
+ if(r&&R5[r.i]){const p=S.p,c=S.cam,[X,Y]=R5[r.i],dx=X-p.x,dy=Y-(p.y-46),d=Math.hypot(dx,dy),x=(p.x-c.x)*c.z+W/2,y=(p.y-46-c.y)*c.z+H/2,a=Math.atan2(dy,dx),R0=104+Math.sin(S.t*.16)*6;if(d>150){ctx.save();ctx.translate(x+Math.cos(a)*R0,y+Math.sin(a)*R0);ctx.rotate(a);poly(ctx,[[36,0],[-15,-25],[-5,0],[-15,25]],'#120c18');poly(ctx,[[28,0],[-9,-17.5],[-1,0],[-9,17.5]],'#ffd84a');ctx.restore()}}
  if(f)bar(clamp(f.t/f.m,0,1),'#ff9a45','the flame');if(r)r.w>0?text(r.w>64?'Ready':r.w>32?'Steady':'…',W/2,150,54,'#fff3dc','center',SF,'700'):bar(clamp(1-r.t/r.m,0,1),'#e8293f','ribbons   '+r.i+' of '+R5.length);
  const m=S.sv.ms;if(m&&m.c===2&&m.s<2&&haveN()&&S.gl&&S.gl.t>0&&S.gl.t<520&&!S.talk){const a=clamp(Math.min(S.gl.t/26,(520-S.gl.t)/50),0,1),y=S.sv.gad.length?256:204;ctx.save();ctx.globalAlpha=a;HOL.forEach((h,i)=>{const x=92+i*52;if(!had(h.k))ctx.globalAlpha=a*.25;ctx.save();ctx.translate(x,y+20);ctx.drawImage(pchip('th5'+h.k+S.reg,g=>thing5(h.k,g),50),-50,-68,100,100);ctx.restore();ctx.globalAlpha=a});ctx.restore()}}
 // play a chapter again and keep everything you own
