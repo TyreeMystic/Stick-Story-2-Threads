@@ -101,7 +101,7 @@ const nettleRest=()=>{const n=nt();if(S.sv.rests.length<2)return;const w=S.sv.q.
 function nettleTalk(f){S.tk={x:f.X,y:f.Y};const sv=S.sv,n=nt();if(!n.met){n.met=1;n.new=0;n.go=1;sv.talk.nettle=1;say(f.q[0],()=>askOpen(f,1));saveGame();return}if(bfTalk5(f))return;if(n.new){n.new=0;n.go=1;const k=KN.find(k=>!n.seen[k[0]]&&k[1](sv));if(k){n.seen[k[0]]=1;say(k[2](sv),()=>askOpen(f));saveGame();return}}n.go=1;askOpen(f)}
 // ---- how she looks. nothing about her keeps quite still
 const cr5=(g,P,w0,w1,c)=>{g.lineCap='round';g.strokeStyle=c;for(let i=1;i<P.length;i++){g.lineWidth=lerpn(w0,w1,i/P.length);g.beginPath();g.moveTo(...P[i-1]);g.lineTo(...P[i]);g.stroke()}};
-function nettleArt(g,t=0,w=0,o={}){nlBody(g,nlIdle(t,w,{...o,cs:!o.nocase}),{t,own:o.own,case:!o.nocase,w,still:o.still})}
+function nettleArt(g,t=0,w=0,o={}){nlBody(g,nlIdle(t,w,{...o,cs:!o.nocase,ev:o.ev||(S&&S.st9?['',0,1]:null)}),{t,own:o.own,case:!o.nocase,w,still:o.still})}
 K.PALS.nettle=g=>{g.save();g.scale(1.12,1.12);nettleArt(g,20,.12,{own:S&&S.sv&&S.sv.nt&&S.sv.nt.coat,still:1});g.restore()};
 // what she's noticed. he's turned up, he's landed, he's gone round the other side
 const nlSee={t:-1,d:1,q:1,near:0,air:0,jump:null};
