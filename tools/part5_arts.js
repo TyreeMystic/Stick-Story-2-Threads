@@ -93,7 +93,7 @@ ITEMS.nettle=[
  {n:'A pocket with no coat',d:'Wear one more charm at once.',c:()=>3500,ok:()=>!S.sv.buy.sl2,go:()=>{S.sv.buy.sl2=1;S.sv.slots++}}];
 const NSP=W5.NETT;
 function nettleMove(r,near){const n=nt();let L=NSP.map((q,i)=>i).filter(i=>i!==n.at&&Math.hypot(NSP[i][0]-S.p.x,NSP[i][1]-S.p.y)>520);if(near)L.sort((a,b)=>Math.hypot(NSP[a][0]-S.p.x,NSP[a][1]-S.p.y)-Math.hypot(NSP[b][0]-S.p.x,NSP[b][1]-S.p.y));else{const k=L.filter(i=>NSP[i][2]===r);if(k.length&&Math.random()<.6)L=k}n.at=near?L[0]:L[Math.random()*L.length|0];n.new=1;n.go=0}
-function nettleTick(){const sv=S.sv,p=S.p;if(!sv.rests)sv.rests=[];const n=nt(),BF=before5(),q=BF||NSP[n.at]||NSP[0],btn=sv.ms&&(sv.ms.c>5||sv.ms.c===5&&sv.ms.s>=2);nettle.X=q[0];nettle.Y=q[1];const d=Math.hypot(q[0]-p.x,q[1]-p.y),in5=(BF||sv.rests.length>=2||sv.ms&&sv.ms.c===5)&&!S.lair,hid=!in5||!btn&&threat(q[0],q[1],420)||S.dead;
+function nettleTick(){const sv=S.sv,p=S.p;if(!sv.rests)sv.rests=[];const n=nt(),BF=before5(),q=BF||NSP[n.at]||NSP[0],btn=sv.ms&&(sv.ms.c>5||sv.ms.c===5&&sv.ms.s>=2);nettle.X=q[0];nettle.Y=q[1];const d=Math.hypot(q[0]-p.x,q[1]-p.y),in5=(BF||sv.rests.length>=2||sv.ms&&sv.ms.c===5)&&!S.lair&&!gone9(),hid=!in5||!btn&&threat(q[0],q[1],420)||S.dead;
  const v0=S.ntv||0;S.ntv=clamp(v0+(hid?-.03:.03),0,1);if(d<700&&(v0>.5)!==(S.ntv>.5)){for(let i=0;i<26;i++)puff(q[0]+R(-24,24),q[1]-R(0,110),1,['#fff','#dff4ff'],2,{g:0});snd('chimes',{v:.35,r:1.7,x:q[0],y:q[1]})}
  if(!hid&&d<1300&&S.t%210===0&&(n.new||sv.buy.goat))snd('bell',{v:.28,r:2.1,x:q[0],y:q[1]});if(n.go&&!BF&&d>640&&!S.talk&&S.mode!=='ask')nettleMove(S.reg)}
 // after a rest she might be close by. if you did what she asked, she will be
