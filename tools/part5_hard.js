@@ -45,10 +45,10 @@ const wart5h=wart;wart=k=>HRW[k]?hrArt(k):wart5h(k);
 function hrIn(o){const n=o.who,a=hrA(n);snd('tear',{v:1,r:.5});snd('heavy',{v:.6});S.hr={n,t:0,ox:o.x,oy:o.y,c:0,lit:0,sm:{}};S.en=[];S.pr=[];S.mbp=[];S.gone=[];go5(a.x+84,a.f-2);S.p.f=1;S.p.mend=0;S.title=null;if(hrDone(n))return;note(HR5[n].n,'Nothing mends in here');S.note.long=1;saveGame()}
 function hrOut(){const q=S.hr;if(!q)return;S.hr=null;snd('cloth',{v:.8});S.pr=[];spawn();go5(q.ox,q.oy-2)}
 function hrAsk(o){const n=o.who,dn=hrDone(n);if(o.k==='hrx')return S.ar||S.talk?null:{x:o.x,y:o.y-170,l:'Back out',go:hrOut};return {x:o.x,y:o.y-206,l:!hrOpen(n)?'Shut tight':dn?'It’s quiet in there now':'Go in   ('+HR5[n].n+')',go:()=>{if(!hrOpen(n)){snd('knock',{v:.6});if(n===5&&S.sv.ms&&S.sv.ms.c>=2)note('Four more like this one','You’ve been in '+hrN()+' of them');else note('It won’t open','Not yet');return}if(!dn)hrIn(o)}}}
-function hrEnd(n){const sv=S.sv,p=S.p,q=HR5[n].pz;if(hrDone(n))return;sv.got['hard_'+n]=1;S.white=9;S.stop=16;snd('boom',{v:1,r:.6});snd('gong',{v:.8});snd('chimes',{v:.8});punch(12,24);ring(p.x,p.y-50,'#fff',320);ring(p.x,p.y-50,HR5[n].c,220);p.hp=sv.max;p.b.heal();S.pr=[];dropInk(p.x,p.y-90,40+n*8);
+function hrEnd(n){const sv=S.sv,p=S.p,q=HR5[n].pz;if(S.hrw===n)return;S.hrw=n;sv.got['hard_'+n]=1;S.white=9;S.stop=16;snd('boom',{v:1,r:.6});snd('gong',{v:.8});snd('chimes',{v:.8});punch(12,24);ring(p.x,p.y-50,'#fff',320);ring(p.x,p.y-50,HR5[n].c,220);p.hp=sv.max;p.b.heal();S.pr=[];dropInk(p.x,p.y-90,40+n*8);
  const give=(a,b)=>{if(!S.note){note(a,b);S.note.long=1}else (S.noteQ||(S.noteQ=[])).push([30,()=>{note(a,b);S.note.long=1}])};S.note=null;
  if(q[0]==='c'){if(!sv.ch.includes(q[1]))sv.ch.push(q[1]);if(sv.eq.length<sv.slots&&!sv.eq.includes(q[1]))sv.eq.push(q[1]);give(q[1],CHX(q[1])[1])}
- else if(q[0]==='w'){(sv.wpn||(sv.wpn=[])).push(q[1]);give(WEP[q[1]].n,'New. Tie it on at any branch')}
+ else if(q[0]==='w'){if(!(sv.wpn||(sv.wpn=[])).includes(q[1]))sv.wpn.push(q[1]);give(WEP[q[1]].n,'New. Tie it on at any branch')}
  if(n<5&&hrN()>=4&&!sv.fits.includes('h_cut')){sv.fits.push('h_cut');give('One Clean Line','New outfit. And the last door’s open');}
  if(n===5){if(!sv.fits.includes('h_cut2'))sv.fits.push('h_cut2');give('The Line, Open','New outfit. That was all of them')}
  saveGame()}
