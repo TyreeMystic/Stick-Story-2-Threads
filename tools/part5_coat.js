@@ -28,9 +28,14 @@ function coat2(){const F=P5Rig.FITS,{pend}=P5Rig,INK5='#0d0f1f',GD='#ffd873',
  lines=(g,b,W)=>{const s=b.s,t=b.clock,T3=tier();W.p.forEach(({k,q:Q},i)=>{const e=Q[Q.length-1],c=grad(g,Q[0],e,k);g.globalAlpha=.16;brush(g,Q,5*s,c);g.globalAlpha=1;brush(g,Q,1.75*s,c);star(g,HUE[k],e[0],e[1],(1.05+.2*Math.sin(t*.08+i*1.7))*s);
    // a bit of light running down it, towards him
    if(T3){const u=1-((t*.012+i*.37)%1),j=u*(Q.length-1),a=Math.min(Q.length-2,j|0),v=j-a;g.globalAlpha=Math.sin(u*Math.PI);E(g,'#fff',Q[a][0]+(Q[a+1][0]-Q[a][0])*v,Q[a][1]+(Q[a+1][1]-Q[a][1])*v,1.05*s)}});g.globalAlpha=1},
- // hitting something: they come round with his arm, one fine line each
- cut=(g,b,W)=>{if(!/^lash|airlash/.test(b.name))return;const k=clamp((b.t-3)/9,0,1);if(k<=0||k>=1)return;const s=b.s,f=b.f,n=W.L.length,up=/U$|3$/.test(b.name)?-1:/2$/.test(b.name)?-1:1,cx=b.x+f*7*s,cy=b.y-42*s,e=1-Math.pow(1-k,3);
-  W.L.forEach((h,i)=>{const r=(31+i*2.5+(i%3)*2.4)*s,A=(-1.9+e*2.75+i*.03)*up,sp=(1.9-.8*k)*up,Q=[];for(let j=0;j<11;j++){const a=A-sp*j/10;Q.push([cx+f*Math.cos(a)*r,cy+Math.sin(a)*r*.82])}const c=grad(g,Q[0],Q[10],h);g.globalAlpha=(1-k*k)*.2;brush(g,Q,6*s,c,1);g.globalAlpha=1-k*k;brush(g,Q,2.3*s,c,1)});g.globalAlpha=1},
+ // hitting something: it's the scarf that does it, so the lights are on the scarf. they run down it, and it leaves them hanging where it's been
+ cut=(g,b,W)=>{const s=b.s,la=b.lash,on=la&&la.t<=la.hold&&la.t>=la.from,H9=W.sm||(W.sm=[]),t=b.clock;if(W.smk!==t){W.smk=t;if(on){const c=b.tails[la.tail===1?1:0],M=[];for(let i=0;i<c.r;i++){const k=(i*c.c+2)*3;M.push([c.p[k],c.p[k+1]])}H9.push(M);if(H9.length>6)H9.shift()}else if(H9.length)H9.splice(0,2)}if(H9.length<2)return;
+  const n=W.L.length,m=H9[0].length,cur=H9[H9.length-1],at=(M,u)=>{const v=u*(m-1),a=Math.min(m-2,v|0),w=v-a;return [M[a][0]+(M[a+1][0]-M[a][0])*w,M[a][1]+(M[a+1][1]-M[a][1])*w]};g.save();
+  // where it's been: one line each, from the middle of it out to the end
+  W.L.forEach((k,i)=>{const u=.56+.44*(n>1?i/(n-1):1),Q=H9.map(M=>at(M,u)).reverse();if(Math.hypot(Q[0][0]-Q[Q.length-1][0],Q[0][1]-Q[Q.length-1][1])<6*s)return;const c=grad(g,Q[0],Q[Q.length-1],k);g.globalAlpha=.2;brush(g,Q,6*s,c);g.globalAlpha=.95;brush(g,Q,2.2*s,c)});
+  // and wound round it on the way down
+  if(on){for(let i=0;i<Math.min(3,n);i++){const Q=[];for(let j=0;j<=16;j++){const u=j/16,a=at(cur,u),e=at(cur,Math.min(1,u+.06)),d=at(cur,Math.max(0,u-.06)),dx=e[0]-d[0],dy=e[1]-d[1],l=Math.hypot(dx,dy)||1,o=Math.sin(u*9-t*.7+i*2.1)*(5+3*u)*s;Q.push([a[0]-dy/l*o,a[1]+dx/l*o])}g.globalAlpha=1;brush(g,Q,1.7*s,grad(g,Q[0],Q[16],W.L[(i*4)%n]),1)}const e=cur[m-1];g.globalAlpha=1;star(g,GD,e[0],e[1],2.4*s)}
+  g.restore();g.globalAlpha=1},
  // everything loose on it is a bit of rope with some width: two long coat tails, both ends of his first scarf, the flap at the front.
  // they hang, they lag behind him, they fly up when he falls and swing on past when he stops
  ROPE=[// key, from the hip: x y, length, the angle it likes, how much it cares, weight, colour, edge, stripe, widths, front?
@@ -86,7 +91,7 @@ F.together={name:'Everybody’s',how:'Help enough people. They’ll know what to
   if(T3>=2){const r=(T3===3?74:52)*s,q=(T3===3?.3:.15)+.05*Math.sin(t*.05),G=g.createRadialGradient(c[0]-b.f*12*s,c[1],4*s,c[0]-b.f*12*s,c[1],r);G.addColorStop(0,`rgba(255,214,130,${q})`);G.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=G;g.fillRect(c[0]-r-14*s,c[1]-r,r*2+28*s,r*2)}
   // finished: bits of it come off and go up
   if(T3===3)for(let i=0;i<6;i++){const u=(t*.0085+i*.167)%1,k=W.L[(i*3)%W.L.length],x=b.x+(Math.sin(i*2.4)*26+Math.sin(t*.03+i)*4)*s,y=b.y-(6+u*92)*s;g.globalAlpha=Math.sin(u*Math.PI)*.9;star(g,i%2?GD:HUE[k],x,y,(.8+.3*Math.sin(i*5))*s)}
-  g.globalAlpha=1;lines(g,b,W);cut(g,b,W);g.restore();band(g,b);D();ropes(g,b,1);g.save();
+  g.globalAlpha=1;lines(g,b,W);g.restore();band(g,b);D();ropes(g,b,1);cut(g,b,W);g.save();
   // he lands, and it goes out along the floor
   if(b.ldt>0&&b.ldt<=22){if(!W.ld)W.ld=[b.x,b.y,t]}else if(W.ld&&t-W.ld[2]>20)W.ld=null;if(W.ld){const a=clamp((t-W.ld[2])/18,0,1),n=W.L.length;if(a<1)W.L.forEach((k,i)=>{const f=i%2?1:-1,l=(16+i*4.4+T3*8)*s,e=1-Math.pow(1-a,3);g.globalAlpha=1-a;L5(g,i%3?GD:HUE[k],1.3*s*(1-a*.6),[[W.ld[0]+f*l*e*.45,W.ld[1]-(1.4+i*.5)*s],[W.ld[0]+f*l*e,W.ld[1]-(1.6+i*1.1*e)*s]])})}
   g.restore()},
