@@ -66,7 +66,7 @@ const gdShelf=(n,c,own)=>{const it=ITEMS.nettle.find(i=>i.n===n);if(it)it.ok=()=
 gdShelf('A Bell Like Hers',2,()=>S.sv.bl5);gdShelf(P5Rig.FITS.n_wool.name,2,()=>S.sv.fits.includes('n_wool'));gdShelf(P5Rig.FITS.n_scarves.name,3,()=>S.sv.fits.includes('n_scarves'));
 
 // ---- six outfits to go with six of them. one idea each, and thin. he hasn't picked yet: they don't exist until GDFITS is true, and whoever was owed one gets it then
-const GDFITS=false;
+const GDFITS=true;
 function gdFits(){const F=P5Rig.FITS,INK5='#150f1e',{pend}=P5Rig,
  P=(g,c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?(q.length>2?g.quadraticCurveTo(...q):g.lineTo(...q)):g.moveTo(...q));g.closePath();g.fill()},
  L5=(g,c,w,p)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();p.forEach((q,i)=>i?(q.length>2?g.quadraticCurveTo(...q):g.lineTo(...q)):g.moveTo(...q));g.stroke()},

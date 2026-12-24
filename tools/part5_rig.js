@@ -330,8 +330,8 @@ class Body{
   }
   // scarf: a strip of cloth from the knot at the back of the neck
   const f=this.f,N=j.neck,cw=this.cw,strips=cw?this.tails.slice(0,cw.t.length):this.scarf==='red'?this.tails:this.scarf==='old'?[this.old]:[];
-  strips.forEach((c,q)=>{
-   const TL=this.tl5(),T2=this.tk5()===2;if(TL&&q)return;const C5=cw&&cw.t[q],K5=TL?[j.hip[0]-f*3.4*s,j.hip[1]-1.5*s]:C5&&C5.at&&C5.at(this,f,s,this.lash&&this.lash.t<=this.lash.hold||this.tether),L=(T2?92:this.sc5()?this.sc5().L[q]:C5?C5.L:this.scarf==='red'?(q?60:80):31)*s,W=(this.sc5()?7:C5?C5.W:this.scarf==='red'?(q?11:13.5):11)*s,rows=c.r,z=(q?-3.5:3)*s,kx=K5?K5[0]:N[0]-f*(3.5+q*1.5)*s,ky=K5?K5[1]:N[1]+(1+q*1.6)*s;
+  const WS5=this.ws5();strips.forEach((c,q)=>{
+   const TL=this.tl5(),T2=this.tk5()===2;if(TL&&q)return;const C5=cw&&cw.t[q],WS=WS5,K5=TL?[j.hip[0]-f*3.4*s,j.hip[1]-1.5*s]:WS?[j.hip[0]-f*(q?3.4:5.4)*s,j.hip[1]-(q?1.2:2.6)*s]:C5&&C5.at&&C5.at(this,f,s,this.lash&&this.lash.t<=this.lash.hold||this.tether),L=(T2?92:this.sc5()?this.sc5().L[q]:C5?C5.L:WS?(q?52:58):this.scarf==='red'?(q?60:80):31)*s,W=(this.sc5()?7:C5?C5.W:WS?(q?8.6:9.6):this.scarf==='red'?(q?11:13.5):11)*s,rows=c.r,z=(q?-3.5:3)*s,kx=K5?K5[0]:N[0]-f*(3.5+q*1.5)*s,ky=K5?K5[1]:N[1]+(1+q*1.6)*s;
    const la=this.lash&&(this.lash.tail==='both'||this.lash.tail===q)?this.lash:null,te=this.tether&&q===(this.tether.tail||0)?this.tether:null;
    // a tail holds itself up: it leaves him low, sweeps back and curls at the end, and it never quite keeps still
    let tx5=kx,ty5=ky;const bu=Math.min(1,Math.hypot(this.pvx||0,this.vy||0)/11);
@@ -345,7 +345,7 @@ class Body{
     c.link()}
    // the air decides where it points. how he is facing barely matters once there is any wind
    const W0=P5Rig.WX||0,calm=Math.max(0,1-Math.abs(W0)*2.4),push=Math.abs(W0)>.02&&!this.tether?Math.sign(W0)*Math.min(1.25,.62*Math.pow(Math.abs(W0),.42)):0,still=Math.max(0,1-Math.abs(wind-W0*.6)/.5),flow=wind-f*.07*calm+push*still;
-   if(te){c.p.set(c.t);c.o.set(c.t);c.was=1}else{if(c.was){c.was=0}c.lift=(P5Rig.WY||0)*.36*s*(1-this.wet*.3);c.sc=q?1.1:1;c.step(g*.6*(1+this.wet*.45)*(C5&&C5.g||1),flow*.6*s*(C5&&C5.w||1),.95-this.wet*.015,(p,i)=>{if(p[i+1]>floor)p[i+1]=floor-.2},this.clock*1.2+q*31,this.air*(1-this.wet*.3));for(let i=0;i<c.w.length;i++)if(c.p[i*3+1]>floor-1){c.o[i*3]+=(c.p[i*3]-c.o[i*3])*.45}}
+   if(te){c.p.set(c.t);c.o.set(c.t);c.was=1}else{if(c.was){c.was=0}c.lift=(P5Rig.WY||0)*.36*s*(1-this.wet*.3);c.sc=q?1.1:1;c.step(g*.6*(1+this.wet*.45)*(C5&&C5.g||1)*(WS5&&q?.3:1),(flow*(WS5&&q?1.35:1)-(WS5&&q?f*.16:0))*.6*s*(C5&&C5.w||1),.95-this.wet*.015,(p,i)=>{if(p[i+1]>floor)p[i+1]=floor-.2},this.clock*1.2+q*31,this.air*(1-this.wet*.3));for(let i=0;i<c.w.length;i++)if(c.p[i*3+1]>floor-1){c.o[i*3]+=(c.p[i*3]-c.o[i*3])*.45}}
   });
   // the last few shapes of a fast tail make its smear
   if(this.lash&&this.lash.t<=this.lash.hold&&this.lash.t>=this.lash.from){const c=this.tails[this.lash.tail===1?1:0],r=[];for(let i=0;i<c.r;i++){const k=(i*5+2)*3;r.push([c.p[k],c.p[k+1]])}this.smear.push(r);if(this.smear.length>5)this.smear.shift()}else if(this.smear.length)this.smear.shift();
@@ -478,6 +478,7 @@ class Body{
  }
  sh5(g,fn){g.save();fn();g.restore()}
  // some clothes come with a tail where the scarf goes. online only Yellow swaps, everybody else keeps their own
+ ws5(){const G=FITS[this.fit]&&FITS[this.fit].flat;return !!(G&&G.waist5&&this.scarf==='red'&&!this.cw)}
  tl5(){const G=FITS[this.fit]&&FITS[this.fit].flat;return !!(G&&G.tail5&&(this.scarf==='red')&&(!this.cw||this.cw.neck===1))}
  // or something that is neither: a braid, a sword, feathers. he still throws it like a scarf
  sc5(){const G=FITS[this.fit]&&FITS[this.fit].flat;return G&&G.scf&&this.scarf==='red'&&(!this.cw||this.cw.neck===1)?G.scf:null}
@@ -530,7 +531,7 @@ class Body{
   if(this.cw&&this.cw.line)this.cw.line(g,P,s);{const Z=this.sc5();if(Z&&Z.line)Z.line(g,P,s,this)}
   if(use){g.fillStyle=o.ink||'#150f1e';g.beginPath();g.arc(Hn[0],Hn[1],4.6*s,0,TAU);g.fill();g.fillStyle=GL||o.color||'#ffc21a';g.beginPath();g.arc(Hn[0],Hn[1],3.4*s,0,TAU);g.fill()}g.restore()}
  // scarf wound twice round the neck, bunched up under the ring
- wrap(g,C,front){if(this.tl5())return;const s=this.s,f=this.f,n=this.j.neck,h=this.j.head,a=Math.atan2(h[1]-n[1],h[0]-n[0])+Math.PI/2;g.save();g.translate(n[0]+(h[0]-n[0])*.1,n[1]+(h[1]-n[1])*.1);g.rotate(a);g.scale(f*s,s);if(this.cw&&this.cw.neck!==1){if(this.cw.neck)this.cw.neck(g,front,C)}else if(!front){g.fillStyle=C[1];g.beginPath();g.ellipse(-1,-2.2,8.6,4.4,0,0,TAU);g.fill()}else{g.fillStyle=C[1];g.beginPath();g.moveTo(-9.4,-1);g.quadraticCurveTo(-10,7.6,1,8);g.quadraticCurveTo(11.6,7,9.8,-1);g.quadraticCurveTo(1,4,-9.4,-1);g.fill();g.fillStyle=C[0];g.beginPath();g.moveTo(-9.6,-3.4);g.quadraticCurveTo(-10,3.4,.5,4.6);g.quadraticCurveTo(11.4,3.6,10.4,-3);g.quadraticCurveTo(1,1.4,-9.6,-3.4);g.fill();g.beginPath();g.moveTo(-8,2.6);g.quadraticCurveTo(-13,3,-12,8);g.quadraticCurveTo(-7,8.4,-4,5);g.fill()}g.restore()}
+ wrap(g,C,front){if(this.tl5()||this.ws5())return;const s=this.s,f=this.f,n=this.j.neck,h=this.j.head,a=Math.atan2(h[1]-n[1],h[0]-n[0])+Math.PI/2;g.save();g.translate(n[0]+(h[0]-n[0])*.1,n[1]+(h[1]-n[1])*.1);g.rotate(a);g.scale(f*s,s);if(this.cw&&this.cw.neck!==1){if(this.cw.neck)this.cw.neck(g,front,C)}else if(!front){g.fillStyle=C[1];g.beginPath();g.ellipse(-1,-2.2,8.6,4.4,0,0,TAU);g.fill()}else{g.fillStyle=C[1];g.beginPath();g.moveTo(-9.4,-1);g.quadraticCurveTo(-10,7.6,1,8);g.quadraticCurveTo(11.6,7,9.8,-1);g.quadraticCurveTo(1,4,-9.4,-1);g.fill();g.fillStyle=C[0];g.beginPath();g.moveTo(-9.6,-3.4);g.quadraticCurveTo(-10,3.4,.5,4.6);g.quadraticCurveTo(11.4,3.6,10.4,-3);g.quadraticCurveTo(1,1.4,-9.6,-3.4);g.fill();g.beginPath();g.moveTo(-8,2.6);g.quadraticCurveTo(-13,3,-12,8);g.quadraticCurveTo(-7,8.4,-4,5);g.fill()}g.restore()}
  sweep(g){this.swp(g,this.tr,15);if(this.smear.length>2)this.swp(g,this.smear.map(r=>[...r[r.length-1],...r[r.length>>1]]),30)}
  swp(g,T,WD){T=T.slice(-5);if(T.length<3)return;const n=T.length;g.save();for(const [w,c,al] of [[1,this.dyed()[0],.5],[.62,FITS[this.fit]&&FITS[this.fit].flat&&(this.cw||FITS[this.fit].flat.scarf)?this.dyed()[2]:'#ff8a8f',.6],[.26,'#fff4ea',.95]]){g.globalAlpha=al;g.fillStyle=c;g.beginPath();const P=[],Q=[];for(let i=0;i<n-1;i++)for(let k=0;k<9;k++){const t=k/9,a=T[Math.max(0,i-1)],b=T[i],d=T[i+1],e=T[Math.min(n-1,i+2)],cr=m=>.5*(2*b[m]+(d[m]-a[m])*t+(2*a[m]-5*b[m]+4*d[m]-e[m])*t*t+(3*b[m]-a[m]-3*d[m]+e[m])*t*t*t),u=(i+t)/(n-1),x=cr(0),y=cr(1),rx=cr(2)-x,ry=cr(3)-y,L=Math.hypot(rx,ry)||1,W=WD*this.s*w*Math.pow(u,1.3);P.push([x-rx/L*5*this.s*u,y-ry/L*5*this.s*u]);Q.push([x+rx/L*W,y+ry/L*W])}P.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));for(let i=Q.length-1;i>=0;i--)g.lineTo(...Q[i]);g.fill()}g.restore()}
 }

@@ -1,7 +1,7 @@
 // ================= the one everybody made =================
 // joined into part5_game.js by build_game.py. a new look for the outfit they give him at the end: a slim jacket, tacked together, and everybody he helped has sewn one thing on it and left the thread hanging.
 // the threads are light. with all ten it's finished. COAT2 is off until he has seen it, and then the old one goes on as it was
-const COAT2=false;
+const COAT2=true;
 function coat2(){const F=P5Rig.FITS,{pend}=P5Rig,INK5='#0d0f1f',GD='#ffd873',
  WHO=['bram','palm','moss','lark','pip','stitch','nell','eyelet','soot','orr'],
  HUE={stitch:'#ff9a5c',lark:'#ffd65a',orr:'#4fe0e0',pip:'#fff1c0',moss:'#9fe860',palm:'#ffb03c',soot:'#c79bff',eyelet:'#a9b8ff',bram:'#6fe0a8',nell:'#ff7f9c',violet:'#b48cff',nettle:'#bfeaff'},
@@ -32,23 +32,37 @@ function coat2(){const F=P5Rig.FITS,{pend}=P5Rig,INK5='#0d0f1f',GD='#ffd873',
  cut=(g,b,W)=>{if(!/^lash|airlash/.test(b.name))return;const k=clamp((b.t-3)/9,0,1);if(k<=0||k>=1)return;const s=b.s,f=b.f,n=W.L.length,up=/U$|3$/.test(b.name)?-1:/2$/.test(b.name)?-1:1,cx=b.x+f*7*s,cy=b.y-42*s,e=1-Math.pow(1-k,3);
   W.L.forEach((h,i)=>{const r=(31+i*2.5+(i%3)*2.4)*s,A=(-1.9+e*2.75+i*.03)*up,sp=(1.9-.8*k)*up,Q=[];for(let j=0;j<11;j++){const a=A-sp*j/10;Q.push([cx+f*Math.cos(a)*r,cy+Math.sin(a)*r*.82])}const c=grad(g,Q[0],Q[10],h);g.globalAlpha=(1-k*k)*.2;brush(g,Q,6*s,c,1);g.globalAlpha=1-k*k;brush(g,Q,2.3*s,c,1)});g.globalAlpha=1};
  let arm5=[0,0];
-F.together={name:'Everybody’s',how:'Help enough people. They’ll know what to do',shirt:'#232c56',body:[0,360,24,8.5,5,.9],cols:F.raincoat.cols,flat:{coat:'#232c56',shade:'#171d3d',inner:'#171d3d',trim:'#232c56',sleeve:'#232c56',shirt:'#232c56',arm:.94,cuff:7.2,leg:'#161a30',len:.98,flare:6.4,shoe:'#0e1122',boot:1,holly:0,get glove(){return tier()===3?'#f7efdc':0},
+F.together={name:'Everybody’s',how:'Help enough people. They’ll know what to do',shirt:'#d8cdb4',body:[30,330,29,13,7,.4],cols:F.wanderer.cols,mat:F.wanderer.mat,flat:{...F.wanderer.flat,waist5:1,coat:'#2f3f73',shade:'#1f2852',arm:.5,cuff:8.2,len:.6,flare:8.4,boot:1,get glove(){return 0},
  get scarf(){return ['#e8293f','#a3123b',tier()===3?'#ffd45a':'#ffe3bd']},
- behind:g=>{const T3=tier();arm5=[0,0];if(T3>=3)tail(g,'cB',-2.4,20,37,3.4,{heavy:.6,drag:.9},'#171d3d',GD);if(T3>=2)tail(g,'cA',-5.2,20,T3>=3?39:30,3.9,{heavy:.46,drag:.9},'#232c56',T3>=3?'#fff3c4':'#5a68a8')},
+ behind:g=>{arm5=[0,0];
+  // the back of the bandana: a knot, and two short ends that never keep still
+  tail(g,'bnB',-7,2.6,8,2,{heavy:1.1,drag:.75},'#a3123b');tail(g,'bnA',-7.8,1.4,10,2.4,{heavy:1,drag:.8},'#e8293f','#ff8a8f')},
  // orr's down the side of the leg, nell's round the top of the boot
  legd:(g,L)=>{if(H('orr'))L5(g,GD,1.1,[[L*.02,2.9],[L*.52,2.4]]);if(H('nell'))L5(g,GD,1.3,[[L*.56,-3],[L*.6,3]])},
  // moss did the top of the sleeve, stitch did the cuff
  sld:(g,L,q)=>{const up=!arm5[q];arm5[q]^=1;if(q)return;if(up&&H('moss'))L5(g,GD,1.2,[[1,-2.6],[L-1.5,-2.4]]);if(!up&&H('stitch'))for(const x of [L-4.4,L-1.9])L5(g,GD,1.2,[[x,-2.8],[x,2.8]])},
  deco:(g,t)=>{const T3=tier();
-  if(T3>=3){L5(g,'rgba(255,216,115,.35)',4,[[2.6,2],[5.2,12,4.6,25]]);L5(g,GD,1.6,[[2.6,2],[5.2,12,4.6,25]])}else tack(g,'#e9e2d0',[[2.6,2],[5.2,12,4.6,25]]);
-  if(H('bram'))L5(g,GD,1.3,[[-5.4,5],[1,8,6.2,15.4]]);
-  if(H('eyelet'))for(const y of [11,17]){E(g,INK5,2.4,y,1.8);E(g,'#f7efdc',2.4,y,1.2)}
-  if(H('palm')){L5(g,GD,1.9,[[-6.2,21.2],[7,21.4]])}else tack(g,'#e9e2d0',[[-5.6,21.2],[6.4,21.4]])},
+  if(T3>=3){L5(g,'rgba(255,216,115,.3)',4,[[2.6,2],[5.2,10,4.8,18]]);L5(g,GD,1.6,[[2.6,2],[5.2,10,4.8,18]])}else tack(g,'#c9a870',[[2.6,2],[5.2,10,4.8,18]]);
+  if(H('bram'))L5(g,GD,1.4,[[-5.4,5],[-2,8,.6,14.6]]);
+  if(H('eyelet'))for(const y of [9.5,14.5]){E(g,INK5,1.8,y,1.8);E(g,'#f7efdc',1.8,y,1.2)}
+  // the scarf, twice round his middle and tied at the back
+  const RD='#e8293f',DK='#a3123b',br=Math.sin(t*.05)*.25;P(g,INK5,[[-8.4,16.2],[8.2,17.4],[8.7,25.4],[-8.8,25.2]]);
+  g.fillStyle=DK;g.beginPath();g.moveTo(-7.4,17.2);g.quadraticCurveTo(1,20+br,7.3,18.4);g.lineTo(7.7,24.4);g.quadraticCurveTo(0,26,-7.8,24.2);g.fill();
+  g.fillStyle=RD;g.beginPath();g.moveTo(-7.5,17.2);g.quadraticCurveTo(1,19.6+br,7.3,18.2);g.lineTo(7.5,21);g.quadraticCurveTo(1,22.6+br,-7.6,20.6);g.fill();g.beginPath();g.moveTo(-7.6,21.8);g.quadraticCurveTo(1,24.4,7.6,22);g.lineTo(7.6,23.6);g.quadraticCurveTo(0,25.8,-7.7,24);g.fill();
+  if(H('palm'))L5(g,GD,1.3,[[-7,18.6],[1,21+br,7.2,19.6]]);
+  E(g,INK5,-7.4,21,4);E(g,DK,-7.4,21.2,3);E(g,RD,-7.8,20.4,2.3)},
  over:(g,t)=>{// soot's is the collar, lark's is the light on it, and pip's is sat on his back
-  P(g,INK5,[[-6.6,4],[-7.6,-6.4],[-2.4,-1.6],[1.4,2],[4.2,-1.8],[8.2,-5.6],[7.8,4],[1.6,6.8]]);P(g,'#1b2246',[[-5.7,3.2],[-6.5,-4.6],[-2,-.2],[1.2,3.4],[1.1,5.3]]);P(g,'#303c74',[[1.9,5.3],[1.8,3.2],[4.6,-.4],[7.2,-3.8],[6.9,3.2]]);
-  if(H('soot')){L5(g,GD,1.2,[[-6.2,-4.4],[-2,-.2],[1.3,3.2],[4.5,-.4],[7.1,-3.7]])}
-  if(H('lark')){g.save();const a=.75+.25*Math.sin(t*.09);g.globalAlpha*=.28*a;E(g,HUE.lark,1.6,6.4,5.4);g.restore();E(g,INK5,1.6,6.4,2.2);E(g,HUE.lark,1.6,6.4,1.5);E(g,'#fff',1.6,6.2,.7)}
-  if(H('pip')){const w=.7+.3*Math.abs(Math.sin(t*.06));for(const f of [-1,1]){P(g,INK5,[[-6,2.6],[-6+f*5.6*w-1,-3.4],[-6+f*5*w-.6,4.4]]);P(g,HUE.pip,[[-6,2.4],[-6+f*4.4*w-.9,-2.2],[-6+f*3.8*w-.5,3.4]])}}},
+  // the jacket's collar, turned up, and a bandana in it with the point blowing about
+  P(g,INK5,[[-7.6,5.2],[-9,-5.6],[-3.4,-2.2],[-1,3]]);P(g,'#1f2852',[[-6.7,4],[-7.8,-3.9],[-3.6,-1.2],[-1.6,3]]);
+  const q=pend('bnF',2.4,4,11.5,4,{heavy:1,drag:.62}),e=q[3],m=q[2],cx=clamp(e[0],-7,13),cy=Math.max(e[1],7);
+  g.fillStyle=INK5;g.beginPath();g.moveTo(-8.8,-3.4);g.quadraticCurveTo(-8.8,4.6,-3.2,8.2);g.quadraticCurveTo(m[0]-3,m[1]+2,cx,cy+2.2);g.quadraticCurveTo(m[0]+6,m[1]-.5,9.4,3.4);g.quadraticCurveTo(10.6,0,9.8,-3.8);g.quadraticCurveTo(1,1,-8.8,-3.4);g.fill();
+  g.fillStyle='#a3123b';g.beginPath();g.moveTo(-7.6,-1.6);g.quadraticCurveTo(-7.6,3.8,-2.6,7);g.quadraticCurveTo(m[0]-2,m[1]+1,cx,cy);g.quadraticCurveTo(m[0]+4.8,m[1]-1.2,8.4,2.8);g.quadraticCurveTo(9.4,0,8.8,-2.2);g.quadraticCurveTo(1,2.4,-7.6,-1.6);g.fill();
+  g.fillStyle='#e8293f';g.beginPath();g.moveTo(-7.7,-2.2);g.quadraticCurveTo(-7.7,2.4,-1,4.8);g.quadraticCurveTo(m[0]-.4,m[1]-1,cx+.2,cy-1.8);g.quadraticCurveTo(m[0]+4.4,m[1]-3,8.6,1.6);g.quadraticCurveTo(9.3,-.6,8.8,-2.6);g.quadraticCurveTo(1,1.6,-7.7,-2.2);g.fill();
+  L5(g,'#a3123b',1,[[-7,.4],[1,4.4,8.7,.2]]);for(const [a,b] of [[-3,3.4],[2,5.4],[6,3.2]])E(g,'#ffe9c8',a,b,.95);
+  P(g,INK5,[[5.4,4.6],[7.4,-.4],[10.6,-5],[9.8,4.8],[7,7.6]]);P(g,'#3b4d8c',[[6.4,4.4],[8,.2],[9.8,-2.8],[9,4.2],[7.1,6]]);
+  if(H('soot')){L5(g,GD,1.2,[[7,3.2],[8.1,0],[9.6,-2.5]]);L5(g,GD,1.2,[[-7.4,-3.4],[-6.6,2.6]])}
+  if(H('lark')){g.save();const a=.75+.25*Math.sin(t*.09);g.globalAlpha*=.28*a;E(g,HUE.lark,7.6,7.4,5.4);g.restore();E(g,INK5,7.6,7.4,2.2);E(g,HUE.lark,7.6,7.4,1.5);E(g,'#fff',7.6,7.2,.7)}
+  if(H('pip')){g.save();g.translate(-2.6,4.2);g.scale(.68,.68);const w=.7+.3*Math.abs(Math.sin(t*.06));for(const f of [-1,1]){P(g,INK5,[[-6,2.6],[-6+f*5.6*w-1,-3.4],[-6+f*5*w-.6,4.4]]);P(g,HUE.pip,[[-6,2.4],[-6+f*4.4*w-.9,-2.2],[-6+f*3.8*w-.5,3.4]])}g.restore()}},
  // the light he goes about in, all of it behind him
  aura:(g,b,D)=>{if(!b.j||!thr().length){D();return}const T3=tier(),s=b.s,t=b.clock,W=sim(b),c=[b.x,b.y-44*s];g.save();
   if(T3>=2){const r=(T3===3?74:52)*s,q=(T3===3?.3:.15)+.05*Math.sin(t*.05),G=g.createRadialGradient(c[0]-b.f*12*s,c[1],4*s,c[0]-b.f*12*s,c[1],r);G.addColorStop(0,`rgba(255,214,130,${q})`);G.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=G;g.fillRect(c[0]-r-14*s,c[1]-r,r*2+28*s,r*2)}
