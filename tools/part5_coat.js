@@ -31,14 +31,15 @@ function coat2(){const F=P5Rig.FITS,{pend}=P5Rig,INK5='#0d0f1f',GD='#ffd873',
  // hitting something: they come round with his arm, one fine line each
  cut=(g,b,W)=>{if(!/^lash|airlash/.test(b.name))return;const k=clamp((b.t-3)/9,0,1);if(k<=0||k>=1)return;const s=b.s,f=b.f,n=W.L.length,up=/U$|3$/.test(b.name)?-1:/2$/.test(b.name)?-1:1,cx=b.x+f*7*s,cy=b.y-42*s,e=1-Math.pow(1-k,3);
   W.L.forEach((h,i)=>{const r=(31+i*2.5+(i%3)*2.4)*s,A=(-1.9+e*2.75+i*.03)*up,sp=(1.9-.8*k)*up,Q=[];for(let j=0;j<11;j++){const a=A-sp*j/10;Q.push([cx+f*Math.cos(a)*r,cy+Math.sin(a)*r*.82])}const c=grad(g,Q[0],Q[10],h);g.globalAlpha=(1-k*k)*.2;brush(g,Q,6*s,c,1);g.globalAlpha=1-k*k;brush(g,Q,2.3*s,c,1)});g.globalAlpha=1},
- // the band round his neck is tied at the back. two thin ends, and they always trail behind him
- band=(g,b)=>{const s=b.s,f=b.f,t=b.clock,n=b.j.neck,m=7,W=b.bn5||(b.bn5={k:t,q:[]});const dt=t<W.k?1:clamp(t-W.k,0,4);W.k=t;[[25,.62,'#a3123b','#7a0d2c',2.1],[31,.3,'#e8293f','#ff8a8f',2.5]].forEach(([len,an,c,hi,w],i)=>{const sg=len*s/(m-1),ax=n[0]-f*(5.6-i)*s,ay=n[1]-(1.4-i*1.2)*s,cx=-f*Math.cos(an),cy=Math.sin(an);let Q=W.q[i];if(!Q||Math.hypot(Q[0][0]-ax,Q[0][1]-ay)>170)Q=W.q[i]=Array.from({length:m},(_,j)=>[ax+cx*j*sg,ay+cy*j*sg,ax+cx*j*sg,ay+cy*j*sg]);
+ // his first scarf, the blue one, tied round his middle. the two ends trail behind him
+ band=(g,b)=>{const s=b.s,f=b.f,t=b.clock,n=b.j.hip,m=8,W=b.bn5||(b.bn5={k:t,q:[]});const dt=t<W.k?1:clamp(t-W.k,0,4);W.k=t;[[32,1.02,'#26306f','#3c4fa6',3.3],[43,.6,'#4459b8','#a9b4ea',3.7]].forEach(([len,an,c,hi,w],i)=>{const sg=len*s/(m-1),ax=n[0]-f*(5+i)*s,ay=n[1]-(1+i*1.3)*s,cx=-f*Math.cos(an),cy=Math.sin(an);let Q=W.q[i];if(!Q||Math.hypot(Q[0][0]-ax,Q[0][1]-ay)>170)Q=W.q[i]=Array.from({length:m},(_,j)=>[ax+cx*j*sg,ay+cy*j*sg,ax+cx*j*sg,ay+cy*j*sg]);
   for(let d=0;d<dt;d++){for(let j=1;j<m;j++){const q=Q[j],v=j/(m-1),vx=(q[0]-q[2])*.84,vy=(q[1]-q[3])*.84,wv=Math.sin(t*.09-j*.95+i*1.9);q[2]=q[0];q[3]=q[1];q[0]+=vx+cx*.4*s;q[1]+=vy+(cy*.4+wv*.3*v)*s}
-   for(let r=0;r<4;r++){Q[0][0]=ax;Q[0][1]=ay;for(let j=1;j<m;j++){const a=Q[j-1],q=Q[j],dx=q[0]-a[0],dy=q[1]-a[1],l=Math.hypot(dx,dy)||1,e=(l-sg)/l,h=j===1?1:.5;q[0]-=dx*e*h;q[1]-=dy*e*h;if(j>1){a[0]+=dx*e*.5;a[1]+=dy*e*.5}}}}
-  Q[0][0]=ax;Q[0][1]=ay;const A=[],B=[];for(let j=0;j<m;j++){const q=Q[Math.min(m-1,j+1)],r=Q[Math.max(0,j-1)],dx=q[0]-r[0],dy=q[1]-r[1],l=Math.hypot(dx,dy)||1,k=w*s*[.7,.95,1,1.05,1.1,1,.25][j];A.push([Q[j][0]-dy/l*k,Q[j][1]+dx/l*k]);B.unshift([Q[j][0]+dy/l*k,Q[j][1]-dx/l*k])}
-  const all=[...A,...B];L5(g,INK5,2.4*s,[...all,all[0]]);P(g,c,all);L5(g,hi,.9*s,(f>0?B.slice(1,-1):A.slice(1,-1)))})};
+   for(let r=0;r<4;r++){Q[0][0]=ax;Q[0][1]=ay;for(let j=1;j<m;j++){const a=Q[j-1],q=Q[j],dx=q[0]-a[0],dy=q[1]-a[1],l=Math.hypot(dx,dy)||1,e=(l-sg)/l,h=j===1?1:.5;q[0]-=dx*e*h;q[1]-=dy*e*h;if(j>1){a[0]+=dx*e*.5;a[1]+=dy*e*.5}}}
+  if(!b.air)for(const q of Q)if(q[1]>b.y-3.6*s)q[1]=b.y-3.6*s}
+  Q[0][0]=ax;Q[0][1]=ay;const A=[],B=[];for(let j=0;j<m;j++){const q=Q[Math.min(m-1,j+1)],r=Q[Math.max(0,j-1)],dx=q[0]-r[0],dy=q[1]-r[1],l=Math.hypot(dx,dy)||1,k=w*s*[.55,.8,.95,1.05,1.12,1.16,1.14,1.02][j];A.push([Q[j][0]-dy/l*k,Q[j][1]+dx/l*k]);B.unshift([Q[j][0]+dy/l*k,Q[j][1]-dx/l*k])}
+  const all=[...A,...B];L5(g,INK5,2.4*s,[...all,all[0]]);P(g,c,all);L5(g,hi,1*s,(f>0?B.slice(1,-1):A.slice(1,-1)));const st=(j,u)=>[0,1].map(z=>[A,B.slice().reverse()].map(L=>L[j][z]+(L[j+1][z]-L[j][z])*u));for(const u of [.15,.62]){const [X,Y]=st(m-2,u);L5(g,'#dfe5ff',1.5*s,[[X[0],Y[0]],[X[1],Y[1]]])}})};
  let arm5=[0,0];
-F.together={name:'Everybody’s',how:'Help enough people. They’ll know what to do',shirt:'#f3e2bd',body:[74,300,25,12.5,6,.4],cols:F.wanderer.cols,mat:F.wanderer.mat,flat:{...F.wanderer.flat,waist5:1,coat:'#2b3a72',shade:'#1b244c',inner:'#c98a34',trim:'#f0a23c',sleeve:'#2b3a72',shirt:'#f3e2bd',arm:.16,cuff:9,leg:'#211c33',len:.74,flare:8.6,shoe:'#1b1526',boot:1,get glove(){return 0},
+F.together={name:'Everybody’s',how:'Help enough people. They’ll know what to do',shirt:'#2b3a72',body:[92,268,33,10.5,5,.6],cols:F.wanderer.cols,mat:F.wanderer.mat,flat:{...F.wanderer.flat,coat:'#2b3a72',shade:'#1b244c',inner:'#1b244c',trim:'#33458a',sleeve:'#2b3a72',shirt:'#2b3a72',arm:.72,cuff:7.8,leg:'#211c33',len:.74,flare:8.2,shoe:'#1b1526',boot:1,get glove(){return 0},
  get scarf(){return ['#e8293f','#a3123b',tier()===3?'#ffd45a':'#ffe3bd']},
  behind:g=>{arm5=[0,0]},
  // orr's down the side of the leg, nell's round the top of the boot
@@ -46,23 +47,20 @@ F.together={name:'Everybody’s',how:'Help enough people. They’ll know what to
  // moss did the top of the sleeve, stitch did the cuff
  sld:(g,L,q)=>{const up=!arm5[q];arm5[q]^=1;if(q)return;if(up&&H('moss'))L5(g,GD,1.2,[[1,-2.6],[L-1.5,-2.4]]);if(!up&&H('stitch'))for(const x of [L-4.4,L-1.9])L5(g,GD,1.2,[[x,-2.8],[x,2.8]])},
  deco:(g,t)=>{const T3=tier();
-  // open down the front: shirt in the middle, an edge down the near side of the jacket
-  P(g,'#2b3a72',[[-7.2,0],[-1.6,1],[-.4,9],[-1.4,18],[-7.6,18]]);P(g,'#1b244c',[[-7.2,0],[-4.8,.6],[-5.2,18],[-7.6,18]]);L5(g,'#f0a23c',1.7,[[-1.7,2],[-.2,9,-1.3,17]]);
-  if(T3>=3)L5(g,'#ffe9a8',1,[[-1.7,2],[-.2,9,-1.3,17]]);
-  if(H('bram'))L5(g,GD,1.4,[[-6.6,6],[-3.6,7.6,-.6,7.2]]);
-  if(H('eyelet'))for(const y of [7.5,12.5]){E(g,INK5,3.2,y,1.5);E(g,GD,3.2,y,.95)}
+  // it closes over to one side, with a gold edge that runs from his neck down to his hip
+  P(g,'#1b244c',[[-7.4,0],[-4.6,.6],[-5,18],[-7.6,18]]);P(g,'#384a8c',[[6.8,1],[7.4,18],[2.6,18],[4.4,9],[-1.2,2.4]]);
+  L5(g,INK5,3,[[-1.6,2.2],[4.2,8.6,2.4,17.6]]);L5(g,'#f0a23c',1.7,[[-1.6,2.2],[4.2,8.6,2.4,17.6]]);if(T3>=3)L5(g,'#ffe9a8',.9,[[-1.6,2.2],[4.2,8.6,2.4,17.6]]);
+  if(H('bram'))L5(g,GD,1.4,[[-6.6,6],[-3.2,7.4,.2,6.6]]);
+  if(H('eyelet'))for(const y of [8.4,13.2]){E(g,INK5,5.6,y,1.6);E(g,GD,5.6,y,1.05)}
   // the scarf, twice round his middle and tied at the back
-  const RD='#e8293f',DK='#a3123b',br=Math.sin(t*.05)*.25;P(g,INK5,[[-8.4,16.2],[8.2,17.4],[8.7,25.4],[-8.8,25.2]]);
+  const RD='#4459b8',DK='#26306f',br=Math.sin(t*.05)*.25;P(g,INK5,[[-8.4,16.2],[8.2,17.4],[8.7,25.4],[-8.8,25.2]]);
   g.fillStyle=DK;g.beginPath();g.moveTo(-7.4,17.2);g.quadraticCurveTo(1,20+br,7.3,18.4);g.lineTo(7.7,24.4);g.quadraticCurveTo(0,26,-7.8,24.2);g.fill();
   g.fillStyle=RD;g.beginPath();g.moveTo(-7.5,17.2);g.quadraticCurveTo(1,19.6+br,7.3,18.2);g.lineTo(7.5,21);g.quadraticCurveTo(1,22.6+br,-7.6,20.6);g.fill();g.beginPath();g.moveTo(-7.6,21.8);g.quadraticCurveTo(1,24.4,7.6,22);g.lineTo(7.6,23.6);g.quadraticCurveTo(0,25.8,-7.7,24);g.fill();
-  if(H('palm'))L5(g,GD,1.3,[[-7,18.6],[1,21+br,7.2,19.6]]);
+  L5(g,'#a9b4ea',1,[[-7.4,17.4],[1,19.8+br,7.2,18.4]]);if(H('palm'))L5(g,GD,1.3,[[-7,18.6],[1,21+br,7.2,19.6]]);
   E(g,INK5,-7.4,21,4);E(g,DK,-7.4,21.2,3);E(g,RD,-7.8,20.4,2.3)},
- over:(g,t)=>{// one smooth band, close to his neck. soot's stitch runs round it
-  g.fillStyle=INK5;g.beginPath();g.moveTo(-9,-3.6);g.quadraticCurveTo(-10,4.8,.6,5.6);g.quadraticCurveTo(10.8,4.8,10,-3.4);g.quadraticCurveTo(1,.4,-9,-3.6);g.fill();
-  g.fillStyle='#a3123b';g.beginPath();g.moveTo(-7.9,-2);g.quadraticCurveTo(-8.4,3.6,.6,4.4);g.quadraticCurveTo(9.6,3.6,9,-1.8);g.quadraticCurveTo(1,2,-7.9,-2);g.fill();
-  g.fillStyle='#e8293f';g.beginPath();g.moveTo(-8,-2.4);g.quadraticCurveTo(-8.3,1.8,.6,2.8);g.quadraticCurveTo(9.4,1.8,9,-2.2);g.quadraticCurveTo(1,1.4,-8,-2.4);g.fill();
-  if(H('soot'))L5(g,GD,1.1,[[-7.5,-.2],[.6,3.9,8.7,0]]);
-  // lark's light, on the end of the front knot. pip's is a little cross on the back
+ over:(g,t)=>{// soot's stitch runs along the shoulder
+  if(H('soot'))L5(g,GD,1.2,[[-7,3.6],[-3,5.2,.6,4.6]]);
+  // lark's light, on the front of the blue scarf. pip's is a little cross on the back
   if(H('lark')){g.save();const a=.75+.25*Math.sin(t*.09);g.globalAlpha*=.28*a;E(g,HUE.lark,5.4,21,5);g.restore();E(g,INK5,5.4,21,2.2);E(g,HUE.lark,5.4,21,1.5);E(g,'#fff',5.4,20.8,.7)}
   if(H('pip'))for(const d of [-1,1])L5(g,GD,1.2,[[-5.6,11.4-d*1.7],[-2.8,11.4+d*1.7]])},
  // the light he goes about in, all of it behind him
