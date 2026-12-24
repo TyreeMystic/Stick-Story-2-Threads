@@ -627,6 +627,7 @@ let SH=null;const ITEMS={stitch:[
  {n:'Sharpen the needles',d:()=>`Scarf hits harder. Needs 2 old needles, you have ${S.sv.nd}. Done ${S.sv.sharp} of 3.`,c:()=>[300,700,1400][S.sv.sharp]||0,ok:()=>S.sv.sharp<3,can:()=>S.sv.nd>=2,go:()=>{S.sv.nd-=2;S.sv.sharp++}},
  {n:'Thread spool',get d(){return hpD()},c:()=>(S.sv.buy.sp||0)?720:320,ok:()=>(S.sv.buy.sp||0)<2&&hpLeft(),go:()=>{S.sv.buy.sp=(S.sv.buy.sp||0)+1;hpFix(1)}},
  {n:'Charm pocket',d:'Wear one more charm at once.',c:()=>1500,ok:()=>!S.sv.buy.sl,go:()=>{S.sv.buy.sl=1;S.sv.slots++}},
+ {n:'Round We Go',d:'Charm. Hold the scarf on somebody small and swing them round. Let go to throw them.',c:()=>280,ok:()=>!S.sv.ch.includes('Round We Go'),go:()=>{S.sv.sw6=1;charm5('Round We Go')}},
  {n:'Drowned diver',d:'Outfit. It was in the river. It has been washed.',c:()=>1000,ok:()=>!S.sv.fits.includes('diver'),go:()=>S.sv.fits.push('diver')}],
  inch:REG.map((q,r)=>({n:'Map: '+q.n,d:'Draws the parts you have not walked yet.',c:()=>r?160+60*Object.keys(S.sv.maps).filter(k=>+k&&S.sv.maps[k]).length:80,ok:()=>!S.sv.maps[r],go:()=>{S.sv.maps[r]=1;S.mapC=null}})).concat([{n:'Collector’s pins',d:'Marks treasures on the parts of the map you know.',c:()=>900,ok:()=>!S.sv.buy.pins,go:()=>{S.sv.buy.pins=1}},{n:'Whispered corners',d:'Rings the places where the drawing does not add up.',c:()=>1300,ok:()=>!S.sv.buy.whis,go:()=>{S.sv.buy.whis=1}}])};
 const val=v=>typeof v==='function'?v():v;

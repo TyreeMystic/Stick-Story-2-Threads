@@ -34,7 +34,7 @@ function moDraw(L,sx,sy,z){const sv=S.sv,p=S.p,g=ctx,c=sv.coc;if(!c||S.in)return
  for(const e of [3,0]){const c1=e?INK:'#fff6dc',c2=e?INK:'#e2cfa2',w=.35+f*.75;for(const s of [-1,1]){P5(g,c1,[[0,0],[s*(20*w+e),-22-e],[s*(31*w+e),-8],[s*(20*w+e),5+e]]);P5(g,c2,[[0,2],[s*(18*w+e),7],[s*(14*w+e),20+e],[s*3,12+e]])}}
  for(const s of [-1,1]){E5(g,'#c4182e',s*(18*(.35+f*.75)),-9,3.4);E5(g,'#2a2030',s*(18*(.35+f*.75)),-9,1.5)}L5(g,INK,9,[[0,-7],[0,12]]);L5(g,'#5a4636',5,[[0,-6],[0,11]]);E5(g,INK,0,-11,6);E5(g,'#7d6248',0,-11,4);for(const s of [-1,1])L5(g,INK,1.8,[[s*2,-14],[s*8,-22]]);E5(g,'#fff',1.8,-11.6,1.3);g.restore()}
 // ---- the whole thing again. they remember, a bit
-const NGK=['fits','fit','ch','eq','slots','tr','pt','gad','gs','wx2','wxp','wpn','wep','sharp','buy','nd','swn','coc','shv','br5','sw5','df','hw5','tm5'];
+const NGK=['fits','fit','ch','eq','slots','tr','pt','gad','gs','wx2','wxp','wpn','wep','sharp','buy','nd','swn','coc','shv','br5','sw5','sw6','df','hw5','tm5','hu'];
 const ngCan=()=>{const s=G.save.p5W2;return !!s&&!!(s.dad||s.fin||s.stay||s.vh||s.c7&&s.c7.k>=3)},ngKeep=s=>{const o={};for(const k of NGK)if(s[k]!=null)o[k]=JSON.parse(JSON.stringify(s[k]));o.ngw=WK.filter(k=>k!=='none'&&WEP[k].ok(s));o.ng=(s.ng||0)+1;return o};
 const ngItem5=()=>ngCan()?[['New game plus',()=>{M5.page='ng5';M5.sel=1}]]:[];
 PG5.ng5=m=>[['Yes, all of it again',()=>{const s=G.save.p5W2;G.save.p5ng0=JSON.parse(JSON.stringify(s));G.save.p5ngk=ngKeep(s);saveGame();diffPg5(fresh)}],['No, keep my story',()=>{m.page='';m.sel=0}]];
