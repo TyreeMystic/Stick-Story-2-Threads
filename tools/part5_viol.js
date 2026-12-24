@@ -456,4 +456,4 @@ function vlYard(vis,L,sx,sy,z){if(!vlHome())return;const o=vlHs();if(!vis(o.x+16
 // it's light out, where it used to be dark. the grass has noticed
 const vlOut7=()=>vlHome()&&!S.lair&&!S.in&&(S.reg===0||S.reg===11),vlAmb=a=>{if(!vlOut7())return a;return A.mix(a,VLM[S.vl&&S.vl.m||0].a,.9*S.mix)},vlGr=c=>vlOut7()&&c?['#7fb552','#5b9448','#a3cc62','#8fc05c'].map(q=>vlTn(q,S.vl&&S.vl.m||0)):c;
 // nothing that bites comes down his street any more
-{const f0=c7Props;c7Props=function(){f0();if(S.reg===0&&!S.lair&&!S.seq&&vlHome())for(const e of S.en)if(!e.boss&&Math.abs(e.x-93*T)<1000&&Math.abs(e.y-15*T+100)<330)e.on=false}}
+const vlSafe=e=>S.reg===0&&!e.boss&&!S.lair&&Math.abs(e.x-93*T)<1000&&Math.abs(e.y-15*T+100)<330&&vlHome();
