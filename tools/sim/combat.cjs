@@ -3,7 +3,7 @@ const {game,run,base,prep,idle,J,errs}=require('./lib.cjs');let bad=0;const ok=(
 const g=prep(game('A')),gs=[g];run(gs,30);const all={};for(const k of ['harb','butch','hob','cask','road','last','drum','clap','armour','king','garden','overdue','stoke','winter','hale','sixty'])all[k]=1;
 g.ev(`G.save.p5W2=${base({bram:'spare',vey:'kill',kerr:'let',issa:'kill',none:'kill',dad:'kill',ink:6000,mb:all,hp:12,max:12,ab:{swing:1,ember:1,drop:1,grip:1},buy:{moon:1,icicle:1,brolly:1,hornw:1,winter:1},pan:[0,1,2,3,4,5,6,7,8,9],c7:{k:4,mt:1,nw:1},ms:{c:7,s:1},got:{blaze5:1,hard_2:1,hard_3:1}})};Part5.start(null);1`);idle(gs,300);
 const tap=(k,n=3)=>{g.keys([k]);run(gs,n);g.keys([]);run(gs,2)};g.ev("window.C=Part5._cb;S5().p.x=520;S5().p.y=600;1");idle(gs,60);
-ok('29 of them',J(g,'C.WK.length')===29,J(g,'C.WK.length'));ok('every one has two ways and a mastery',J(g,"C.WK.every(k=>C.UP5[k]&&C.UP5[k].length===2)"));
+ok('30 of them',J(g,'C.WK.length')===30,J(g,'C.WK.length'));ok('every one has two ways and a mastery',J(g,"C.WK.every(k=>C.UP5[k]&&C.UP5[k].length===2)"));
 // making
 ok('makes one',g.ev("(()=>{const s=S5().sv,i=s.ink,a=C.acts('keel');if(a.length!==1||!a[0].ok)return 'no '+JSON.stringify(a);Part5.s.wm={};a[0].go();return s.ink===i-250&&C.WEP.keel.ok(s)&&C.acts('keel').length===4})()")===true);g.ev("S5().sv.mk5=C.MK5.slice();S5().wm=null;1");
 ok('not without both halves',g.ev("(()=>{const s=S5().sv,m=s.mb;s.mk5=[];s.mb={harb:1};const r=C.acts('keel')[0].ok;s.mb=m;s.mk5=C.MK5.slice();return r})()")===false);

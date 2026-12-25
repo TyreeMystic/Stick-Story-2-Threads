@@ -412,6 +412,13 @@ const MNDS=[];{const free=(X,Y,w)=>!OBJ.some(o=>o.k!=='ring'&&Math.abs(o.x-X)<(o
  spot=(R,u,w)=>{const x=R.x+Math.floor(R.w*u);for(let j=R.y+R.h+1;j>R.y;j--)if(at(x,j)===1&&at(x,j-1)===0){if([-1,0,1].every(d=>at(x+d,j)===1&&!at(x+d,j-1)&&!at(x+d,j-2)&&!at(x+d,j-3))&&free(x*T+20,j*T,w))return [x*T+20,j*T];return null}return null},E9=reach(5,14,RULED),ok9=q=>{const x=Math.floor(q[0]/T),y=q[1]/T-1;return E9[id(x,y)]>=0||E9[id(x,y-1)]>=0};
  for(const n of ['r.gate','r.warren1','r.canopy','r.hollow','r.warren2',...Object.keys(RM).filter(k=>k[0]==='r')]){const R=RM[n];if(!R)continue;let ok=0;for(const u of [.3,.7,.5,.2,.8,.4,.6,.12,.9]){const q=spot(R,u,96);if(q&&ok9(q)){OBJ.push({k:'shov',x:q[0],y:q[1],r:R.r,id:'shov'});ok=1;break}}if(ok)break}
  const per={};let i=0;for(const R of Object.values(RM)){if((per[R.r]||0)>=3||R.r>10)continue;for(const u of [.37,.62,.24,.78,.48,.13,.9]){const q=spot(R,u,92);if(!q||!ok9(q)||hash(i,R.r,41)<.25){i++;continue}MNDS.push(q);OBJ.push({k:'mnd',x:q[0],y:q[1],r:R.r,id:'mnd_'+R.n,mi:MNDS.length-1});per[R.r]=(per[R.r]||0)+1;break}}}
+// ---------- under the Undertow: down through a hole in the sea bed, a long hall, a trench, and a cave with air in it ----------
+const DW5={sea:684,z:[[520,700,4560,1080],[3040,1080,5480,1360],[2720,1360,3720,1800],[5120,974,5400,1080]],cave:[4880,720,6800,960]};{const o=CUR;CUR=0;
+ for(let j=16;j<48;j++)for(let k=66;k<172;k++)if(j>25||k>113)if(j<37||k<96)own[(j-Y0)*GW+k-X0]=0;
+ for(const [x,y,w,h] of [[100,24,6,3],[84,27,53,7],[76,29,8,5],[78,34,6,3],[68,37,25,8],[128,20,7,7],[122,18,48,6],[117,22,5,5],[88,34,4,3],[93,40,2,3]])carve(x,y,w,h);
+ // things to swim round
+ for(const [x,y,w,h] of [[92,31,3,3],[108,27,4,3],[114,32,6,2],[99,33,4,1],[124,27,2,2],[72,42,5,3],[84,43,3,2],[80,39,4,1],[84,27,2,2],[160,22,3,2],[122,23,2,1]])fill(x,y,w,h);
+ OBJ.push({k:'rest',x:px(166),y:24*T,r:0,id:'rest_dw'});CUR=o}
 redo();
-return {edit,redo,SECRET2:SECRET,HID,STR,SUP,PROP,HNG,LG,CLB,T,X0,Y0,GW,GH,g,reg,dep,at,set,id,REG,OBJ,HOME,SWING,PAIN,SAW,RIDE,BOSS,SPAWN,WIND,ROOMS,ARENA,HARD,END,MNDS,LAIR,CHIM,FIRE,THR,SNK,CL7,NETT,NPC,SECRET,SKY,LOG,rng,hash,reach};
+return {DW5,edit,redo,SECRET2:SECRET,HID,STR,SUP,PROP,HNG,LG,CLB,T,X0,Y0,GW,GH,g,reg,dep,at,set,id,REG,OBJ,HOME,SWING,PAIN,SAW,RIDE,BOSS,SPAWN,WIND,ROOMS,ARENA,HARD,END,MNDS,LAIR,CHIM,FIRE,THR,SNK,CL7,NETT,NPC,SECRET,SKY,LOG,rng,hash,reach};
 })();
