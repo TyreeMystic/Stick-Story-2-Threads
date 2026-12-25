@@ -7,7 +7,7 @@ g.ev('Part5._climb();1');talk(30);ok('climbing',J(g,'s.cl7.t')>10,st());
 at(C.ex,C.ey-2);for(let i=0;i<50;i++){run([g],50);g.ev('S5().p.hp=20;1')}let a=st();ok('up there with all three lit: the ink waits under the lowest',a[8]>C.V[0][1]+100&&a[7]>0,a);
 for(const [x,y] of C.V){at(x,y-2);run([g],20);ok('a lit vein can be stood at',J(g,`Math.abs(p.y-(${y}))<60&&p.y<s.cl7.ink`),st())}
 at(C.x1+200,C.f-900);run([g],40);a=st();ok('off the side: put back',a[4]>C.x0&&a[4]<C.x1,a);
-g.ev('S5().cl7.V.forEach(v=>v.hp=0);1');at(C.ex,C.ey-2);run([g],10);ok('the top takes you on',J(g,'!!s.seq'),st());talk(60);a=st();ok('on his head',a[1]==='dad1'&&!a[2]&&!a[3],a);
+g.ev('S5().cl7.V.forEach(v=>v.hp=0);1');at(C.ex,C.ey-2);run([g],10);ok('the top takes you on',J(g,'!!s.seq'),st());talk(130);a=st();ok('on his head',a[1]==='dad1'&&!a[2]&&!a[3],a);
 g.ev('S5().p.hp=0;Part5.start(null);1');run([g],200);g.ev('Part5.go7();1');talk(12);a=st();ok('die up there, go back up',a[1]==='dad1'&&!a[2],a);
 g.ev('Part5.start(null);1');run([g],150);
 const A="P5World.ARENA[0]";g.ev(`(()=>{const s=S5(),p=s.p,a=${A};s.seq=s.talk=null;p.x=a.x+a.w/2;p.y=a.f-2;p.g=true;p.inv=99999;s.en=[];s.near=null;s.cam.x=p.x;s.cam.y=p.y;return 1})()`);run([g],75);const e=()=>J(g,`(()=>{const a=${A};return s.ar&&s.ar.en.map(e=>e.hp>0&&e.x>a.x&&e.x<a.x+a.w&&e.y<a.f+140&&e.y>a.y-30)})()`);

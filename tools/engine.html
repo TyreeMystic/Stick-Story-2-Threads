@@ -39,18 +39,20 @@ addEventListener('resize',fit);window.fitScreen=fit;fit()}
 // ================= input =================
 let lastDevice='kb',padRumble=null,padAny=null;
 const Input={keys:{},taps:{},held:{},prev:{},touch:{},touchTap:{},click:null};
-const ACTIONS=['left','right','up','down','jump','attack','dash','tool','heal','cycle','pause','confirm','back','parry','swap','quest'];
+const ACTIONS=['left','right','up','down','jump','attack','dash','tool','heal','cycle','pause','confirm','back','parry','swap','quest','emote'];
 const KEYMAP={left:['ArrowLeft','KeyA'],right:['ArrowRight','KeyD'],up:['ArrowUp','KeyW'],down:['ArrowDown','KeyS'],
  jump:['Space','KeyZ'],attack:['KeyJ','KeyX'],dash:['KeyK','KeyC','ShiftLeft','ShiftRight'],tool:['KeyL','KeyV'],
- heal:['KeyF','KeyU'],cycle:['KeyQ','KeyE','Tab'],parry:['KeyI','KeyO'],swap:['KeyR'],quest:['KeyT'],pause:['Escape','KeyP'],confirm:['Enter','Space','KeyZ','KeyJ'],back:['Escape','Backspace','KeyX']};
-const PAD_DEF={jump:[0],attack:[2],dash:[1],tool:[3],parry:[7],swap:[6,10],quest:[11],heal:[4],cycle:[5],pause:[9],up:[12],down:[13],left:[14],right:[15],confirm:[0,9],back:[1,8]};
+ heal:['KeyF','KeyU'],cycle:['KeyQ','KeyE','Tab'],parry:['KeyI','KeyO'],swap:['KeyR'],quest:['KeyT'],emote:['KeyG'],pause:['Escape','KeyP'],confirm:['Enter','Space','KeyZ','KeyJ'],back:['Escape','Backspace','KeyX']};
+const PAD_DEF={jump:[0],attack:[2],dash:[1],tool:[3],parry:[7],swap:[6],emote:[10],quest:[11],heal:[4],cycle:[5],pause:[9],up:[12],down:[13],left:[14],right:[15],confirm:[0,9],back:[1,8]};
 const PADMAP=JSON.parse(JSON.stringify(PAD_DEF)),KB_DEF=JSON.parse(JSON.stringify(KEYMAP));
 const BTN_NAMES=['A','B','X','Y','LB','RB','LT','RT','Back','Start','L-Stick','R-Stick','D-Up','D-Down','D-Left','D-Right','Home'];
 function keyLabel(code){if(!code)return '—';const m={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'Space',ShiftLeft:'L-Shift',ShiftRight:'R-Shift',ControlLeft:'L-Ctrl',ControlRight:'R-Ctrl',Escape:'Esc',Enter:'Enter',Tab:'Tab',Backspace:'Bksp',AltLeft:'Alt'};
  return m[code]||code.replace(/^Key/,'').replace(/^Digit/,'').replace(/^Numpad/,'Num ');}
 function applyBinds(){const b=G.save.binds||{};for(const a in KB_DEF)KEYMAP[a]=b.kb&&b.kb[a]?b.kb[a].slice():KB_DEF[a].slice();for(const a in PAD_DEF)PADMAP[a]=b.pad&&b.pad[a]?b.pad[a].slice():PAD_DEF[a].slice();
  // controls somebody changed before this button was there
- if(b.pad&&!b.pad.quest)PADMAP.swap=PADMAP.swap.filter(q=>q!==11);if(b.kb&&!b.kb.quest)for(const a in KEYMAP)if(a!=='quest'&&KEYMAP[a].includes('KeyT'))KEYMAP.quest=['KeyG','KeyB','KeyN'].filter(k=>!Object.keys(KEYMAP).some(q=>KEYMAP[q].includes(k))).slice(0,1)}
+ if(b.pad&&!b.pad.quest)PADMAP.swap=PADMAP.swap.filter(q=>q!==11);if(b.kb&&!b.kb.quest)for(const a in KEYMAP)if(a!=='quest'&&KEYMAP[a].includes('KeyT'))KEYMAP.quest=['KeyG','KeyB','KeyN'].filter(k=>!Object.keys(KEYMAP).some(q=>KEYMAP[q].includes(k))).slice(0,1);
+ if(b.pad&&!b.pad.emote){for(const a in PADMAP)if(a!=='emote')PADMAP[a]=PADMAP[a].length>1?PADMAP[a].filter(q=>q!==10):PADMAP[a];if(Object.keys(PADMAP).some(q=>q!=='emote'&&PADMAP[q].includes(10)))PADMAP.emote=[]}
+ if(b.kb&&!b.kb.emote&&Object.keys(KEYMAP).some(q=>q!=='emote'&&KEYMAP[q].includes('KeyG')))KEYMAP.emote=['KeyH','KeyB','KeyM'].filter(k=>!Object.keys(KEYMAP).some(q=>q!=='emote'&&KEYMAP[q].includes(k))).slice(0,1)}
 applyBinds();
 addEventListener('keydown',e=>{if(!e.repeat)Input.taps[e.code]=true;Input.keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code))e.preventDefault();lastDevice='kb';AU.unlock()});
 addEventListener('keyup',e=>{Input.keys[e.code]=false});
