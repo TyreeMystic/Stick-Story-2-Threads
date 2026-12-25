@@ -152,7 +152,10 @@ function want(r){if(!cache[r]){cache[r]={L:SETS[r]().map(f=>({f,v:null}))};cache
 function work(all){if(!queue.length)return;const n=all?queue.length:1;for(let i=0;i<n;i++){const o=queue.shift();o.v=o.f()}}
 const ready=r=>cache[r]&&cache[r].L.every(o=>o.v);
 // true perspective: every layer shares one vanishing point and zooms about the middle of the picture
-function draw(g,r,cx,cy,z,alpha,open=0,sky=0){const s=want(r),R=P5World.REG[r].r,mx=(R[0]+R[2])*20,my=(R[1]+R[3])*20;g.save();g.globalAlpha=alpha;g.imageSmoothingEnabled=true;
+// on the lower settings the backdrop is painted small and stretched. it is soft anyway
+let sm5=null,sg5=null;
+function draw(g,r,cx,cy,z,alpha,open=0,sky=0){if(g===ctx&&/^(low|perf)$/.test(gfx5())){if(!sm5){sm5=mk(W/2,H/2);sg5=sm5.getContext('2d',{alpha:false});sg5.scale(.5,.5)}draw0(sg5,r,cx,cy,z,1,open,sky);if(!want(r).L[0].v)return;g.save();g.globalAlpha=alpha;g.imageSmoothingEnabled=true;g.drawImage(sm5,0,0,W,H);g.restore();return}draw0(g,r,cx,cy,z,alpha,open,sky)}
+function draw0(g,r,cx,cy,z,alpha,open=0,sky=0){const s=want(r),R=P5World.REG[r].r,mx=(R[0]+R[2])*20,my=(R[1]+R[3])*20;g.save();g.globalAlpha=alpha;g.imageSmoothingEnabled=true;
  s.L.forEach((o,i)=>{const v=o.v;if(!v)return;if(i===0){const q=1+(z-1)*.03,w=v.w*q*1.04,h=v.h*q*1.04;g.drawImage(v.c,W/2-w/2-Math.tanh((cx-mx)/5000)*18,H/2-h/2-Math.tanh((cy-my)/3000)*14,w,h);return}
   g.globalAlpha=alpha*(i===3?1-open*.88:i===2?1-open*.3:1);if(g.globalAlpha<.02)return;const k=v.k,q=1+(z-1)*k*1.25,w=LW*q,h=LH*q,up=sky?Math.max(0,sky-cy)*k*.55:0,dy=120*Math.tanh((cy-my)*k*.55/120)-Math.min(620,up),y=H/2-h*.585-dy*q,x=W/2-w/2-(cx-mx)*k*q;if(v.once){const m=(w-W)/2;g.drawImage(v.c,W/2-w/2-Math.max(-m,Math.min(m,(cx-mx)*k*q)),y,w,h)}else{let a=((x%w)+w)%w-w;for(;a<W;a+=w)g.drawImage(v.c,a,y,w+1,h)}});
  g.restore()}

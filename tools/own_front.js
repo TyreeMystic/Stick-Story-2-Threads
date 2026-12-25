@@ -12,32 +12,68 @@ const updDraw=()=>{text('Version '+GAME_VERSION,W-22,26,14,'#a99db0','right',SF,
  if(UPD.st==='ready'){ctx.fillStyle='#17663a';ctx.beginPath();ctx.roundRect(r[0]-14,r[1]-4,r[2]+28,32,9);ctx.fill();ctx.strokeStyle='#7dffa0';ctx.lineWidth=2;ctx.stroke()}
  text(updWord(),UPD.st==='ready'?W-22:W-22,r[1]+13,17,UPD.st==='ready'?'#fff':c,'right',SF,'700');if(/idle|latest|ready|fail|off/.test(UPD.st))hint(['@heal'],r[0]-(UPD.st==='ready'?44:34),r[1]+12,'left');ctx.restore()};
 
-// ---- Options: two more pages
-const SCR5=[['Full screen',()=>app2?(UPD.full?'On':'Off'):document.fullscreenElement?'On':'Off',()=>{if(app2)app2.full().then(v=>{UPD.full=v});else if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}],
- ['Sharpness',s=>({low:'Low, for slow computers',max:'Highest'})[s.res]||'Normal',(s,d)=>{const L=['low','auto','max'];s.res=L[(Math.max(0,L.indexOf(s.res||'auto'))+(d||1)+3)%3];fitScreen()}],
- ['Frames a second',s=>s.fps?s.fps+'':'As many as the screen shows',(s,d)=>{const L=[0,30,60,120,144];s.fps=L[(Math.max(0,L.indexOf(s.fps||0))+(d||1)+5)%5]}],
- ['Graphics',s=>({low:'Low, fastest',mid:'Medium'})[s.p5Gfx]||'High',(s,d)=>{const L=['low','mid','high'];s.p5Gfx=L[(Math.max(0,L.indexOf(s.p5Gfx||'high'))+(d||1)+3)%3];fitScreen()}],
- ['FPS counter',s=>s.p5Fps==='on'?'On':'Off',s=>{s.p5Fps=s.p5Fps==='on'?'off':'on'}],
- ['Hints along the bottom',s=>s.p5Hints==='off'?'Hidden':'Shown',s=>{s.p5Hints=s.p5Hints==='off'?'on':'off'}],
- ['Controls on the screen',s=>s.p5Ctl==='off'?'Hidden':'Shown',s=>{s.p5Ctl=s.p5Ctl==='off'?'on':'off'}],
- ['Buttons to show',s=>({xbox:'Xbox',ps:'PlayStation',kb:'Keyboard'})[s.p5Btn]||'Whatever you’re using',(s,d)=>{const L=['auto','xbox','ps','kb'];s.p5Btn=L[(Math.max(0,L.indexOf(s.p5Btn||'auto'))+(d||1)+4)%4]}],
- ...(app2?[['Updates',()=>updWord(),()=>updGo()],['Shortcut on the desktop',()=>UPD.sc||'Make one',()=>app2.shortcut().then(ok=>{UPD.sc=ok?'Done':'Couldn’t'})]]:[])];
 if(app2&&app2.isFull)app2.isFull().then(v=>{UPD.full=v}).catch(()=>{});
 const KEY5=[['jump','Jump'],['attack','Attack'],['dash','Dash'],['tool','Scarf'],['parry','Guard'],['heal','Mend'],['cycle','Gadget'],['swap','Next gadget'],['quest','Where to go next'],['up','Up, talk'],['down','Down'],['left','Left'],['right','Right'],['pause','Pause']];
 const binds5=()=>{G.save.binds={kb:{},pad:{}};for(const [a] of KEY5){G.save.binds.kb[a]=KEYMAP[a].slice();G.save.binds.pad[a]=(PADMAP[a]||[]).slice()}saveGame()};
-const PGN5={scr:'Screen and hints',key:'Change controls'};
-OPTS.push(['Screen and hints',()=>'Open',()=>{}],['Change controls',()=>'Open',()=>{}]);
-{const s0=optStep;optStep=function(o,ud,lr,cf,bk){const n=OPTS[o.osel][0];if(!o.pg2){if((n==='Screen and hints'||n==='Change controls')&&!o.old5&&(cf||lr>0)&&!ud){o.pg2=n==='Screen and hints'?'scr':'key';o.pi=0;o.wt=0;o.kc=pad()?1:0;sfx('select');return false}return s0(o,ud,lr,cf,bk)}
- if(o.pg2==='scr'){if(bk){o.pg2='';sfx('blip');return false}if(ud){o.pi=(o.pi+ud+SCR5.length)%SCR5.length;sfx('blip')}if(lr||cf){SCR5[o.pi][2](G.save.set,lr||1);saveGame();sfx('select')}return false}
- // controls: pick one, press the new key or button
- const N=KEY5.length+1,pd=o.kc;if(o.wt){o.wt++;if(o.wt<8){Input.lastTaps={};return false}const a=KEY5[o.pi][0],k=Object.keys(Input.lastTaps||{})[0];if(k==='Escape'||o.wt>420){o.wt=0;return false}
+// ---- what's in this computer. a look at the graphics card and a quick go at painting, then the settings to match
+const HW5={n:'',c:0,g:'',on:0};
+function hwName(){let r='';try{const c=document.createElement('canvas'),g=c.getContext('webgl');if(g){const e=g.getExtension('WEBGL_debug_renderer_info');r=String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||'');const l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext()}}catch(_){}
+ HW5.g=r;const m=/ANGLE \([^,]*,\s*([^,]+)/.exec(r);HW5.n=(m?m[1]:r).replace(/\(R\)|\(TM\)|\(C\)/gi,'').replace(/Direct3D.*|OpenGL.*|\(0x[^)]*\)|vs_\d.*/gi,'').replace(/\s+/g,' ').trim().slice(0,34)||'Unknown graphics card';HW5.c=navigator.hardwareConcurrency||0}
+function hwTime(){const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},b=mk(1280,720),q=b.getContext('2d');const l=q.createLinearGradient(0,0,1280,720);l.addColorStop(0,'rgba(90,30,60,.5)');l.addColorStop(1,'rgba(20,60,90,.2)');q.fillStyle=l;q.fillRect(0,0,1280,720);let t=1e9;for(let k=0;k<3;k++){const g=mk(1280,720).getContext('2d');/* a fresh one each time: reading one back over and over makes the browser stop using the graphics card for it */const s=performance.now();for(let i=0;i<30;i++){g.globalCompositeOperation=i%5===4?'lighter':'source-over';g.drawImage(b,-(i%7),-(i%5),1290,728)}g.getImageData(0,0,1,1);t=Math.min(t,performance.now()-s)}return t}
+function detect5(){const st=G.save.set;try{hwName();const t=hwTime(),soft=/swiftshader|llvmpipe|basic render|software/i.test(HW5.g),small=/intel/i.test(HW5.g)&&!/arc/i.test(HW5.g);let i=soft?3:t<9?0:t<20?1:t<42?2:3;if(small)i=Math.max(i,1);if(HW5.c&&HW5.c<=2)i=Math.max(i,2);HW5.t=t;HW5.on=1;st.p5Gfx='auto';st.p5Ag=GL5[i];st.p5Hw=1;ag5.n=ag5.p=ag5.off=0;ag5.w=8}catch(_){st.p5Hw=1}fitScreen();saveGame()}
+if(!G.save.set.p5Hw&&!GL5.includes(G.save.set.p5Gfx))setTimeout(detect5,1200);
+
+// ---- Settings: the pages along the top, the way most games have them
+const opt5=n=>OPTS.find(q=>q[0]===n),old5R=n=>OLD5.find(q=>q[0]===n),GN5={perf:'Performance',low:'Low',mid:'Medium',high:'High'},cyc5=(k,L)=>(s,d)=>{s[k]=L[(Math.max(0,L.indexOf(s[k]||L[0]))+(d||1)+L.length)%L.length]},onoff=(n,k,d,t)=>({n,v:s=>s[k]==='off'?'Off':'On',go:s=>{s[k]=s[k]==='off'?'on':'off';if(t)t()},d});
+const from5=(q,n,d,x={})=>({n,v:q[1],go:q[2],d,...x});
+const SET5=[['Video',[
+  {n:'Auto-detect settings',v:()=>HW5.on?GN5[gfx5()]:'Run',btn:1,go:()=>detect5(),d:()=>HW5.on?HW5.n+(HW5.c?', '+HW5.c+' CPU threads':'')+'. Set to '+GN5[gfx5()]+'.':'Checks your graphics card and speed, then picks the best quality for this computer.'},
+  {n:'Graphics quality',v:s=>GL5.includes(s.p5Gfx)?GN5[s.p5Gfx]:'Auto ('+GN5[gfx5()]+')',go:(s,d)=>{cyc5('p5Gfx',['auto','perf','low','mid','high'])(s,d);if(s.p5Gfx==='auto'){ag5.n=ag5.p=ag5.off=0;ag5.w=8}fitScreen()},d:'Performance gives the most FPS. Auto turns itself down if the game starts to lag.'},
+  {n:'Resolution',v:s=>gfx5()!=='high'?'Set by quality':({low:'Low',max:'Ultra'})[s.res]||'Normal',go:(s,d)=>{if(gfx5()!=='high'){sfx('clang');return}cyc5('res',['auto','max','low'])(s,d);fitScreen()},d:'How sharp the picture is. Only changes on High quality.'},
+  {n:'Display mode',v:()=>(app2?UPD.full:document.fullscreenElement)?'Fullscreen':'Windowed',go:()=>{if(app2)app2.full().then(v=>{UPD.full=v});else if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})},d:'You can also press F11.'},
+  {n:'Frame rate limit',v:s=>s.fps?s.fps+' FPS':'Unlimited',go:(s,d)=>{const L=[0,30,60,120,144];s.fps=L[(Math.max(0,L.indexOf(s.fps||0))+(d||1)+5)%5]},d:'A lower limit keeps the computer cooler.'},
+  {n:'Show FPS',v:s=>s.p5Fps==='on'?'On':'Off',go:s=>{s.p5Fps=s.p5Fps==='on'?'off':'on'},d:'Shows the frame rate in the corner.'},
+  onoff('Weather effects','p5Weather','Rain, snow, wind and storms.'),
+  from5(opt5('Screen shake'),'Screen shake','Shakes the camera on big hits.')]],
+ ['Audio',[from5(opt5('Music'),'Music volume','How loud the music is.',{bar:s=>s.music}),from5(opt5('Sound effects'),'Effects volume','Hits, steps, weather and everything else.',{bar:s=>s.sfx}),{n:'Creature voices',v:s=>s.p5Vox==='on'?'On':'Off',go:old5R('Creature voices')[2],d:'Enemies make voice sounds.'}]],
+ ['Controls',[{n:'Key bindings',v:()=>'Edit',btn:1,pg:'key',d:'Change the keys and controller buttons.'},{n:'Button icons',v:s=>({xbox:'Xbox',ps:'PlayStation',kb:'Keyboard'})[s.p5Btn]||'Auto',go:cyc5('p5Btn',['auto','xbox','ps','kb']),d:'Which buttons the game shows you. Auto matches what you’re using.'},from5(opt5('Controller rumble'),'Controller vibration','Only for controllers that can vibrate.'),onoff('Show controls','p5Ctl','Shows which buttons do what while you play.')]],
+ ['Gameplay',[from5(opt5('Difficulty'),'Difficulty',()=>RU5?'You can’t change it in the middle of Boss Rush.':sv5()?DF5().d:'You pick this when you start a story.'),{...from5(opt5('Words'),'Text speed','How fast people talk.'),v:s=>({slow:'Slow',fast:'Fast',wait:'Wait for button'})[s.p5Words]||'Normal'},onoff('Tutorial tips','p5Hints','Little tips at the bottom of the screen.'),from5(opt5('Blood'),'Blood','Turn blood on or off.'),{n:'Classic options',v:()=>'Open',btn:1,pg:'old',d:'Put new things back to how they used to be.'},
+  ...(app2?[{n:'Check for updates',v:()=>updWord(),btn:1,go:()=>updGo(),d:'Looks for a new version of the game.'},{n:'Desktop shortcut',v:()=>UPD.sc||'Create',btn:1,go:()=>app2.shortcut().then(ok=>{UPD.sc=ok?'Done':'Couldn’t'}),d:'Puts the game on your desktop.'}]:[])]],
+ ['Credits',[]]];
+const s5X=150,s5W=980,s5Y=i=>232+i*47,s5T=i=>s5X+88+i*196;
+{const k0=optStep,O5=()=>G.save.set;
+const keys5=(o,ud,lr,cf,bk)=>{// controls: pick one, press the new key or button
+ const N=KEY5.length+1,pd=o.kc;if(o.wt){o.wt++;if(o.wt<8){Input.lastTaps={};return}const a=KEY5[o.pi][0],k=Object.keys(Input.lastTaps||{})[0];if(k==='Escape'||o.wt>420){o.wt=0;return}
   if(k&&!pd){for(const [b] of KEY5)if(b!==a)KEYMAP[b]=KEYMAP[b].filter(q=>q!==k);KEYMAP[a]=[k].concat(KEYMAP[a].filter(q=>q!==k)).slice(0,2);binds5();o.wt=0;sfx('bell')}
-  else if(pd&&padAny!=null){for(const [b] of KEY5)if(b!==a&&PADMAP[b])PADMAP[b]=PADMAP[b].filter(q=>q!==padAny);PADMAP[a]=[padAny];binds5();o.wt=0;sfx('bell')}return false}
- if(bk){o.pg2='';sfx('blip');return false}if(ud){o.pi=(o.pi+ud+N)%N;sfx('blip')}if(lr){o.kc=o.kc?0:1;sfx('blip');return false}if(cf){sfx('select');if(o.pi===KEY5.length){delete G.save.binds;applyBinds();saveGame()}else o.wt=1}return false}}
-{const d0=optDraw;optDraw=function(o){if(!o.pg2)return d0.apply(this,arguments);ctx.fillStyle='rgba(10,7,14,.88)';ctx.fillRect(100,86,892,560);text(PGN5[o.pg2],130,130,50,'#fff3dc','left',SF,'700');
- if(o.pg2==='scr'){SCR5.forEach((q,i)=>{const on=o.pi===i,y=206+i*Math.min(43,406/(SCR5.length-1));text(q[0],132+(on?8:0),y,27,on?'#fff':'#9d92a6','left',SF,on?'700':'500');text(q[1](G.save.set),960,y,24,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(132,y+18,830)});hint(['@left','@right','change','@back','back'],132,H-46,'left');return}
- const pd=o.kc;['Keyboard','Controller'].forEach((n,i)=>{const on=!!pd===!!i,x=742+i*160;if(on){ctx.fillStyle='#8d1626';ctx.beginPath();ctx.roundRect(x-74,112,148,38,9);ctx.fill()}text(n,x,132,21,on?'#fff':'#9d92a6','center',SF,on?'700':'500')});[...KEY5,['','Put them all back']].forEach(([a,n],i)=>{const on=o.pi===i,x=132+(i>7?450:0),y=214+(i%8)*50;text(n,x+(on?8:0),y,24,on?'#fff':'#9d92a6','left',SF,on?'700':'500');
-  if(a)text(on&&o.wt?((o.wt>>4)%2?pd?'Press a button':'Press a key':''):pd?(PADMAP[a]||[]).map(b=>BTN_NAMES[b]||b).join(', ')||'None':KEYMAP[a].map(keyLabel).join(', ')||'None',x+390,y,20,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(x,y+18,390)});hint(o.wt?[pd?'press the new button on your controller':'press the new key']:['@up','@down','choose','@confirm','change','@left','@right','keyboard or controller','@back','back'],132,H-46,'left')}}
+  else if(pd&&padAny!=null){for(const [b] of KEY5)if(b!==a&&PADMAP[b])PADMAP[b]=PADMAP[b].filter(q=>q!==padAny);PADMAP[a]=[padAny];binds5();o.wt=0;sfx('bell')}return}
+ if(bk){o.pg2='';sfx('blip');return}if(ud){o.pi=(o.pi+ud+N)%N;sfx('blip')}if(lr){o.kc=o.kc?0:1;sfx('blip');return}if(cf){sfx('select');if(o.pi===KEY5.length){delete G.save.binds;applyBinds();saveGame()}else o.wt=1}};
+optStep=function(o,ud,lr,cf,bk){
+ if(o.pg2==='key'){keys5(o,ud,lr,cf,bk);return false}
+ if(o.pg2==='old'){if(bk){o.pg2='';sfx('blip');return false}if(ud){o.oi=((o.oi||0)+ud+OLD5.length)%OLD5.length;sfx('blip')}if(lr||cf){OLD5[o.oi||0][2](O5(),lr||1);saveGame();sfx('select')}return false}
+ if(o.tb==null)o.tb=0;const tab=d=>{o.tb=(o.tb+d+SET5.length)%SET5.length;o.osel=o.osel<0||!SET5[o.tb][1].length?-1:0;sfx('blip')};
+ // the mouse: point at a line, click to change it
+ const M=Input.mouse,ck=takeClick(),q=ck||M;if(q&&(ck||o.mmv!=null&&o.mmv!==M.moved)){const R=SET5[o.tb][1],i=R.findIndex((_,i)=>Math.abs(q.y-s5Y(i))<22&&q.x>s5X-20&&q.x<s5X+s5W+20);if(i>=0){if(i!==o.osel){o.osel=i;sfx('blip')}if(ck){if(R[i].btn)cf=true;else lr=q.x<s5X+s5W-190&&!R[i].bar?1:q.x<s5X+s5W-150?-1:1}}else if(ck){cf=false;const t=SET5.findIndex((_,i)=>Math.abs(q.x-s5T(i))<92&&Math.abs(q.y-166)<24);if(t>=0){o.tb=t;o.osel=SET5[t][1].length?0:-1;sfx('blip');return false}}}if(M)o.mmv=M.moved;
+ if(bk)return true;if(pressed('swap')||pressed('dash')&&!cf){tab(1);return false}if(pressed('cycle')||pressed('heal')&&!cf){tab(-1);return false}
+ const R=SET5[o.tb][1],n=R.length;if(ud){o.osel=n?((o.osel+1+ud+n+1)%(n+1))-1:-1;sfx('blip')}
+ if(o.osel<0){if(lr)tab(lr);else if(cf&&n){o.osel=0;sfx('blip')}return false}
+ const r=R[o.osel];if(!r){o.osel=n?0:-1;return false}
+ if(r.pg&&(cf||lr>0)){o.pg2=r.pg;o.pi=o.oi=0;o.wt=0;o.kc=pad()?1:0;sfx('select');return false}
+ if(r.go&&(r.btn?cf:lr||cf)){sfx('select');r.go(O5(),lr||1);saveGame()}return false};
+const base=(t,sub)=>{ctx.fillStyle='rgba(9,6,13,.93)';ctx.fillRect(0,0,W,H);text(t,s5X-20,92,50,'#fff3dc','left',SF,'700');if(sub)text(sub,s5X-18,140,20,'#c9bfd0','left',SF,'italic 500')},
+ arrow=(x,y,d,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x+d*6,y);ctx.lineTo(x-d*4,y-7);ctx.lineTo(x-d*4,y+7);ctx.fill()},
+ val=(r,y,on)=>{const v=r.v(O5()),X=s5X+s5W,c=on?'#ffb056':'#b9adbf';if(r.btn){ctx.font=`600 21px ${SF}`;const w=Math.max(110,ctx.measureText(v).width+36);ctx.fillStyle=on?'#8d1626':'rgba(255,255,255,.08)';ctx.beginPath();ctx.roundRect(X-w,y-17,w,34,8);ctx.fill();text(v,X-w/2,y+1,21,on?'#fff':'#cfc4d6','center',SF,'600');return}
+  if(r.bar){const k=r.bar(O5()),w=220,x=X-w-84;ctx.fillStyle='rgba(255,255,255,.14)';ctx.beginPath();ctx.roundRect(x,y-4,w,8,4);ctx.fill();if(k>.01){ctx.fillStyle=on?'#e8293f':'#8a5a66';ctx.beginPath();ctx.roundRect(x,y-4,w*k,8,4);ctx.fill()}ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+w*k,y,8,0,TAU);ctx.fill();text(v,X-14,y+1,22,c,'right',SF,'600');return}
+  text(v,X-130,y+1,22,c,'center',SF,'600');arrow(X-254,y,-1,on?'#e8293f':'rgba(255,255,255,.2)');arrow(X-6,y,1,on?'#e8293f':'rgba(255,255,255,.2)')};
+optDraw=function(o){
+ if(o.pg2==='key'){const pd=o.kc;base('Key bindings');['Keyboard','Controller'].forEach((n,i)=>{const on=!!pd===!!i,x=742+i*160;if(on){ctx.fillStyle='#8d1626';ctx.beginPath();ctx.roundRect(x-74,72,148,38,9);ctx.fill()}text(n,x,92,21,on?'#fff':'#9d92a6','center',SF,on?'700':'500')});[...KEY5,['','Reset to default']].forEach(([a,n],i)=>{const on=o.pi===i,x=132+(i>7?510:0),y=190+(i%8)*52;text(n,x+(on?8:0),y,24,on?'#fff':'#9d92a6','left',SF,on?'700':'500');
+  if(a)text(on&&o.wt?((o.wt>>4)%2?pd?'Press a button':'Press a key':''):pd?(PADMAP[a]||[]).map(b=>BTN_NAMES[b]||b).join(', ')||'None':KEYMAP[a].map(keyLabel).join(', ')||'None',x+440,y,20,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(x,y+18,440)});hint(o.wt?[pd?'press the new button on your controller':'press the new key']:['@up','@down','choose','@confirm','change','@left','@right','keyboard or controller','@back','back'],132,H-46,'left');return}
+ if(o.pg2==='old'){base('Classic options','Put any one new thing back to how it used to be.');OLD5.forEach((q,i)=>{const on=(o.oi||0)===i,y=206+i*54;text(q[0],s5X+(on?8:0),y,25,on?'#fff':'#9d92a6','left',SF,on?'700':'500');text(q[1](O5()),s5X+s5W,y,22,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(s5X,y+20,s5W)});hint(['@left','@right','change','@back','back'],s5X-18,H-46,'left');return}
+ const tb=o.tb||0,R=SET5[tb][1];base('Settings');ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s5X-20,192);ctx.lineTo(s5X+s5W+20,192);ctx.stroke();
+ SET5.forEach(([n],i)=>{const on=i===tb,x=s5T(i);if(on){ctx.fillStyle=o.osel<0?'#c4182e':'#8d1626';ctx.beginPath();ctx.roundRect(x-88,146,176,40,9);ctx.fill()}text(n,x,167,23,on?'#fff':'#9d92a6','center',SF,on?'700':'500')});
+ R.forEach((r,i)=>{const on=o.osel===i,y=s5Y(i);if(on){ctx.fillStyle='rgba(232,41,63,.13)';ctx.beginPath();ctx.roundRect(s5X-20,y-22,s5W+40,44,9);ctx.fill()}text(r.n,s5X,y+1,25,on?'#fff':'#b9adbf','left',SF,on?'700':'500');val(r,y,on)});
+ const r=R[o.osel],d=r&&(typeof r.d==='function'?r.d():r.d);if(d)text(d,s5X,H-92,20,'#d9cfe0','left',SF,'italic 500');
+ if(!R.length)['Stick Story 2: Threads','A game by TyreeMystic','','','Sounds','“Oculus Audio Pack 01” by Oculus VR, LLC (CC BY 4.0, edited)','Kenney, Ben Burnes, garsipal and the OpenGameArt CC0 packs','','Music','cynicmusic (The Cynic Project), RandomMind, Komiku, Emma_MA, Aureolus_Omicron','VSCO 2 orchestra, Sonatina choir (M. Westlund, CC Sampling Plus)','Karoryfer guitar and drums'].forEach((l,i)=>l&&text(l,s5X,232+i*33,i%4?20:25,i%4?'#c9bfd0':'#ffb056','left',SF,i%4?'500':'700'));
+ hint(R.length?['@up','@down','choose',...(r&&r.btn?['@confirm','select']:['@left','@right','change']),'@back','back']:['@left','@right','next page','@back','back'],s5X-18,H-46,'left')}}
 
 // ---- the version, small, in the corner of the main menu only
 {const d1=menuDraw;menuDraw=function(){d1.apply(this,arguments);const m=M5;if(m&&m.t>330&&!m.page)updDraw()}}

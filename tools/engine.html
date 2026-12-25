@@ -27,9 +27,12 @@ G.save.set=Object.assign({music:.8,sfx:.9,shake:1,fps:0},G.save.set||{});
 function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(G.save))}catch(e){}}
 
 // ================= the screen. always 1280 x 720 to the game, drawn as sharp as the window is =================
+// how much to draw. 'auto' starts at the best and steps down by itself when the computer can't keep up
+const GL5=['high','mid','low','perf'];
+const gfx5=()=>{const q=G.save.set.p5Gfx;return GL5.includes(q)?q:GL5.includes(G.save.set.p5Ag)?G.save.set.p5Ag:'high'};
 const cv=document.getElementById('c');let ctx=cv.getContext('2d'),RS=1;
 {const m=ctx.setTransform.bind(ctx);ctx.setTransform=function(a,b,c,d,e,f){return arguments.length===6?m(a*RS,b*RS,c*RS,d*RS,e*RS,f*RS):m(a)};ctx.resetTransform=()=>m(RS,0,0,RS,0,0);
-const fit=()=>{const s=Math.min(innerWidth/W,innerHeight/H)||1,q=G.save.set.res,gf=G.save.set.p5Gfx,want=gf==='low'?.75:gf==='mid'?1:q==='low'?1:q==='max'?2:Math.min(1.5,Math.max(1,s*(window.devicePixelRatio||1)));cv.style.width=W*s+'px';cv.style.height=H*s+'px';
+const fit=()=>{const s=Math.min(innerWidth/W,innerHeight/H)||1,q=G.save.set.res,gf=gfx5(),want=gf==='perf'?.6:gf==='low'?.75:gf==='mid'?1:q==='low'?1:q==='max'?2:Math.min(1.5,Math.max(1,s*(window.devicePixelRatio||1)));cv.style.width=W*s+'px';cv.style.height=H*s+'px';
  if(want!==RS||cv.width!==Math.round(W*want)){RS=want;cv.width=Math.round(W*RS);cv.height=Math.round(H*RS);m(RS,0,0,RS,0,0)}};
 addEventListener('resize',fit);window.fitScreen=fit;fit()}
 
@@ -150,9 +153,15 @@ const bad5={u:0,d:0};
 function safe5(k,f){try{f();bad5[k]=0}catch(e){const n=++bad5[k];if(k==='d')for(let i=0;i<60;i++)ctx.restore();if(n<3)setTimeout(()=>{throw e},0);
  if(n===1)try{const L=JSON.parse(localStorage.getItem('ss_err')||'[]');L.push([new Date().toISOString(),G.state,String(e&&e.stack||e).slice(0,600)]);localStorage.setItem('ss_err',JSON.stringify(L.slice(-10)))}catch(_){}
  if(n===12||n%60===0)try{Part5.unstick(n>=60)}catch(_){}}}
+const ag5={n:0,w:8,p:0,off:0};
+function auto5(){const st=G.save.set;if(GL5.includes(st.p5Gfx)||st.fps&&st.fps<60||document.hidden||G.state==='boot'||ag5.off>0&&ag5.off--)return;if(ag5.w>0){ag5.w--;return}
+ const i=GL5.indexOf(gfx5());if(ag5.p){ag5.s=(ag5.s||0)+fpsShow;if(++ag5.c<6)return;const f=ag5.s/6,was=ag5.p;ag5.p=ag5.s=ag5.c=0;ag5.n=0;if(f<was*1.06){st.p5Ag=GL5[Math.max(0,i-1)];fitScreen();ag5.off=240;return}saveGame()}
+ ag5.n=fpsShow<50?ag5.n+1:Math.max(0,ag5.n-1);ag5.q=(ag5.q||fpsShow)*.7+fpsShow*.3;if(ag5.n>=6&&i<3){ag5.p=ag5.q;ag5.c=ag5.s=0;ag5.w=3;ag5.n=0;st.p5Ag=GL5[i+1];fitScreen()}}
+// playing with somebody: the world goes on when this window is out of sight, so nobody else has to stand still
+let hid5=0;setInterval(()=>{const now=performance.now();if(!document.hidden||typeof Part5==='undefined'||!Part5.N5||!Part5.N5.on){hid5=now;return}let n=Math.min(90,Math.floor((now-hid5)/TICK_MS));if(n<1)return;hid5+=n*TICK_MS;if(now-hid5>2000)hid5=now;while(n-->0)safe5('u',()=>{pollInput();update()})},50);
 function frame(now){const d=Math.max(0,Math.min(100,now-last));last=now;acc+=d;let n=0;while(acc>=TICK_MS&&n<4){safe5('u',()=>{pollInput();update()});acc-=TICK_MS;n++}if(acc>=TICK_MS)acc%=TICK_MS;
  const cap=G.save.set.fps||0;if(!cap||now+.5>=due){if(cap){const i=1000/cap;if(!due||now-due>i*2)due=now;do{due+=i}while(due<=now)}safe5('d',()=>draw());fpsN++}
- if(now-fpsT>=500){fpsShow=Math.round(fpsN*1000/Math.max(1,now-fpsT));fpsN=0;fpsT=now}requestAnimationFrame(frame)}
+ if(now-fpsT>=500){fpsShow=Math.round(fpsN*1000/Math.max(1,now-fpsT));fpsN=0;fpsT=now;auto5()}requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{last=performance.now();acc=0;due=0});
 
 /*GAME*/
