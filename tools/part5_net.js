@@ -194,8 +194,8 @@ function n5Tick(){try{if(N5.mk){for(const q of N5.pl.values())if(q.mock)n5Mock(q
   if([...N5.pl.values()].some(q=>{const D=!q.on?0:Math.hypot(q.x-S.p.x,q.y-S.p.y);return !q.gone&&(n5w.tk+q.slot)%(D<1500?N5.pl.size>3?3:2:D<3200?6:12)===0}))n5Send();if(n5w.tk%30===0)n5Slow()}catch(e){n5Oops(e,'tick')}}
 // the things that hardly ever change
 const n5Place=()=>!S?'':S.pan?'pan:'+S.pan.r:S.cl7?'cl7':S.fs7?'fs7':S.lair?'l:'+S.lair.id:S.hr?'hr'+S.hr.n:S.mem?'mem':S.in?'in':S.snk?'snk':S.chim?'chim':S.fir?'fir':S.thr?'thr':'';
-function n5Slow(f){const o=[wepOf(),S.p.b.fit,n5Place(),N5.tie?N5.tie.s:-1],k=o.join();if(k===n5m.sl&&!f&&n5w.tk%600)return;n5m.sl=k;n5Out('_me',o)}
-n5Msg._me=(d,f)=>{const q=N5.pl.get(f);if(!q||!Array.isArray(d))return;q.wep=typeof d[0]==='string'&&Object.prototype.hasOwnProperty.call(WEP,d[0])?d[0]:'none';const ft=typeof d[1]==='string'&&Object.prototype.hasOwnProperty.call(P5Rig.FITS,d[1])?d[1]:null;q.wear=ft;q.pl=n5Txt(d[2],12);q.tie=n5Slot(d[3])?d[3]:-1};
+function n5Slow(f){const o=[wepOf(),S.p.b.fit,n5Place(),N5.tie?N5.tie.s:-1,S.p.b.dy5||''],k=o.join();if(k===n5m.sl&&!f&&n5w.tk%600)return;n5m.sl=k;n5Out('_me',o)}
+n5Msg._me=(d,f)=>{const q=N5.pl.get(f);if(!q||!Array.isArray(d))return;q.wep=typeof d[0]==='string'&&Object.prototype.hasOwnProperty.call(WEP,d[0])?d[0]:'none';const ft=typeof d[1]==='string'&&Object.prototype.hasOwnProperty.call(P5Rig.FITS,d[1])?d[1]:null;q.wear=ft;q.pl=n5Txt(d[2],12);q.tie=n5Slot(d[3])?d[3]:-1;q.b.dy5=dyG(d[4])};
 // stand-ins that wander about, for testing without a second computer
 function n5Mock(q){if(!S)return;q.mt=(q.mt||0)+1;q.srx=n5Now();q.on=1;const d=S.p.x-q.x;q.f=d>0?1:-1;q.vx=Math.abs(d)>150?q.f*4:Math.sin(q.mt*.05)*2;q.vy=(q.vy||0)+.7;q.ax=q.x;move(q,10,64);q.b.play(!q.g?'air':Math.abs(q.vx)>1?'run':'stance');if(q.g&&Math.abs(q.vx)>1)q.b.ph=(q.b.ph+Math.abs(q.vx)/150)%1;q.b.vy=q.vy;q.b.update(q.x,q.y,q.f,{air:!q.g,floor:q.g?q.y:1e6,wind:-q.vx*.1})}
 // ================= online: what is out there. each thing is run by the one it is fighting, and everybody else is shown it =================

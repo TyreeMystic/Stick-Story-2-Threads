@@ -384,10 +384,10 @@ class Body{
  draw(g,o={}){if(!this.j)return;{const G=FITS[this.fit]&&FITS[this.fit].flat;if(G&&G.dash5&&this.name==='dash'&&!o.nd){hatB=this;G.dash5(g,this,()=>this.draw(g,{...o,nd:1}),this.t||0);return}if(G&&G.aura&&!o.nd){G.aura(g,this,()=>this.draw(g,{...o,nd:1}));return}}const cw=this.cw;if(cw)o={...o,color:cw.Y,back:cw.Yb,mask:cw.head};
   const m=g.getTransform?Math.abs(g.getTransform().a)||1:1,s=this.s,q=clamp(Math.ceil(m*4)/4,1,(P5Rig.CAP||1500)/(330*s)),W=(cw?450:330)*s,H=300*s,hold=CLIP[this.name]&&/lash|kick|toss|yank|bind|hurt/.test(this.name)?2:3,live=this.tether||this.tp||/zip|swing|dash/.test(this.name)?1:hold;
   let C=this.cel;if(!C||C.q!==q){const mk=()=>{const c=document.createElement('canvas');c.width=Math.ceil(W*q);c.height=Math.ceil(H*q);return c};C=this.cel={q,a:mk(),b:mk(),c:mk(),t:-99}}
-  const key=this.fit+(o.color||'')+(o.rim||'')+this.f+(cw?cw.k:'');
+  const key=this.fit+(this.dy5||'')+(o.color||'')+(o.rim||'')+this.f+(cw?cw.k:'');
   if(this.clock-C.t>=live||C.t>this.clock||C.key!==key||C.n!==this.name){C.t=this.clock;C.key=key;C.n=this.name;C.x=this.x;C.y=this.y;C.seed=(C.seed||0)+1;
    const A=C.a.getContext('2d'),B=C.b.getContext('2d'),R=C.c.getContext('2d'),clr=(x,c)=>{x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,c.width,c.height)};
-   clr(A,C.a);A.setTransform(q,0,0,q,(W/2-this.x)*q,(H*.72-this.y)*q);this.cels(A,o,C.seed);
+   clr(A,C.a);A.setTransform(q,0,0,q,(W/2-this.x)*q,(H*.72-this.y)*q);{const dy=this.dy5&&P5Rig.dyeOn&&P5Rig.dyeOn(A,this);try{this.cels(A,o,C.seed)}finally{if(dy)P5Rig.dyeOff(A)}}
    clr(B,C.b);B.drawImage(C.a,0,0);B.globalCompositeOperation='source-in';B.fillStyle=o.ink||'#150f1e';B.fillRect(0,0,C.b.width,C.b.height);
    const rim=o.rim||'#ffe9c4',d=(o.rd||1)*1.5*s*q;clr(R,C.c);R.drawImage(C.a,0,0);R.globalCompositeOperation='source-in';R.fillStyle=rim;R.fillRect(0,0,C.c.width,C.c.height);R.globalCompositeOperation='destination-out';R.drawImage(C.a,-d,d*.8);
    A.setTransform(1,0,0,1,0,0);A.globalCompositeOperation='source-atop';A.globalAlpha=o.ra==null?.62:o.ra;A.drawImage(C.c,0,0);A.globalAlpha=1;A.globalCompositeOperation='destination-over';const w=1.25*s*q;for(let i=0;i<10;i++){const a=i/10*TAU,ww=w*(1+.28*Math.sin(a*2+C.seed));A.drawImage(C.b,Math.cos(a)*ww,Math.sin(a)*ww)}}

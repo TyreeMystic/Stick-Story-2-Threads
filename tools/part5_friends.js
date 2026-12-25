@@ -16,7 +16,7 @@ function frSha(s){const b=[];for(let i=0;i<s.length;i++)b.push(s.charCodeAt(i)&2
 const frTell=(t,n=240)=>{fr.say=[t,n];sfx('bell')},frSend=(x,o)=>{try{if(x.c.open)x.c.send(JSON.stringify(o))}catch(e){}},frCut=x=>{fr.L.delete(x);try{x.c.close()}catch(e){}},
  frOf=c=>[...fr.L].find(x=>x.code===c&&x.on&&x.c.open),frOn=()=>{const a=frS();return a?Object.keys(a.f).filter(c=>frOf(c)).length:0};
 function frStat(){const n=N5.role?Math.min(8,N5.list().filter(q=>q.slot!==N5.me).length+1):0,w=V5.on?'In a fight':S&&G.state==='p5w'?(S.lair||S.bs?'Fighting a boss':'In '+REG[S.reg].n.replace(/^The /,'the ')):N5.role?'In a room':'In the menu';return {w:n>1?w+', '+n+' of 8':w,j:N5.role&&N5.on!==false&&/^[A-Z]{5}$/.test(N5.code)&&n<8?1:0,g:S&&G.state==='p5w'||V5.on?1:0}}
-const frMe=x=>{const a=frS();frSend(x,{t:'me',n:frName(),p:FRPIC.test(a.pf||'')?a.pf:''});frSend(x,{t:'s',...frStat()})};
+const frMe=x=>{const a=frS();frSend(x,{t:'me',n:frName(),p:FRPIC.test(a.pf||'')?a.pf:'',fm:fmO(a.fm)?a.fm:'none'});frSend(x,{t:'s',...frStat()})};
 const frProve=x=>{const a=frS(),q=a.f[x.code]||a.out[x.code];if(q&&x.their)frSend(x,{t:'p',h:frSha(q.s+'|'+x.their+'|'+a.code+'|'+x.code),ac:a.f[x.code]?1:0})};
 const frUp=x=>{const a=frS();if(!x.on&&x.ver&&a.f[x.code]){x.on=1;a.f[x.code].t=Date.now();for(const y of [...fr.L])if(y!==x&&y.code===x.code&&y.on&&!y.c.open)frCut(y);frMe(x)}};
 function frHook(c,to){const x={c,to,code:to||'',non:frRand(),t:n5Now(),rx:0,rt:n5Now()};fr.L.add(x);const hi=()=>{const a=frS();if(a&&!x.hi){x.hi=1;frSend(x,{t:'h',c:a.code,n:x.non})}};c.on('open',hi);if(c.open)hi();c.on('data',d=>{try{frGot(x,d)}catch(e){n5Oops(e,'friends')}});c.on('close',()=>fr.L.delete(x));c.on('error',()=>fr.L.delete(x));return x}
@@ -28,7 +28,7 @@ function frGot(x,d){const now=n5Now();if(now-x.rt>1e4){x.rt=now;x.rx=0}if(++x.rx
   if(a.out[c]){a.f[c]={n,s:c<a.code?m.s:a.out[c].s};delete a.out[c];delete a.in[c];x.new=1;saveGame();frProve(x);return}
   if(!a.in[c]&&Object.keys(a.in).length>=20)return;const had=a.in[c];a.in[c]={n,s:m.s,t:Date.now()};if(!had){saveGame();frPop({k:'ask',c,n,t:1500})}return}
  if(!x.on)return;
- if(m.t==='me'){a.f[c].n=crew5Name(n5Txt(m.n,16),'Somebody');a.f[c].p=typeof m.p==='string'&&FRPIC.test(m.p)?m.p:'';fr.pic.delete(c);if(x.new){x.new=0;frTell('You and '+a.f[c].n+' are friends now')}saveGame()}
+ if(m.t==='me'){a.f[c].n=crew5Name(n5Txt(m.n,16),'Somebody');a.f[c].p=typeof m.p==='string'&&FRPIC.test(m.p)?m.p:'';a.f[c].fm=fmS(m.fm);fr.pic.delete(c);if(x.new){x.new=0;frTell('You and '+a.f[c].n+' are friends now')}saveGame()}
  else if(m.t==='s'){x.w=n5Txt(m.w,44);x.j=m.j?1:0;x.g=m.g?1:0}
  else if(m.t==='rm'){delete a.f[c];fr.pic.delete(c);saveGame();frCut(x)}
  else if(m.t==='inv'){if(typeof m.c!=='string'||!/^[A-Z]{5}$/.test(m.c)||now-(x.iv||-1e5)<4000||N5.role&&N5.code===m.c)return;x.iv=now;frPop({k:'inv',c,n:frN(a,c),room:m.c,w:m.m==='vs'?'to a fight':m.m==='end'?'to Endless':'to play the story',t:1800})}

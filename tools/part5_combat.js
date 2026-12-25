@@ -48,7 +48,7 @@ const wHit5c=wHit;wHit=function(e,a){const p=S.p,k=wepOf(),u=upF(k),d=a.m.d,y=e.
  if(S)wHit5c(e,a)};
 const wSwing5c=wSwing;wSwing=function(n){wSwing5c(n);const p=S.p,k=wepOf(),m=p.atk&&p.atk.m;if(!m)return;
  // straight after changing hands
- if(p.wsT>0&&m.d){p.wsT=0;p.atk.m={...m,d:m.d*1.4};ring(p.x+p.f*20,p.y-46,WEP[k].c||'#ff5a6e',70);snd('whip',{v:.6,r:1.3})}
+ if(p.wsT>0&&m.d){p.wsT=0;st5('sw');p.atk.m={...m,d:m.d*1.4};ring(p.x+p.f*20,p.y-46,WEP[k].c||'#ff5a6e',70);snd('whip',{v:.6,r:1.3})}
  if(n!=='lash4'&&n!=='beat'&&n!=='crack')return;const o={wp:k,x:p.x,y:p.y,f:p.f,g:p.g,n:0};if(/^(mace|crown|thorn|minute|blaze)$/.test(k))(S.fq5||(S.fq5=[])).push({...o,t:m.a+2});if(upF(k)==='fin2'&&k!=='mace')(S.wpq||(S.wpq=[])).push({...o,k:'fin',t:m.a+34})};
 function fin5c(q){const p=S.p,k=q.wp;
  if(k==='blaze'){if(!q.g)return;for(let i=-1;i<6;i++)(S.embr||(S.embr=[])).push({x:q.x+q.f*(30+i*30),y:q.y,t:-Math.abs(i)*3,l:130});near10(q.x+q.f*70,q.y-46,90,e=>ign5(e,190));snd('fire',{v:.9,r:.9})}
