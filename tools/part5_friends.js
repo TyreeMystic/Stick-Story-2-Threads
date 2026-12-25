@@ -1,0 +1,98 @@
+// ================= friends: a code of your own that never changes, who is about, and asking them in =================
+// nobody learns anything until both have said yes. each pair keeps a secret of its own, and shows it knows it every time they meet
+const FRPX='sstr5f-',FRMAX=40,FRCODE=/^[BCDFGHJKLMNPQRSTVWXZ]{8}$/,FRPIC=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]{40,9000}$/;
+const fr={p:null,st:'',L:new Set(),t:0,nx:0,q:[],say:null,pic:new Map(),key:'',hold:0,jr:new Map(),last:'',ask:new Map()};
+const frS=()=>{const a=G.save.p5fr;if(!a||typeof a!=='object')return null;for(const k of ['f','out','in'])if(!a[k]||typeof a[k]!=='object')a[k]={};if(!Array.isArray(a.bl))a.bl=[];return a};
+const frBytes=()=>{const r=new Uint8Array(16);try{crypto.getRandomValues(r)}catch(e){}return Array.from(r,v=>v^(Math.random()*256|0))};
+const frMake=()=>{let a=frS();if(!a||!FRCODE.test(a.code)){let c='';const r=frBytes();for(let i=0;c.length<8;i++)c+=N5AZ[r[i%16]%20];G.save.p5fr={...(a||{}),code:c};a=frS();saveGame()}return a};
+const frRand=()=>frBytes().map(v=>v.toString(16).padStart(2,'0')).join('');
+const frName=()=>crew5Name(c5save().look.name,'Yellow'),frN=(a,c)=>crew5Name(a.f[c]&&a.f[c].n||a.in[c]&&a.in[c].n||'','Somebody'),frShow=c=>c.slice(0,4)+' '+c.slice(4);
+// sha-256, small, because not every window has one
+const frK=(()=>{const K=[],H=[];let n=0;for(let c=2;n<64;c++){let p=true;for(let i=2;i*i<=c;i++)if(c%i===0){p=false;break}if(p){if(n<8)H.push(Math.pow(c,.5)%1*4294967296|0);K.push(Math.pow(c,1/3)%1*4294967296|0);n++}}return [K,H]})();
+function frSha(s){const b=[];for(let i=0;i<s.length;i++)b.push(s.charCodeAt(i)&255);const l=b.length;b.push(128);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(i>3?0:(l*8>>>(i*8))&255);const H=frK[1].slice(),w=[],r=(x,n)=>x>>>n|x<<32-n;
+ for(let o=0;o<b.length;o+=64){for(let i=0;i<64;i++){if(i<16)w[i]=b[o+i*4]<<24|b[o+i*4+1]<<16|b[o+i*4+2]<<8|b[o+i*4+3];else{const x=w[i-15],y=w[i-2];w[i]=w[i-16]+(r(x,7)^r(x,18)^x>>>3)+w[i-7]+(r(y,17)^r(y,19)^y>>>10)|0}}let [a,c,d,e,f,g,h,k]=H;
+  for(let i=0;i<64;i++){const t=k+(r(f,6)^r(f,11)^r(f,25))+(f&g^~f&h)+frK[0][i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&c^a&d^c&d)|0;k=h;h=g;g=f;f=e+t|0;e=d;d=c;c=a;a=t+u|0}[a,c,d,e,f,g,h,k].forEach((v,i)=>H[i]=H[i]+v|0)}return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
+// ---- the wire
+const frTell=(t,n=240)=>{fr.say=[t,n];sfx('bell')},frSend=(x,o)=>{try{if(x.c.open)x.c.send(JSON.stringify(o))}catch(e){}},frCut=x=>{fr.L.delete(x);try{x.c.close()}catch(e){}},
+ frOf=c=>[...fr.L].find(x=>x.code===c&&x.on&&x.c.open),frOn=()=>{const a=frS();return a?Object.keys(a.f).filter(c=>frOf(c)).length:0};
+function frStat(){const n=N5.role?Math.min(8,N5.list().filter(q=>q.slot!==N5.me).length+1):0,w=V5.on?'In a fight':S&&G.state==='p5w'?(S.lair||S.bs?'Fighting a boss':'In '+REG[S.reg].n.replace(/^The /,'the ')):N5.role?'In a room':'In the menu';return {w:n>1?w+', '+n+' of 8':w,j:N5.role&&N5.on!==false&&/^[A-Z]{5}$/.test(N5.code)&&n<8?1:0}}
+const frMe=x=>{const a=frS();frSend(x,{t:'me',n:frName(),p:FRPIC.test(a.pf||'')?a.pf:''});frSend(x,{t:'s',...frStat()})};
+const frProve=x=>{const a=frS(),q=a.f[x.code]||a.out[x.code];if(q&&x.their)frSend(x,{t:'p',h:frSha(q.s+'|'+x.their+'|'+a.code+'|'+x.code),ac:a.f[x.code]?1:0})};
+const frUp=x=>{const a=frS();if(!x.on&&x.ver&&a.f[x.code]){x.on=1;a.f[x.code].t=Date.now();for(const y of [...fr.L])if(y!==x&&y.code===x.code&&y.on&&!y.c.open)frCut(y);frMe(x)}};
+function frHook(c,to){const x={c,to,code:to||'',non:frRand(),t:n5Now(),rx:0,rt:n5Now()};fr.L.add(x);const hi=()=>{const a=frS();if(a&&!x.hi){x.hi=1;frSend(x,{t:'h',c:a.code,n:x.non})}};c.on('open',hi);if(c.open)hi();c.on('data',d=>{try{frGot(x,d)}catch(e){n5Oops(e,'friends')}});c.on('close',()=>fr.L.delete(x));c.on('error',()=>fr.L.delete(x));return x}
+function frGot(x,d){const now=n5Now();if(now-x.rt>1e4){x.rt=now;x.rx=0}if(++x.rx>60||typeof d!=='string'||d.length>12000)return frCut(x);let m;try{m=JSON.parse(d)}catch(e){return frCut(x)}if(!m||typeof m!=='object')return;const a=frS();if(!a)return frCut(x);
+ if(m.t==='h'){if(x.their)return;const c=m.c;if(typeof c!=='string'||!FRCODE.test(c)||c===a.code||x.to&&c!==x.to||a.bl.includes(c)||typeof m.n!=='string'||!/^[0-9a-f]{16,40}$/.test(m.n))return frCut(x);x.code=c;x.their=m.n;if(a.out[c]&&!a.f[c])frSend(x,{t:'ask',n:frName(),s:a.out[c].s});frProve(x);return}
+ if(!x.their)return;const c=x.code,q=a.f[c]||a.out[c];
+ if(m.t==='p'){if(!q||typeof m.h!=='string'||m.h!==frSha(q.s+'|'+x.non+'|'+c+'|'+a.code))return;x.ver=1;if(!a.f[c]){if(!m.ac)return;a.f[c]={n:'',s:q.s};delete a.out[c];delete a.in[c];x.new=1;saveGame();frProve(x)}frUp(x);return}
+ if(m.t==='ask'){if(typeof m.s!=='string'||!/^[0-9a-f]{32}$/.test(m.s)||x.ver&&a.f[c])return;const n=crew5Name(n5Txt(m.n,16),'Somebody');
+  if(a.out[c]){a.f[c]={n,s:c<a.code?m.s:a.out[c].s};delete a.out[c];delete a.in[c];x.new=1;saveGame();frProve(x);return}
+  if(!a.in[c]&&Object.keys(a.in).length>=20)return;const had=a.in[c];a.in[c]={n,s:m.s,t:Date.now()};if(!had){saveGame();frPop({k:'ask',c,n,t:1500})}return}
+ if(!x.on)return;
+ if(m.t==='me'){a.f[c].n=crew5Name(n5Txt(m.n,16),'Somebody');a.f[c].p=typeof m.p==='string'&&FRPIC.test(m.p)?m.p:'';fr.pic.delete(c);if(x.new){x.new=0;frTell('You and '+a.f[c].n+' are friends now')}saveGame()}
+ else if(m.t==='s'){x.w=n5Txt(m.w,44);x.j=m.j?1:0}
+ else if(m.t==='rm'){delete a.f[c];fr.pic.delete(c);saveGame();frCut(x)}
+ else if(m.t==='inv'){if(typeof m.c!=='string'||!/^[A-Z]{5}$/.test(m.c)||now-(x.iv||-1e5)<4000||N5.role&&N5.code===m.c)return;x.iv=now;frPop({k:'inv',c,n:frN(a,c),room:m.c,w:m.m==='vs'?'to a fight':m.m==='end'?'to Endless':'to play the story',t:1800})}
+ else if(m.t==='jr'){if(!frStat().j){frSend(x,{t:'jn'});return}if(now-(x.iv||-1e5)<4000)return;x.iv=now;frPop({k:'jr',c,n:frN(a,c),t:1800})}
+ else if(m.t==='jy'){const w=fr.jr.get(c);fr.jr.delete(c);if(w&&now-w<9e4&&typeof m.c==='string'&&/^[A-Z]{5}$/.test(m.c))frGo(m.c,frN(a,c))}
+ else if(m.t==='jn'){fr.jr.delete(c);frTell(frN(a,c)+' can’t let you in right now')}}
+const frDial=(c)=>{if(!fr.p||fr.p.disconnected||fr.p.destroyed)return;try{const k=fr.p.connect(FRPX+c,{serialization:'raw',reliable:true,label:'fr'});if(k)frHook(k,c)}catch(e){}};
+const frDrop=()=>{const p=fr.p;fr.p=null;fr.st='';for(const x of [...fr.L])frCut(x);if(p)try{p.destroy()}catch(e){}};
+function frNet(){const a=frS(),now=n5Now();if(!a||!a.code)return;if(a.off){if(fr.p)frDrop();return}
+ if(!fr.p){if(now<fr.nx)return;const P=window.__N5PEER||window.Peer;if(!P)return;fr.nx=now+45000;let p;try{p=new P(FRPX+a.code,n5Opt())}catch(e){return}fr.p=p;fr.st='wait';p.on('open',()=>{if(fr.p!==p)return;fr.st='on';fr.dl=0});p.on('connection',c=>{if(fr.p!==p||fr.L.size>70){try{c.close()}catch(e){}return}frHook(c,'')});p.on('disconnected',()=>{setTimeout(()=>{if(fr.p===p&&!p.destroyed)try{p.reconnect()}catch(e){}},4000)});p.on('error',e=>{const t=e&&e.type;if(t==='peer-unavailable'||fr.p!==p)return;if(t==='unavailable-id'){fr.st='two';fr.p=null;fr.nx=now+45000;try{p.destroy()}catch(_){}}else if(/network|server|socket|ssl|browser/.test(t||'')){frDrop();fr.nx=n5Now()+30000}});return}
+ for(const x of [...fr.L])if(!x.on&&now-x.t>(a.in[x.code]?9e4:15000)||x.on&&!x.c.open)frCut(x);
+ if(fr.st==='on'&&now>(fr.dl||0)){fr.dl=now+30000;const L=[...Object.keys(a.f),...Object.keys(a.out)].filter(c=>FRCODE.test(c)&&![...fr.L].some(x=>x.code===c&&(x.on||now-x.t<12000)));L.forEach((c,i)=>setTimeout(()=>frDial(c),i*120))}
+ const s=JSON.stringify(frStat());if(s!==fr.last){fr.last=s;for(const x of fr.L)if(x.on)frSend(x,{t:'s',...frStat()})}}
+// ---- what you can do
+const frAdd=c=>{const a=frMake();if(c===a.code)return 'That’s your own code.';if(a.f[c])return 'You’re friends already.';if(Object.keys(a.f).length+Object.keys(a.out).length>=FRMAX)return 'Your list is full.';a.bl=a.bl.filter(q=>q!==c);if(a.in[c]){frYes(c);return ''}if(!a.out[c])a.out[c]={s:frRand(),t:Date.now()};saveGame();frDial(c);return ''};
+const frYes=c=>{const a=frS(),q=a&&a.in[c];if(!q)return;a.f[c]={n:q.n,s:q.s};delete a.in[c];delete a.out[c];fr.q=fr.q.filter(p=>!(p.k==='ask'&&p.c===c));saveGame();let any=0;for(const x of fr.L)if(x.code===c&&x.their){x.new=1;frProve(x);any=1}if(!any)frDial(c)},
+ frNo=c=>{const a=frS();if(a)delete a.in[c];fr.q=fr.q.filter(p=>!(p.k==='ask'&&p.c===c));for(const x of [...fr.L])if(x.code===c&&!x.on)frCut(x);saveGame()},
+ frRm=(c,bl)=>{const a=frS();if(!a)return;for(const x of [...fr.L])if(x.code===c){if(x.on)frSend(x,{t:'rm'});fr.L.delete(x);setTimeout(()=>frCut(x),400)}delete a.f[c];delete a.out[c];delete a.in[c];fr.q=fr.q.filter(p=>p.c!==c);fr.pic.delete(c);if(bl&&!a.bl.includes(c))a.bl=[...a.bl,c].slice(-200);saveGame()},
+ frInv=c=>{const x=frOf(c);if(!x||!/^[A-Z]{5}$/.test(N5.code))return false;frSend(x,{t:'inv',c:N5.code,m:N5.mode==='vs'?'vs':c5u&&c5u.end5?'end':'coop'});frTell('Asked '+frN(frS(),c));return true},
+ frJoin=c=>{const x=frOf(c);if(!x)return;fr.jr.set(c,n5Now());frSend(x,{t:'jr'});frTell('Asked '+frN(frS(),c)+' to let you in')};
+// going in: he puts down what he's doing, saved, and picks what to bring first
+function frGo(code,name){if(N5.role&&N5.code===code)return;if(N5.role||V5.on&&N5.on){frTell('Leave this game first, then ask again');return}if(V5.on)V5.stop(true);if(S)leave();if(!M5)menuOpen(null,true);M5.t=Math.max(M5.t,400);M5.out=0;M5.page='on';M5.vs=0;const o=c5open(M5);o.inv={code,name};c5go(o,'join',3)}
+// ---- somebody wants something: a card in the corner
+function frPop(p){const a=frS();if(a&&a.off)return;if(fr.q.some(q=>q.k===p.k&&q.c===p.c))fr.q=fr.q.filter(q=>!(q.k===p.k&&q.c===p.c));if(fr.q.length>=6)return;p.a=0;fr.q.push(p);sfx('bell');snd('chimes',{v:.35})}
+const frPopYes=()=>{const p=fr.q.shift();if(!p)return;sfx('select');if(p.k==='ask')frYes(p.c);else if(p.k==='inv')frGo(p.room,p.n);else if(p.k==='jr'){const x=frOf(p.c);if(x&&frStat().j)frSend(x,{t:'jy',c:N5.code});else if(x)frSend(x,{t:'jn'})}},
+ frPopNo=()=>{const p=fr.q.shift();if(!p)return;sfx('blip');if(p.k==='jr'){const x=frOf(p.c);if(x)frSend(x,{t:'jn'})}};
+addEventListener('keydown',e=>{if(!fr.q.length||e.repeat||e.ctrlKey||e.metaKey||e.altKey||c5u&&c5u.type&&M5&&M5.page==='on'||M5&&M5.pg2==='key'||S&&S.pg2==='key')return;if(e.code==='KeyY')fr.key='y';else if(e.code==='KeyN')fr.key='n'});
+function frTick(){fr.t++;if(fr.t%30===0)try{frNet()}catch(e){n5Oops(e,'friends')}if(fr.say&&--fr.say[1]<=0)fr.say=null;const p=fr.q[0];
+ if(p){p.a++;const g=pad(),b=g&&g.buttons[8]&&g.buttons[8].pressed;fr.hold=b?fr.hold+1:0;if(fr.key==='y'||fr.hold>45){fr.hold=-60;frPopYes()}else if(fr.key==='n')frPopNo();else if(p.a>p.t)fr.q.shift()}fr.key='';
+ const o=c5u;if(o&&o.invq&&M5&&c5in()&&/^[A-Z]{5}$/.test(N5.code)){const c=o.invq;o.invq=null;if(!frInv(c))frTell('They’re not about any more')}else if(o&&o.invq&&o.pg==='err')o.invq=null}
+// ---- pictures
+function frPicOf(c,d){if(!d||!FRPIC.test(d))return null;const k=fr.pic.get(c);if(k&&k.d===d)return k.i.complete&&k.i.naturalWidth?k.i:null;const i=new Image();i.src=d;fr.pic.set(c,{d,i});return null}
+function frFace(g,c,d,n,x,y,r,on){const i=frPicOf(c,d);g.save();g.beginPath();g.arc(x,y,r,0,TAU);const h=[...c].reduce((a,q)=>a*31+q.charCodeAt(0)>>>0,7)%360;g.fillStyle=`hsl(${h} 38% 30%)`;g.fill();if(i){g.save();g.clip();g.drawImage(i,x-r,y-r,r*2,r*2);g.restore()}else text((n||'?').slice(0,1).toUpperCase(),x,y+1,r*1.05,'#fff','center',SF,'700');g.strokeStyle=on?'#8fe08a':'rgba(190,176,200,.35)';g.lineWidth=on?3:1.6;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();g.restore()}
+function frCrop(img,w,h){const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),k=Math.min(w,h);g.fillStyle='#17111d';g.fillRect(0,0,96,96);g.imageSmoothingQuality='high';g.drawImage(img,(w-k)/2,(h-k)/2,k,k,0,0,96,96);for(const q of [.86,.75,.6,.45,.3]){const d=c.toDataURL('image/jpeg',q);if(FRPIC.test(d))return d}return ''}
+function frSet(d){const a=frMake();a.pf=d;fr.pic.delete('me');saveGame();for(const x of fr.L)if(x.on)frMe(x)}
+function frUpload(){try{const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const q=f.files&&f.files[0];if(!q)return;const bad=()=>frTell('That picture didn’t work. Try a PNG or a JPG');if(!/^image\//.test(q.type)||q.size>25e6)return bad();const u=URL.createObjectURL(q),i=new Image();i.onload=()=>{let d='';try{d=frCrop(i,i.naturalWidth||1,i.naturalHeight||1)}catch(e){}URL.revokeObjectURL(u);if(!d)return bad();frSet(d);frTell('New picture')};i.onerror=()=>{URL.revokeObjectURL(u);bad()};i.src=u};f.click()}catch(e){frTell('Couldn’t open your pictures')}}
+// ---- the pages
+const frList=()=>{const a=frS();return a?Object.keys(a.f).sort((p,q)=>(frOf(q)?1:0)-(frOf(p)?1:0)||frN(a,p).localeCompare(frN(a,q))):[]};
+{const i0=c5items;c5items=function(o){const back={n:'Back',go:()=>c5back(o)};
+ if(o.pg==='home'){const L=i0(o),n=frOn(),w=frS()?Object.keys(frS().in).length:0;L.splice(3,0,{n:'Friends',v:w?w+(w>1?' requests':' request'):n?n+' online':'',go:()=>{frMake();fr.nx=0;c5go(o,'fr')},d:'Who’s about. Ask them in without a room code.'});return L}
+ if(o.pg==='join'&&o.inv){const L=i0(o);L[3]={n:'Join '+o.inv.name,go:()=>{o.code=o.inv.code;c5try(o,'join')},d:'Pick your slot and outfit first, then go in.'};return L}
+ if(!/^fr/.test(o.pg))return i0(o);const a=frMake();
+ if(o.pg==='fr')return [{n:o.cp>0?'Copied':'Copy my code',go:()=>{c5copy(a.code);sfx('select')}},{n:'Add a friend',go:()=>{o.fadd=1;c5go(o,'code')}},{n:'My profile',go:()=>c5go(o,'frme')},...Object.keys(a.in).map(c=>({n:frN(a,c),c,s:'Wants to be your friend',hot:1,go:()=>{o.fc=c;c5go(o,'frask')}})),...frList().map(c=>{const x=frOf(c);return {n:frN(a,c),c,on:!!x,s:x?x.w||'Online':'Offline',go:()=>{o.fc=c;c5go(o,'frone')}}}),...Object.keys(a.out).map(c=>({n:frShow(c),c,s:'Asked. Waiting for them',go:()=>{o.fc=c;c5go(o,'frout')}})),back];
+ const c=o.fc;
+ if(o.pg==='frask')return [{n:'Accept',go:()=>{frYes(c);c5go(o,'fr',3)}},{n:'No thanks',go:()=>{frNo(c);c5go(o,'fr')}},{n:'Block',go:()=>{frRm(c,1);c5go(o,'fr')}},back];
+ if(o.pg==='frout')return [{n:'Take it back',go:()=>{frRm(c);c5go(o,'fr')}},back];
+ if(o.pg==='frbl')return [...a.bl.slice(-7).map(q=>({n:frShow(q),v:'Unblock',go:()=>{a.bl=a.bl.filter(r=>r!==q);saveGame()}})),back];
+ if(o.pg==='frme')return [{n:'Upload a picture',go:frUpload},...(a.pf?[{n:'Remove picture',go:()=>frSet('')}]:[]),{n:'Appear offline',v:a.off?'On':'Off',lr:()=>{a.off=a.off?0:1;fr.nx=0;saveGame();sfx('blip');if(a.off)frDrop()}},{n:'Blocked people',v:String(a.bl.length),go:()=>c5go(o,'frbl')},back];
+ const x=frOf(c),inv=m=>()=>{if(!frOf(c)){sfx('clang');return}if(c5in()&&N5.code){frInv(c);c5go(o,'room');return}o.end5=m==='end'?1:0;o.mode=m==='vs'?'vs':'coop';o.invq=c;c5try(o,'host')};
+ return [...(x?c5in()?[{n:'Invite to this room',go:inv(N5.mode)}]:[{n:'Invite to my story',go:inv('coop')},{n:'Invite to a fight',go:inv('vs')},{n:'Invite to Endless',go:inv('end')},...(x.j?[{n:'Ask to join them',go:()=>frJoin(c)}]:[])]:[]),{n:o.sure==='rm'+c?'Sure? Press again':'Remove friend',go:()=>{if(o.sure==='rm'+c){o.sure='';frRm(c);c5go(o,'fr')}else o.sure='rm'+c}},{n:o.sure==='bl'+c?'Sure? Press again':'Block',go:()=>{if(o.sure==='bl'+c){o.sure='';frRm(c,1);c5go(o,'fr')}else o.sure='bl'+c}},back]};
+const s0=crew5Step;crew5Step=function(m,ud,lr,cf,bk){const o=m.o5;if(o&&/^fr(one|ask|out)$/.test(o.pg)){const a=frS(),c=o.fc;if(!a||!(o.pg==='frone'?a.f[c]:o.pg==='frask'?a.in[c]:a.out[c]))c5go(o,'fr')}return s0(m,ud,lr,cf,bk)};
+const d0=crew5Draw;crew5Draw=function(m){const o=m.o5;if(!o||!/^fr/.test(o.pg))return d0(m);const g=ctx,L=c5items(o),a=frMake(),lx=930,ly=562;o.hit=[];o.sel=clamp(o.sel,0,L.length-1);c5put(g,o.b,lx,ly,2.7,REG[m.r].rim);text(frName(),lx,ly+38,23,'#fff','center',SF,'700');
+ const head=(t,s)=>{text(t,120,96,44,'#fff3dc','left',SF,'700');if(s)text(s,122,142,20,'#f0dfcb','left',SF,'italic 500')};
+ if(o.pg==='fr'){head('Friends');text('Your code',122,142,18,'#c9bfd0','left',SF,'italic 500');text(frShow(a.code),226,142,25,'#ffb056','left',SF,'700');const w=a.off?'You’re appearing offline':fr.st==='two'?'The game is open somewhere else':fr.st==='on'?'':'Connecting…';if(w)text(w,420,142,16,'#ffb98a','left',SF,'italic 500');
+  const st=52,n=8,f=clamp(o.sel-n+2,0,Math.max(0,L.length-n));L.slice(f,f+n).forEach((q,k)=>{const i=k+f,y=206+k*st,on=o.sel===i;if(on){g.fillStyle='rgba(232,41,63,.16)';g.beginPath();g.roundRect(108,y-24,470,48,9);g.fill()}if(q.c){const p=a.f[q.c]||{};frFace(g,q.c,p.p,q.n,142,y,19,q.on);text(q.n,174,y-8,21,on?'#fff':'#d8cddf','left',SF,on?'700':'600');text(q.s,174,y+13,14.5,q.hot?'#ffb056':q.on?'#8fe08a':'#8d8396','left',SF,'500')}else text(q.n,122,y,25,on?'#fff':'#b3a7b8','left',SF,on?'700':'500');o.hit.push([108,y-st/2,470,st,i])});
+  if(f>0)text('▲',590,206,16,'#8d8396','center',SF);if(f+n<L.length)text('▼',590,206+(n-1)*st,16,'#8d8396','center',SF);if(L.length===4)text('Nobody here yet. Send a friend your code, or type theirs in.',122,206+4*st+4,17,'#9d92a6','left',SF,'italic 500')}
+ else if(o.pg==='frme'){head('My profile');frFace(g,'me'+a.code,a.pf,frName(),186,214,62,!a.off);text(frName(),272,200,30,'#fff','left',SF,'700');text('Only your friends see this picture',272,232,17,'#c9bfd0','left',SF,'italic 500');c5lines(o,L,122,326,52)}
+ else if(o.pg==='frbl'){head('Blocked people',a.bl.length?'They can’t see you or ask you anything.':'Nobody.');c5lines(o,L,122,210,50)}
+ else{const c=o.fc,q=a.f[c]||a.in[c]||{},x=frOf(c),n=o.pg==='frout'?frShow(c):frN(a,c);head(o.pg==='frask'?'Friend request':o.pg==='frout'?'Asked':'Friend');frFace(g,c,q.p,n,164,190,40,!!x);text(n,224,178,30,'#fff','left',SF,'700');text(o.pg==='frask'?frShow(c)+' wants to be your friend':o.pg==='frout'?'They’ll see it when you both have the game open':x?x.w||'Online':'Offline. You both need the game open',224,208,17,x?'#8fe08a':'#c9bfd0','left',SF,'italic 500');c5lines(o,L,122,282,50)}
+ hint(['@up','@down','choose','@confirm','select','@back','back'],122,H-46,'left')}}
+// over everything else
+function frHud(){const p=fr.q[0],g=ctx;if(!p&&!fr.say)return;g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ if(p){const e=Math.min(1,p.a/14,(p.t-p.a)/14),k=1-Math.pow(1-clamp(e,0,1),3),w=356,x=W-20-w*k,y=92,a=frS()||{f:{},in:{}},q=a.f[p.c]||{};g.globalAlpha=k;g.fillStyle='rgba(14,9,20,.94)';g.beginPath();g.roundRect(x,y,w,104,12);g.fill();g.strokeStyle='#e8293f';g.lineWidth=2;g.stroke();frFace(g,p.c,q.p,p.n,x+42,y+42,25,1);text(p.n,x+80,y+30,22,'#fff','left',SF,'700');text(p.k==='ask'?'wants to be your friend':p.k==='jr'?'wants to join you':'asks you '+p.w,x+80,y+54,16,'#e6dcea','left',SF,'500');
+  if(pad())hint(['hold Back: '+(p.k==='inv'?'go in':'yes')],x+80,y+84,'left','#ffb056',15);else{const B=(t,l,X)=>{g.fillStyle='#fff3dc';g.beginPath();g.roundRect(X,y+72,22,22,5);g.fill();text(t,X+11,y+84,14,'#17111d','center',SF,'700');text(l,X+30,y+84,16,'#ffb056','left',SF,'600')};B('Y',p.k==='inv'?'Go in':'Yes',x+80);B('N','No',x+178)}
+  g.fillStyle='#e8293f';g.fillRect(x+12,y+100,(w-24)*clamp(1-p.a/p.t,0,1),2)}
+ if(fr.say){const s=fr.say;g.globalAlpha=clamp(s[1]/20,0,1);g.font=`600 18px ${SF}`;const w=g.measureText(s[0]).width+44,y=p?206:92;g.fillStyle='rgba(14,9,20,.92)';g.beginPath();g.roundRect(W-20-w,y,w,40,10);g.fill();text(s[0],W-20-w/2,y+21,18,'#fff3dc','center',SF,'600')}g.restore()}
+{const u1=update;update=function(){const r=u1.apply(this,arguments);if((G.state==='p5w'&&S||G.state==='p5m'&&M5))frTick();return r};const d1=draw;draw=function(){const r=d1.apply(this,arguments);if((G.state==='p5w'&&S||G.state==='p5m'&&M5))try{frHud()}catch(e){n5Oops(e,'cards')}return r}}
