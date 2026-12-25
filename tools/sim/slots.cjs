@@ -1,0 +1,11 @@
+// three save slots.  the old saves go where they should, nothing is lost, each slot has its own outfits.  node slots.cjs
+const {game,run,base,prep,J}=require('./lib.cjs');let bad=0;const ok=(n,v,x)=>{if(!v)bad++;console.log(v?'ok ':'BAD',n,x===undefined?'':JSON.stringify(x))};
+const g=prep(game('A'));run([g],5);const G=c=>JSON.parse(g.ev(`JSON.stringify((()=>{const G5=G.save;return ${c}})()??null)`));
+g.ev(`delete G.save.p5Slot;delete G.save.p5Slots;G.save.p5W2=${base({ink:11,ms:{c:3,s:9},bram:'spare',fits:['jumper','wanderer','hoodie']})};G.save.p5co={v:1,id:'abc123',g:{},sv:${base({ink:22,ms:{c:5,s:1},bram:'kill',fits:['jumper','wanderer','together','raincoat','cloak','denim']})}};1`);const orig=JSON.stringify(G('G5.p5co.sv'));
+g.ev('Part5.menu({});1');run([g],420);ok('starts on slot 1',g.ev('Part5._sl.at()')===1&&G('G5.p5W2.ink')===11);ok('what each one says',true,[1,2,3].map(k=>g.ev(`Part5._sl.say(${k})`)));
+ok('go to 2',g.ev('Part5._sl.go(2)')===true&&G('G5.p5W2.ink')===22&&G('G5.p5W2.oid')==='abc123');const F=G('G5.p5W2.fits');ok('never found = locked again, the rest stays',!F.includes('together')&&!F.includes('raincoat')&&!F.includes('cloak')&&F.includes('denim'),F);
+ok('story waits in slot 1',G('G5.p5Slots[1].sv.ink')===11);ok('the old online one is still there as it was',JSON.stringify(G('G5.p5co.sv'))===orig);
+g.ev('G.save.p5W2.ink=33;1');ok('go to 3, empty',g.ev('Part5._sl.go(3)')===true&&G('G5.p5W2')===null);ok('outfits: only the start ones',g.ev("Part5.c5F()[0].join()").split(',').length===2,g.ev("Part5.c5F()[0].join()"));
+g.ev('Part5.start(null);1');run([g],60);ok('a new story in 3',G('G5.p5Slot')===3&&!!G('G5.p5W2'));ok('no switching while you play',g.ev('Part5._sl.go(1)')===false);g.ev('G.save.p5W2.ink=44;Part5.menu({});1');run([g],20);g.ev('Part5._quit&&0;1');
+g.ev("(()=>{Part5._sl.off();return 1})()");ok('back to 2: kept what I did',g.ev('Part5._sl.go(2)')===true&&G('G5.p5W2.ink')===33);ok('back to 1',g.ev('Part5._sl.go(1)')===true&&G('G5.p5W2.ink')===11&&G('G5.p5W2.fits').join()==='jumper,wanderer,hoodie');ok('3 is still there',G('G5.p5Slots[3].sv.ink')===44&&G('G5.p5Slots[2].sv.ink')===33);
+ok('errors',!g.errs.length,g.errs.slice(0,2));process.exit(bad?1:0);
