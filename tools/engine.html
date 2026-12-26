@@ -169,5 +169,10 @@ document.addEventListener('visibilitychange',()=>{last=performance.now();acc=0;d
 
 /*GAME*/
 
-requestAnimationFrame(frame);
+requestAnimationFrame(frame);window.S2OK=1;
+</script>
+<script>
+// if the game above could not start at all, never leave a black window: say so, and keep looking for a newer one
+if(!window.S2OK){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:#050308;color:#fff3dc;font:600 22px Georgia,serif;z-index:99';const say=t=>{d.textContent=t};document.body.appendChild(d);say('The game couldn\u2019t start. Your save is safe.');
+const a=window.stickApp,look=()=>{if(!a)return;say('The game couldn\u2019t start. Your save is safe. Looking for a fix\u2026');a.check().then(r=>{if(r&&r.build>r.current){say('Found a fix. Downloading it\u2026');return a.apply().then(ok=>{if(!ok)throw 0})}say('The game couldn\u2019t start. Your save is safe. Looking again in a minute.');setTimeout(look,60000)}).catch(()=>{say('The game couldn\u2019t start. Your save is safe. Check your internet. Trying again in a minute.');setTimeout(look,60000)})};look()}
 </script></body></html>

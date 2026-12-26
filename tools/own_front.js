@@ -26,6 +26,7 @@ if(!G.save.set.p5Hw&&!GL5.includes(G.save.set.p5Gfx))setTimeout(detect5,1200);
 // ---- Settings: the pages along the top, the way most games have them
 const opt5=n=>OPTS.find(q=>q[0]===n),old5R=n=>OLD5.find(q=>q[0]===n),GN5={perf:'Performance',low:'Low',mid:'Medium',high:'High'},cyc5=(k,L)=>(s,d)=>{s[k]=L[(Math.max(0,L.indexOf(s[k]||L[0]))+(d||1)+L.length)%L.length]},onoff=(n,k,d,t)=>({n,v:s=>s[k]==='off'?'Off':'On',go:s=>{s[k]=s[k]==='off'?'on':'off';if(t)t()},d});
 const from5=(q,n,d,x={})=>({n,v:q[1],go:q[2],d,...x});
+const DS5={go:null};
 const SET5=[['Video',[
   {n:'Auto-detect settings',v:()=>HW5.on?GN5[gfx5()]:'Run',btn:1,go:()=>detect5(),d:()=>HW5.on?HW5.n+(HW5.c?', '+HW5.c+' CPU threads':'')+'. Set to '+GN5[gfx5()]+'.':'Checks your graphics card and speed, then picks the best quality for this computer.'},
   {n:'Graphics quality',v:s=>GL5.includes(s.p5Gfx)?GN5[s.p5Gfx]:'Auto ('+GN5[gfx5()]+')',go:(s,d)=>{cyc5('p5Gfx',['auto','perf','low','mid','high'])(s,d);if(s.p5Gfx==='auto'){ag5.n=ag5.p=ag5.off=0;ag5.w=8}fitScreen()},d:'Performance gives the most FPS. Auto turns itself down if the game starts to lag.'},
@@ -47,6 +48,7 @@ const SET5=[['Video',[
  ['Audio',[from5(opt5('Music'),'Music volume','How loud the music is.',{bar:s=>s.music}),from5(opt5('Sound effects'),'Effects volume','Hits, steps, weather and everything else.',{bar:s=>s.sfx}),{n:'Creature voices',v:s=>s.p5Vox==='on'?'On':'Off',go:old5R('Creature voices')[2],d:'Enemies make voice sounds.'},onoff('Echo and underwater sound','p5Echo','Caves echo, and everything goes dull under the water.'),onoff('Wind sounds','p5Wnd','Whistles when it’s windy, and blows hard in a storm.'),onoff('Quieter music at night','p5Mn','The music gets softer when it’s dark.')]],
  ['Controls',[{n:'Key bindings',v:()=>'Edit',btn:1,pg:'key',d:'Change the keys and controller buttons.'},{n:'Button icons',v:s=>({xbox:'Xbox',ps:'PlayStation',kb:'Keyboard'})[s.p5Btn]||'Auto',go:cyc5('p5Btn',['auto','xbox','ps','kb']),d:'Which buttons the game shows you. Auto matches what you’re using.'},from5(opt5('Controller rumble'),'Controller vibration','Only for controllers that can vibrate.'),onoff('Show controls','p5Ctl','Shows which buttons do what while you play.')]],
  ['Gameplay',[from5(opt5('Difficulty'),'Difficulty',()=>RU5?'You can’t change it in the middle of Boss Rush.':sv5()?DF5().d:'You pick this when you start a story.'),{...from5(opt5('Words'),'Text speed','How fast people talk.'),v:s=>({slow:'Slow',fast:'Fast',wait:'Wait for button'})[s.p5Words]||'Normal'},onoff('Friends’ drawings','p5Draw','Show what other people draw above their heads.'),onoff('Tutorial tips','p5Hints','Little tips at the bottom of the screen.'),from5(opt5('Blood'),'Blood','Turn blood on or off.'),{n:'Classic options',v:()=>'Open',btn:1,pg:'old',d:'Put new things back to how they used to be.'},
+  ...(app2&&app2.discord?[{n:'Show on Discord',v:s=>({off:'Off',nojoin:'No Join button'})[s.p5Disc]||'On',go:(s,d)=>{cyc5('p5Disc',['on','nojoin','off'])(s,d);DS5.go&&DS5.go()},d:'Shows what you’re doing on your Discord profile. Friends can press Join.'}]:[]),
   ...(app2?[{n:'Check for updates',v:()=>updWord(),btn:1,go:()=>updGo(),d:'Looks for a new version of the game.'},{n:'Desktop shortcut',v:()=>UPD.sc||'Create',btn:1,go:()=>app2.shortcut().then(ok=>{UPD.sc=ok?'Done':'Couldn’t'}),d:'Puts the game on your desktop.'}]:[])]],
  ['Credits',[]]];
 const s5X=150,s5W=980,s5Y=i=>232+i*44,s5T=i=>s5X+76+i*165;
@@ -106,5 +108,5 @@ function disc5(){
  if(S.pan)return w(d,'Falling through the sky');
  const r=REG[S.reg];return w(d,r?(/^The /.test(r.n)?'In t'+r.n.slice(1):S.reg===11?r.n:'In '+r.n):'Exploring')}
 if(app2&&app2.discord){let was='';const go=()=>{let v=null;try{v=G.save.set.p5Disc==='off'?null:disc5()}catch(e){return}const j=JSON.stringify(v);if(j!==was){was=j;app2.discord(v)}};
- SCR5.push(['Show on Discord',s=>({off:'Off',nojoin:'On, but no Join button'})[s.p5Disc]||'On, friends can join',(s,d)=>{const L=['on','nojoin','off'];s.p5Disc=L[(Math.max(0,L.indexOf(s.p5Disc||'on'))+(d||1)+3)%3];go()}]);setInterval(go,3000);
+ DS5.go=go;setInterval(go,3000);
  if(app2.joining)setInterval(()=>{if(M5||S)app2.joining().then(c=>{if(c)joinRoom5(c)}).catch(()=>{})},1000)}
