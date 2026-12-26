@@ -35,12 +35,21 @@ const SET5=[['Video',[
   {n:'Show FPS',v:s=>s.p5Fps==='on'?'On':'Off',go:s=>{s.p5Fps=s.p5Fps==='on'?'off':'on'},d:'Shows the frame rate in the corner.'},
   onoff('Weather effects','p5Weather','Rain, snow, wind and storms.'),
   from5(opt5('Screen shake'),'Screen shake','Shakes the camera on big hits.')]],
- ['Audio',[from5(opt5('Music'),'Music volume','How loud the music is.',{bar:s=>s.music}),from5(opt5('Sound effects'),'Effects volume','Hits, steps, weather and everything else.',{bar:s=>s.sfx}),{n:'Creature voices',v:s=>s.p5Vox==='on'?'On':'Off',go:old5R('Creature voices')[2],d:'Enemies make voice sounds.'}]],
+ ['World',[{n:'World effects',v:s=>({all:'Everything',some:'Some',none:'As few as possible'})[s.p5Lw]||'Auto',go:cyc5('p5Lw',['auto','all','some','none']),d:'Auto follows the graphics quality. Pick fewer if the game feels slow.'},
+  onoff('Day and night','p5Day','The time of day changes. Off is how it was before.'),
+  onoff('Ink Moon','p5Moon','Some nights the moon goes black and enemies get stronger.'),
+  onoff('Villagers’ day','p5Flk','They go home at night, hide from rain, chat, and some move house.'),
+  onoff('Puddles and reflections','p5Pud','Rain leaves puddles you can see things in.'),
+  onoff('Sunbeams and shadows','p5Sun','Light through holes in the roof, and shadows that move with the sun.'),
+  onoff('Footprints, snow and damage','p5Mrk','Marks that stay on the ground.'),
+  onoff('Getting dirty','p5Dirt','Mud, snow and ink stick to clothes until they’re washed off.'),
+  onoff('Heat haze','p5Heat','The air wobbles in hot places. Only on High quality.')]],
+ ['Audio',[from5(opt5('Music'),'Music volume','How loud the music is.',{bar:s=>s.music}),from5(opt5('Sound effects'),'Effects volume','Hits, steps, weather and everything else.',{bar:s=>s.sfx}),{n:'Creature voices',v:s=>s.p5Vox==='on'?'On':'Off',go:old5R('Creature voices')[2],d:'Enemies make voice sounds.'},onoff('Echo and underwater sound','p5Echo','Caves echo, and everything goes dull under the water.'),onoff('Quieter music at night','p5Mn','The music gets softer when it’s dark.')]],
  ['Controls',[{n:'Key bindings',v:()=>'Edit',btn:1,pg:'key',d:'Change the keys and controller buttons.'},{n:'Button icons',v:s=>({xbox:'Xbox',ps:'PlayStation',kb:'Keyboard'})[s.p5Btn]||'Auto',go:cyc5('p5Btn',['auto','xbox','ps','kb']),d:'Which buttons the game shows you. Auto matches what you’re using.'},from5(opt5('Controller rumble'),'Controller vibration','Only for controllers that can vibrate.'),onoff('Show controls','p5Ctl','Shows which buttons do what while you play.')]],
  ['Gameplay',[from5(opt5('Difficulty'),'Difficulty',()=>RU5?'You can’t change it in the middle of Boss Rush.':sv5()?DF5().d:'You pick this when you start a story.'),{...from5(opt5('Words'),'Text speed','How fast people talk.'),v:s=>({slow:'Slow',fast:'Fast',wait:'Wait for button'})[s.p5Words]||'Normal'},onoff('Friends’ drawings','p5Draw','Show what other people draw above their heads.'),onoff('Tutorial tips','p5Hints','Little tips at the bottom of the screen.'),from5(opt5('Blood'),'Blood','Turn blood on or off.'),{n:'Classic options',v:()=>'Open',btn:1,pg:'old',d:'Put new things back to how they used to be.'},
   ...(app2?[{n:'Check for updates',v:()=>updWord(),btn:1,go:()=>updGo(),d:'Looks for a new version of the game.'},{n:'Desktop shortcut',v:()=>UPD.sc||'Create',btn:1,go:()=>app2.shortcut().then(ok=>{UPD.sc=ok?'Done':'Couldn’t'}),d:'Puts the game on your desktop.'}]:[])]],
  ['Credits',[]]];
-const s5X=150,s5W=980,s5Y=i=>232+i*47,s5T=i=>s5X+88+i*196;
+const s5X=150,s5W=980,s5Y=i=>232+i*44,s5T=i=>s5X+76+i*165;
 {const k0=optStep,O5=()=>G.save.set;
 const keys5=(o,ud,lr,cf,bk)=>{// controls: pick one, press the new key or button
  const N=KEY5.length+1,pd=o.kc;if(o.wt){o.wt++;if(o.wt<8){Input.lastTaps={};return}const a=KEY5[o.pi][0],k=Object.keys(Input.lastTaps||{})[0];if(k==='Escape'||o.wt>420){o.wt=0;return}
@@ -52,7 +61,7 @@ optStep=function(o,ud,lr,cf,bk){
  if(o.pg2==='old'){if(bk){o.pg2='';sfx('blip');return false}if(ud){o.oi=((o.oi||0)+ud+OLD5.length)%OLD5.length;sfx('blip')}if(lr||cf){OLD5[o.oi||0][2](O5(),lr||1);saveGame();sfx('select')}return false}
  if(o.tb==null)o.tb=0;const tab=d=>{o.tb=(o.tb+d+SET5.length)%SET5.length;o.osel=o.osel<0||!SET5[o.tb][1].length?-1:0;sfx('blip')};
  // the mouse: point at a line, click to change it
- const M=Input.mouse,ck=takeClick(),q=ck||M;if(q&&(ck||o.mmv!=null&&o.mmv!==M.moved)){const R=SET5[o.tb][1],i=R.findIndex((_,i)=>Math.abs(q.y-s5Y(i))<22&&q.x>s5X-20&&q.x<s5X+s5W+20);if(i>=0){if(i!==o.osel){o.osel=i;sfx('blip')}if(ck){if(R[i].btn)cf=true;else lr=q.x<s5X+s5W-190&&!R[i].bar?1:q.x<s5X+s5W-150?-1:1}}else if(ck){cf=false;const t=SET5.findIndex((_,i)=>Math.abs(q.x-s5T(i))<92&&Math.abs(q.y-166)<24);if(t>=0){o.tb=t;o.osel=SET5[t][1].length?0:-1;sfx('blip');return false}}}if(M)o.mmv=M.moved;
+ const M=Input.mouse,ck=takeClick(),q=ck||M;if(q&&(ck||o.mmv!=null&&o.mmv!==M.moved)){const R=SET5[o.tb][1],i=R.findIndex((_,i)=>Math.abs(q.y-s5Y(i))<22&&q.x>s5X-20&&q.x<s5X+s5W+20);if(i>=0){if(i!==o.osel){o.osel=i;sfx('blip')}if(ck){if(R[i].btn)cf=true;else lr=q.x<s5X+s5W-190&&!R[i].bar?1:q.x<s5X+s5W-150?-1:1}}else if(ck){cf=false;const t=SET5.findIndex((_,i)=>Math.abs(q.x-s5T(i))<80&&Math.abs(q.y-166)<24);if(t>=0){o.tb=t;o.osel=SET5[t][1].length?0:-1;sfx('blip');return false}}}if(M)o.mmv=M.moved;
  if(bk)return true;if(pressed('swap')||pressed('dash')&&!cf){tab(1);return false}if(pressed('cycle')||pressed('heal')&&!cf){tab(-1);return false}
  const R=SET5[o.tb][1],n=R.length;if(ud){o.osel=n?((o.osel+1+ud+n+1)%(n+1))-1:-1;sfx('blip')}
  if(o.osel<0){if(lr)tab(lr);else if(cf&&n){o.osel=0;sfx('blip')}return false}
@@ -69,7 +78,7 @@ optDraw=function(o){
   if(a)text(on&&o.wt?((o.wt>>4)%2?pd?'Press a button':'Press a key':''):pd?(PADMAP[a]||[]).map(b=>BTN_NAMES[b]||b).join(', ')||'None':KEYMAP[a].map(keyLabel).join(', ')||'None',x+440,y,20,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(x,y+18,440)});hint(o.wt?[pd?'press the new button on your controller':'press the new key']:['@up','@down','choose','@confirm','change','@left','@right','keyboard or controller','@back','back'],132,H-46,'left');return}
  if(o.pg2==='old'){base('Classic options','Put any one new thing back to how it used to be.');OLD5.forEach((q,i)=>{const on=(o.oi||0)===i,y=206+i*54;text(q[0],s5X+(on?8:0),y,25,on?'#fff':'#9d92a6','left',SF,on?'700':'500');text(q[1](O5()),s5X+s5W,y,22,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(s5X,y+20,s5W)});hint(['@left','@right','change','@back','back'],s5X-18,H-46,'left');return}
  const tb=o.tb||0,R=SET5[tb][1];base('Settings');ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s5X-20,192);ctx.lineTo(s5X+s5W+20,192);ctx.stroke();
- SET5.forEach(([n],i)=>{const on=i===tb,x=s5T(i);if(on){ctx.fillStyle=o.osel<0?'#c4182e':'#8d1626';ctx.beginPath();ctx.roundRect(x-88,146,176,40,9);ctx.fill()}text(n,x,167,23,on?'#fff':'#9d92a6','center',SF,on?'700':'500')});
+ SET5.forEach(([n],i)=>{const on=i===tb,x=s5T(i);if(on){ctx.fillStyle=o.osel<0?'#c4182e':'#8d1626';ctx.beginPath();ctx.roundRect(x-78,146,156,40,9);ctx.fill()}text(n,x,167,23,on?'#fff':'#9d92a6','center',SF,on?'700':'500')});
  R.forEach((r,i)=>{const on=o.osel===i,y=s5Y(i);if(on){ctx.fillStyle='rgba(232,41,63,.13)';ctx.beginPath();ctx.roundRect(s5X-20,y-22,s5W+40,44,9);ctx.fill()}text(r.n,s5X,y+1,25,on?'#fff':'#b9adbf','left',SF,on?'700':'500');val(r,y,on)});
  const r=R[o.osel],d=r&&(typeof r.d==='function'?r.d():r.d);if(d)text(d,s5X,H-92,20,'#d9cfe0','left',SF,'italic 500');
  if(!R.length)['Stick Story 2: Threads','A game by TyreeMystic','','','Sounds','“Oculus Audio Pack 01” by Oculus VR, LLC (CC BY 4.0, edited)','Kenney, Ben Burnes, garsipal and the OpenGameArt CC0 packs','','Music','cynicmusic (The Cynic Project), RandomMind, Komiku, Emma_MA, Aureolus_Omicron','VSCO 2 orchestra, Sonatina choir (M. Westlund, CC Sampling Plus)','Karoryfer guitar and drums'].forEach((l,i)=>l&&text(l,s5X,232+i*33,i%4?20:25,i%4?'#c9bfd0':'#ffb056','left',SF,i%4?'500':'700'));

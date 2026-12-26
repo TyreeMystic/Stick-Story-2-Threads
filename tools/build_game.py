@@ -13,7 +13,7 @@ src = src.replace("const GAME_VERSION='0';", "const GAME_VERSION='" + ver + "';"
 FILES = ["part5_sounds.js", "part5_music.js", "part5_snd.js", "part5_fx.js", "part5_world.js", "part5_art.js",
          "part5_rig.js", "part5_fits.js", "part5_fits2.js", "part5_fits3.js", "part5_fits4.js", "part5_cast.js", "part5_folk.js", "part5_game.js",]
 # pieces that live inside part5_game.js
-IN = {'NET5': ['part5_net.js', 'part5_crew.js', 'part5_vs.js', 'part5_friends.js', 'part5_emote.js', 'part5_duo.js', 'part5_combat.js', 'part5_deep.js', 'part5_style.js'],
+IN = {'NET5': ['part5_net.js', 'part5_crew.js', 'part5_vs.js', 'part5_friends.js', 'part5_emote.js', 'part5_duo.js', 'part5_combat.js', 'part5_deep.js', 'part5_style.js', 'part5_living.js'],
       'STORY5': ['part5_story.js'],
       'ROOMS5': ['part5_rooms.js'],
       'LIFE5': ['part5_life.js'],

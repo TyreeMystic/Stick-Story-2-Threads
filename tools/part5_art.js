@@ -147,7 +147,7 @@ const SETS=[
  ()=>layer({k:.22,seed:439,blur:2.5,pal:['#272d40','#3c4560','#626d86','#b3b1b2'],light:[1000,300],rim:'#ffeed4',fog,n:1400,f0:.55,shape:(g,r)=>{for(let i=0;i<17;i++){const x=30+i*120+r()*40,h=90+r()*230,w=54+r()*46;const P=[[x-w/2,1050],[x-w/2,1000-h]];for(let k=1;k<6;k++)P.push([x-w/2+k*w/6,1000-h+(r()-.3)*44]);P.push([x+w/2,1000-h*.7],[x+w/2,1050]);poly(g,P);if(i%4===1)g.fillRect(x-4,900-h,5,130)}},detail:(g,r)=>{g.globalAlpha=.9;for(let i=0;i<17;i++){const x=30+i*120+r()*40,h=90+r()*230,w=54+r()*46;for(let k=0;k<5;k++)r();g.fillStyle='#1b2030';for(let y=1020-h*.6;y<990;y+=26)for(let k=0;k<3;k++)if((k*7+y|0)%3)g.fillRect(x-w*.34+k*w*.26,y,w*.14,14)}g.globalAlpha=1}}),
  ()=>layer({k:.44,S:.6,seed:449,blur:1.2,pal:['#14171f','#222732','#3b4350','#767a80'],light:[1000,200],rim:'#ffeacb',fog:'#8790a0',n:1200,f0:.5,shape:(g,r)=>{for(let i=0;i<4;i++){const x=180+i*500+r()*160,h=300+r()*180;limb(g,curve([x,1060],[x+r()*60-30,880],[x+r()*40-20,960-h]),30,9);for(let k=0;k<5;k++){const y=940-h+k*h*.14,d=k%2?1:-1;limb(g,curve([x,y+60],[x+d*50,y+20],[x+d*(80+r()*60),y-20-r()*30]),10,2)}}for(let i=0;i<5;i++){const x=i*400+90;g.fillRect(x,640,10,420);g.fillRect(x-46,664,102,8);limb(g,curve([x,668],[x+200,740],[x+400,668],20),3,3)}for(let x=0;x<LW;x+=44)g.fillRect(x,900+Math.sin(x*.05)*10,9,160);g.fillRect(-20,930,LW+40,7)},detail:()=>{}})]}
 ];
-const cache={};let queue=[];
+const cache={},HK={f:null};let queue=[];
 function want(r){if(!cache[r]){cache[r]={L:SETS[r]().map(f=>({f,v:null}))};cache[r].L.forEach(o=>queue.push(o))}cache[r].use=performance.now();return cache[r]}
 function work(all){if(!queue.length)return;const n=all?queue.length:1;for(let i=0;i<n;i++){const o=queue.shift();o.v=o.f()}}
 const ready=r=>cache[r]&&cache[r].L.every(o=>o.v);
@@ -156,8 +156,8 @@ const ready=r=>cache[r]&&cache[r].L.every(o=>o.v);
 let sm5=null,sg5=null;
 function draw(g,r,cx,cy,z,alpha,open=0,sky=0){if(g===ctx&&/^(low|perf)$/.test(gfx5())){if(!sm5){sm5=mk(W/2,H/2);sg5=sm5.getContext('2d',{alpha:false});sg5.scale(.5,.5)}draw0(sg5,r,cx,cy,z,1,open,sky);if(!want(r).L[0].v)return;g.save();g.globalAlpha=alpha;g.imageSmoothingEnabled=true;g.drawImage(sm5,0,0,W,H);g.restore();return}draw0(g,r,cx,cy,z,alpha,open,sky)}
 function draw0(g,r,cx,cy,z,alpha,open=0,sky=0){const s=want(r),R=P5World.REG[r].r,mx=(R[0]+R[2])*20,my=(R[1]+R[3])*20;g.save();g.globalAlpha=alpha;g.imageSmoothingEnabled=true;
- s.L.forEach((o,i)=>{const v=o.v;if(!v)return;if(i===0){const q=1+(z-1)*.03,w=v.w*q*1.04,h=v.h*q*1.04;g.drawImage(v.c,W/2-w/2-Math.tanh((cx-mx)/5000)*18,H/2-h/2-Math.tanh((cy-my)/3000)*14,w,h);return}
+ s.L.forEach((o,i)=>{const v=o.v;if(!v)return;if(i===0){const q=1+(z-1)*.03,w=v.w*q*1.04,h=v.h*q*1.04;g.drawImage(v.c,W/2-w/2-Math.tanh((cx-mx)/5000)*18,H/2-h/2-Math.tanh((cy-my)/3000)*14,w,h);if(HK.f)HK.f(g,r,alpha);return}
   g.globalAlpha=alpha*(i===3?1-open*.88:i===2?1-open*.3:1);if(g.globalAlpha<.02)return;const k=v.k,q=1+(z-1)*k*1.25,w=LW*q,h=LH*q,up=sky?Math.max(0,sky-cy)*k*.55:0,dy=120*Math.tanh((cy-my)*k*.55/120)-Math.min(620,up),y=H/2-h*.585-dy*q,x=W/2-w/2-(cx-mx)*k*q;if(v.once){const m=(w-W)/2;g.drawImage(v.c,W/2-w/2-Math.max(-m,Math.min(m,(cx-mx)*k*q)),y,w,h)}else{let a=((x%w)+w)%w-w;for(;a<W;a+=w)g.drawImage(v.c,a,y,w+1,h)}});
  g.restore()}
-return {layer,sky,hand,creases,shard:(...a)=>shard(...a),cloud,leafy,roofs,wins,want,work,ready,draw,dab,br,mix,noise,limb,curve,poly,mk,orb,cache,get queue(){return queue}};
+return {HK,layer,sky,hand,creases,shard:(...a)=>shard(...a),cloud,leafy,roofs,wins,want,work,ready,draw,dab,br,mix,noise,limb,curve,poly,mk,orb,cache,get queue(){return queue}};
 })();
