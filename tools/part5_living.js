@@ -61,7 +61,7 @@ const lwInP=(x,y)=>{if((S.lwp||0)<.1||lwOff('p5Pud'))return null;const X=Math.fl
 const LWP={L:[]};
 {const f0=foot;foot=function(x,y,v,land){f0(x,y,v,land);if(!S||!lwOk())return;const X=Math.floor(x/T),k=at(X,Math.floor((y+4)/T)),r=S.reg,b=S.p.b,me=Math.abs(x-S.p.x)<3,wet=S.wetC>.3&&S.ex>.4,o={x,y,wet:.7},q=lwInP(x,y);
  if(q){snd('st_wet',{...o,v:v*1.1,r:1.15});if(land||v>.7)snd('squish',{...o,v:v*.35,r:1.3});const c=LWI.k==='inkrain'?'#0b0810':LWI.k==='bloodrain'?'#c2233c':'#d6ecff',n=land?16:v>.6?9:4;for(let i=0;i<n;i++)S.fx.push({k:'d',x:x+R(-8,8),y:y-2,vx:R(-1,1)*(land?4:2.4)+(me?S.p.vx*.25:0),vy:R(-1,-.35)*(land?5.5:3.4),l:24,m:24,c,s:R(1.4,3),g:.3});(S.lwr||(S.lwr=[])).push({x,y:q.y,r:q.r,X:q.x,t:0});if(S.lwr.length>14)S.lwr.shift();if(me&&LWI.k!=='inkrain')lwDirt(b,'m',-.06);else if(me)lwDirt(b,'i',.05)}
- else if(k===2&&r===6)snd('st_wood',{...o,v:v*.3});else if(k===1&&r===7&&lwL()>=0)snd('ash',{...o,v:v*.14});else if(k===1&&r===3)snd('glass',{...o,v:v*.07,r:1.9,gap:.08});else if(r===6&&k===1&&S.lws>.6)snd('ld_snow',{...o,v:v*.28,r:1.2});
+ else if(k===2&&r===6)snd('st_wood',{...o,v:v*.3});else if(k===1&&r===7&&lwL()>=0)snd('st_dirt',{...o,v:v*.2,r:.6,gap:.02});else if(k===1&&r===3)snd('glass',{...o,v:v*.07,r:1.9,gap:.08});else if(r===6&&k===1&&S.lws>.6)snd('ld_snow',{...o,v:v*.28,r:1.2});
  if(land&&v>=1&&k===1)lwMark(x,Math.round(y/T)*T,26,0);
  const soft=k!==2&&(r===6||r===7||r===4?1:wet&&(r===1||r===9||r===11||r===8||r===0));if(soft&&!q&&!lwOff('p5Mrk')&&lwL()>0){LWP.L.push({x,y:Math.round(y/T)*T,f:me?S.p.f:1,t:S.t,k:r===6?1:r===7?2:r===4?3:0,l:land?1.5:1});if(LWP.L.length>(lwL()>1?90:36))LWP.L.shift()}
  if(me&&wet&&k===1&&(r===1||r===9||r===11||r===8||r===0))lwDirt(b,'m',land?.09:.022*v)}}
