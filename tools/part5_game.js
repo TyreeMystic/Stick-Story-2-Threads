@@ -892,9 +892,7 @@ function fall5(){const p=S.p,b=p.b,I=S.in;I.ph='fall';I.slam=I.hole=I.burn=0;I.g
   b.vy=clamp(sp,2,16);b.tilt=(tiltAt(n)+(M>=0?0:Math.sin(n*.19)*7))%360;const slow=sp<8;b.update(p.x,p.y,1,{air:true,wind:Math.sin(n*(slow?.04:.09))*(slow?.3:.7),gale:.5+1.7*sp/22});
   if(n===T5-1)I.vc=null}}];
  q.push({d:250,keep:1,cam:[0,0,1],on:()=>{I.title=1;I.slab=null;b.tether=b.grip=null;b.tilt=0;S.fade=0;I.sub=null;S.fx=[];sfx('boom');I.song='title';P5Snd.quiet()},each:()=>{I.title++}});
- shots(q,introEnd)}
-// the one way out of the opening, watched or skipped
-function introEnd(){const rp=S.in.replay;S.in=S.seq=S.talk=null;for(const h of TW.H)h.on=false;if(rp){S=null;hush();menuOpen(null,true);return}G.save.p5W2.intro=1;saveGame();FROMINTRO=1;start(null)}
+ shots(q,()=>{const rp=I.replay;S.in=null;if(rp){S=null;hush();menuOpen(null,true);return}G.save.p5W2.intro=1;saveGame();FROMINTRO=1;start(null)})}
 const pet9=(x,y,n)=>{for(let i=0;i<n;i++)S.fx.push({k:'d',x:x+R(-7,7),y:y+R(-7,7),vx:n>2?R(-2.6,2.6):R(-.5,.5),vy:S.p.vy+(n>2?R(-3.4,1):R(-2,-.6))+(S.in?22*.13:0),l:R(50,90)|0,m:90,c:i%3===1?'#fff0c0':i%2?'#a878f0':'#d9b8ff',s:R(1.4,3.2),g:0})};
 // rock going past: w runs -1 (below the screen) to 1 (above it)
 function slab5(w,j){const top=H/2-w*(H*1.9)-H*1.32,h=H*2.64,t=S.t,ca=(REG[FL[clamp(j-1,0,4)]]||{}).deep,cb=(REG[FL[clamp(j,0,4)]]||{}).deep,mid=W/2+Math.sin(j*5)*24,edge=(y,up,k)=>{const P=[];for(let i=0;i<=22;i++){const x=-160+i*(W+320)/22;P.push([x,y+(H0(i,j+4,k)-.5)*110+(up?1:-1)*Math.max(0,1-Math.abs(x-mid)/330)*150])}return P};
@@ -924,7 +922,7 @@ function fallBack(cx,cy,z){const I=S.in;if(I.ph!=='fall'&&!I.slab)return;const F
  if(F)bits5(I.fn,false);if(I.slab){ctx.save();ctx.translate(cx,cy);ctx.scale(1.12/z,1.12/z);ctx.translate(-W/2,-H/2);slab5(I.slab[0],Math.max(0,I.slab[1]));ctx.restore();if(F)bits5(I.fn,false)}for(const f of S.fx)if(f.k==='fall5'){ctx.save();ctx.globalAlpha=Math.min(1,f.l/14);ctx.translate(f.x,f.y);ctx.rotate(f.a);poly(ctx,rock9(f,2.4),'#07060c');poly(ctx,rock9(f,0),f.c);const Q=rock9(f,-f.s*.1);poly(ctx,[Q[4],Q[5],Q[6],Q[0],[0,-f.s*.1]],A.mix(f.c,'#fff',.2));ctx.restore()}}
 // in his hand, on the way up to the stone
 function flw8(){const p=S.p,H1=p.b.j&&p.b.j.aF[2];if(S.fl8&&H1)flw9(ctx,H1[0]+3,H1[1]-9,.15,.8,.5)}
-function skipIntro(){const I=S.in;if(I.ph==='mem'){S.seq=null;S.talk=null;memOut();return}if(I.sk>0)introEnd();else I.sk=170}
+function skipIntro(){const I=S.in;if(I.ph==='mem'){S.seq=null;S.talk=null;memOut();return}if(I.sk>0){I.sk=0;S.talk=null;if(I.ph==='fall'){S.seq.i=S.seq.q.length-1;S.seq.t=S.seq.q[S.seq.i].d-2;return}S.p.b.scarf='red';S.p.b.tether=null;I.letter=0;I.card=null;S.fade=1;fall5()}else I.sk=170}
 // ---- what it looks like ----
 const flames=(x,y,w,h,t,s=0)=>{for(const [k,c,o] of [[1,'#8a1a0e',0],[.8,'#e0481a',1],[.56,'#ff9a30',2],[.3,'#ffe9a0',3]]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x-w*k,y);const n=7;for(let i=0;i<=n;i++){const u=i/n*2-1,q=(1-u*u)*h*k*(.62+.38*Math.sin(t*.23+i*1.9+s+o)+.16*Math.sin(t*.41+i*3.1+s));ctx.lineTo(x+u*w*k+S.wind*q*.045,y-q);if(i<n)ctx.lineTo(x+(u+1/n)*w*k+S.wind*q*.02,y-q*.42)}ctx.lineTo(x+w*k,y);ctx.fill()}};
 const deck=br=>{const w=118,h=22,x0=-14;ctx.fillStyle='#0a070c';ctx.fillRect(x0,-h,w,h);
