@@ -62,6 +62,8 @@ optStep=function(o,ud,lr,cf,bk){
  if(o.pg2==='key'){keys5(o,ud,lr,cf,bk);return false}
  if(o.pg2==='old'){if(bk){o.pg2='';sfx('blip');return false}if(ud){o.oi=((o.oi||0)+ud+OLD5.length)%OLD5.length;sfx('blip')}if(lr||cf){OLD5[o.oi||0][2](O5(),lr||1);saveGame();sfx('select')}return false}
  if(o.tb==null)o.tb=0;const tab=d=>{o.tb=(o.tb+d+SET5.length)%SET5.length;o.osel=o.osel<0||!SET5[o.tb][1].length?-1:0;sfx('blip')};
+ // Physical bumpers navigate tabs even when gameplay actions are rebound.
+ if(padAny===4||padAny===5){tab(padAny===4?-1:1);return false}
  // the mouse: point at a line, click to change it
  const M=Input.mouse,ck=takeClick(),q=ck||M;if(q&&(ck||o.mmv!=null&&o.mmv!==M.moved)){const R=SET5[o.tb][1],i=R.findIndex((_,i)=>Math.abs(q.y-s5Y(i))<22&&q.x>s5X-20&&q.x<s5X+s5W+20);if(i>=0){if(i!==o.osel){o.osel=i;sfx('blip')}if(ck){if(R[i].btn)cf=true;else lr=q.x<s5X+s5W-190&&!R[i].bar?1:q.x<s5X+s5W-150?-1:1}}else if(ck){cf=false;const t=SET5.findIndex((_,i)=>Math.abs(q.x-s5T(i))<80&&Math.abs(q.y-166)<24);if(t>=0){o.tb=t;o.osel=SET5[t][1].length?0:-1;sfx('blip');return false}}}if(M)o.mmv=M.moved;
  if(bk)return true;if(pressed('swap')||pressed('dash')&&!cf){tab(1);return false}if(pressed('cycle')||pressed('heal')&&!cf){tab(-1);return false}
