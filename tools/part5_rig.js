@@ -231,12 +231,21 @@ const mv5=b=>{const c=b.cs5;if(!c)return null;let m=b.mv5;if(!m||Math.hypot(c.x-
  // one number on a spring, pushed about by how he moves
  boing=(key,k=.16,dmp=.84,kx=0,ky=1)=>{const b=hatB,m=b&&mv5(b);if(!m)return 0;const L=b.bo5||(b.bo5={}),q=L[key]||(L[key]={x:0,v:0,k:b.clock});let d=Math.max(0,Math.min(4,b.clock-q.k));q.k=b.clock;if(d){q.v-=(m.ax*kx*b.cs5.f+m.ay*ky)/b.cs5.s;for(;d>0;d--){q.v=(q.v-q.x*k)*dmp;q.x+=q.v}}return q.x};
 const chain=(k,ax,ay,len,n=6,o={})=>{const b=hatB,H=b&&(b.hcs||(b.hcs={})),C=H&&(H[k]||(H[k]={}));if(C){Object.assign(C,{ax,ay,len,n,use:b.clock,out:o.out||0,lt:o.light||1,hv:o.heavy||1})}const F=b&&b.hf,B=b&&b.hb;if(!C||!C.p||!F||!B){const r=[];for(let i=0;i<n;i++)r.push([ax-i*len/(n-1)*.7,ay+i*len/(n-1)*.7]);return r}
- const G=FITS[b.fit].flat,hk=G.topY===0?.3:1,ty=G.topY==null?1.4:G.topY,ca=Math.cos(B.a*hk),sa=Math.sin(B.a*hk);return C.p.map(p=>{const X=p[0]-F.hx,Y=p[1]-F.hy,u=(X*F.c+Y*F.q)*F.f/F.s,v=(-X*F.q+Y*F.c)/F.s-ty-B.y*hk+9;return [u*ca+v*sa,-u*sa+v*ca-9]})};
+ const G=b.costume.flat,hk=G.topY===0?.3:1,ty=G.topY==null?1.4:G.topY,ca=Math.cos(B.a*hk),sa=Math.sin(B.a*hk);return C.p.map(p=>{const X=p[0]-F.hx,Y=p[1]-F.hy,u=(X*F.c+Y*F.q)*F.f/F.s,v=(-X*F.q+Y*F.c)/F.s-ty-B.y*hk+9;return [u*ca+v*sa,-u*sa+v*ca-9]})};
 const SHT5=[];
 class Body{
+ // Runtime costumes have no save ID and never enter the unlock catalogue.
+ get costume(){return this.costumeOverride||FITS[this.fit]}
+ wearCostume(def){
+  if(this.costumeOverride===def)return;
+  this.costumeOverride=def;this.hb=null;this.hv0=this.hv1=null;
+  this.tails=[new Cloth(5,17),new Cloth(5,17)];this.old=new Cloth(5,10);
+  this.build();if(this.j){this.cloth(this.wind||0,this.y);this.hats(this.wind||0)}
+  if(this.cel)this.cel.t=-99;
+ }
  constructor(s=1){this.cw=null;this.s=s;this.ph=0;this.name='idle';this.t=0;this.off=null;this.cur=np({});this.sy=0;this.sv=0;this.cl=0;this.cv=0;this.lk={};this.lag={};this.trail=null;this.tr=[];this.vy=0;this.yaw=null;this.fit='jumper';this.scarf='old';this.head={x:0,v:0};this.wind=0;this.lash=null;this.tether=null;this.smear=[];this.clock=0;this.lastx=0;
   this.tails=[0,1].map(()=>new Cloth(5,17));this.old=new Cloth(5,10);this.build()}
- build(){this.coat=null;const f=FITS[this.fit];this.tp=null;this.ldt=0;this.lum=f&&f.flat&&f.flat.tail5===2?1:0;if(f){this.coat=new Cloth(13,f.body[4]);this.hang=f.hang?[new Cloth(4,5),new Cloth(4,5)]:null;this.legs=f.legs?[new Cloth(9,8),new Cloth(9,8)]:null}}
+ build(){this.coat=null;const f=this.costume;this.tp=null;this.ldt=0;this.lum=f&&f.flat&&f.flat.tail5===2?1:0;if(f){this.coat=new Cloth(13,f.body[4]);this.hang=f.hang?[new Cloth(4,5),new Cloth(4,5)]:null;this.legs=f.legs?[new Cloth(9,8),new Cloth(9,8)]:null}}
  dress(f){if(this.fit!==f){this.fit=f;this.build()}}
  // changing clip keeps the current pose and lets the difference melt away, so nothing ever pops
  // hit(part): 'coat','aF','aB','lF','lB','head'
@@ -249,7 +258,7 @@ class Body{
  // moved somewhere else between two shots: the clothes come with him instead of whipping across the room
  warp(dx,dy){for(const c of [...this.tails,this.old,this.coat,...(this.hang||[])])if(c)for(let i=0;i<c.p.length;i+=3){c.p[i]+=dx;c.o[i]+=dx;c.p[i+1]+=dy;c.o[i+1]+=dy}this.lk={};this.hb=null;for(const k in this.hcs||{})this.hcs[k].p=null;this.smear.length=0;this.tr.length=0;this.lastx=null;this.pvx=0}
  // hats are not glued on. they hop when he lands, tip when he turns, and anything dangling off them swings on its own weight
- hats(wind){const J=this.j,s=this.s,f=this.f,G=FITS[this.fit]&&FITS[this.fit].flat;if(!J||!G||!(G.top||G.topB)){this.hb=null;return}const [hx,hy]=J.head,n=J.neck,B=this.hb||(this.hb={y:0,v:0,a:0,w:0,lx:hx,ly:hy,vx:0,vy:0});
+ hats(wind){const J=this.j,s=this.s,f=this.f,G=this.costume&&this.costume.flat;if(!J||!G||!(G.top||G.topB)){this.hb=null;return}const [hx,hy]=J.head,n=J.neck,B=this.hb||(this.hb={y:0,v:0,a:0,w:0,lx:hx,ly:hy,vx:0,vy:0});
   const vx=clamp(hx-B.lx,-40,40),vy=clamp(hy-B.ly,-40,40);B.lx=hx;B.ly=hy;const ax=vx-B.vx,ay=vy-B.vy;B.vx=vx;B.vy=vy;
   B.v+=-ay*.34-B.y*.2-clamp(vy,0,14)*.05;B.v*=.72;B.y=clamp(B.y+B.v,-7,1.2);if(B.y>=1.2&&B.v>0)B.v*=-.3;B.w+=-ax*f*.016-B.a*.16+wind*f*.004;B.w*=.8;B.a=clamp(B.a+B.w,-.34,.34);
   const hk=G.topY===0?.3:1,an=Math.atan2(hy-n[1],hx-n[0])+Math.PI/2,c=Math.cos(an),q=Math.sin(an),ty=G.topY==null?1.4:G.topY,ca=Math.cos(B.a*hk),sa=Math.sin(B.a*hk);
@@ -305,7 +314,7 @@ class Body{
  }
  spine(t){const {hip,mid,neck}=this.j,c=[mid[0]*2-(hip[0]+neck[0])/2,mid[1]*2-(hip[1]+neck[1])/2],u=1-t;return [u*u*neck[0]+2*u*t*c[0]+t*t*hip[0],u*u*neck[1]+2*u*t*c[1]+t*t*hip[1]]}
  cloth(wind,floor){
-  const s=this.s,j=this.j,yaw=this.yaw,F=FITS[this.fit],g=.34*s;
+  const s=this.s,j=this.j,yaw=this.yaw,F=this.costume,g=.34*s;
   const seg=(p,i,a,b,z,r)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[i]-a[0])*dx+(p[i+1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1),qx=p[i]-a[0]-dx*t,qy=p[i+1]-a[1]-dy*t,qz=p[i+2]-z,d=Math.sqrt(qx*qx+qy*qy+qz*qz)||.01;if(d<r){const k=(r-d)/d;p[i]+=qx*k;p[i+1]+=qy*k;p[i+2]+=qz*k;return 1}return d<r+1.1*s?1:0};
   // a coat lies on him: ribs, hips, both legs, and it bridges the gap between the knees instead of falling into it
   const SEG5=[[j.neck,j.mid,5.2],[j.mid,j.hip,5.4],[j.lF[0],j.lF[1],5],[j.lF[1],j.lF[2],4.4],[j.lB[0],j.lB[1],5],[j.lB[1],j.lB[2],4.4]];
@@ -317,7 +326,7 @@ class Body{
    const [a0,a1,len,hem,rows,fit]=F.body,c=this.coat,top=F.wide||5.6;
    const down=[j.hip[0]-j.neck[0],j.hip[1]-j.neck[1]],dl=Math.hypot(...down)||1,ax=[down[0]/dl,down[1]/dl];
    for(let r=0;r<rows;r++){const v=r/(rows-1),t=(v*len+1.5)/SPINE,q=t<=1?this.spine(t):[j.hip[0]+ax[0]*(t-1)*SPINE*s,j.hip[1]+ax[1]*(t-1)*SPINE*s];
-    const waist=.9-.0*v,rad=(r===0?top*.8:v<fit?top*waist+(F.wide?v*18:0):top*waist+(hem-top*waist)*Math.pow((v-fit)/(1-fit),.85)+(F.wide?fit*18:0));
+    const waist=.9-(F.tuck||0)*Math.sin(v*Math.PI),rad=(r===0?top*.8:v<fit?top*waist+(F.wide?v*18:0):top*waist+(hem-top*waist)*Math.pow((v-fit)/(1-fit),.85)+(F.wide?fit*18:0));
     for(let k=0;k<13;k++){const rag=r===rows-1?[3,-1.5,1.5,-3,2.5,0,3.4,-2,1,-3,3,-1,2][k]:0,an=(a0+(a1-a0)*k/12)*D+yaw,ox=Math.cos(an)*rad*s,oz=Math.sin(an)*rad*.8*s;if(r===0)(c.out||(c.out=[]))[k]=Math.cos(an);
      c.target(k,r,q[0]+ox*Math.abs(ax[1])*1+(-ax[1]<0?0:0),q[1]-ox*ax[0]*.9+(rag-(r>rows-3?(this.wound||0)*[1,5,2,7,1,4,8,1,6,2,4,8,2][k]*(r===rows-1?1:.3):0))*s,oz,r===0?1:v<fit?.62-.4*v/fit:F.wide&&v<.25?.12:.012)}}
    const WY=(P5Rig.WY||0)*this.s,WZ=P5Rig.WX||0,ps=Math.abs(WZ)>.02?Math.sign(WZ)*Math.min(.85,.34*Math.pow(Math.abs(WZ),.55))*Math.max(0,1-Math.abs(wind-WZ*.6)/.9):0;c.lift=WY*.3-Math.min(.12,Math.abs(WZ)*.05);c.sc=1;c.aero=clamp(wind+ps,-1.6,1.6);c.fric=.42+this.wet*.3;{const q=this.clock*.011+(this.sd5||(this.sd5=Math.random()*50)),n=.5+.32*Math.sin(q)+.26*Math.sin(q*2.7+1),A=Math.abs(c.aero);c.cling=clamp(n*1.25-A*.42+this.wet*.3,0,1)*Math.min(1,A*3)}this.wnd=wind+ps;c.step(g*(1+this.wet*.3),(wind*(.62+Math.min(.5,this.air*.18))+ps)*s,.955-this.wet*.02,wear,this.clock,this.air*(1-this.wet*.35));
@@ -360,7 +369,7 @@ class Body{
   this.limb(g,[A[0],A[1],e],(w*2+2.2*this.K)*s,this.edge(col));this.limb(g,[A[0],A[1],e],w*2*s,col);
   g.strokeStyle=dye(c)[back?0:1];g.lineWidth=1.3*s;for(const k of [.35,.62,.86]){const p=q(A[0],A[1],k),dx=A[1][0]-A[0][0],dy=A[1][1]-A[0][1],d=Math.hypot(dx,dy)||1;g.beginPath();g.moveTo(p[0]-dy/d*w*.8*s,p[1]+dx/d*w*.8*s);g.lineTo(p[0]+dy/d*w*.1*s+dx/d*2*s,p[1]-dx/d*w*.1*s+dy/d*2*s);g.stroke()}
   const p=q(A[1],A[2],.7);g.strokeStyle=t;g.lineWidth=(w*2+.6)*s;g.lineCap='butt';g.beginPath();g.moveTo(...p);g.lineTo(...e);g.stroke();g.lineCap='round'}
- leg(g,q,limb,Y,ink,sub,lx){const F=FITS[this.fit],e=q?this.j.lB:this.j.lF,s=this.s,f=this.f;if(!F){limb(e,Y);return}const dk=q?-.3:0;if(!F.legs)limb(e,Y);else{const mid=[e[1][0]+(e[2][0]-e[1][0])*.45,e[1][1]+(e[2][1]-e[1][1])*.45];if(!F.boots){this.limb(g,[mid,mid,e[2]],(5.9+2.6*this.K)*s,this.edge(Y));this.limb(g,[mid,mid,e[2]],5.9*s,Y)}this.limb(g,[e[0],e[1],mid],7.6*s,shade(F.legs.c,dk-.18))}
+ leg(g,q,limb,Y,ink,sub,lx){const F=this.costume,e=q?this.j.lB:this.j.lF,s=this.s,f=this.f;if(!F){limb(e,Y);return}const dk=q?-.3:0;if(!F.legs)limb(e,Y);else{const mid=[e[1][0]+(e[2][0]-e[1][0])*.45,e[1][1]+(e[2][1]-e[1][1])*.45];if(!F.boots){this.limb(g,[mid,mid,e[2]],(5.9+2.6*this.K)*s,this.edge(Y));this.limb(g,[mid,mid,e[2]],5.9*s,Y)}this.limb(g,[e[0],e[1],mid],7.6*s,shade(F.legs.c,dk-.18))}
   const a=Math.atan2(e[2][1]-e[1][1],e[2][0]-e[1][0]);
   if(F.wraps){g.strokeStyle=shade(F.wraps,dk);g.lineWidth=2*s;for(let i=0;i<4;i++){const k=.5+i*.12,x=e[1][0]+(e[2][0]-e[1][0])*k,y=e[1][1]+(e[2][1]-e[1][1])*k;g.beginPath();g.moveTo(x-Math.sin(a)*3.6*s,y+Math.cos(a)*3.6*s);g.lineTo(x+Math.sin(a)*3.6*s+Math.cos(a)*1.5*s,y-Math.cos(a)*3.6*s+Math.sin(a)*1.5*s);g.stroke()}}
   if(F.boots){ // the sole stays flat while standing and the toe drops when the foot lifts
@@ -381,13 +390,13 @@ class Body{
    g.strokeStyle=C.main[0];g.lineWidth=.9;for(const [x,y,b] of [[-4,2,2],[0,3.6,-1.5],[4,2.4,-2]]){g.beginPath();g.moveTo(x,y-1.6);g.quadraticCurveTo(x+b*.6,y,x+b,y+1.8);g.stroke()}}
   g.restore()}
  // Drawn small and flat like a cel, held for two or three ticks, then inked with one contour and lit from one side.
- draw(g,o={}){if(!this.j)return;{const G=FITS[this.fit]&&FITS[this.fit].flat;if(G&&G.dash5&&this.name==='dash'&&!o.nd){hatB=this;G.dash5(g,this,()=>this.draw(g,{...o,nd:1}),this.t||0);return}if(G&&G.aura&&!o.nd){G.aura(g,this,()=>this.draw(g,{...o,nd:1}));return}}const cw=this.cw;if(cw)o={...o,color:cw.Y,back:cw.Yb,mask:cw.head};
+ draw(g,o={}){if(!this.j)return;{const G=this.costume&&this.costume.flat;if(G&&G.dash5&&this.name==='dash'&&!o.nd){hatB=this;G.dash5(g,this,()=>this.draw(g,{...o,nd:1}),this.t||0);return}if(G&&G.aura&&!o.nd){G.aura(g,this,()=>this.draw(g,{...o,nd:1}));return}}const cw=this.cw;if(cw)o={...o,color:cw.Y,back:cw.Yb,mask:cw.head};
   const m=g.getTransform?Math.abs(g.getTransform().a)||1:1,s=this.s,q=clamp(Math.ceil(m*4)/4,1,(P5Rig.CAP||1500)/(330*s)),W=(cw?450:330)*s,H=300*s,hold=CLIP[this.name]&&/lash|kick|toss|yank|bind|hurt/.test(this.name)?2:3,live=this.tether||this.tp||/zip|swing|dash/.test(this.name)?1:hold;
   let C=this.cel;if(!C||C.q!==q){const mk=()=>{const c=document.createElement('canvas');c.width=Math.ceil(W*q);c.height=Math.ceil(H*q);return c};C=this.cel={q,a:mk(),b:mk(),c:mk(),t:-99}}
   const key=this.fit+(this.dy5||'')+(this.dtk||'')+(o.color||'')+(o.rim||'')+this.f+(cw?cw.k:'');
   if(this.clock-C.t>=live||C.t>this.clock||C.key!==key||C.n!==this.name){C.t=this.clock;C.key=key;C.n=this.name;C.x=this.x;C.y=this.y;C.seed=(C.seed||0)+1;
    const A=C.a.getContext('2d'),B=C.b.getContext('2d'),R=C.c.getContext('2d'),clr=(x,c)=>{x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,c.width,c.height)};
-   clr(A,C.a);A.setTransform(q,0,0,q,(W/2-this.x)*q,(H*.72-this.y)*q);{const dy=this.dy5&&P5Rig.dyeOn&&P5Rig.dyeOn(A,this);try{this.cels(A,o,C.seed)}finally{if(dy)P5Rig.dyeOff(A)}if(this.dtk&&P5Rig.dirt5)P5Rig.dirt5(A,this,q,W,H)}
+   clr(A,C.a);A.setTransform(q,0,0,q,(W/2-this.x)*q,(H*.72-this.y)*q);{const dy=!this.costumeOverride&&this.dy5&&P5Rig.dyeOn&&P5Rig.dyeOn(A,this);try{this.cels(A,o,C.seed)}finally{if(dy)P5Rig.dyeOff(A)}if(this.dtk&&P5Rig.dirt5)P5Rig.dirt5(A,this,q,W,H)}
    clr(B,C.b);B.drawImage(C.a,0,0);B.globalCompositeOperation='source-in';B.fillStyle=o.ink||'#150f1e';B.fillRect(0,0,C.b.width,C.b.height);
    const rim=o.rim||'#ffe9c4',d=(o.rd||1)*1.5*s*q;clr(R,C.c);R.drawImage(C.a,0,0);R.globalCompositeOperation='source-in';R.fillStyle=rim;R.fillRect(0,0,C.c.width,C.c.height);R.globalCompositeOperation='destination-out';R.drawImage(C.a,-d,d*.8);
    A.setTransform(1,0,0,1,0,0);A.globalCompositeOperation='source-atop';A.globalAlpha=o.ra==null?.62:o.ra;A.drawImage(C.c,0,0);A.globalAlpha=1;if(this.dtk&&P5Rig.snow5)P5Rig.snow5(A,B,R,this,q);A.globalCompositeOperation='destination-over';const w=1.25*s*q;for(let i=0;i<10;i++){const a=i/10*TAU,ww=w*(1+.28*Math.sin(a*2+C.seed));A.drawImage(C.b,Math.cos(a)*ww,Math.sin(a)*ww)}}
@@ -398,7 +407,7 @@ class Body{
   const L=[],R=[],n=N.length;for(let i=0;i<n;i++){const A=N[Math.max(0,i-1)],B=N[Math.min(n-1,i+1)],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,t=i/(n-1),h=(t<.5?w[0]+(w[1]-w[0])*t*2:w[1]+(w[2]-w[1])*(t-.5)*2)/2;L.push([N[i][0]-dy/l*h,N[i][1]+dx/l*h]);R.push([N[i][0]+dy/l*h,N[i][1]-dx/l*h])}
   g.fillStyle=c;g.beginPath();L.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));for(let i=n-1;i>=0;i--)g.lineTo(...R[i]);g.fill();g.beginPath();g.arc(a[0],a[1],w[0]/2,0,TAU);g.arc(d[0],d[1],w[2]/2,0,TAU);g.fill()}
  cels(g,o,seed){
-  const s=this.s,f=this.f,F=FITS[this.fit],SK5=F&&F.flat&&F.flat.skin&&(!o.color||this.cw&&this.cw.neck===1)?F.flat.skin:null,Y=SK5?SK5[0]:o.color||'#ffc21a',Yb=SK5?SK5[1]:o.back||'#c77f12',J=this.j,jr=i=>Math.sin(seed*12.9+i*7.7)*.32*s,jt=(P,n)=>P.map((p,i)=>[p[0]+jr(n+i),p[1]+jr(n+i+9)]),
+  const s=this.s,f=this.f,F=this.costume,SK5=F&&F.flat&&F.flat.skin&&(!o.color||this.cw&&this.cw.neck===1)?F.flat.skin:null,Y=SK5?SK5[0]:o.color||'#ffc21a',Yb=SK5?SK5[1]:o.back||'#c77f12',J=this.j,jr=i=>Math.sin(seed*12.9+i*7.7)*.32*s,jt=(P,n)=>P.map((p,i)=>[p[0]+jr(n+i),p[1]+jr(n+i+9)]),
    aF=jt(J.aF,1),aB=jt(J.aB,4),lF=jt(J.lF,7),lB=jt(J.lB,10),at=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],dk=c=>shade(c,-.34,'#1b1038');
   g.lineJoin=g.lineCap='round';
   const strip=(c,m,sh,tr)=>{const n=3,R=c.r,K=c.c,P=c.p,cr=(a,b,q,d,t)=>.5*(2*b+(q-a)*t+(2*a-5*b+4*q-d)*t*t+(3*b-a-3*q+d)*t*t*t),pt=(k,v)=>{const r=Math.min(R-2,v|0),t=v-r,i=[Math.max(0,r-1),r,r+1,Math.min(R-1,r+2)].map(q=>(q*K+k)*3);return [cr(P[i[0]],P[i[1]],P[i[2]],P[i[3]],t),cr(P[i[0]+1],P[i[1]+1],P[i[2]+1],P[i[3]+1],t)]},band=(k0,k1,v0,v1,col)=>{g.fillStyle=col;g.beginPath();const N=Math.max(2,Math.round((v1-v0)*n));for(let i=0;i<=N;i++){const q=pt(k0,v0+(v1-v0)*i/N);i?g.lineTo(...q):g.moveTo(...q)}for(let i=N;i>=0;i--)g.lineTo(...pt(k1,v0+(v1-v0)*i/N));g.fill()};
@@ -411,9 +420,9 @@ class Body{
   const out=this.lash&&this.lash.t<=this.lash.hold;
   if(cw){for(let q=cw.t.length-1;q>=0;q--)if(!cw.t[q].fr&&(q||!this.tether&&!out))tail(this.tails[q],q)}else if(this.scarf==='red'){tail(this.tails[1],1);if(!this.tether&&!out)tail(this.tails[0])}else if(this.scarf==='old')tail(this.old);
   const G=F&&F.flat,shoe=(e,to,c)=>{const a=-f*to*D,x=e[2][0],y=e[2][1];g.save();g.translate(x,y);g.rotate(a);g.scale(f*s,s);g.fillStyle=c;g.beginPath();g.moveTo(-3.8,-5.5);g.quadraticCurveTo(1.5,-6.4,4,-3.6);g.quadraticCurveTo(10.5,-2.4,11,1.2);g.lineTo(-4.2,1.2);g.quadraticCurveTo(-5.2,-2,-3.8,-5.5);g.fill();g.restore()},
-   leg=(e,to,q)=>{const sk=q?Yb:Y;this.tl(g,e,[7.4*s,5.8*s,4*s],sk);if(!G)return shoe(e,to,sk);const c=q?dk(G.leg):G.leg,k=G.len==null?.55:G.len,h=at(e[1],e[2],k),v=this['hv'+q]||(this['hv'+q]=[h[0],h[1]]);v[0]+=(h[0]-v[0])*.55;v[1]+=(h[1]-v[1])*.55;const lx=clamp(v[0]-h[0]+clamp((this.wnd||0)*1.7,-2.6,2.6)*s*(1+.3*Math.sin(this.clock*.21+q*2)),-5*s,5*s),ly=clamp(v[1]-h[1],-3*s,3*s);
+   leg=(e,to,q)=>{const sk=q?Yb:Y;this.tl(g,e,[7.4*s,5.8*s,4*s],sk);if(!G)return shoe(e,to,sk);if(G.mark&&e===lF)G.mark(g,e,s);if(G.shortLeg){G.shortLeg(g,e,s,q);return shoe(e,to,G.shoe||sk)}const c=q?dk(G.leg):G.leg,k=G.len==null?.55:G.len,h=at(e[1],e[2],k),v=this['hv'+q]||(this['hv'+q]=[h[0],h[1]]);v[0]+=(h[0]-v[0])*.55;v[1]+=(h[1]-v[1])*.55;const lx=clamp(v[0]-h[0]+clamp((this.wnd||0)*1.7,-2.6,2.6)*s*(1+.3*Math.sin(this.clock*.21+q*2)),-5*s,5*s),ly=clamp(v[1]-h[1],-3*s,3*s);
     this.tl(g,[e[0],e[1],[h[0]+lx*.4,h[1]+ly*.4]],[9.6*s,8.6*s,(G.flare||8.6)*s],c);if(G.sock)this.tl(g,[at(e[1],e[2],.42),at(e[1],e[2],.7),e[2]],[6.2*s,5.6*s,4.8*s],q?dk(G.sock):G.sock);if(G.stripe){g.strokeStyle=q?dk(G.stripe):G.stripe;g.lineWidth=1.5*s;g.beginPath();g.moveTo(...at(e[0],e[1],.2));g.lineTo(...e[1]);g.lineTo(...at(e[1],e[2],.9));g.stroke()}if(G.shoe){shoe(e,to,q?dk(G.shoe):G.shoe);if(G.boot)this.tl(g,[at(e[1],e[2],.5),at(e[1],e[2],.75),e[2]],[7.4*s,6.6*s,6.4*s],q?dk(G.shoe):G.shoe)}else shoe(e,to,sk)},
-   arm=(A,q)=>{const sk=q?Yb:Y;this.tl(g,A,[6.4*s,5.2*s,3.8*s],sk);if(G&&G.under)this.tl(g,[A[1],at(A[1],A[2],.4),at(A[1],A[2],.8)],[6.8*s,6.4*s,5.4*s],q?dk(G.under):G.under);{const gl=G&&G.glove;g.fillStyle=gl?(q?dk(gl):gl):sk;if(gl)this.tl(g,[at(A[1],A[2],.66),at(A[1],A[2],.84),A[2]],[5.6*s,5.2*s,4.6*s],g.fillStyle);g.beginPath();g.arc(A[2][0],A[2][1],(gl?4:3.7)*s,0,TAU);g.fill()}if(G&&G.armd){const a=A[1],b=A[2];g.save();g.translate(a[0],a[1]);g.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));g.scale(s,s*f);G.armd(g,Math.hypot(b[0]-a[0],b[1]-a[1])/s,q);g.restore()}if(!G||!G.sleeve)return;const c=q?dk(G.sleeve):G.sleeve,k=G.arm==null?.1:G.arm,e=k<=0?at(A[0],A[1],1+k):at(A[1],A[2],k);this.tl(g,k<=0?[A[0],at(A[0],e,.5),e]:[A[0],A[1],e],[9*s,8*s,(G.cuff||8.4)*s],c);
+   arm=(A,q)=>{const sk=q?Yb:Y;this.tl(g,A,[6.4*s,5.2*s,3.8*s],sk);if(G&&G.mark&&A===aF)G.mark(g,A,s);if(G&&G.under)this.tl(g,[A[1],at(A[1],A[2],.4),at(A[1],A[2],.8)],[6.8*s,6.4*s,5.4*s],q?dk(G.under):G.under);{const gl=G&&G.glove;g.fillStyle=gl?(q?dk(gl):gl):sk;if(gl)this.tl(g,[at(A[1],A[2],.66),at(A[1],A[2],.84),A[2]],[5.6*s,5.2*s,4.6*s],g.fillStyle);g.beginPath();g.arc(A[2][0],A[2][1],(gl?4:3.7)*s,0,TAU);g.fill()}if(G&&G.armd){const a=A[1],b=A[2];g.save();g.translate(a[0],a[1]);g.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));g.scale(s,s*f);G.armd(g,Math.hypot(b[0]-a[0],b[1]-a[1])/s,q);g.restore()}if(!G||!G.sleeve)return;const c=q?dk(G.sleeve):G.sleeve,k=G.arm==null?.1:G.arm,e=k<=0?at(A[0],A[1],1+k):at(A[1],A[2],k);this.tl(g,k<=0?[A[0],at(A[0],e,.5),e]:[A[0],A[1],e],[9*s,8*s,(G.cuff||8.4)*s],c);
      const p0=k<=0?at(A[0],e,.86):at(A[1],e,.2);if(G.trim){g.strokeStyle=q?dk(G.trim):G.trim;g.lineWidth=2.2*s;const dx=e[0]-p0[0],dy=e[1]-p0[1],l=Math.hypot(dx,dy)||1,w=(G.cuff||8.4)*.5*s;g.beginPath();g.moveTo(e[0]-dy/l*w,e[1]+dx/l*w);g.lineTo(e[0]+dy/l*w,e[1]-dx/l*w);g.stroke()}
      if(this.hang)hang(this.hang[q],c);if(G.sld)for(const [a,b] of [[A[0],A[1]],[A[1],e]]){g.save();g.translate(a[0],a[1]);g.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));g.scale(s,s*f);G.sld(g,Math.hypot(b[0]-a[0],b[1]-a[1])/s,q);g.restore()}},
    hang=(h,c)=>{const P=h.p,K=h.c,R=h.r;g.fillStyle=c;g.beginPath();for(let k=0;k<K;k++)k?g.lineTo(P[k*3],P[k*3+1]):g.moveTo(P[k*3],P[k*3+1]);for(let r=1;r<R;r++)g.lineTo(P[(r*K+K-1)*3],P[(r*K+K-1)*3+1]);for(let k=K-2;k>=0;k--)g.lineTo(P[((R-1)*K+k)*3],P[((R-1)*K+k)*3+1]);g.fill()};
@@ -445,7 +454,7 @@ class Body{
    // the hanging corner, its underside in shadow
    const F2=[[-.3,.24],[.14,.42],[-.05,1.75],[-.24,1.1]];pg(F2,shade(base,-.5),1,.05,.05);pg(F2,mx(base,'#7d0d20',.42));
    g.strokeStyle=shade(base,lum(base)>.35?-.35:.3);g.lineWidth=.32*s;for(const [a,b,d,f2] of [[-1.05,-.2,-1.42,-.02],[1.1,-.42,1.4,-.1],[.36,.98,.42,1.5]]){g.beginPath();g.moveTo(...pt(a*hl,b*H2));g.lineTo(...pt(d*hl,f2*H2));g.stroke()}};
-  const ruin=(V,C,R)=>{const L=wn.filter(w=>w.part==='coat');if(!L.length)return;const F0=FITS[this.fit].body,len=F0[2],a0=F0[0],a1=F0[1],U=(u,v)=>{const x=clamp(u,0,1)*C,y=clamp(v,0,1)*(R-1),a=Math.min(C-1,x|0),b=Math.min(R-2,y|0),t=x-a,k=y-b,A=V[b][a],B=V[b][a+1],E=V[b+1][a],Z=V[b+1][a+1];return [0,1,2].map(z=>(A[z]*(1-t)+B[z]*t)*(1-k)+(E[z]*(1-t)+Z[z]*t)*k)};
+  const ruin=(V,C,R)=>{const L=wn.filter(w=>w.part==='coat');if(!L.length)return;const F0=this.costume.body,len=F0[2],a0=F0[0],a1=F0[1],U=(u,v)=>{const x=clamp(u,0,1)*C,y=clamp(v,0,1)*(R-1),a=Math.min(C-1,x|0),b=Math.min(R-2,y|0),t=x-a,k=y-b,A=V[b][a],B=V[b][a+1],E=V[b+1][a],Z=V[b+1][a+1];return [0,1,2].map(z=>(A[z]*(1-t)+B[z]*t)*(1-k)+(E[z]*(1-t)+Z[z]*t)*k)};
    const mask=m=>{m.fillStyle=m.strokeStyle='#000';m.lineWidth=.9*s;m.beginPath();for(let r=0;r<R-1;r++)for(let i=0;i<C;i++){const a=V[r][i],b=V[r][i+1],c=V[r+1][i+1],d=V[r+1][i];if(a[2]+b[2]+c[2]+d[2]<0||(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])>0)continue;m.moveTo(a[0],a[1]);m.lineTo(b[0],b[1]);m.lineTo(c[0],c[1]);m.lineTo(d[0],d[1]);m.closePath()}m.fill();m.stroke()};
    const S=L.map(w=>{let u=((w.q*180-this.yaw/D)-a0)/(a1-a0);const per=360/(a1-a0);while(u<-.05)u+=per;while(u>1.05)u-=per;const c=U(u,w.v),d=U(u,w.v+.12),l=Math.hypot(d[0]-c[0],d[1]-c[1])||1,dn=[(d[0]-c[0])/l,(d[1]-c[1])/l];
      // near the wound use the cloth's own axes; further down follow the actual fabric
@@ -472,7 +481,7 @@ class Body{
   if(o.mask){const [hx,hy]=J.head,n=J.neck,an=Math.atan2(hy-n[1],hx-n[0])+Math.PI/2;g.save();g.translate(hx,hy);g.rotate(an);g.scale(f*s,s);o.mask(g,F&&F.flat||{});g.restore()}else if(G&&G.face){const [hx,hy]=J.head,n=J.neck,an=Math.atan2(hy-n[1],hx-n[0])+Math.PI/2;g.save();g.translate(hx,hy);g.rotate(an);g.scale(f*s,s);G.face(g,this);g.restore()}else {const [hx,hy]=J.head,n=J.neck,an=Math.atan2(hy-n[1],hx-n[0])+Math.PI/2;g.save();g.translate(hx,hy);g.scale(s,s);
    // a true circle with the same thickness all the way round; only the shading turns with the head
    g.lineCap='butt';g.lineWidth=6;g.strokeStyle=Y;g.beginPath();g.arc(0,0,HEAD-.1,0,TAU);g.stroke();g.lineWidth=2;g.strokeStyle=Yb;g.beginPath();g.arc(0,0,HEAD+1.9,an+(f>0?1.75:-.1),an+(f>0?3.25:1.4));g.stroke();g.lineCap='round';g.restore()}
-  limbs('head');if(G&&G.top){if(!o.mask)headF(g=>{g.lineCap='butt';g.lineWidth=6;g.strokeStyle=o.color?Yb:G.shadeC||'#b8700c';g.beginPath();g.arc(0,0,HEAD-.1,Math.PI+(G.shA||.42),TAU-(G.shA||.42));g.stroke()});headF((g,H,w,t)=>{g.translate(0,G.topY==null?1.4:G.topY);wob(g);G.top(g,H,w,t)})}if(F&&F.hat){this.K=0;this.ps=1;this.hat(g,F.hat,'#000')}
+  limbs('head');if(G&&G.top){if(!o.mask&&!this.costumeOverride)headF(g=>{g.lineCap='butt';g.lineWidth=6;g.strokeStyle=o.color?Yb:G.shadeC||'#b8700c';g.beginPath();g.arc(0,0,HEAD-.1,Math.PI+(G.shA||.42),TAU-(G.shA||.42));g.stroke()});headF((g,H,w,t)=>{g.translate(0,G.topY==null?1.4:G.topY);wob(g);G.top(g,H,w,t)})}if(F&&F.hat){this.K=0;this.ps=1;this.hat(g,F.hat,'#000')}
   if(this.scarf)this.wrap(g,SC,1);
   if(this.scarf==='red'&&!this.tether&&out)tail(this.tails[0]);
   if(o.weapon){const h=A2[2],e=A2[1],an=Math.atan2(h[1]-e[1],h[0]-e[0]);g.save();g.translate(h[0],h[1]);g.rotate(an);g.scale(s,f*s);o.weapon(g);g.restore()}
@@ -480,11 +489,11 @@ class Body{
  }
  sh5(g,fn){g.save();fn();g.restore()}
  // some clothes come with a tail where the scarf goes. online only Yellow swaps, everybody else keeps their own
- ws5(){const G=FITS[this.fit]&&FITS[this.fit].flat;return !!(G&&G.waist5&&this.scarf==='red'&&!this.cw)}
- tl5(){const G=FITS[this.fit]&&FITS[this.fit].flat;return !!(G&&G.tail5&&(this.scarf==='red')&&(!this.cw||this.cw.neck===1))}
+ ws5(){const G=this.costume&&this.costume.flat;return !!(G&&G.waist5&&this.scarf==='red'&&!this.cw)}
+ tl5(){const G=this.costume&&this.costume.flat;return !!(G&&G.tail5&&(this.scarf==='red')&&(!this.cw||this.cw.neck===1))}
  // or something that is neither: a braid, a sword, feathers. he still throws it like a scarf
- sc5(){const G=FITS[this.fit]&&FITS[this.fit].flat;return G&&G.scf&&this.scarf==='red'&&(!this.cw||this.cw.neck===1)?G.scf:null}
- tk5(){return this.tl5()?FITS[this.fit].flat.tail5:0}
+ sc5(){const G=this.costume&&this.costume.flat;return G&&G.scf&&this.scarf==='red'&&(!this.cw||this.cw.neck===1)?G.scf:null}
+ tk5(){return this.tl5()?this.costume.flat.tail5:0}
  // a smooth line through points, walked at an even pace. gives back n+1 places with the way it is heading
  walk5(M,n){const m=M.length,F=[];for(let i=0;i<m-1;i++){const a=M[Math.max(0,i-1)],b=M[i],c=M[i+1],d=M[Math.min(m-1,i+2)];for(let k=0;k<5;k++){const t=k/5,cr=q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t*t*t);F.push([cr(0),cr(1)])}}F.push(M[m-1]);
   const A=[0];for(let i=1;i<F.length;i++)A.push(A[i-1]+Math.hypot(F[i][0]-F[i-1][0],F[i][1]-F[i-1][1]));const T=A[A.length-1]||1,O=[];let j=0;if(!n)n=clamp(Math.round(T/(7.6*this.s)),9,64);for(let i=0;i<=n;i++){const w=T*i/n;while(j<F.length-2&&A[j+1]<w)j++;const k=clamp((w-A[j])/((A[j+1]-A[j])||1),0,1);O.push([F[j][0]+(F[j+1][0]-F[j][0])*k,F[j][1]+(F[j+1][1]-F[j][1])*k])}
@@ -516,9 +525,9 @@ class Body{
   g.lineJoin='round';fill(L,R,D5[0]);const S5=C.map(([p,dx,dy,w],i)=>{const o=.18+.3*Math.sin(i*.9);return [p[0]+dy*w*o,p[1]-dx*w*o]});fill(S5.slice(2),R.slice(2),D5[1]);
   // the pale end, with a torn-paper edge where the colour changes
   const a=Math.round(N*.7),T1=L.slice(a),T2=R.slice(a),e=C[a],z=[];for(let i=0;i<=6;i++){const v=i/6*2-1,b=(i%2?-5:1)*s;z.push([e[0][0]-e[2]*e[3]*v*-1+e[1]*b,e[0][1]+e[1]*e[3]*v*-1+e[2]*b])}g.fillStyle=D5[2];g.beginPath();T1.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));for(let i=T2.length-1;i>=0;i--)g.lineTo(...T2[i]);for(const q of z.reverse())g.lineTo(...q);g.closePath();g.fill()}
- dyed(){if(this.cw)return this.cw.dye;const G=FITS[this.fit]&&FITS[this.fit].flat;return G&&G.scarf||['#e8293f','#a3123b','#ffe3bd']}
+ dyed(){if(this.cw)return this.cw.dye;const G=this.costume&&this.costume.flat;return G&&G.scarf||['#e8293f','#a3123b','#ffe3bd']}
  // the pulled scarf: knot, hand, target. A real curve with a bow in it, twisting as it goes
- line(g,o){const RC=this.dyed(),GL=FITS[this.fit]&&FITS[this.fit].flat&&FITS[this.fit].flat.glove,te=this.tether,s=this.s,f=this.f,N=this.tl5()?this.j.hip:this.j.neck,Hn=this.j.aF[2],kx=N[0]-f*3*s,ky=N[1]+1.5*s,B=this.bow||{x:0,y:0},use=this.grip&&this.gk>.5,P=[],from=this.grip&&this.gk>.5?Hn:[kx,ky],ud=Math.hypot(from[0]-te.x,from[1]-te.y)||1,U=[(from[0]-te.x)/ud,(from[1]-te.y)/ud],at=(a,b)=>[te.x+U[0]*a-U[1]*b,te.y+U[1]*a+U[0]*b],end=te.ring?at(5,3.6):[te.x,te.y];
+ line(g,o){const RC=this.dyed(),GL=this.costume&&this.costume.flat&&this.costume.flat.glove,te=this.tether,s=this.s,f=this.f,N=this.tl5()?this.j.hip:this.j.neck,Hn=this.j.aF[2],kx=N[0]-f*3*s,ky=N[1]+1.5*s,B=this.bow||{x:0,y:0},use=this.grip&&this.gk>.5,P=[],from=this.grip&&this.gk>.5?Hn:[kx,ky],ud=Math.hypot(from[0]-te.x,from[1]-te.y)||1,U=[(from[0]-te.x)/ud,(from[1]-te.y)/ud],at=(a,b)=>[te.x+U[0]*a-U[1]*b,te.y+U[1]*a+U[0]*b],end=te.ring?at(5,3.6):[te.x,te.y];
   const seg=(a,b,n,bx,by,wv)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,q=Math.min(1,d/160);for(let i=P.length?1:0;i<=n;i++){const u=i/n,h=Math.sin(u*Math.PI),w=Math.sin(u*Math.PI*3-this.clock*.8)*wv*h;P.push([a[0]+dx*u+(bx*q+0)*h+nx*w,a[1]+dy*u+by*q*h+ny*w])}};
   if(use){const m=[(kx+Hn[0])/2-f*3*s,(ky+Hn[1])/2+2*s];for(let i=0;i<=6;i++){const u=i/6,v=1-u;P.push([v*v*kx+2*u*v*m[0]+u*u*Hn[0],v*v*ky+2*u*v*m[1]+u*u*Hn[1]])}seg(Hn,end,24,B.x,B.y+(te.slack||0),te.wave||0)}else seg([kx,ky],end,26,B.x,B.y+(te.slack||0),te.wave||0);
   // threaded: in over the near side of the ring, round inside the hole, out behind it, and the loose end hangs
@@ -535,7 +544,7 @@ class Body{
  // scarf wound twice round the neck, bunched up under the ring
  wrap(g,C,front){if(this.tl5()||this.ws5())return;const s=this.s,f=this.f,n=this.j.neck,h=this.j.head,a=Math.atan2(h[1]-n[1],h[0]-n[0])+Math.PI/2;g.save();g.translate(n[0]+(h[0]-n[0])*.1,n[1]+(h[1]-n[1])*.1);g.rotate(a);g.scale(f*s,s);if(this.cw&&this.cw.neck!==1){if(this.cw.neck)this.cw.neck(g,front,C)}else if(!front){g.fillStyle=C[1];g.beginPath();g.ellipse(-1,-2.2,8.6,4.4,0,0,TAU);g.fill()}else{g.fillStyle=C[1];g.beginPath();g.moveTo(-9.4,-1);g.quadraticCurveTo(-10,7.6,1,8);g.quadraticCurveTo(11.6,7,9.8,-1);g.quadraticCurveTo(1,4,-9.4,-1);g.fill();g.fillStyle=C[0];g.beginPath();g.moveTo(-9.6,-3.4);g.quadraticCurveTo(-10,3.4,.5,4.6);g.quadraticCurveTo(11.4,3.6,10.4,-3);g.quadraticCurveTo(1,1.4,-9.6,-3.4);g.fill();g.beginPath();g.moveTo(-8,2.6);g.quadraticCurveTo(-13,3,-12,8);g.quadraticCurveTo(-7,8.4,-4,5);g.fill()}g.restore()}
  sweep(g){this.swp(g,this.tr,15);if(this.smear.length>2)this.swp(g,this.smear.map(r=>[...r[r.length-1],...r[r.length>>1]]),30)}
- swp(g,T,WD){T=T.slice(-5);if(T.length<3)return;const n=T.length;g.save();for(const [w,c,al] of [[1,this.dyed()[0],.5],[.62,FITS[this.fit]&&FITS[this.fit].flat&&(this.cw||FITS[this.fit].flat.scarf)?this.dyed()[2]:'#ff8a8f',.6],[.26,'#fff4ea',.95]]){g.globalAlpha=al;g.fillStyle=c;g.beginPath();const P=[],Q=[];for(let i=0;i<n-1;i++)for(let k=0;k<9;k++){const t=k/9,a=T[Math.max(0,i-1)],b=T[i],d=T[i+1],e=T[Math.min(n-1,i+2)],cr=m=>.5*(2*b[m]+(d[m]-a[m])*t+(2*a[m]-5*b[m]+4*d[m]-e[m])*t*t+(3*b[m]-a[m]-3*d[m]+e[m])*t*t*t),u=(i+t)/(n-1),x=cr(0),y=cr(1),rx=cr(2)-x,ry=cr(3)-y,L=Math.hypot(rx,ry)||1,W=WD*this.s*w*Math.pow(u,1.3);P.push([x-rx/L*5*this.s*u,y-ry/L*5*this.s*u]);Q.push([x+rx/L*W,y+ry/L*W])}P.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));for(let i=Q.length-1;i>=0;i--)g.lineTo(...Q[i]);g.fill()}g.restore()}
+ swp(g,T,WD){T=T.slice(-5);if(T.length<3)return;const n=T.length;g.save();for(const [w,c,al] of [[1,this.dyed()[0],.5],[.62,this.costume&&this.costume.flat&&(this.cw||this.costume.flat.scarf)?this.dyed()[2]:'#ff8a8f',.6],[.26,'#fff4ea',.95]]){g.globalAlpha=al;g.fillStyle=c;g.beginPath();const P=[],Q=[];for(let i=0;i<n-1;i++)for(let k=0;k<9;k++){const t=k/9,a=T[Math.max(0,i-1)],b=T[i],d=T[i+1],e=T[Math.min(n-1,i+2)],cr=m=>.5*(2*b[m]+(d[m]-a[m])*t+(2*a[m]-5*b[m]+4*d[m]-e[m])*t*t+(3*b[m]-a[m]-3*d[m]+e[m])*t*t*t),u=(i+t)/(n-1),x=cr(0),y=cr(1),rx=cr(2)-x,ry=cr(3)-y,L=Math.hypot(rx,ry)||1,W=WD*this.s*w*Math.pow(u,1.3);P.push([x-rx/L*5*this.s*u,y-ry/L*5*this.s*u]);Q.push([x+rx/L*W,y+ry/L*W])}P.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));for(let i=Q.length-1;i>=0;i--)g.lineTo(...Q[i]);g.fill()}g.restore()}
 }
 return {np,gaitN,G0,S0,AIR,L2,Body,chain,pend,boing,mv5,DIST,GAIT,FITS,LOOP,CLIP,clipLen,dye,shade,EASE,Cloth};
 })();
