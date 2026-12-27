@@ -60,3 +60,16 @@ jobs:
             out/StickStory2.exe
             out/index.html
             out/version.json
+
+      - name: Keep a copy of this release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: "Stick Story 2: Threads (build ${{ github.run_number }})"
+          make_latest: false
+          files: |
+            out/StickStory2-Setup.exe
+            out/StickStory2.exe
+            out/index.html
+            out/version.json
