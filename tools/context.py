@@ -43,15 +43,29 @@ def matches(query, scope):
             yield rank, name, number, excerpt
 
 
+def show(name, number, at, width):
+    """Print from one line onwards, never more than width characters."""
+    lines = (TOOLS / name).read_text(encoding="utf-8").splitlines()
+    text = "\n".join(lines[number - 1:number + 40])
+    start = max(0, text.find(at) - 200) if at and at in text else 0
+    print(f"tools/{name}:{number}" + (f" from char {start}" if start else ""))
+    print(text[start:start + width])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("query", help="literal text, function or property")
+    parser.add_argument("query", help="literal text, function or property; or FILE:LINE to read it")
     parser.add_argument("-f", "--file", help="filter source paths by substring")
     parser.add_argument("-n", "--limit", type=int, default=8)
     parser.add_argument("--files", action="store_true", help="one line per matching file")
+    parser.add_argument("--at", help="with FILE:LINE, start near this text in a long line")
+    parser.add_argument("-w", "--width", type=int, default=1200, help="most characters to print")
     args = parser.parse_args()
     if args.limit < 1 or not args.query.strip():
         parser.error("Use a nonempty query and a positive limit")
+    spot = re.fullmatch(r"(?:tools/)?(.+\.(?:js|html|py|cjs)):(\d+)", args.query)
+    if spot:
+        return show(spot[1], int(spot[2]), args.at, args.width)
     rows = sorted(matches(args.query, args.file), key=lambda row: row[0])
     if args.files:
         by_file = {}

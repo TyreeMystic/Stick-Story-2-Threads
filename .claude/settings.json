@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./game/index.html)",
+      "Read(./tools/vendor/**)",
+      "Read(./tools/part5_sounds.js)",
+      "Read(./tools/part5_music.js)",
+      "Read(./dist/**)",
+      "Read(./out/**)",
+      "Read(./node_modules/**)"
+    ]
+  }
+}

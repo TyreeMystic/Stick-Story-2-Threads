@@ -3,6 +3,8 @@ name: Build Stick Story 2
 on:
   push:
     branches: [main]
+    # notes and test tools change nothing in the game, so they don't make a release
+    paths-ignore: ['**.md', '.claude/**', 'tools/context.py', 'tools/check.py', 'tools/probe.cjs']
   workflow_dispatch:
 
 permissions:

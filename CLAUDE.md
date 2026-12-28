@@ -1,6 +1,22 @@
 # Stick Story 2 · Threads
 
-Work from source in `tools/`. Start with `python tools/context.py SYMBOL` for up to eight short matches, definitions first. Use `--files` for a file list, `-f player` to narrow, or `-n 3` to limit output. Search assignments too, since later modules wrap functions. Read only the relevant lines. Skip generated `game/index.html`, vendor files and embedded media during code searches.
+Work from source in `tools/`. Never open `game/index.html`, `tools/vendor/`, `part5_sounds.js` or `part5_music.js`.
+
+## Spend little
+
+- Find code: `python tools/context.py SYMBOL` (`--files`, `-f player`, `-n 3`). Read it: `python tools/context.py FILE:LINE --at "text" -w 800`. Many lines are thousands of characters, so don't cat files or grep without a length limit.
+- Later modules wrap functions (`const x0=x;x=function…`), so check for wrappers before editing.
+- Look at a bug in the running game with `tools/probe.cjs` (usage at its top). Don't write new harnesses.
+- Edit in place with small exact replacements. Don't reformat or rewrite whole files.
+- Do one job, check once, report in a few lines. Ask before guessing what the owner meant.
+- Don't use extra agents (subagents or teams); do the work yourself.
+- When compacting, keep the task, the files changed and any failing check.
+
+## Owner's rules
+
+- Never break saves.
+- No switch-back settings for changes. Each build keeps its own release instead. Leave existing settings alone.
+- Pictures of the game show regular Yellow, not the K.ealo skin.
 
 ## Where to edit under tools/
 
@@ -16,9 +32,7 @@ Work from source in `tools/`. Start with `python tools/context.py SYMBOL` for up
 
 Files in `tools/core/` share the Part5 closure. To add a subsystem, register its file once in `CORE` in `tools/game_sources.py` in dependency order. Use the existing update and draw paths. Preserve tick rate, solver passes, save keys and network compatibility.
 
-- Quick syntax and manifest check: `python tools/build_game.py --check` (Python 3 and Node).
-- Build before runtime tests: `python tools/build_game.py`.
-- Browser smoke test: `node tools/smoke.cjs` with Chrome available.
-- Multiplayer check: `node tools/sim/online.cjs quick`.
+- While working: `python tools/check.py --quick` (syntax and build).
+- Before pushing: `python tools/check.py` (all tests, one line each).
 
-A push to main triggers a release.
+A push to main releases to players. Raise `tools/version.txt` for game changes, and push only when asked.
