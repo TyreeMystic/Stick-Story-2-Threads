@@ -22,7 +22,8 @@ let bad = false; // a downloaded page that would not open: go back to the one th
 function current() {
   try {
     const v = JSON.parse(fs.readFileSync(path.join(dir(), 'version.json'), 'utf8')), file = path.join(dir(), 'index.html');
-    if (!bad && v.build > BUILD && v.sha256 === crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')) return { file, build: v.build };
+    // only the build that downloaded a page may open it, so an older release installed on purpose stays old
+    if (!bad && v.from === BUILD && v.build > BUILD && v.sha256 === crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')) return { file, build: v.build };
   } catch (e) {}
   return { file: BUNDLED, build: BUILD };
 }
@@ -64,7 +65,7 @@ ipcMain.handle('upd:apply', async () => {
     fs.mkdirSync(dir(), { recursive: true });
     fs.writeFileSync(path.join(dir(), 'index.tmp'), page);
     fs.renameSync(path.join(dir(), 'index.tmp'), path.join(dir(), 'index.html'));
-    fs.writeFileSync(path.join(dir(), 'version.json'), JSON.stringify({ build: j.build | 0, sha256: sum }));
+    fs.writeFileSync(path.join(dir(), 'version.json'), JSON.stringify({ build: j.build | 0, sha256: sum, from: BUILD }));
     bad = false; setTimeout(() => win && win.loadURL('stick://game/index.html'), 400);
     return true;
   } catch (e) { return false; }
