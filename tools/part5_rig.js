@@ -145,10 +145,12 @@ class Cloth{
  id(c,r){return r*this.c+c}
  target(c,r,x,y,z,w){const i=this.id(c,r);this.t[i*3]=x;this.t[i*3+1]=y;this.t[i*3+2]=z;this.w[i]=w}
  link(){ // rest lengths come from the tailored shape
-  const L=this.links=[],add=(a,b,k)=>{const i=a*3,j=b*3,t=this.t;L.push([a,b,Math.hypot(t[i]-t[j],t[i+1]-t[j+1],t[i+2]-t[j+2])*(k<.5?1:1.01),k])};
+  const L=[],add=(a,b,k)=>{const i=a*3,j=b*3,t=this.t;L.push(a,b,Math.hypot(t[i]-t[j],t[i+1]-t[j+1],t[i+2]-t[j+2])*(k<.5?1:1.01),k)};
   for(let r=0;r<this.r;r++)for(let c=0;c<this.c;c++){if(c+1<this.c)add(this.id(c,r),this.id(c+1,r),.9);if(r+1<this.r)add(this.id(c,r),this.id(c,r+1),1);
    if(c+1<this.c&&r+1<this.r){add(this.id(c,r),this.id(c+1,r+1),.3);add(this.id(c+1,r),this.id(c,r+1),.3)}
    if(r+2<this.r)add(this.id(c,r),this.id(c,r+2),this.r>12?.05:.1);if(c+2<this.c)add(this.id(c,r),this.id(c+2,r),.1)}
+  // Preserve full rest length precision and solver order in a contiguous buffer.
+  this.links=new Float64Array(L);
  }
  reset(){this.p.set(this.t);this.o.set(this.t);this.fresh=false}
  // fl: how hard the air is moving. gusts travel down the cloth from where it is held to its loose end
@@ -156,15 +158,37 @@ class Cloth{
   if(!this.links)this.link();
   const p=this.p,o=this.o,t=this.t,n=this.w.length;
   if(this.fresh||Math.hypot(p[0]-t[0],p[1]-t[1])>170)this.reset();
+  // Reuse wind terms shared by every point in a row.
+  const a=[0,0,0],flutter=.05+Math.abs(wind)*.35,lift=this.lift||0;
+  const gust=Math.min(1.6,fl),drop=Math.min(.3,fl*.09)*g,twist=Math.min(1.4,fl)*.32;
+  let row=-1,q=0,sway=0,rise=0;
   for(let i=0;i<n;i++){const j=i*3,w=this.w[i];
    if(w>=1){for(let k=0;k<3;k++){o[j+k]=p[j+k];p[j+k]=t[j+k]}continue}
-   const f=(i%this.c)*.9+((i/this.c)|0)*.55,a=[wind*(.7+.5*Math.sin(ph*.11+f)),g+(this.lift||0)*(.75+.35*Math.sin(ph*.09+f)),Math.sin(ph*.083+f*1.3)*(.05+Math.abs(wind)*.35)];if(fl){const v=((i/this.c)|0)/(this.r-1),q=ph*(.2+fl*.055)-v*6.2;a[0]*=1+.38*Math.sin(ph*.071-v*2.4)+.22*Math.sin(ph*.19-v*4);a[1]+=(Math.sin(q)*.34+Math.sin(q*1.73+(i%this.c)*.5)*.13)*Math.min(1.6,fl)*v*(this.sc||1)-Math.min(.3,fl*.09)*g*v;a[2]+=Math.sin(q+1.2+(i%this.c)*.7)*Math.min(1.4,fl)*.32*v}
+   const col=i%this.c,r=(i/this.c)|0,f=col*.9+r*.55;
+   a[0]=wind*(.7+.5*Math.sin(ph*.11+f));
+   a[1]=g+lift*(.75+.35*Math.sin(ph*.09+f));
+   a[2]=Math.sin(ph*.083+f*1.3)*flutter;
+   if(fl){
+    const v=r/(this.r-1);
+    if(row!==r){
+     row=r;q=ph*(.2+fl*.055)-v*6.2;
+     sway=1+.38*Math.sin(ph*.071-v*2.4)+.22*Math.sin(ph*.19-v*4);
+     rise=Math.sin(q)*.34;
+    }
+    a[0]*=sway;
+    a[1]+=(rise+Math.sin(q*1.73+col*.5)*.13)*gust*v*(this.sc||1)-drop*v;
+    a[2]+=Math.sin(q+1.2+col*.7)*twist*v;
+   }
    // the side facing the wind gets pushed onto him. the far side is sheltered, then fills up and streams
    let hold=w;if(this.out&&this.aero){const v=((i/this.c)|0)/(this.r-1),F=-this.out[i%this.c]*Math.sign(this.aero),A=Math.min(1,Math.abs(this.aero)*1.4);if(F>0){a[0]*=1+.55*F*A;a[1]+=.1*F*A*v;a[2]*=1-.6*F*A;hold=w*(1-.75*F*A*(w<.1?1:.25))}else{const sh=(.62+.5*v)*(1+.34*Math.sin(ph*.16-v*3.4+(i%this.c)*.6)*A);const cl=this.cling||0;a[0]*=(1+(sh-1)*A)*(1-cl*.82);a[1]-=(.12+Math.max(0,Math.abs(this.aero)-.6)*.34)*-F*A*v*(1-cl);a[2]-=(p[j+2]-(this.mz||0))*.03*cl;hold=w*(1-.7*-F*A*(w<.1?1:.2))+cl*.055*(1-v*.35)}}
    for(let k=0;k<3;k++){const v=(p[j+k]-o[j+k])*damp;o[j+k]=p[j+k];p[j+k]+=clamp(v,-26,26)+a[k];if(hold>0)p[j+k]+=(t[j+k]-p[j+k])*hold}
   }
+  const links=this.links,weights=this.w,sqrt=Math.sqrt;
   for(let q=0;q<5;q++){
-   for(const [a,b,rest,k] of this.links){const i=a*3,j=b*3,dx=p[j]-p[i],dy=p[j+1]-p[i+1],dz=p[j+2]-p[i+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||.01,wa=this.w[a]>=1?0:1,wb=this.w[b]>=1?0:1,s=wa+wb;if(!s)continue;
+   for(let l=0;l<links.length;l+=4){
+    const a=links[l]|0,b=links[l+1]|0,wa=weights[a]>=1?0:1,wb=weights[b]>=1?0:1,s=wa+wb;
+    if(!s)continue;
+    const rest=links[l+2],k=links[l+3],i=a*3,j=b*3,dx=p[j]-p[i],dy=p[j+1]-p[i+1],dz=p[j+2]-p[i+2],d=sqrt(dx*dx+dy*dy+dz*dz)||.01;
     const e=(d-rest)/d*k/s;if(wa){p[i]+=dx*e;p[i+1]+=dy*e;p[i+2]+=dz*e}if(wb){p[j]-=dx*e;p[j+1]-=dy*e;p[j+2]-=dz*e}}
    if(hit&&q>2)for(let i=0;i<n;i++)if(this.w[i]<1){const h=hit(p,i*3);if(h&&this.fric&&q===4)for(let k=0;k<3;k++){const j=i*3+k;o[j]+=(p[j]-o[j])*this.fric}}
   }
@@ -315,7 +339,11 @@ class Body{
  spine(t){const {hip,mid,neck}=this.j,c=[mid[0]*2-(hip[0]+neck[0])/2,mid[1]*2-(hip[1]+neck[1])/2],u=1-t;return [u*u*neck[0]+2*u*t*c[0]+t*t*hip[0],u*u*neck[1]+2*u*t*c[1]+t*t*hip[1]]}
  cloth(wind,floor){
   const s=this.s,j=this.j,yaw=this.yaw,F=this.costume,g=.34*s;
-  const seg=(p,i,a,b,z,r)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[i]-a[0])*dx+(p[i+1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1),qx=p[i]-a[0]-dx*t,qy=p[i+1]-a[1]-dy*t,qz=p[i+2]-z,d=Math.sqrt(qx*qx+qy*qy+qz*qz)||.01;if(d<r){const k=(r-d)/d;p[i]+=qx*k;p[i+1]+=qy*k;p[i+2]+=qz*k;return 1}return d<r+1.1*s?1:0};
+  const seg=(p,i,a,b,z,r)=>{
+   // Include the friction margin when rejecting distant rows.
+   const y=p[i+1],limit=r+1.1*s;
+   if((y<a[1]-limit&&y<b[1]-limit)||(y>a[1]+limit&&y>b[1]+limit))return 0;
+   const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[i]-a[0])*dx+(p[i+1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1),qx=p[i]-a[0]-dx*t,qy=p[i+1]-a[1]-dy*t,qz=p[i+2]-z,d=Math.sqrt(qx*qx+qy*qy+qz*qz)||.01;if(d<r){const k=(r-d)/d;p[i]+=qx*k;p[i+1]+=qy*k;p[i+2]+=qz*k;return 1}return d<r+1.1*s?1:0};
   // a coat lies on him: ribs, hips, both legs, and it bridges the gap between the knees instead of falling into it
   const SEG5=[[j.neck,j.mid,5.2],[j.mid,j.hip,5.4],[j.lF[0],j.lF[1],5],[j.lF[1],j.lF[2],4.4],[j.lB[0],j.lB[1],5],[j.lB[1],j.lB[2],4.4]];
   const wear=(p,i)=>{let h=seg(p,i,j.mid,j.neck,0,5.5*s)+seg(p,i,j.hip,j.mid,0,5.7*s)+seg(p,i,j.lF[0],j.lF[1],2.5*s,5.1*s)+seg(p,i,j.lB[0],j.lB[1],-2.5*s,5.1*s)+seg(p,i,j.lF[1],j.lF[2],2.5*s,4.5*s)+seg(p,i,j.lB[1],j.lB[2],-2.5*s,4.5*s);if(Math.abs(j.lF[1][0]-j.lB[1][0])<17*s)h+=seg(p,i,j.lF[1],j.lB[1],0,3.8*s);if(p[i+1]>floor)p[i+1]=floor;

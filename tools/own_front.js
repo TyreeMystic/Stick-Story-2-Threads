@@ -5,10 +5,10 @@ const updCheck=()=>{if(!app2||/check|down/.test(UPD.st))return;UPD.st='checking'
 const updGo=()=>{if(UPD.st!=='ready')return updCheck();UPD.st='downloading';saveGame();app2.apply().then(ok=>{if(!ok)UPD.st='failed'}).catch(()=>{UPD.st='failed'})};
 const updWord=()=>({idle:'Check for updates',checking:'Looking…',ready:'Update now',latest:'Up to date',offline:'No internet. Try again',downloading:'Downloading…',failed:'Didn’t work. Try again'})[UPD.st];
 if(app2)setTimeout(updCheck,2500);
-// top right of the main menu, the way the first game has it: the version, and under it a button. click it, or press the key shown
+// top right of the main menu, the way the first game has it: the build number, and under it a button. click it, or press the key shown
 const updRect=()=>{ctx.font=`700 17px ${SF}`;const w=ctx.measureText(updWord()).width;return [W-22-w,38,w,24]};
 {const s0=menuStep;menuStep=function(){const m=M5;if(app2&&m&&!m.page&&!m.out&&m.t>330){const c=Input.click,q=Input.mouse;let hit=pressed('heal');if(c&&c.fresh){const r=updRect();if(c.x>r[0]-16&&c.x<W&&c.y>r[1]-14&&c.y<r[1]+36){c.fresh=false;hit=true}}if(hit){sfx('select');updGo();return}}return s0.apply(this,arguments)}}
-const updDraw=()=>{text('Version '+GAME_VERSION,W-22,26,14,'#a99db0','right',SF,'500');if(!app2)return;UPD.t++;const r=updRect(),go=UPD.st==='ready'||UPD.st==='downloading',c=go?'#7dffa0':/fail|off/.test(UPD.st)?'#ffb08a':'#f0dfcb',a=UPD.st==='ready'?.82+.18*Math.sin(UPD.t*.1):.85;ctx.save();ctx.globalAlpha=a;
+const updDraw=()=>{text(BUILD_LABEL,W-22,26,14,'#a99db0','right',SF,'500');if(!app2)return;UPD.t++;const r=updRect(),go=UPD.st==='ready'||UPD.st==='downloading',c=go?'#7dffa0':/fail|off/.test(UPD.st)?'#ffb08a':'#f0dfcb',a=UPD.st==='ready'?.82+.18*Math.sin(UPD.t*.1):.85;ctx.save();ctx.globalAlpha=a;
  if(UPD.st==='ready'){ctx.fillStyle='#17663a';ctx.beginPath();ctx.roundRect(r[0]-14,r[1]-4,r[2]+28,32,9);ctx.fill();ctx.strokeStyle='#7dffa0';ctx.lineWidth=2;ctx.stroke()}
  text(updWord(),UPD.st==='ready'?W-22:W-22,r[1]+13,17,UPD.st==='ready'?'#fff':c,'right',SF,'700');if(/idle|latest|ready|fail|off/.test(UPD.st))hint(['@heal'],r[0]-(UPD.st==='ready'?44:34),r[1]+12,'left');ctx.restore()};
 
