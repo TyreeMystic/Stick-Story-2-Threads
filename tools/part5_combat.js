@@ -40,11 +40,11 @@ const wHit5c=wHit;wHit=function(e,a){const p=S.p,k=wepOf(),u=upF(k),d=a.m.d,y=e.
  if(!S)return;
  if(k==='blaze'){ign5(e);puff(e.x,y,7,['#ff8a30','#ffd37a','#fff0b0'],4,{vy:-2,g:-.04});snd('fire',{v:.3,r:1.6,x:e.x,y,gap:.06})}
  if(k==='keel'){bleed5(e);puff(e.x,y,5,['#7c0b1d','#d81f3c'],4)}
- if(k==='mace'){arm5(e,1);punch(4,7);puff(e.x,y,6,['#e0cfa4','#8b939c'],5)}
- if(k==='twin'){const w=soon5(k)?110:320;if(al()&&!(e.tw5c>S.t)){hitFoe(e,d*2,p.f*2,0,'twin5');S.fx.push({k:'cut',x:e.x,y,a:.8,l:10,m:10,vx:0,vy:0,g:0,r:120},{k:'cut',x:e.x,y,a:-.8,l:10,m:10,vx:0,vy:0,g:0,r:120});snd('glass',{v:.4,r:1.7,x:e.x,y});S.stop=Math.max(S.stop,4)}e.tw5c=S.t+w}
- if(k==='thunder'&&(S.zn5=(S.zn5||0)+1)%(soon5(k)?3:4)===0){const L=see10().sort((q,r)=>Math.abs(q.x-e.x)-Math.abs(r.x-e.x)).slice(0,3);for(const q of L){const Y=q.y-q.h*.5,P=[[q.x+R(-50,50),Y-520]];for(let i=1;i<7;i++)P.push([lerpn(P[0][0],q.x,i/7)+R(-26,26),lerpn(P[0][1],Y,i/7)]);P.push([q.x,Y]);(S.zz5||(S.zz5=[])).push({P,t:12});hitFoe(q,2.1,0,2,'zap5');if(!S)return}S.white=Math.max(S.white||0,2);snd('boom',{v:.5,r:1.7});snd('whip',{v:.6,r:1.6});punch(4,7)}
+ if(k==='mace'){arm5(e,1);punch(e.boss?4:0,7);puff(e.x,y,6,['#e0cfa4','#8b939c'],5)}
+ if(k==='twin'){const w=soon5(k)?110:320;if(al()&&!(e.tw5c>S.t)){hitFoe(e,d*2,p.f*2,0,'twin5');S.fx.push({k:'cut',x:e.x,y,a:.8,l:10,m:10,vx:0,vy:0,g:0,r:120},{k:'cut',x:e.x,y,a:-.8,l:10,m:10,vx:0,vy:0,g:0,r:120});snd('glass',{v:.4,r:1.7,x:e.x,y});if(e.boss)S.stop=Math.max(S.stop,4)}e.tw5c=S.t+w}
+ if(k==='thunder'&&(S.zn5=(S.zn5||0)+1)%(soon5(k)?3:4)===0){const L=see10().sort((q,r)=>Math.abs(q.x-e.x)-Math.abs(r.x-e.x)).slice(0,3);for(const q of L){const Y=q.y-q.h*.5,P=[[q.x+R(-50,50),Y-520]];for(let i=1;i<7;i++)P.push([lerpn(P[0][0],q.x,i/7)+R(-26,26),lerpn(P[0][1],Y,i/7)]);P.push([q.x,Y]);(S.zz5||(S.zz5=[])).push({P,t:12});hitFoe(q,2.1,0,2,'zap5');if(!S)return}S.white=Math.max(S.white||0,2);snd('boom',{v:.5,r:1.7});snd('whip',{v:.6,r:1.6});punch(e.boss?4:0,7)}
  if(k==='thorn'){const L=S.tn5||(S.tn5=[]);if(L.length<12)L.push({x:e.x+R(-16,16),y:e.y,t:0,go:0})}
- if(k==='frost'&&al()){const ic=(p.fi5=!p.fi5);if(ic)e.ic5=160;else e.brn=Math.max(e.brn||0,150);if(e.ic5>0&&e.brn>0){e.ic5=0;e.brn=0;const r=upF(k)==='big'?150:96;ring(e.x,y,'#9fe0ff',r);ring(e.x,y,'#ff8a30',r*.7);puff(e.x,y,22,['#9fe0ff','#fff','#ff8a30'],7);snd('glass',{v:.7,r:.9,x:e.x,y});snd('fire',{v:.6,r:.9,x:e.x,y});punch(6,9);near10(e.x,y,r,q=>hitFoe(q,2.6,sg(q.x-e.x||p.f)*5,3,'bang5'))}}
+ if(k==='frost'&&al()){const ic=(p.fi5=!p.fi5);if(ic)e.ic5=160;else e.brn=Math.max(e.brn||0,150);if(e.ic5>0&&e.brn>0){e.ic5=0;e.brn=0;const r=upF(k)==='big'?150:96;ring(e.x,y,'#9fe0ff',r);ring(e.x,y,'#ff8a30',r*.7);puff(e.x,y,22,['#9fe0ff','#fff','#ff8a30'],7);snd('glass',{v:.7,r:.9,x:e.x,y});snd('fire',{v:.6,r:.9,x:e.x,y});punch(e.boss?6:0,9);near10(e.x,y,r,q=>hitFoe(q,2.6,sg(q.x-e.x||p.f)*5,3,'bang5'))}}
  if(S)wHit5c(e,a)};
 const wSwing5c=wSwing;wSwing=function(n){wSwing5c(n);const p=S.p,k=wepOf(),m=p.atk&&p.atk.m;if(!m)return;
  // straight after changing hands
