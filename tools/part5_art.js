@@ -7,34 +7,36 @@ const ramp=(P,n=14)=>Array.from({length:n},(_,i)=>{const t=i/(n-1)*(P.length-1),
 const BR=[];const tint={};
 function brushes(){if(BR.length)return;for(let b=0;b<4;b++){const c=mk(96,30),g=c.getContext('2d'),r=rng(77+b*31);for(let i=0;i<46;i++){const y=1+r()*28,e=1-Math.abs(y-15)/15,x0=r()*r()*34*(1.3-e),x1=96-r()*r()*44*(1.3-e);g.fillStyle=`rgba(255,255,255,${.12+r()*.5*e})`;g.fillRect(x0,y,Math.max(4,x1-x0),.8+r()*2.4)}BR.push(c)}}
 function br(c){if(tint[c])return tint[c];brushes();return tint[c]=BR.map(b=>{const k=mk(96,30),g=k.getContext('2d');g.drawImage(b,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,96,30);return k})}
-const dab=(g,x,y,l,w,a,c,al,k)=>{g.save();g.translate(x,y);g.rotate(a);g.globalAlpha=al;g.drawImage(br(c)[k&3],-l/2,-w/2,l,w);g.restore()};
+const dab=(g,x,y,l,w,a,c,al,k)=>{cur5=g.canvas;g.save();g.translate(x,y);g.rotate(a);g.globalAlpha=al;g.drawImage(br(c)[k&3],-l/2,-w/2,l,w);g.restore()};
 const noise=(x,y,s)=>{x/=s;y/=s;const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v);return (hash(i,j)*(1-a)+hash(i+1,j)*a)*(1-b)+(hash(i,j+1)*(1-a)+hash(i+1,j+1)*a)*b};
 const poly=(g,p)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()};
 const limb=(g,P,w0,w1)=>{const n=P.length,L=[],R=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(n-1))/2;L.push([P[i][0]-dy/l*w,P[i][1]+dx/l*w]);R.unshift([P[i][0]+dy/l*w,P[i][1]-dx/l*w])}poly(g,[...L,...R])};
 const curve=(a,b,c,n=14)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return [u*u*a[0]+2*u*t*b[0]+t*t*c[0],u*u*a[1]+2*u*t*b[1]+t*t*c[1]]});
 const LW=2000,LH=1040;
 // the far wall of light
-function sky(P,L,seed,o={}){const w=1000,h=600,c=mk(w,h),g=c.getContext('2d'),r=rng(seed),C=ramp(P,18);g.fillStyle=C[3];g.fillRect(0,0,w,h);const [lx,ly,rad]=L;
- for(const [n,l,wd,al] of [[700,190,60,.75],[1100,110,30,.6],[900,60,14,.45]])for(let i=0;i<n;i++){const x=r()*w,y=r()*h,d=Math.hypot(x-lx,(y-ly)*(o.sq||1.15))/rad,v=1-Math.min(1,Math.pow(d,.8))+(noise(x,y,120)-.5)*.34+(r()-.5)*.12,a=o.flow==='down'?1.4+noise(x,y,200):o.flow==='flat'?(noise(x,y,240)-.5)*.7:Math.atan2(y-ly,x-lx)+1.57+(noise(x,y,160)-.5)*1.4;dab(g,x,y,l*(.6+r()*.7),wd*(.6+r()*.7),a,C[Math.max(0,Math.min(17,Math.round(v*17)))],al,i)}
- if(o.after)o.after(g,r,w,h);return {c,w:1280,h:768}}
+// painting one takes a tenth of a second or more, so while somebody is playing it is done a few milliseconds a tick
+let slow5=0;const paint=G=>(...a)=>{const it=G(...a);if(slow5)return it;let q;while(!(q=it.next()).done);return q.value};
+const sky=paint(function*(P,L,seed,o={}){const w=1000,h=600,c=mk(w,h),g=c.getContext('2d'),r=rng(seed),C=ramp(P,18);g.fillStyle=C[3];g.fillRect(0,0,w,h);const [lx,ly,rad]=L;
+ for(const [n,l,wd,al] of [[700,190,60,.75],[1100,110,30,.6],[900,60,14,.45]])for(let i=0;i<n;i++){const x=r()*w,y=r()*h,d=Math.hypot(x-lx,(y-ly)*(o.sq||1.15))/rad,v=1-Math.min(1,Math.pow(d,.8))+(noise(x,y,120)-.5)*.34+(r()-.5)*.12,a=o.flow==='down'?1.4+noise(x,y,200):o.flow==='flat'?(noise(x,y,240)-.5)*.7:Math.atan2(y-ly,x-lx)+1.57+(noise(x,y,160)-.5)*1.4;dab(g,x,y,l*(.6+r()*.7),wd*(.6+r()*.7),a,C[Math.max(0,Math.min(17,Math.round(v*17)))],al,i);if(i%24===23)yield}
+ yield;if(o.after)o.after(g,r,w,h);return {c,w:1280,h:768}});
 // one depth layer
-function layer(o){const S=o.S||.5,w=LW*S,h=LH*S,m=mk(w,h),g=m.getContext('2d'),r=rng(o.seed),C=ramp(o.pal,14);g.scale(S,S);g.fillStyle=C[5];g.strokeStyle=C[5];g.lineCap=g.lineJoin='round';
- const wrap=fn=>{for(const d of o.once?[0]:[-LW,0,LW]){g.save();g.translate(d,0);fn(g,rng(o.seed+5));g.restore()}};SH=[];g.save();o.shape(g,rng(o.seed+5));g.restore();const facets=SH;SH=null;if(!o.once)for(const d of [-LW,LW]){g.save();g.translate(d,0);o.shape(g,rng(o.seed+5));g.restore()}
+const layer=paint(function*(o){const S=o.S||.5,w=LW*S,h=LH*S,m=mk(w,h),g=m.getContext('2d'),r=rng(o.seed),C=ramp(o.pal,14);g.scale(S,S);g.fillStyle=C[5];g.strokeStyle=C[5];g.lineCap=g.lineJoin='round';
+ SH=[];g.save();o.shape(g,rng(o.seed+5));g.restore();const facets=SH;SH=null;if(!o.once)for(const d of [-LW,LW]){yield;g.save();g.translate(d,0);o.shape(g,rng(o.seed+5));g.restore()}yield;
  const raw=m.getContext('2d').getImageData(0,0,w,h).data,al=(x,y)=>{x=(x*S)|0;y=(y*S)|0;return x<0||y<0||x>=w||y>=h?255:raw[(y*w+x)*4+3]};
  // bristles break the outline so nothing looks cut out
- for(let i=0,k=0;i<26000&&k<(o.edge||2600);i++){const x=r()*LW,y=r()*LH;if(al(x,y)<200)continue;const e=9+r()*7,a1=al(x+e,y),a2=al(x-e,y),a3=al(x,y-e),a4=al(x,y+e);if(a1>200&&a2>200&&a3>200&&a4>200||a1<200&&a2<200||a3<200&&a4<200)continue;k++;const nx=(a2-a1)/255,ny=(a4-a3)/255,a=Math.atan2(ny,nx)+1.57+(r()-.5)*.8;for(const d of x<60?[0,LW]:x>LW-60?[0,-LW]:[0])dab(g,x+d+nx*3,y+ny*2,12+r()*(o.shag||24),5+r()*7,a,C[4],.9,i)}
- const sil=mk(w,h);sil.getContext('2d').drawImage(m,0,0);
+ for(let i=0,k=0;i<26000&&k<(o.edge||2600);i++){if(i%60===59)yield;const x=r()*LW,y=r()*LH;if(al(x,y)<200)continue;const e=9+r()*7,a1=al(x+e,y),a2=al(x-e,y),a3=al(x,y-e),a4=al(x,y+e);if(a1>200&&a2>200&&a3>200&&a4>200||a1<200&&a2<200||a3<200&&a4<200)continue;k++;const nx=(a2-a1)/255,ny=(a4-a3)/255,a=Math.atan2(ny,nx)+1.57+(r()-.5)*.8;for(const d of x<60?[0,LW]:x>LW-60?[0,-LW]:[0])dab(g,x+d+nx*3,y+ny*2,12+r()*(o.shag||24),5+r()*7,a,C[4],.9,i)}
+ yield;const sil=mk(w,h);sil.getContext('2d').drawImage(m,0,0);
  g.globalCompositeOperation='source-atop';const [lx,ly]=o.light,N=o.n||1500;
- for(const [n,l,wd,al] of [[N*.6,150,46,.8],[N*1.5,80,18,.72],[N*1.6,40,7,.7]])for(let i=0;i<n;i++){const x=r()*LW,y=r()*LH,v=.36+(noise(x,y,150)-.5)*.8+(noise(x+900,y,40)-.5)*.5-.2*Math.min(1,Math.abs(x-lx)/1100)+(r()-.5)*.22,a=(o.grain?o.grain(x,y):1.5)+(noise(x,y,90)-.5)*.9;for(const d of x<90?[0,LW]:x>LW-90?[0,-LW]:[0])dab(g,x+d,y,l*(.6+r()*.8),wd*(.6+r()*.7),a,C[Math.max(0,Math.min(13,Math.round(v*13)))],al,i)}
+ for(const [n,l,wd,al] of [[N*.6,150,46,.8],[N*1.5,80,18,.72],[N*1.6,40,7,.7]])for(let i=0;i<n;i++){if(i%24===23)yield;const x=r()*LW,y=r()*LH,v=.36+(noise(x,y,150)-.5)*.8+(noise(x+900,y,40)-.5)*.5-.2*Math.min(1,Math.abs(x-lx)/1100)+(r()-.5)*.22,a=(o.grain?o.grain(x,y):1.5)+(noise(x,y,90)-.5)*.9;for(const d of x<90?[0,LW]:x>LW-90?[0,-LW]:[0])dab(g,x+d,y,l*(.6+r()*.8),wd*(.6+r()*.7),a,C[Math.max(0,Math.min(13,Math.round(v*13)))],al,i)}
  // light catches every edge that faces it
- for(const [off,al,bl] of [[14,.34,4],[5,.8,.6]]){const e=mk(w,h),q=e.getContext('2d');q.drawImage(sil,0,0);q.globalCompositeOperation='source-in';q.fillStyle=o.rim;q.fillRect(0,0,w,h);q.globalCompositeOperation='destination-out';const dx=o.dir==null?.6:o.dir;q.drawImage(sil,-dx*off*S,off*S*.85);g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=al*(o.ra||1);if(bl)g.filter=`blur(${bl*S}px)`;g.drawImage(e,0,0);g.restore()}
+ for(const [off,al,bl] of [[14,.34,4],[5,.8,.6]]){yield;const e=mk(w,h),q=e.getContext('2d');q.drawImage(sil,0,0);q.globalCompositeOperation='source-in';q.fillStyle=o.rim;q.fillRect(0,0,w,h);q.globalCompositeOperation='destination-out';const dx=o.dir==null?.6:o.dir;q.drawImage(sil,-dx*off*S,off*S*.85);g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=al*(o.ra||1);if(bl)g.filter=`blur(${bl*S}px)`;g.drawImage(e,0,0);g.restore()}
  g.globalAlpha=1;for(const [x,y,h,wd,a] of facets)for(const d of x<200?[0,LW]:x>LW-200?[0,-LW]:[0]){g.save();g.translate(x+d,y);g.rotate(a);g.globalAlpha=.34;g.fillStyle=o.rim;poly(g,[[-wd*.08,-h],[wd*.5,-h*.7],[wd*.46,20],[wd*.12,20]]);g.globalAlpha=.3;g.fillStyle=C[0];poly(g,[[-wd*.5,20],[-wd*.56,-h*.62],[-wd*.2,-h*.8],[-wd*.1,20]]);g.restore()}
- g.globalAlpha=1;if(o.detail)wrap(o.detail);
+ yield;g.globalAlpha=1;if(o.detail)for(const d of o.once?[0]:[-LW,0,LW]){g.save();g.translate(d,0);o.detail(g,rng(o.seed+5));g.restore();yield}yield;
  g.globalCompositeOperation='source-atop';const f=g.createLinearGradient(0,LH*(o.f0||.35),0,LH*.92);f.addColorStop(0,o.fog+'00');f.addColorStop(1,o.fog+(o.fa||'f0'));g.fillStyle=f;g.fillRect(0,0,LW,LH);
- const out=mk(w,h),q=out.getContext('2d');q.filter=o.blur?`blur(${o.blur*S}px)`:'none';for(const d of o.once?[0]:[-w,0,w])q.drawImage(m,d,0);q.filter='none';
+ yield;const out=mk(w,h),q=out.getContext('2d');q.filter=o.blur?`blur(${o.blur*S}px)`:'none';for(const d of o.once?[0]:[-w,0,w])q.drawImage(m,d,0);q.filter='none';yield;
  // loose strokes of mist lying in front of the shapes
  q.scale(S,S);for(let i=0;i<(o.mist==null?46:o.mist);i++){const x=r()*LW,y=LH*(.62+.38*Math.sqrt(r()));for(const d of [0,x<260?LW:-LW])dab(q,x+d,y,260+r()*320,26+r()*54,(r()-.5)*.1,o.fog,.2+r()*.24,i)}
- return {c:out,k:o.k,once:o.once}}
+ return {c:out,k:o.k,once:o.once}});
 const roofs=(g,x,y,w,n,r,wall)=>{let b=y,ww=w;for(let f=0;f<n;f++){const h=w*.36;g.fillRect(x-ww*.34,b-h,ww*.68,h+3);g.beginPath();const t=b-h,rh=w*.22;g.moveTo(x-ww*.6,t-rh*.05);g.quadraticCurveTo(x-ww*.46,t+rh*.12,x-ww*.34,t-rh*.32);g.quadraticCurveTo(x-ww*.16,t-rh*.9,x,t-rh);g.quadraticCurveTo(x+ww*.16,t-rh*.9,x+ww*.34,t-rh*.32);g.quadraticCurveTo(x+ww*.46,t+rh*.12,x+ww*.6,t-rh*.05);g.lineTo(x+ww*.42,t+rh*.2);g.lineTo(x-ww*.42,t+rh*.2);g.fill();b-=h+rh*.72;ww*=.78}g.fillRect(x-2,b-w*.24,4,w*.26)};
 const wins=(g,x,y,w,n,r,cols)=>{let b=y,ww=w;for(let f=0;f<n;f++){const h=w*.36,k=Math.max(2,Math.round(ww/46));for(let i=0;i<k;i++)if(r()<.62){g.fillStyle=cols[(r()*cols.length)|0];g.globalAlpha=.75+r()*.25;const wx=x-ww*.29+i*(ww*.58/k);g.fillRect(wx+3,b-h*.72,ww*.58/k-7,h*.46)}b-=h+w*.158;ww*=.78}g.globalAlpha=1};
 let SH=null;const shard=(g,x,y,h,w,a)=>{if(SH)SH.push([x,y,h,w,a]);g.save();g.translate(x,y);g.rotate(a);poly(g,[[-w*.5,20],[-w*.56,-h*.62],[-w*.08,-h],[w*.5,-h*.7],[w*.46,20]]);g.restore()};
@@ -149,7 +151,14 @@ const SETS=[
 ];
 const cache={},HK={f:null};let queue=[];
 function want(r){if(!cache[r]){cache[r]={L:SETS[r]().map(f=>({f,v:null}))};cache[r].L.forEach(o=>queue.push(o))}cache[r].use=performance.now();return cache[r]}
-function work(all){if(!queue.length)return;const n=all?queue.length:1;for(let i=0;i<n;i++){const o=queue.shift();o.v=o.f()}}
+// a browser only notes down what was drawn and does it the first time the picture is used, which froze the game when a new place came into view. using it at 1 x 1 gets that over with
+let n5=0,one5=null,cur5=null;const settle=c=>{if(!one5)one5=mk(1,1).getContext('2d');one5.drawImage(c,0,0,1,1)};
+// all: finish everything now. otherwise a few ms of whichever is next, and the place you're standing in goes first
+function work(all,r){if(!queue.length)return;if(all){for(const o of queue.splice(0)){let q;if(o.it){while(!(q=o.it.next()).done);o.v=q.value;o.it=null}else o.v=o.f()}return}
+ let here=false;if(cache[r]){const i=queue.findIndex(o=>cache[r].L.includes(o));if(i>=0){here=true;if(i)queue.unshift(...queue.splice(i,1))}}
+ const end=performance.now()+(here?8:3);while(queue.length&&performance.now()<end){const o=queue[0];
+  if(!o.it){if(!/^\(\)=>(layer|sky)\(/.test(o.f)){queue.shift();o.v=o.f();return}slow5=1;try{o.it=o.f()}finally{slow5=0}}
+  const q=o.it.next();if(q.done){o.v=q.value;o.it=null;queue.shift();settle(o.v.c)}else if(++n5%3===0&&cur5)settle(cur5)}}
 const ready=r=>cache[r]&&cache[r].L.every(o=>o.v);
 // true perspective: every layer shares one vanishing point and zooms about the middle of the picture
 // on the lower settings the backdrop is painted small and stretched. it is soft anyway

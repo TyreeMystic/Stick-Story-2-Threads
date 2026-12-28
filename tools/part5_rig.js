@@ -455,7 +455,7 @@ class Body{
   g.restore()}
  // Drawn small and flat like a cel, held for two or three ticks, then inked with one contour and lit from one side.
  draw(g,o={}){if(!this.j)return;{const G=this.costume&&this.costume.flat;if(G&&G.dash5&&this.name==='dash'&&!o.nd){hatB=this;G.dash5(g,this,()=>this.draw(g,{...o,nd:1}),this.t||0);return}if(G&&G.aura&&!o.nd){G.aura(g,this,()=>this.draw(g,{...o,nd:1}));return}}const cw=this.cw;if(cw)o={...o,color:cw.Y,back:cw.Yb,mask:cw.head};
-  const m=g.getTransform?Math.abs(g.getTransform().a)||1:1,s=this.s,q=clamp(Math.ceil(m*4)/4,1,(P5Rig.CAP||1500)/(330*s)),W=(cw?450:330)*s,H=300*s,hold=CLIP[this.name]&&/lash|kick|toss|yank|bind|hurt/.test(this.name)?2:3,live=this.tether||this.tp||/zip|swing|dash/.test(this.name)?1:hold;
+  const m=g.getTransform?Math.abs(g.getTransform().a)||1:1,s=this.s,q0=clamp(Math.ceil(m*4)/4,1,(P5Rig.CAP||1500)/(330*s)),Cq=this.cel&&this.cel.q,q=Cq>=q0&&Cq<=q0+.25?Cq:q0,W=(cw?450:330)*s,H=300*s,hold=CLIP[this.name]&&/lash|kick|toss|yank|bind|hurt/.test(this.name)?2:3,live=this.tether||this.tp||/zip|swing|dash/.test(this.name)?1:hold;
   let C=this.cel;if(!C||C.q!==q){const mk=()=>{const c=document.createElement('canvas');c.width=Math.ceil(W*q);c.height=Math.ceil(H*q);return c};C=this.cel={q,a:mk(),b:mk(),c:mk(),t:-99}}
   const key=this.fit+(this.dy5||'')+(this.dtk||'')+(o.color||'')+(o.rim||'')+this.f+(cw?cw.k:'');
   if(this.clock-C.t>=live||C.t>this.clock||C.key!==key||C.n!==this.name){C.t=this.clock;C.key=key;C.n=this.name;C.x=this.x;C.y=this.y;C.seed=(C.seed||0)+1;

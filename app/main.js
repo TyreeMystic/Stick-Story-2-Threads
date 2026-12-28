@@ -13,6 +13,8 @@ try {
 } catch (e) {}
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+// laptops with two graphics chips give a window the slow one unless it asks
+app.commandLine.appendSwitch('force_high_performance_gpu');
 // one fixed address, so saves stay put after updates
 protocol.registerSchemesAsPrivileged([{ scheme: 'stick', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 if (!app.requestSingleInstanceLock()) app.quit();

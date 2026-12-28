@@ -29,7 +29,7 @@ function live(p,mk){
  if(Math.random()<Math.hypot(S.wind,S.windY||0)*.05+.012)S.streak.push({a:Math.atan2(S.windY||0,S.wind),x:S.cam.x-S.wv[0]*R(200,620)+S.wv[1]*R(-300,300),y:S.cam.y-S.wv[1]*R(100,360)+R(-240,200),t:0,l:R(70,120),v:R(.7,1.3),c:Math.random()<.5?1:0,h:R(16,34)});for(const w of S.streak)w.t++;S.streak=S.streak.filter(w=>w.t<w.l);
  if(S.t%8===0&&!S.seq){const X=Math.floor(p.x/T),Y=Math.floor((p.y-50)/T),ray=(dx,dy,n)=>{let i=1;while(i<n){const k=at(X+dx*i,Y+dy*i);if(k===1||k===4||k===7||k===8)break;i++}return i};const u=ray(0,-1,34),l=ray(-1,0,34),r=ray(1,0,34),ul=ray(-1,-1,24),ur=ray(1,-1,24);S.room=clamp((u*.9+(l+r)*.32+(ul+ur)*.5-14)/50,0,1)}S.op=lerpn(S.op||0,S.room||0,.02);
  camGo5(p);
- if(S.t%40===0)for(const [a,b] of [[1500,0],[-1500,0],[0,1100],[0,-1100]])A.want(regAt(p.x+a,p.y-20+b));A.work(false)}
+ if(S.t%40===0)for(const [a,b] of [[1500,0],[-1500,0],[0,1100],[0,-1100]])A.want(regAt(p.x+a,p.y-20+b));A.work(false,S.reg)}
 // online everybody can wear anything he can. only what somebody hid stays hidden
 const fitL=()=>{const L=Object.keys(P5Rig.FITS);if(!N5.on)return L;const o=C5CH[crew5Mine().c].fit;return L.includes(o)?L:[o,...L]},fitOwn=k=>S.sv.fits.includes(k)||!!N5.on&&(k===C5CH[crew5Mine().c].fit||c5own().has(k));
 const HALF=['Resume','Map','Journal','Outfits','What you carry','Return to last branch','Options','Main menu'];

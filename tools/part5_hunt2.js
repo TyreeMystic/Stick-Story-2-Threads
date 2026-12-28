@@ -15,6 +15,9 @@ function huLimb(g,P0,w,c,sh,hi,o={}){const P=o.raw?P0:huCr(P0,o.n||4),n=P.length
  if(o.ink!==0){g.strokeStyle=INK;g.lineWidth=(o.ink||3)*2;g.stroke(q)}if(o.only)return P;g.fillStyle=hc(c);g.fill(q);g.save();g.clip(q);
  if(sh){g.fillStyle=hc(sh);g.beginPath();for(let i=0;i<=n;i++){const k=N[i],x=P[i][0]+k[0]*s*k[2]*.12,y=P[i][1]+k[1]*s*k[2]*.12;i?g.lineTo(x,y):g.moveTo(x,y)}for(let i=n;i>=0;i--){const k=N[i];g.lineTo(P[i][0]+k[0]*s*(k[2]+3),P[i][1]+k[1]*s*(k[2]+3))}g.fill()}
  if(hi){g.strokeStyle=hc(hi);g.lineWidth=Math.max(1,W5(.3)*.13);g.beginPath();for(let i=0;i<=n;i++){const k=N[i];const x=P[i][0]-k[0]*s*k[2]*.55,y=P[i][1]-k[1]*s*k[2]*.55;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}if(o.in)o.in(g,P,N,s);g.restore();return P}
+// a picture of something that never changes shape, painted once at 3x and stamped after that. x,y is where its own 0,0 goes
+const HUSP=new Map(),HSQ=3;
+function huStamp(g,key,x,y,b,fn){key+=huF5>0?'*'+(huF5*4|0):'';let c=HUSP.get(key);if(c){HUSP.delete(key);HUSP.set(key,c)}else{c=document.createElement('canvas');c.width=Math.ceil((b[2]-b[0])*HSQ);c.height=Math.ceil((b[3]-b[1])*HSQ);const q=c.getContext('2d');q.setTransform(HSQ,0,0,HSQ,-b[0]*HSQ,-b[1]*HSQ);q.lineCap=q.lineJoin='round';fn(q);HUSP.set(key,c);if(HUSP.size>260)HUSP.delete(HUSP.keys().next().value)}g.drawImage(c,x+b[0],y+b[1],b[2]-b[0],b[3]-b[1])}
 const huIk=(hx,hy,fx,fy,a,b,s)=>{let dx=fx-hx,dy=fy-hy,d=Math.hypot(dx,dy)||1;const m=(a+b)*.995;if(d>m){fx=hx+dx/d*m;fy=hy+dy/d*m;dx=fx-hx;dy=fy-hy;d=m}const k=clamp((a*a+d*d-b*b)/(2*a*d),-1,1),t=Math.atan2(dy,dx)-s*Math.acos(k);return [hx+Math.cos(t)*a,hy+Math.sin(t)*a,fx,fy]};
 const huEz=k=>{k=clamp(k,0,1);return k*k*(3-2*k)},huOut5=k=>1-Math.pow(1-clamp(k,0,1),3),huKf=(k,...K)=>{if(k<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(k<=K[i][0]){const u=(k-K[i-1][0])/(K[i][0]-K[i-1][0]);return lerpn(K[i-1][1],K[i][1],K[i][2]?K[i][2](u):huEz(u))}return K[K.length-1][1]};
 // ---- feet. a foot stays where it was put until the body has gone too far from it
@@ -93,6 +96,8 @@ const huTg5={};function huTangle(k){if(huTg5[k])return huTg5[k];const c=document
  for(let i=0;i<N;i++){const a=i/N*TAU+k*.7+H0(i,k,2)*.4,l=[74,62,44][k]*(.8+.35*H0(i,k,5));g.save();g.rotate(a);g.translate([4,14,31][k],[1,.8,.5][k]*R0*(H0(i,k,7)-.5));huAntler(g,l,[13,13,12][k],(H0(i,k,6)-.5)*1.5,i*1.7,{c:C,n:k===2?3:4});g.restore()}
  if(k===1)for(let i=0;i<9;i++){const a=i*.7+.3,r=36+H0(i,3,3)*20,x=Math.cos(a)*r,y=Math.sin(a)*r;for(let j=0;j<5;j++)huE5(g,['#5f7d34','#8fae4a','#456026'][j%3],x+(H0(i,j,4)-.5)*20,y+(H0(i,j,5)-.5)*12,7-j*.6,5,j,j?0:2)}
  return huTg5[k]=c}
+// the same, flashing white because it was just hit. a filter on every frame of that was very slow
+const huLit5={};function huLitT(k){const id=k+'_'+huF5;if(huLit5[id])return huLit5[id];const c=document.createElement('canvas');c.width=c.height=560;const g=c.getContext('2d');g.filter=`brightness(${1.4+huF5})`;g.drawImage(huTangle(k),0,0);return huLit5[id]=c}
 const huTgOut=[[-1,-1],[1,-1],[-1,1],[1,1]];
 HUN[1]={n:'The Thicket',s:'everything that was ever shed down here',c:'#cfe07a',ch:['#d9bf95','#94714a','#6f8f3a'],bl:'#2c3a14',w:62,h:200,ink:200,kp:150,wk:1.5,ht:'bone',du:['#7a5230','#6fa03a'],cry:['creak',.55],far:[['creak',.45],['trees',.6]],
  tk:[['Holes in the ground','In pairs. Like something walked by on forks'],['More holes','There’s fluff on the thorns. It’s shedding'],['It’s close','You can hear it creak']],bye:[['y','There was a bird’s nest in it. I put it up high somewhere.']],
@@ -118,13 +123,13 @@ HUN[1]={n:'The Thicket',s:'everything that was ever shed down here',c:'#cfe07a',
    const R5=Math.hypot(fx-hx,fy-hy),a1=78+k*8,a2=88+k*10,K5=huIk(hx,hy,fx,fy,a1,a2,s>0?1:-1),kn=[lerpn(K5[0],(hx+fx)/2,tk),lerpn(K5[1],(hy+fy)/2,tk)],c=dk?['#9b7d55','#5f4930','#c9ab7c']:HAN,FX=K5[2],FY=K5[3];
    const m1=[(hx+kn[0])/2+s*2,(hy+kn[1])/2-7],m2=[(kn[0]+FX)/2+s*9,(kn[1]+FY)/2-3];
    // the spare points along the leg, then the leg over the top of their roots
-   const pt=(x,y,a,l,w)=>huLimb(g,[[x,y],[x+Math.cos(a)*l*.5,y+Math.sin(a)*l*.5],[x+Math.cos(a-s*.35)*l,y+Math.sin(a-s*.35)*l]],[w,w*.7,1.6],...c);const sh=1-tk*.6;pt(kn[0],kn[1]+2,-1.57+s*.55,36*sh,10);pt(m1[0],m1[1],-1.57+s*.1,26*sh,8);pt(m2[0],m2[1],s>0?.15:Math.PI-.15,24*sh,7);
+   const pt=(x,y,a,l,w)=>{l=Math.round(l);huStamp(g,'pt'+[dk,s,a.toFixed(2),l,w],x,y,[-50,-50,50,50],q=>huLimb(q,[[0,0],[Math.cos(a)*l*.5,Math.sin(a)*l*.5],[Math.cos(a-s*.35)*l,Math.sin(a-s*.35)*l]],[w,w*.7,1.6],...c))};const sh=1-tk*.6;pt(kn[0],kn[1]+2,-1.57+s*.55,36*sh,10);pt(m1[0],m1[1],-1.57+s*.1,26*sh,8);pt(m2[0],m2[1],s>0?.15:Math.PI-.15,24*sh,7);
    huLimb(g,[[hx,hy],m1,kn],[18,15,13],...c);huLimb(g,[kn,m2,[FX,FY-2]],[14,11,6],...c);
-   const fA=v>.3&&e.mv==='rake'?(f>0?.2:Math.PI-.2):1.57;for(const d of [-.55,.5])huLimb(g,[[FX,FY-13],[FX+Math.cos(fA+d)*9,FY-7+Math.sin(fA+d)*3],[FX+Math.cos(fA+d*.7)*17*(fA===1.57?.9:1),FY-(fA===1.57?0:6)+Math.sin(fA+d)*2]],[7,5,2],...c);
+   const fA=v>.3&&e.mv==='rake'?(f>0?.2:Math.PI-.2):1.57;huStamp(g,'toe'+[dk,fA.toFixed(2)],FX,FY,[-30,-26,30,14],q=>{for(const d of [-.55,.5])huLimb(q,[[0,-13],[Math.cos(fA+d)*9,-7+Math.sin(fA+d)*3],[Math.cos(fA+d*.7)*17*(fA===1.57?.9:1),-(fA===1.57?0:6)+Math.sin(fA+d)*2]],[7,5,2],...c)});
    if(!dk&&k<2)for(let j=0;j<3;j++){const u=.3+j*.3,x=lerpn(hx,kn[0],u),y=lerpn(hy,kn[1],u)+4;huL(g,'#6f8f3a',3,[[x,y],[x+Math.sin(t*.05+j+i)*3-(e.dx||0)*1.5,y+13+j*4]],al)}};
   for(const i of [1,4])leg(i,1);
   // the knot itself
-  const ex=1+(P.ex||0)*.12,lay=(k,sc,r5)=>{g.save();g.translate(cx,cy);g.rotate(r5);g.scale(sc*ex,sc*ex*(P.sq||1));if(huF5>0)g.filter=`brightness(${1.4+huF5})`;g.drawImage(huTangle(k),-140,-140,280,280);g.restore()},ro=e.rot||0,sw=e.Z.ro?e.Z.ro.x:0;
+  const ex=1+(P.ex||0)*.12,lay=(k,sc,r5)=>{g.save();g.translate(cx,cy);g.rotate(r5);g.scale(sc*ex,sc*ex*(P.sq||1));g.drawImage(huF5>0?huLitT(k):huTangle(k),-140,-140,280,280);g.restore()},ro=e.rot||0,sw=e.Z.ro?e.Z.ro.x:0;
   lay(0,1.02,ro*.8+Math.sin(t*.02)*.03);lay(1,1,ro+sw*1.4+Math.sin(t*.025+1)*.03);
   lay(2,.96,ro*1.15-sw+Math.sin(t*.03+2)*.04);
   // somebody in there
@@ -133,8 +138,8 @@ HUN[1]={n:'The Thicket',s:'everything that was ever shed down here',c:'#cfe07a',
   if(tk<.5){const a=-1.2,x=cx+Math.cos(a)*58,y=cy+Math.sin(a)*56+Math.sin(t*.05)*1.5;huQ(g,[[x-17,y-4],[x-13,y+9,x,y+9],[x+14,y+9,x+17,y-4],[x,y+1,x-17,y-4]],'#6b4a2a',2.6,g=>{for(let i=0;i<7;i++)huL(g,i%2?'#a87c4a':'#4a321c',1.6,[[x-18+i*4,y-4],[x-12+i*5,y+9]])});for(let i=0;i<4;i++)huL(g,'#8a6238',2.2,[[x-16+i*9,y-3],[x-20+i*13,y-10+i%2*3]]);
    for(let i=0;i<5;i++){const X=cx-44+i*22,Y=cy+42-Math.abs(i-2)*7,l=20+H0(i,2,2)*18,q=Math.sin(t*.045+i)*4-(e.dx||0)*2.4;for(const [w,c] of [[5.4,INK],[2.4,i%2?'#8fae4a':'#b9d06a']]){g.strokeStyle=hc(c);g.lineWidth=w;g.beginPath();g.moveTo(X,Y);g.quadraticCurveTo(X+q*.3,Y+l*.6,X+q,Y+l);g.stroke()}}}
   for(const i of [0,2,3,5])leg(i,0);huGl(L,sx,sy,z,cx,cy,330,'#e6d8a8',.7*al)}};
-HUSK5.tine=(g,q,h)=>{const s=H0(q.x|0,2,3)<.5?-1:1;huLimb(g,[[0,6],[s*3,-h*.5],[-s*2,-h]],[17,11,2],...HAN);huLimb(g,[[s*2,-h*.35],[s*13,-h*.5],[s*17,-h*.74]],[9,6,1.6],...HAN);huLimb(g,[[0,-h*.2],[-s*12,-h*.32],[-s*15,-h*.5]],[8,5,1.6],...HAN);puff};
-HUSK5.horn=(g,q)=>{g.rotate((q.an||0)+(q.vx?0:1.3+q.i*.2));g.translate(-16,0);huAntler(g,36,9,.35,q.i||1,{n:2,ink:2.6})};
+HUSK5.tine=(g,q,h)=>{const s=H0(q.x|0,2,3)<.5?-1:1;h=Math.round(h);if(h!==h)return;huStamp(g,'tine'+s+','+h,0,0,[-36,-Math.max(h,0)-16,36,24-Math.min(h,0)],k=>{huLimb(k,[[0,6],[s*3,-h*.5],[-s*2,-h]],[17,11,2],...HAN);huLimb(k,[[s*2,-h*.35],[s*13,-h*.5],[s*17,-h*.74]],[9,6,1.6],...HAN);huLimb(k,[[0,-h*.2],[-s*12,-h*.32],[-s*15,-h*.5]],[8,5,1.6],...HAN)})};
+HUSK5.horn=(g,q)=>{g.rotate((q.an||0)+(q.vx?0:1.3+q.i*.2));huStamp(g,'horn'+(q.i||1),-16,0,[-16,-34,56,34],k=>huAntler(k,36,9,.35,q.i||1,{n:2,ink:2.6}))};
 
 // ================= 0 The Undertow. it's still stopping for people =================
 const HTR={g:'#3b7f7a',gd:'#1f4e50',gh:'#7cc4b4',c:'#eadfbe',cd:'#b3a077',r:'#9a4a2c',rd:'#5e2a1c'};
