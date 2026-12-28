@@ -1,5 +1,7 @@
 
 // Kira. Only the local story body owns this costume. All motion is Body's.
+// what part5_scars.js borrows from in here
+let KI5=null;
 {
 const titles=['Moss Spear','Linen','Dune','Brass','Delver','Pilgrim','Static','Ivory','Sprout'];
 const skin=['#ffd1dc','#dc9fab'],ink='#211a26',cream='#f5dec3',gold='#edbf72',hide='#674538';
@@ -161,7 +163,7 @@ const outfit=q=>q.id===8&&!q.hat?plain[q.style]:wardrobe[q.id][q.style];
 // Lives only in this closure. The slot and character inventory stay untouched.
 let session=null,chooser=null,down=null;
 const reset=()=>{session=chooser=down=null};
-const title=()=>G.state==='p5m'&&M5&&!M5.page&&!M5.out&&!fr.q.length;
+const title=()=>G.state==='p5m'&&M5&&!M5.page&&!M5.out&&!fr.q.length&&!SC5.on;
 function onT(e){
  if(!title()||M5.t<74||e.button!==0||e.isPrimary===false)return false;
  const r=cv.getBoundingClientRect(),t=M5.t,big=Math.pow(1-clamp((t-282)/70,0,1),3),sc=1.05+big*.72;
@@ -179,8 +181,7 @@ cv.addEventListener('pointerup',e=>{
  if(!began||began[0]!==e.pointerId||began[1]!==M5||!onT(e)||session)return;
  M5.stitches=(M5.stitches||0)+1;
  if(M5.stitches===5){
-  session={id:0,style:0,hat:true,active:false};M5.pinkAt=M5.t;
-  M5.b.wearCostume(outfit(session));sfx('select')
+  M5.stitches=0;SC5.find(M5)
  }
 });
 const openOld=menuOpen,stepOld=menuStep,drawOld=menuDraw,startOld=start;
@@ -265,6 +266,7 @@ function drawMenu(){
  if(q.id===8)button(headBox,'Headpiece   '+(q.hat?'On':'Off')+'   ·   Tool',q.hat);
  button(equipBox,'Equip',true);button(cancelBox,'Cancel',false);g.restore()
 }
+KI5={costume,cuts,polyK,line,dot,face:()=>{session={id:0,style:0,hat:true,active:false}}};
 const oldMenu=menu,oldMenus=menus;
 menu=function(mk){
  if(isKira()&&S.mode==='fit')return dressMenu();
