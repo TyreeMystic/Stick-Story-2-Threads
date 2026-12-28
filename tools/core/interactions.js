@@ -5,7 +5,7 @@ function say(q,done){q=(Array.isArray(q)?q:[]).filter(l=>Array.isArray(l)&&typeo
 // the same button jumps. stood still with words up it's for the words, and only them; on the move it's a jump, and the words wait
 // walking on flat ground counts too. he only jumps through words if there is something to jump over, or something to jump away from
 const flat5=p=>{const d=sg(p.vx);for(const k of [36,80,130]){const x=p.x+d*k,y=floorY(x,p.y-12,2);if(y==null||Math.abs(y-p.y)>14||solidAt(x,p.y-30))return false}return true},
- close5=p=>!!S.ar||S.huf>.3||S.en.some(e=>e.on&&e.hp>0&&!e.tame&&Math.abs(e.x-p.x)<(e.boss?900:250)&&Math.abs(e.y-p.y)<230),
+ close5=p=>!!S.ar||S.huf>.3||S.en.some(e=>e.on&&e.hp>0&&!e.tame&&onScreen5(e)&&Math.abs(e.x-p.x)<(e.boss?900:250)&&Math.abs(e.y-p.y)<230),
  still5=()=>{const p=S.p;return p.g&&!p.sprint&&!close5(p)&&(Math.abs(p.vx)<2.6||flat5(p))},talkNext=()=>pressed('confirm')&&(S.tk||S.seq||S.in||still5()||!pressed('jump')&&!pressed('attack'))||(S.tk||S.seq||S.in)&&pressed('jump'),
 // holding dash to run into a scene must not skip it: he has to let go first
  holdSkip=()=>!!S.skR&&(held('back')||held('dash'));
@@ -20,7 +20,9 @@ function talkStep(){if(!S.seq&&!S.talk&&!S.in)S.skR=0;else if(!held('back')&&!he
 // run what is left of a scene in one go: everything it would have done still happens, only faster
 function skipSeq(){const q=S.seq;let n=0;while(S&&S.seq===q&&n++<60){const s=q.q[q.i];if(s.choice)return;if(!q.t&&s.on)s.on();if(!S)return;S.talk=null;if(s.each)for(const k of s.beats||[s.d-1])s.each(k/s.d,k);q.i++;q.t=0;if(q.i>=q.q.length){S.seq=null;q.done&&q.done()}}S.fade=1}
 // nobody stops for a chat with something sharp in the room
-const threat=(x,y,d=520)=>!!S.ar||S.en.some(e=>e.on&&e.hp>0&&!e.tame&&Math.abs(e.x-x)<d&&Math.abs(e.y-y)<270);
+// only what you can see can stop you talking
+const onScreen5=e=>{const c=S.cam;return Math.abs(e.x-c.x)<W/2/c.z+e.w/2&&Math.abs(e.y-e.h/2-c.y)<H/2/c.z+e.h/2};
+const threat=(x,y,d=520)=>!!S.ar||S.en.some(e=>e.on&&e.hp>0&&!e.tame&&onScreen5(e)&&Math.abs(e.x-x)<d&&Math.abs(e.y-y)<270);
 // while two people are talking he can shift his feet, but he does not wander off
 function stand(){const p=S.p,k=S.tk;if(!S.talk&&S.mode!=='ask'){S.tk=null;return}if(!k||S.seq||S.in)return;if(threat(k.x,k.y,400)){S.talk=null;S.tk=null;S.ask=null;if(S.mode==='ask')S.mode='';note('Later','Something is coming');return}
  let m=moveX()*.42;const d=p.x-k.x;if(d>150&&m>0||d<-150&&m<0)m=0;if(!p.g||at(Math.floor((p.x+sg(m)*26)/T),Math.floor((p.y+6)/T))===0||at(Math.floor((p.x+sg(m)*26)/T),Math.floor((p.y-6)/T))===3)m=0;S.mvx=m;return 1}
