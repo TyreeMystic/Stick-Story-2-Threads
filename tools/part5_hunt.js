@@ -189,9 +189,13 @@ function huUnder(vis,L,sx,sy,z){if(!huOk())return;const r=S.reg;if(!HUN[r]||huDo
  const legs=[];if(e&&e.r===r&&e.m==='run'&&!e.slow&&!(e.ph===0&&huN(r)<3))legs.push([e.fr,e.to,e.pu]);else if(q.h===1)legs.push([0,1,1e9]);else if(q.h===2)legs.push([1,3,1e9]);
  for(const [a,b,u] of legs)huMarks(huPath(r,a,b),0,u,D,vis,.95,1)}
 // a run goes behind the rock, so nothing of it ever sticks out in front of a wall
-function huPaint(e,L,sx,sy,z){const D=HUN[e.r];if(e.m==='die'&&e.s>=196)return;const g=ctx;g.save();g.lineCap=g.lineJoin='round';huF5=e.hit>3?(e.hit-3)/4:0;huK5=e;if(e.m==='die')g.globalAlpha=clamp((200-e.s)/40,0,1);try{D.draw(e,g,L,sx,sy,z)}finally{g.restore();huF5=0}}
-function huBack(L,sx,sy,z){const e=huE();if(e&&e.on&&(e.m==='run'||HUN[e.r].back))huPaint(e,L,sx,sy,z)}
-function huFront(L,sx,sy,z){const e=huE();if(e&&e.on&&e.m!=='run'&&!HUN[e.r].back)huPaint(e,L,sx,sy,z);if(e&&e.on&&HUN[e.r].front)HUN[e.r].front(e,ctx,L,sx,sy,z);
+function huPaint(e,L,sx,sy,z,vis){
+ // Only skip the body. Attacks, independent effects and long trains of
+ // segments can reach the camera even when the main anchor is far away.
+ if(vis&&e.r!==0&&e.r!==9&&/^(idle|pace|rec|see|knee|hurt)$/.test(e.m)&&!vis(e.x,e.y,720))return;
+ const D=HUN[e.r];if(e.m==='die'&&e.s>=196)return;const g=ctx;g.save();g.lineCap=g.lineJoin='round';huF5=e.hit>3?(e.hit-3)/4:0;huK5=e;if(e.m==='die')g.globalAlpha=clamp((200-e.s)/40,0,1);try{D.draw(e,g,L,sx,sy,z)}finally{g.restore();huF5=0}}
+function huBack(L,sx,sy,z,vis){const e=huE();if(e&&e.on&&(e.m==='run'||HUN[e.r].back))huPaint(e,L,sx,sy,z,vis)}
+function huFront(L,sx,sy,z,vis){const e=huE();if(e&&e.on&&e.m!=='run'&&!HUN[e.r].back)huPaint(e,L,sx,sy,z,vis);if(e&&e.on&&HUN[e.r].front)HUN[e.r].front(e,ctx,L,sx,sy,z);
  if(e&&e.m==='knee')for(let i=0;i<4;i++){const a=S.t*.12+i*1.6;ctx.fillStyle='#ffe0a0';ctx.fillRect(e.x+Math.cos(a)*34,e.y-e.h-20+Math.sin(a)*8,5,5)}huShotsD(L,sx,sy,z)}
 const drawFoe5u=drawFoe;drawFoe=function(e,...a){if(e.k==='hunt')return;return drawFoe5u(e,...a)};
 function huShotsD(L,sx,sy,z){const g=ctx,t=S.t;for(const q of S.hup||[]){g.save();const al=Math.min(1,q.l/12);

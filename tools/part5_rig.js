@@ -346,6 +346,42 @@ class Body{
    const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[i]-a[0])*dx+(p[i+1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1),qx=p[i]-a[0]-dx*t,qy=p[i+1]-a[1]-dy*t,qz=p[i+2]-z,d=Math.sqrt(qx*qx+qy*qy+qz*qz)||.01;if(d<r){const k=(r-d)/d;p[i]+=qx*k;p[i+1]+=qy*k;p[i+2]+=qz*k;return 1}return d<r+1.1*s?1:0};
   // a coat lies on him: ribs, hips, both legs, and it bridges the gap between the knees instead of falling into it
   const SEG5=[[j.neck,j.mid,5.2],[j.mid,j.hip,5.4],[j.lF[0],j.lF[1],5],[j.lF[1],j.lF[2],4.4],[j.lB[0],j.lB[1],5],[j.lB[1],j.lB[2],4.4]];
+  // Wind and floor clamps can push a vertex back inside after the last
+  // constraint. Resolve overlapping body sections together, in depth only.
+  let bounds;
+  const separate=(c,side)=>{
+   if(!bounds)bounds=SEG5.map(([a,b],k)=>{
+    const dx=b[0]-a[0],dy=b[1]-a[1],r=[5.5,5.7,5.1,4.5,5.1,4.5][k]*s;
+    return {x:a[0],y:a[1],dx,dy,len:dx*dx+dy*dy||1,z:k<2?0:(k<4?2.5:-2.5)*s,r2:r*r,
+     left:Math.min(a[0],b[0])-r,right:Math.max(a[0],b[0])+r,top:Math.min(a[1],b[1])-r,bottom:Math.max(a[1],b[1])+r}
+   });
+   const p=c.p,lo=[],hi=[],sqrt=Math.sqrt;
+   for(let i=0;i<p.length;i+=3){
+    if(c.w[i/3]>=1)continue;
+    const x=p[i],y=p[i+1],z=p[i+2];let n=0,inside=false;
+    for(let k=0;k<bounds.length;k++){
+     const b=bounds[k];if(x<b.left||x>b.right||y<b.top||y>b.bottom)continue;
+     const u=x-b.x,v=y-b.y,t=clamp((u*b.dx+v*b.dy)/b.len,0,1),
+      dx=u-t*b.dx,dy=v-t*b.dy,d=b.r2-dx*dx-dy*dy;
+     if(d<=0)continue;
+     const h=sqrt(d);lo[n]=b.z-h;hi[n]=b.z+h;
+     if(z>lo[n]+.0001&&z<hi[n]-.0001)inside=true;
+     n++;
+    }
+    if(!inside)continue;
+    let l=z,h=z;
+    for(let pass=0;pass<n;pass++){
+     let moved=false;
+     for(let k=0;k<n;k++)if(lo[k]<=h&&hi[k]>=l){
+      if(lo[k]<l){l=lo[k];moved=true}
+      if(hi[k]>h){h=hi[k];moved=true}
+     }
+     if(!moved)break;
+    }
+    const pref=side||c.t[i+2],next=l<0&&h>0&&Math.abs(pref)>.5*s?(pref>0?h:l):(z-l<h-z?l:h);
+    p[i+2]=next;c.o[i+2]+=next-z; // preserve Verlet velocity
+   }
+  };
   const wear=(p,i)=>{let h=seg(p,i,j.mid,j.neck,0,5.5*s)+seg(p,i,j.hip,j.mid,0,5.7*s)+seg(p,i,j.lF[0],j.lF[1],2.5*s,5.1*s)+seg(p,i,j.lB[0],j.lB[1],-2.5*s,5.1*s)+seg(p,i,j.lF[1],j.lF[2],2.5*s,4.5*s)+seg(p,i,j.lB[1],j.lB[2],-2.5*s,4.5*s);if(Math.abs(j.lF[1][0]-j.lB[1][0])<17*s)h+=seg(p,i,j.lF[1],j.lB[1],0,3.8*s);if(p[i+1]>floor)p[i+1]=floor;
    // whatever the wind is pushing onto him stays on that side of him. it can't blow through
    const C=this.coat,ae=C.aero||0;if(Math.abs(ae)>.2&&C.out){const d=ae>0?1:-1,F=-C.out[(i/3)%C.c]*d;if(F>.12+Math.min(.4,Math.max(0,Math.abs(ae)-.55)*.6)){let bx=null;const y=p[i+1];for(const [a,b,r] of SEG5){const lo=Math.min(a[1],b[1]),hi=Math.max(a[1],b[1]);if(y<lo-1||y>hi+3*s)continue;const x=a[0]+(b[0]-a[0])*clamp((y-a[1])/((b[1]-a[1])||1),0,1)-d*r*Math.min(1,.25+F)*s;if(bx==null||(x-bx)*d<0)bx=x}if(bx!=null&&(p[i]-bx)*d>0){p[i]=bx;h++}}}return h};
@@ -357,7 +393,7 @@ class Body{
     const waist=.9-(F.tuck||0)*Math.sin(v*Math.PI),rad=(r===0?top*.8:v<fit?top*waist+(F.wide?v*18:0):top*waist+(hem-top*waist)*Math.pow((v-fit)/(1-fit),.85)+(F.wide?fit*18:0));
     for(let k=0;k<13;k++){const rag=r===rows-1?[3,-1.5,1.5,-3,2.5,0,3.4,-2,1,-3,3,-1,2][k]:0,an=(a0+(a1-a0)*k/12)*D+yaw,ox=Math.cos(an)*rad*s,oz=Math.sin(an)*rad*.8*s;if(r===0)(c.out||(c.out=[]))[k]=Math.cos(an);
      c.target(k,r,q[0]+ox*Math.abs(ax[1])*1+(-ax[1]<0?0:0),q[1]-ox*ax[0]*.9+(rag-(r>rows-3?(this.wound||0)*[1,5,2,7,1,4,8,1,6,2,4,8,2][k]*(r===rows-1?1:.3):0))*s,oz,r===0?1:v<fit?.62-.4*v/fit:F.wide&&v<.25?.12:.012)}}
-   const WY=(P5Rig.WY||0)*this.s,WZ=P5Rig.WX||0,ps=Math.abs(WZ)>.02?Math.sign(WZ)*Math.min(.85,.34*Math.pow(Math.abs(WZ),.55))*Math.max(0,1-Math.abs(wind-WZ*.6)/.9):0;c.lift=WY*.3-Math.min(.12,Math.abs(WZ)*.05);c.sc=1;c.aero=clamp(wind+ps,-1.6,1.6);c.fric=.42+this.wet*.3;{const q=this.clock*.011+(this.sd5||(this.sd5=Math.random()*50)),n=.5+.32*Math.sin(q)+.26*Math.sin(q*2.7+1),A=Math.abs(c.aero);c.cling=clamp(n*1.25-A*.42+this.wet*.3,0,1)*Math.min(1,A*3)}this.wnd=wind+ps;c.step(g*(1+this.wet*.3),(wind*(.62+Math.min(.5,this.air*.18))+ps)*s,.955-this.wet*.02,wear,this.clock,this.air*(1-this.wet*.35));
+   const WY=(P5Rig.WY||0)*this.s,WZ=P5Rig.WX||0,ps=Math.abs(WZ)>.02?Math.sign(WZ)*Math.min(.85,.34*Math.pow(Math.abs(WZ),.55))*Math.max(0,1-Math.abs(wind-WZ*.6)/.9):0;c.lift=WY*.3-Math.min(.12,Math.abs(WZ)*.05);c.sc=1;c.aero=clamp(wind+ps,-1.6,1.6);c.fric=.42+this.wet*.3;{const q=this.clock*.011+(this.sd5||(this.sd5=Math.random()*50)),n=.5+.32*Math.sin(q)+.26*Math.sin(q*2.7+1),A=Math.abs(c.aero);c.cling=clamp(n*1.25-A*.42+this.wet*.3,0,1)*Math.min(1,A*3)}this.wnd=wind+ps;c.step(g*(1+this.wet*.3),(wind*(.62+Math.min(.5,this.air*.18))+ps)*s,.955-this.wet*.02,wear,this.clock,this.air*(1-this.wet*.35));separate(c,0);
    // trousers: a tube of cloth round each leg, held at the hip and loose at the hem
   if(0){const G=F.legs;this.legs.forEach((c,q)=>{const e=q?j.lB:j.lF,z0=(q?-2.6:2.6)*s,ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]),a1=ang(e[0],e[1]),a2=ang(e[1],e[2]);
    for(let r=0;r<8;r++){const v=r/7,u=-.05+v*(1+G.len+.05),A=u<1?e[0]:e[1],B=u<1?e[1]:e[2],k=u<1?u:u-1,bl=clamp((u-.75)/.5,0,1);let da=a2-a1;da=Math.atan2(Math.sin(da),Math.cos(da));const an=a1+da*bl,rad=(4.9+(G.w-4.9)*Math.pow(v,1.5))*s;
@@ -383,7 +419,7 @@ class Body{
     c.link()}
    // the air decides where it points. how he is facing barely matters once there is any wind
    const W0=P5Rig.WX||0,calm=Math.max(0,1-Math.abs(W0)*2.4),push=Math.abs(W0)>.02&&!this.tether?Math.sign(W0)*Math.min(1.25,.62*Math.pow(Math.abs(W0),.42)):0,still=Math.max(0,1-Math.abs(wind-W0*.6)/.5),flow=wind-f*.07*calm+push*still;
-   if(te){c.p.set(c.t);c.o.set(c.t);c.was=1}else{if(c.was){c.was=0}c.lift=(P5Rig.WY||0)*.36*s*(1-this.wet*.3);c.sc=q?1.1:1;c.step(g*.6*(1+this.wet*.45)*(C5&&C5.g||1)*(WS5&&q?.3:1),(flow*(WS5&&q?1.35:1)-(WS5&&q?f*.16:0))*.6*s*(C5&&C5.w||1),.95-this.wet*.015,(p,i)=>{if(p[i+1]>floor)p[i+1]=floor-.2},this.clock*1.2+q*31,this.air*(1-this.wet*.3));for(let i=0;i<c.w.length;i++)if(c.p[i*3+1]>floor-1){c.o[i*3]+=(c.p[i*3]-c.o[i*3])*.45}}
+   if(te){c.p.set(c.t);c.o.set(c.t);c.was=1}else{if(c.was){c.was=0}c.lift=(P5Rig.WY||0)*.36*s*(1-this.wet*.3);c.sc=q?1.1:1;c.step(g*.6*(1+this.wet*.45)*(C5&&C5.g||1)*(WS5&&q?.3:1),(flow*(WS5&&q?1.35:1)-(WS5&&q?f*.16:0))*.6*s*(C5&&C5.w||1),.95-this.wet*.015,(p,i)=>{if(p[i+1]>floor)p[i+1]=floor-.2},this.clock*1.2+q*31,this.air*(1-this.wet*.3));if(!la)separate(c,z);for(let i=0;i<c.w.length;i++)if(c.p[i*3+1]>floor-1){c.o[i*3]+=(c.p[i*3]-c.o[i*3])*.45}}
   });
   // the last few shapes of a fast tail make its smear
   if(this.lash&&this.lash.t<=this.lash.hold&&this.lash.t>=this.lash.from){const c=this.tails[this.lash.tail===1?1:0],r=[];for(let i=0;i<c.r;i++){const k=(i*5+2)*3;r.push([c.p[k],c.p[k+1]])}this.smear.push(r);if(this.smear.length>5)this.smear.shift()}else if(this.smear.length)this.smear.shift();

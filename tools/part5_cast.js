@@ -8,10 +8,24 @@ const on=g=>{if(!RG)return -1;const i=PN++;g.save();for(const b of RG.B)if(i>=b[
  step=l=>{const a=(AP.p+l[0])*TAU;return [Math.sin(a)*l[1]*AP.w,-Math.max(0,Math.cos(a))*l[2]*AP.w]};
 const P=(g,c,p)=>{const i=on(g);g.fillStyle=c;poly(g,p);off(g,i)},E=(g,c,x,y,a,b,r=0)=>{const i=on(g);g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b||a,r,0,TAU);g.fill();off(g,i)},L=(g,c,p,a,b)=>{const i=on(g),l=i>=0&&RG.L&&RG.L[i];if(l){const q=step(l),n=p.length-1;p=p.map((v,k)=>{const u=k/n;return [v[0]+q[0]*u*(u<1?.8:1)-q[1]*(u>0&&u<1?.5:0),v[1]+q[1]*(u<1?u*.9:1)]})}g.fillStyle=c;limb(g,p,a,b);off(g,i)},Q=(g,c,w,p)=>{const i=on(g);g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();p.forEach((q,i)=>i?(q.length>2?g.quadraticCurveTo(...q):g.lineTo(...q)):g.moveTo(...q));g.stroke();off(g,i)};
 // contour and side light for any painter
-function inked(g,fn,x,y,s,o={}){const m=g.getTransform?Math.abs(g.getTransform().a)||1:1,q=Math.min(3,Math.max(1,Math.ceil(m*s*4)/4)),R=o.R||120,w=R*2*q|0,a=mk(w,w),b=mk(w,w),c=mk(w,w),A=a.getContext('2d'),B=b.getContext('2d'),C=c.getContext('2d');A.setTransform(q,0,0,q,w/2,w*.68);fn(A);A.setTransform(1,0,0,1,0,0);
+// Only creature sprites opt in. Never recycle a finished animation frame.
+const inkScratch=new Map();
+function inkLayers(w,pool){
+ const layers=pool&&inkScratch.get(w);
+ if(!layers)return [mk(w,w),mk(w,w),mk(w,w)];
+ inkScratch.delete(w);
+ for(const c of layers){
+  const g=c.getContext('2d');
+  if(typeof g.reset==='function')g.reset();else c.width=w;
+ }
+ return layers;
+}
+function inked(g,fn,x,y,s,o={}){const m=g.getTransform?Math.abs(g.getTransform().a)||1:1,q=Math.min(3,Math.max(1,Math.ceil(m*s*4)/4)),R=o.R||120,w=R*2*q|0,layers=inkLayers(w,o.pool),[a,b,c]=layers,A=a.getContext('2d'),B=b.getContext('2d'),C=c.getContext('2d');A.setTransform(q,0,0,q,w/2,w*.68);fn(A);A.setTransform(1,0,0,1,0,0);
  B.drawImage(a,0,0);B.globalCompositeOperation='source-in';B.fillStyle=INK;B.fillRect(0,0,w,w);C.drawImage(a,0,0);C.globalCompositeOperation='source-in';C.fillStyle=o.rim||'#ffe9c4';C.fillRect(0,0,w,w);C.globalCompositeOperation='destination-out';C.drawImage(a,-1.9*q,1.6*q);
  A.globalCompositeOperation='source-atop';A.globalAlpha=o.ra==null?.55:o.ra;A.drawImage(c,0,0);A.globalAlpha=1;A.globalCompositeOperation='destination-over';for(let i=0;i<10;i++){const t=i/10*TAU;A.drawImage(b,Math.cos(t)*1.5*q,Math.sin(t)*1.5*q)}
- g.save();g.translate(x,y);g.scale(s*(o.f||1),s);g.drawImage(a,-R,-R*1.36,R*2,R*2);g.restore()}
+ g.save();g.translate(x,y);g.scale(s*(o.f||1),s);g.drawImage(a,-R,-R*1.36,R*2,R*2);g.restore();
+ if(o.pool){inkScratch.set(w,layers);if(inkScratch.size>2)inkScratch.delete(inkScratch.keys().next().value)}
+}
 const FOE={
  // a street lamp that ate what lit it
  jaw(g,t,o=.45){for(const k of [-1,1])L(g,INK,[[k*10,-20],[k*21,-15],[k*15,-1]],6,4);g.save();g.translate(-24,-30);g.rotate(o*.35);P(g,'#5a0d16',[[2,0],[50,0],[44,17],[24,24],[8,17]]);P(g,'#d23a26',[[4,3],[48,3],[42,13],[24,19],[9,13]]);for(let i=0;i<6;i++)P(g,BONE,[[4+i*8,4],[8+i*8,-7-(i%2)*4],[11+i*8,4]]);g.restore();

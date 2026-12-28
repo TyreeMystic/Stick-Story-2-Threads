@@ -1,4 +1,38 @@
-function warm(){if(S.built)return;for(const e of S.en)if(e.on&&e.hp>0&&!e.boss&&e.k!=='hunt'){const f=FT[e.k];for(const m of e.fly?['fly','tell','hit']:['idle','walk','tell','hit'])for(let i=0;i<FR[m];i++)if(!SPR.has(e.k+m+i+REG[S.reg].rim)){sprite(e.k,m,i);return}}}
+const warmDone=new Set();
+let warmPending=false,warmChecked=new WeakMap();
+function warm(){
+ if(S.built||warmPending)return;
+ const warmTick=warmChecked.get(S.en);
+ if(S.t>=warmTick&&S.t-warmTick<8)return;
+ const rim=REG[S.reg].rim,p=S.p;
+ let next=null,best=Infinity;
+ for(const e of S.en){
+  if(e.hp<=0||e.boss||!FT[e.k])continue;
+  const dx=Math.abs(e.x-p.x),dy=Math.abs(e.y-p.y);
+  if((!e.on&&(dx>1450||dy>850))||warmDone.has(e.k+rim))continue;
+  // Prepare a fallback for each approaching species before filling its cycle.
+  const score=dx+dy+(SPR.has(e.k+'idle0'+rim)?3000:0);
+  if(score<best){best=score;next=e}
+ }
+ if(!next){warmChecked.set(S.en,S.t);return}
+ const state=S,k=next.k,fly=next.fly;
+ function prepare(){
+  warmPending=false;
+  if(S!==state||REG[S.reg].rim!==rim)return;
+  if(!SPR.has(k+'idle0'+rim)){sprite(k);return}
+  for(const m of fly?['fly','tell','hit']:['idle','walk','tell','hit']){
+   for(let i=0;i<FR[m];i++)if(!SPR.has(k+m+i+rim)){sprite(k,m,i);return}
+  }
+  warmDone.add(k+rim);
+ }
+ if(typeof window.requestIdleCallback==='function'){
+  warmPending=true;
+  window.requestIdleCallback(deadline=>{
+   if(deadline.timeRemaining()<3){warmPending=false;return}
+   prepare()
+  },{timeout:150})
+ }else prepare()
+}
 // the Marrow goes down head last and comes up all at once. how much of it is out of the ground, 0 to 1
 function worm5(e){const d=clamp(S.t-(e.rT==null?S.t:e.rT),0,5),tg=e.un?(e.st==='tell'&&e.s>9?.24+.05*Math.sin(e.s*.9):0):1;e.rT=S.t;if(e.rz==null){e.rz=tg;return}if(e.rz<tg){const was=e.rz;e.rz=Math.min(tg,e.rz+d*(tg<1?.03:.11));if(was<.4&&tg===1){for(let i=0;i<5;i++)puff(e.x+R(-26,26),e.y-4,2,['#5c0a1a','#8a2434','#c4a98a'],6,{vy:-6})}}else if(e.rz>tg){e.rz=Math.max(tg,e.rz-d*.07);if(S.t%2===0)puff(e.x+R(-24,24),e.y,1,['#5c0a1a','#8a2434'],3,{vy:-3})}}
 function drawFoe(e,L,sx,sy,z){if(e.mb)return miniDraw(e,L,sx,sy,z);if(e.hid6){if(!(e.v6>.02)){if(e.st==='tell'){for(const d of [-1,1]){ctx.fillStyle='#ff2a3e';ctx.beginPath();ctx.arc(e.x+e.f*4+d*4,e.y-82,2.6,0,TAU);ctx.fill()}L.push([sx(e.x),sy(e.y-82),70*z*.7,'#ff5a6a',.9,1])}return}}else if(S.snk){L.push([sx(e.x+e.f*4),sy(e.y-e.h*.8),46*z*.7,'#ff8a96',.8,1])}if(e.boss)return bramDraw(e,L,sx,sy,z);if(e.k==='grub'){worm5(e);if(e.rz<=0)return}else if(e.un&&e.gon)return;const f=FT[e.k],t=e.t,g=ctx,sp=bloody(e,frame(e)),r=f.R;g.save();g.translate(e.x,e.y);
