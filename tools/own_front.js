@@ -41,7 +41,7 @@ const SET5=[['Video',[
   onoff('Ink Moon','p5Moon','Some nights the moon goes black and enemies get stronger.'),
   onoff('Villagers’ day','p5Flk','They go home at night, hide from rain, chat, and some move house.'),
   onoff('Puddles and reflections','p5Pud','Rain leaves puddles you can see things in.'),
-  onoff('Sunbeams and shadows','p5Sun','Light through holes in the roof, and shadows that move with the sun.'),
+  onoff('Shadows','p5Sun','Shadows move with the sun.'),
   onoff('Footprints, snow and damage','p5Mrk','Marks that stay on the ground.'),
   onoff('Dirt, water and snow on you','p5Dirt','Drops run down your clothes, snow piles up on you, and mud stays till it’s washed off.'),
   onoff('Heat haze','p5Heat','The air wobbles in hot places. Only on High quality.')]],
