@@ -39,3 +39,8 @@ The giant's song ("giantA" and "giantB") was also written for this game, in part
   - Choir: Sonatina Symphonic Orchestra by Mattias Westlund, CC Sampling Plus 1.0, https://github.com/peastman/sso
   - Electric guitar: Emilyguitar, and rock drums: Big Rusty Drums, both by Karoryfer Samples (CC0), https://github.com/sfzinstruments
 - Keys, ratchet, wheel, ice, wings, mask, growl and breaking: put together in tools/scars_audio/sfx.py from VSCO 2 CE and VCSL (above) and the lavender CC0 sounds (CC0), collected at https://github.com/Robj1925/free-sfx-library
+
+## Weapons, places and area songs (1.30.0)
+
+- Weapon swings and hits (`w_*`), far-off sounds (`a_*`) and place loops (`l_*`) are layered in `tools/scars_audio/sfx.py` from CC0 recordings in the lavender free-sfx-library (rubberduck packs, Kenney impact sounds, Organic Wooshes, Kitchen Knives, Fans and Drones, metal interactions) and VSCO 2 CE / VCSL drums, bells and gong (CC0).
+- The seven area songs (`k_a_*`) were written for the game in `tools/scars_audio/areas.py` and played on VSCO 2 CE, VCSL (both CC0) and Sonatina Symphonic Orchestra (Creative Commons Sampling Plus 1.0) instruments.

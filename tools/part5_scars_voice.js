@@ -17,20 +17,30 @@ const WH={crown:{blown:'sky',top:'top',think:'mind',ear:'mind',throat:'throat',j
  snow:{thaw:'thaw',cabin:'snow',boil:'thaw',pass:'snow',root:'pine',organ:'organ',pipes:'organ',hollow:'ice',slide:'snow',foot:'snow',blue:'ice',deep:'ice',dp1:'ice',dp2:'thaw'},
  wood:{pine:'pine',canopy:'pine',glass:'glade',lake:'lake',trunk:'trunk',rods:'rods',throne:'throne',cold:'ice',root9:'root',dp1:'root',dp2:'trunk'},
  under:{melt:'melt',street:'street',market:'market',well:'well',forest:'forest',door:'door',garden:'garden',baths:'baths',bandit:'bandit',bridge:'bridge',loom:'loom',drains:'pipe',cellar:'pipe',lint:'loom',warp:'loom'}};
+// what never stops in a place, and what you hear a long way off in it. all of these were recorded for her side
+const M9={sky:['l_cold.12','a_bell.003.34.8 a_groan.005.34.9'],top:['l_cold.16','a_bell.004.36.7 a_groan.005.34.8'],mind:['l_hall.14','a_voices.004.34.9 a_glassy.004.3.8'],throat:['l_heart.34','a_beast.003.4.7 a_voices.003.3.7'],wet:['l_stream.14 l_heart.1','a_groan.004.3.7'],
+ haul:['l_works.12','a_hammer.012.4.9 a_chain.006.4.9 a_rocks.004.4.8'],cage:['l_hall.16','a_chain.009.45.8 a_groan.005.35.8 a_voices.002.24.8'],crys:['l_hall.1','a_glassy.008.36.9 a_hammer.004.22.8'],heart:['l_heart.5','a_beast.005.42.6 a_voices.004.34.7'],spoil:['l_cold.08','a_rocks.007.42.9 a_hammer.004.2.8'],dig:['l_stream.12','a_rocks.006.4.8 a_hammer.008.34.9'],
+ gate:['l_works.12 l_cold.06','a_bang.007.4.8 a_chain.004.34.8'],yard:['l_works.12','a_bang.006.36.9 a_chain.006.4.9 a_wheel.004.3.8'],roofs:['l_cold.12 l_works.05','a_bang.004.26.7 a_groan.003.26.9'],barr:['l_furnace.1','a_groan.004.3.8 a_bang.004.22.7 a_voices.002.2.8'],smelt:['l_furnace.4 l_boil.12','a_bang.012.5.7 a_hammer.012.4.8 a_chain.006.4.8'],coal:['l_furnace.26','a_rocks.009.45.9 a_bang.005.32.7'],desk:['l_hall.08','a_wheel.004.24.9 a_groan.004.24.9'],goo:['l_pump.2 l_stream.1','a_bang.005.3.6 a_groan.004.28.7'],dye:['l_pump.18 l_boil.12','a_wheel.006.32.8'],
+ stair:['l_cold.12','a_bell.003.36.7 a_voices.002.26.8'],masks:['l_hall.18','a_voices.006.36.8 a_groan.005.3.9'],vault:['l_hall.26','a_bang.004.36.5 a_chain.005.34.7 a_gong.0016.34.8'],mirr:['l_hall.12','a_glassy.009.36.8 a_voices.004.3.9'],chap:['l_hall.16','a_voices.008.44.8 a_bell.003.4.7'],crypt:['l_hall.22 l_heart.1','a_voices.005.38.6 a_groan.005.34.7'],
+ thaw:['l_boil.2 l_furnace.1','a_ice.005.34.9'],snow:['l_cold.2','a_ice.005.32.8 a_beast.0016.3.9'],organ:['l_cold.14','a_glassy.007.36.9 a_voices.004.32.9 a_ice.004.28.9'],ice:['l_hall.16 l_cold.06','a_ice.014.46.8 a_glassy.005.28.7 a_beast.0014.3.6'],
+ pine:['l_cold.12','a_groan.005.32.9 a_beast.0016.3.8'],glade:['','a_glassy.008.36.9 a_voices.0016.2.9'],lake:['l_cold.12','a_ice.01.42.7 a_glassy.004.26.7'],trunk:['l_heart.12','a_groan.008.42.7'],rods:['l_cold.16','a_bang.006.34.8 a_groan.005.34.7'],throne:['l_cold.14 l_hall.12','a_voices.007.4.7 a_gong.002.36.7'],root:['l_heart.16','a_groan.007.36.6 a_rocks.004.34.8'],
+ melt:['l_stream.24','a_ice.005.26.9'],street:['l_stream.05','a_wheel.003.24.9 a_bell.002.24.9 a_hammer.003.18.9'],market:['l_hall.06','a_wheel.004.26.9 a_hammer.004.2.9'],well:['l_stream.16','a_chain.006.36.8 a_voices.002.26.8'],garden:['l_stream.08','a_glassy.004.24.9'],baths:['l_stream.2 l_boil.1','a_voices.002.2.9'],bandit:['l_cold.06','a_hammer.005.26.8 a_chain.004.26.9'],bridge:['l_cold.12 l_stream.06','a_groan.007.36.8'],forest:['l_stream.06','a_groan.003.24.9 a_beast.001.22.9'],door:['l_heart.08','a_bell.0016.24.8'],loom:['l_works.06','a_wheel.009.34.9 a_groan.004.26.9'],pipe:['l_pump.1 l_stream.12','a_bang.006.32.6 a_groan.004.3.7']};
+// each part of the world has one song that is its own. the places that were always odd keep the odd one they had
+const SG={crown:'sky top throat',mine:'haul cage dig spoil',works:'gate yard roofs smelt coal',high:'stair masks vault chap',snow:'thaw snow ice',wood:'pine lake rods throne root',under:'street market well bridge forest door bandit'};
 const mk=([s,b,f,l,e,x])=>({s,b:b.split(' ').map(q=>[q.replace(/[.0-9]+$/,''),+('0'+q.match(/\.\d+$/)[0])]).filter(q=>q[0]!=='thunder'),f,l,e,o:e<.16,x}),V={};
-for(const k in A)V[k]=mk(A[k]);
-for(const id in WH)for(const k in REG[id].places){const v=V[WH[id][k]];if(v)REG[id].places[k].song=v.s}
+const NN=q=>{const m=q.match(/^([a-z_]+)(\.\d+)(\.\d+)(\.\d+)?$/);return [m[1],+m[2],+m[3],+(m[4]||1)]};
+for(const k in A){const v=V[k]=mk(A[k]),m=M9[k];if(m){for(const q of m[0].split(' '))if(q)v.b.push([q.replace(/[.0-9]+$/,''),+q.match(/\.\d+$/)[0]]);v.z=m[1].split(' ').filter(Boolean).map(NN)}}
+// the same kind of place in two parts of the world plays that part's song, so it's looked up by both
+const VR={},vr=(id,k)=>{const n=WH[id][k],v=V[n];if(!v)return null;if(!SG[id].split(' ').includes(n))return v;const q=id+n;return VR[q]||(VR[q]={...v,s:'k_a_'+id})};
+for(const id in WH)for(const k in REG[id].places){const v=vr(id,k);if(v)REG[id].places[k].song=v.s}
 // the town: cobbles and a clock. the market under it: a cellar with a lot of people in
 V.town=mk(['title','night.12 clock.05 drone2.05','stone','wood',.2,['bell',.0008,.12,.8]]);V.molar=mk(['marrow','drops.14 drone.14 mach.04','stone','wood',.44,['coin',.004,.2,.9]]);V.room=mk(['above','clock.12 fire.08','wood','wood',.1,null]);V.house=l=>({...l,f:'wood',l:'wood',e:.1,o:false,b:l.b.map(q=>[q[0],q[1]*.45])});
 const HS=new Map();let U=null,UT=-1;
-SC5.VO={at(){if(!SC5.world()||!S||!S.p)return null;if(UT===S.t)return U;UT=S.t;let v=null;if(Lz.on()){const id=Lz.id();v=V[(WH[id]||{})[Lz.place()]]||V.cage;const x=S.p.x/T-150,y=S.p.y/T+256;if(SC5.HO.inn(x,y-1)){if(!HS.has(v))HS.set(v,V.house(v));v=HS.get(v)}}else if(SC5.X.on()||SC5.N.on())v=V.cage;else v=S.p.y>(45-256)*T?V.molar:S.p.x<(42+150)*T&&S.p.y<(30-256)*T?V.room:V.town;return U=v},V,WH,
- // his whip for her chain, and the rest are what Threads swings that weigh the same
- swing(k,n,q){const j=R(.95,1.05),big=n==='lash4',s=(a,v,r)=>snd(a,{v,r:r*j,gap:0});
-  if(k==='chain'){(ATK[n]||ATK.lash1)();s('chain',big?.5:.32,big?.8:1.05)}
-  else if(k==='knife'){s('swish',.7,big?1.1:1.4);s('cloth',.35,1.2)}
-  else if(k==='daggers'){s('swish',.75,n==='lash2'?1.15:1.35);s('scrape',big?.3:.12,1.9)}
-  else if(k==='bow'){s('creak',.4,1.4);s('cloth',.3,1.1)}
-  else if(k==='scythe'){s('whoosh',.85,big?.7:.85);s('swing',.5,big?.8:1)}
-  else if(k==='sword'){s('swing',1,big?.62:.75);s('whoosh',big?.8:.45,.6);if(big)s('flap',.5,.7)}
-  else s(q[0],q[1],q[2])}};
+SC5.VO={at(){if(!SC5.world()||!S||!S.p)return null;if(UT===S.t)return U;UT=S.t;let v=null;if(Lz.on()){const id=Lz.id();v=(WH[id]&&vr(id,Lz.place()))||V.cage;const x=S.p.x/T-150,y=S.p.y/T+256;if(SC5.HO.inn(x,y-1)){if(!HS.has(v))HS.set(v,V.house(v));v=HS.get(v)}}else if(SC5.X.on()||SC5.N.on())v=V.cage;else v=S.p.y>(45-256)*T?V.molar:S.p.x<(42+150)*T&&S.p.y<(30-256)*T?V.room:V.town;return U=v},V,WH,
+ // a real blade, a real chain, and something heavy underneath. s a swing, S the last one, h it landed, H the last one landed
+ swing(k,n,q){const j=R(.95,1.05),big=n==='lash4',s=(a,v,r)=>snd(a,{v,r:r*j,gap:0,j:.05});
+  if(k==='bow'){s('w_bow_s',.7,big?.8:1);return}
+  if(!snd('w_'+k+(big?'_S':'_s'),{v:{knife:.58,chain:.68,daggers:.58,scythe:.78,sword:.9}[k]*(big?1.2:1),r:j,gap:0,j:.05})&&q)s(q[0],q[1],q[2]);
+  if(k==='chain')s('whip',big?.55:.35,big?.7:.9)},
+ hit(k,big,e){snd('w_'+k+(big?'_H':'_h'),{v:{knife:1,chain:1.1,daggers:.95,bow:1.05,scythe:1.15,sword:1.3}[k]*(big?1.2:1),gap:.05,j:.06,x:e&&e.x,y:e&&e.y})}};
 }
