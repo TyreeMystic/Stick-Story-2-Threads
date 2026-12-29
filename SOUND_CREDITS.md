@@ -29,3 +29,9 @@ Played with recordings from VSCO 2 Community Edition by Versilian Studios (CC0),
 The giant's song ("giantA" and "giantB") was also written for this game, in part5_audio_src/giant.py. Played with:
 - Choir: Sonatina Symphonic Orchestra by Mattias Westlund, CC Sampling Plus 1.0 (needs this credit, kept in the options page too), https://github.com/peastman/sso
 - Electric guitar: Emilyguitar, and drums: Big Rusty Drums, both by Karoryfer Samples (CC0), https://github.com/sfzinstruments. The amplifier is worked out in code.
+
+# Scars
+
+- Rime's fight: "scream into the clouds" by Robin Callaway, used with permission (says the game's owner)
+- The Overseer, the Range Master, the Masked Man (twice), the Sleeping Giant and the mini bosses: written for this game, in tools/scars_audio/songs.py. Every sound in them is made from scratch
+- Keys, ratchet, wheel, ice, wings, gusts, mask and growl: made for this game, in tools/scars_audio/sfx.py

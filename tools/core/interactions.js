@@ -1,6 +1,6 @@
 // ================= people, pickups, places =================
 // a missing line must never stop the game: drop it, and if nothing is left go straight on
-function say(q,done){q=(Array.isArray(q)?q:[]).filter(l=>Array.isArray(l)&&typeof l[1]==='string');if(!q.length){S.talk=null;done&&done();return}S.talk={q,i:0,n:0,h:0,done}}
+function say(q,done){q=(Array.isArray(q)?q:[]).filter(l=>Array.isArray(l)&&typeof l[1]==='string');if(SC5.world())q=q.filter(l=>l[0]!=='y');/* he isn't in hers */if(!q.length){S.talk=null;done&&done();return}S.talk={q,i:0,n:0,h:0,done}}
 // one press finishes the line, the next moves on. hold back to skip the lot
 // the same button jumps. stood still with words up it's for the words, and only them; on the move it's a jump, and the words wait
 // walking on flat ground counts too. he only jumps through words if there is something to jump over, or something to jump away from

@@ -15,3 +15,10 @@
 13. Getting properly lost is fine: quest arrow on a button, active quest picked in the journal.
 
 `SC5.L.check()` catches 1 and 2; run it on every region after changing one.
+
+## Weather
+
+- No rain or snow inside, ever. If you can see a roof on a small space, it stays dry (`BIG` in `part5_scars_sky.js`: the roof has to be 12 blocks up).
+- Big caves can drip. Small ones and crawlways can't.
+- Anything that hangs up moves in the wind (`sw` on a prop). Big landings push the air (`SC5.blow`).
+- When it rains, the wind's strong. Stronger in a storm.

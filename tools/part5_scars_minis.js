@@ -106,7 +106,7 @@ SC5.MN={K9,kit:{say:(...a)=>say(...a),crack:g=>crack(g),near,shot,boom,wave,tele
  const h0=miniHit;miniHit=function(e,d,kx,kind){if(e.mb!=='big9')return h0(e,d,kx,kind);if(!B||B.st!=='on'||e.hp<=0||e.gone||e.fall&&e.y<B.A.f-300)return;const p=P(),F=e.F,y=e.y-Math.min(e.h*.55,60);e.hp-=d;e.hit=6;e.po=(e.po||0)+d;p.mend=Math.min(MX(),p.mend+1.5);snd('hit',{v:.8,x:e.x,y});snd('hard',{v:.7,x:e.x,y});F.pf?puff(e.x,y,8,F.pf,4):F.kira?(puff(e.x,y,8,['#cfe8ff','#fff'],3),snd('glass',{v:.3,r:1.6})):gore(e.x,y,.5,6,sg(p.x-e.x)*-1);S.fx.push({k:'cut',x:e.x,y,a:R9(-.7,.7),l:8,m:8,vx:0,vy:0,g:0,r:62});punch(3,6,sg(kx));if(d>2.4)S.stop=2;if(e.hp<=0)return beat(e,kx);if(e.po>9&&e.m!=='go'){e.po=0;e.m='hurt';e.s=0;e.vx=sg(kx||p.f)*4;if(e.b)e.b.play('hurt',true)}else if(!F.heavy&&e.m==='rest')go(e,sg(kx||p.f)*4)};
  const d0=miniDraw;miniDraw=function(e,...q){if(e.mb!=='big9')return d0(e,...q);paintE(ctx,e,1)};
  const s0=spk5;spk5=function(w){if(B&&SC5.world()){const e=B.E.find(e=>e.who===w);if(e)return[e.x,e.y-e.h-26]}return s0(w)};
- const m0=music;music=function(){if(SC5.world()&&B&&B.st==='on'){song('bram',.75*(G.save.set.music==null?1:G.save.set.music),1);return}return m0()}}
+ const m0=music;music=function(){if(SC5.world()&&B&&B.st!=='out'){const k=SC5.tune?SC5.tune(B):'bram';if(B.st==='in'){if(B.sg9!==k){B.sg9=k;mseek(k,0)}}else{song(k,(k==='bram'?.75:S.talk?.6:.92)*(G.save.set.music==null?1:G.save.set.music),1);return}}return m0()}}
 // ================= what it looks like
 function paintE(g,e,a){const F=e.F,t=S.t;if(e.gone||!B&&a===1)return;g.save();g.globalAlpha*=a;if(e.hit>3)g.filter='brightness(1.7)';
  if(e.sh>0){g.fillStyle=`rgba(20,30,60,${.42*e.sh})`;g.beginPath();g.ellipse(e.x,B.A.f,30+60*e.sh,6+5*e.sh,0,0,TAU);g.fill()}
