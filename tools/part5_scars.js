@@ -118,8 +118,8 @@ SC5.kit={b,fit,RD,T5r,K5,F5,wput:wputK,triDraw,RED,HOTP,BLK};
 // ---- its menu
 const open5=(m,intro)=>{SC5.on=true;m.page='';m.sel=0;m.out=0;m.scT=0;m.say=0;m.t=400;m.sci=intro?1:0;m.scF=!intro;document.title='Stick Story 2: Scars';try{MU.stop()}catch(e){}paint5()},shut5=m=>{SC5.on=false;m.page='';m.sel=0;m.t=400;m.out=0;document.title='Stick Story 2: Threads';try{MU.stop()}catch(e){}};
 const go5=(m,f)=>{m.out=1;m.go=()=>{m.out=0;f()}};
-const list5=m=>[['Story',()=>{m.say=m.t}],['Test weapons',()=>fadeTo(()=>SC5.play())],['Threads as Kira',()=>fadeTo(()=>{shut5(m);KI5.face();M5=null;start(null)})],['Settings',()=>{m.page='opt';m.osel=0;m.pg2=''}],['Back to Threads',()=>go5(m,()=>shut5(m))],...(window.stickApp?[['Quit',()=>{saveGame();fadeTo(()=>stickApp.quit())}]]:[])];
-SC5.open=open5;
+const list5=m=>[['Story',()=>fadeTo(()=>SC5.story())],['Test weapons',()=>fadeTo(()=>SC5.play())],['Threads as Kira',()=>fadeTo(()=>{shut5(m);KI5.face();M5=null;start(null)})],['Settings',()=>{m.page='opt';m.osel=0;m.pg2=''}],['Back to Threads',()=>go5(m,()=>shut5(m))],...(window.stickApp?[['Quit',()=>{saveGame();fadeTo(()=>stickApp.quit())}]]:[])];
+SC5.open=open5;SC5.town=paint5;
 {const m0=mitems;mitems=()=>{if(SC5.on&&M5)return list5(M5).filter(q=>q[0]!=='Threads as Kira'||G.save.p5W2&&slot5()<=3);const L=m0();if(G.save.set.scars&&M5){const i=L.findIndex(q=>q[0]==='Settings');L.splice(i<0?L.length:i,0,['Scars',()=>{const m=M5;go5(m,()=>open5(m,1))}])}return L}}
 {const o0=menuOpen;menuOpen=function(...a){SC5.on=false;document.title='Stick Story 2: Threads';return o0.apply(this,a)};
  const s0=menuStep;let tap=0,tapT=0;menuStep=function(){const m=M5;if(!SC5.on){if(m&&!m.page&&!m.out&&m.t>330&&!G.save.set.scars){if(tapT>0&&--tapT===0)tap=0;if(pressed('heal')||pressed('tool')){tap++;tapT=70;snd('swish',{v:.4,r:.8+tap*.12,gap:0});if(tap>=5){tap=0;SC5.find(m)}}}return s0.apply(this,arguments)}if(m.sci){m.t=400;inStep(m);music();return}m.scT=(m.scT||0)+1;kTick('k_idle',-.6-.3*Math.sin(m.scT*.02));if(!m.out&&!m.page&&pressed('back')){sfx('blip');go5(m,()=>shut5(m));return}return s0.apply(this,arguments)};
