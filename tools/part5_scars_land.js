@@ -119,7 +119,7 @@ SC5.L={over:over9,links:(...a)=>links(...a),props,inner,REG,LIB,FT,CAP,floorAt,c
   for(const r of M.ropes)if(r!==M.rp){r.va+=-Math.sin(r.a)*.0042*(260/r.L)+Math.sin(t*.013+r.X)*.00006;r.va*=.985;r.a+=r.va}else r.a+=r.va;
   for(const q of M.sp){q.t++;q.vy+=q.g;q.x+=q.vx;q.y+=q.vy;const w=at9(Math.floor(q.x/T-OX),Math.floor(q.y/T-OY));if(w===1||q.t>(q.life||260)){q.dead=1;if(q.t<(q.life||260)){puff(q.x,q.y,9,q.c||['#fff','#ccc'],3);snd(q.sn||'soft',{v:.4,x:q.x,y:q.y});q.end&&q.end(q)}}else if(Math.abs(q.x-p.x)<q.r+12&&q.y>p.y-92-q.r&&q.y<p.y+q.r){const r=hurt(1,sg(q.vx)*6);if(r==='parry'){q.vx*=-1.3;q.vy=-Math.abs(q.vy)*.4;q.own=1;q.t=0}else if(r){q.dead=1;puff(q.x,q.y,9,q.c||['#fff','#ccc'],3)}}if(q.own)for(const e of S.en)if(e.hp>0&&Math.abs(e.x-q.x)<e.w+q.r&&q.y>e.y-e.h&&q.y<e.y+8){hitFoe(e,3,sg(q.vx)*6,2,'shot');q.dead=1}}M.sp=M.sp.filter(q=>!q.dead);
   for(const q of M.tt){q.t++;q.vy+=.4;q.x+=q.vx;const f=Y(floorAt(q.x/T-OX,q.y/T-OY));q.y+=q.vy;if(q.y>f-6){q.y=f-6;q.vy*=-.4;q.vx*=.7}if(q.t>18&&Math.hypot(q.x-p.x,q.y-p.y+30)<54){q.dead=1;SC5.Q.earn?0:0;k9().te+=q.n;snd('bell',{v:.35,r:1.5+Math.random()*.3,gap:.03})}else if(q.t>900)q.dead=1}M.tt=M.tt.filter(q=>!q.dead);
-  if(p.y>Y(HH-1.2)){p.y=M.safe?M.safe[1]:M.cp[1];p.x=M.safe?M.safe[0]:M.cp[0];p.vy=0;hurt(1,0,true);S.fade=1}
+  if(p.y>Y(HH-.6)){p.y=M.safe?M.safe[1]:M.cp[1];p.x=M.safe?M.safe[0]:M.cp[0];p.vy=0;hurt(1,0,true);S.fade=1}
   if(p.g&&t%20===0&&!p.rd9){const u=p.x/T-OX,r=Math.round(p.y/T-OY);if(at9(Math.floor(u-1),r)&&at9(Math.floor(u+1),r))M.safe=[p.x,p.y]}if(p.rd9>0)p.rd9--;
   S.sv.ab.grip=!!(S.sv.kr5&&S.sv.kr5.includes('daggers'));gates(p);SC5.L.ways.tick(M,p,t);finds(p);belts(p);if(ropes(p))return true;rides(p);
   // a step she can just walk up
