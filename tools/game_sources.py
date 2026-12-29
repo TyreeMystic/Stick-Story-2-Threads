@@ -1,5 +1,5 @@
 # Build order matters. Core files share the Part5 scope.
-# Rime's song isn't ours to give away, so it isn't in git. the fight keeps time without it.
+# Rime's song, if it's there. the fight keeps time without it.
 from pathlib import Path as _P
 SONG9 = [f for f in ("part5_scars_rimesong.js",) if (_P(__file__).resolve().parent / f).exists()]
 
