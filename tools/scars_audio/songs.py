@@ -41,7 +41,7 @@ def over():# the pit. a work song with nobody singing the good bits
     for i,(m,d) in enumerate(((74,6),(73,2),(70,6),(69,2),(74,6),(77,2),(75,6),(73,2))):t.at(96+sum(x for _,x in ((74,6),(73,2),(70,6),(69,2),(74,6),(77,2),(75,6),(73,2))[:i]),strg(m,d*t.b,.8,3200,.3),-.2,.75,.8);
     for s in (0,1,2,3,4):t.at(s*32,crash(.7),.2,.7,.5);t.at(s*32+31,ratch(.5,7,.06),-.6,.8,.6)
     return t
-def rang():# a toy soldier's march, if the toy were eight foot tall
+def rang():# a firing squad, walking
     t=Trk(132,40,4,1.1,.18);C=[43,43,39,38,43,48,45,38];Q={43:(55,58,62),39:(55,58,63),38:(54,57,62),48:(55,60,63),45:(57,60,63)}
     th=seq('G5:1 Bb5:.5 A5:.5 G5:1 D5:1 G5:.5 A5:.5 Bb5:.5 C6:.5 D6:2 Eb6:1 D6:.5 C6:.5 Bb5:1 G5:1 F#5:1 A5:1 D5:2')+seq('G5:1 Bb5:.5 A5:.5 G5:1 D6:1 C6:.5 D6:.5 Eb6:.5 F6:.5 G6:2 Eb6:.5 D6:.5 C6:.5 A5:.5 C6:1 Bb5:1 A5:.5 F#5:.5 D5:.5 F#5:.5 G5:2',16)
     for bar in range(40):
@@ -59,11 +59,16 @@ def rang():# a toy soldier's march, if the toy were eight foot tall
         if not quiet:
             t.at(b,kick(1),0,1,.1);t.at(b+2,kick(.85),0,.95,.1)
             if sec==4:t.at(b+1,kick(.7),0,.8,.1);t.at(b+3,kick(.7),0,.8,.1)
-        for i in range(8):t.at(b+i*.5,rim(.25 if i%2 else .4),-.6,.6,.3)
+        # low strings digging in, and voices once it's got going
+        for i in range(8):t.at(b+i*.5,strg(r if r>=36 else r+12,.3*t.b,.9 if i%4==0 else .55,2200,.01),-.2,.6,.2)
+        if not quiet:
+            t.at(b,taiko(1,50),0,.95,.45);t.at(b+2.5,taiko(.6,58),.1,.8,.45)
+            for m in (r,r+7):t.at(b,choir(m+12 if m<45 else m,3.7*t.b,.85,'o',.08),.1 if m%2 else -.1,.7,.7)
         if sec in(2,4):
             for i in range(8):t.at(b+i*.5,strg(q[i%3]+12,.24*t.b,.6,3600,.01),-.35,.6,.35)
     for s in (0,1,3,4):
-        for b,d,m in th:t.at(s*32+b,bell(m,d*t.b*.6,.8),-.15,.62 if s in(0,3) else .46,.7)
+        play(t,strg,[(b,d,m-12) for b,d,m in th],s*32,.95 if s in(1,4) else .75,-.15,.6,cut=3800,a=.05)
+        if s in(0,3):play(t,brass,[(b,d,m-24) for b,d,m in th],s*32,.6,.2,.6)
     for s in (1,2,4):play(t,brass,[(b,d,m-12) for b,d,m in th],s*32,.85,.05,.4)
     play(t,brass,[(b,d,m-24) for b,d,m in th],4*32,.55,.3,.4);play(t,lead,[(b,d,m-12) for b,d,m in th],4*32,.32,-.3,.4)
     for s in range(5):t.at(s*32,crash(.8 if s else .3),.2,.7,.4);t.at(s*32+28,ratch(.8,22,.075),.5,.75,.4)
@@ -129,28 +134,47 @@ def giant():# it's not angry. it's very big, and it hurts
     for b in (32,80):t.at(b,crash(.9,3),.1,.8,.8)
     for i in range(8):t.at(76+i*.5,taiko(.3+.09*i,52+i*3),0,1,.6)
     return t
-def mini():# somebody small has decided to fight you
-    t=Trk(126,40,4,1.0,.16);sw=lambda i:i*.5+(.12 if i%2 else 0);C=[45,45,50,45,41,40,45,40];Q={45:(57,60,64),50:(57,62,65),41:(57,60,65),40:(56,59,62)}
-    th=seq('A4:.5 C5:.5 E5:1 Eb5:.5 D5:.5 C5:1 A4:.5 C5:.5 E5:.5 A5:.5 G5:1 E5:1 F5:.5 E5:.5 D5:.5 C5:.5 D5:1 F5:1 E5:1.5 C5:.5 A4:1 -:1')+seq('F5:1 A5:.5 G5:.5 F5:.5 E5:.5 D5:1 E5:1 G#5:.5 B5:.5 D6:1 B5:1 C6:.5 B5:.5 A5:.5 E5:.5 C5:.5 E5:.5 A5:1 G#5:.5 E5:.5 B4:.5 D5:.5 E5:1 -:1',16)
-    for bar in range(40):
-        b=bar*4;sec=bar//8;r=C[bar%8];q=Q[r];W=[r,q[1]-12,q[2]-12,(C[(bar+1)%8]+1)]
-        for i in range(4):t.at(b+i,pluck(W[i],.8*t.b,1,.35,.9965),0,1.25,.15);t.at(b+i,bass(W[i],.5*t.b,.55),0,.5,.05)
-        for i in range(8):
-            t.at(b+sw(i),hat(.7 if i%2==0 else .4,.035),.4,.8,.15)
-            if i%2 and sec!=3:
-                for m in q:t.at(b+sw(i),pluck(m,.12*t.b,.6,.8,.985,0),-.45,.55,.3)
-        for i,v in ((0,.9),(2,.75),(2.62,.4)):t.at(b+i,kick(v*.85,52,.3),0,.9,.1)
-        for i in (1,3):t.at(b+i,snare(.65,.18,210),.1,.8,.3);t.at(b+i+.62,rim(.3),.5,.7,.3)
-        if bar%8==7:
-            for i in range(6):t.at(b+2.5+i*.25,snare(.35+.09*i,.12),0,.8,.3)
-        if sec in(2,4):
-            for i,v in ((0,.9),(1.62,.7),(2.62,.6)):
-                for m in q:t.at(b+i,brass(m+0,.3*t.b,.75*v,.015),.3,.45,.35)
-    for s in (0,1,4):play(t,clar,th,s*32,.95 if s else .7,.05,.4)
-    for s in (2,4):play(t,brass,[(b,d,m-12) for b,d,m in th],s*32,.7,-.15,.4)
-    play(t,bell,[(b,d,m+12) for b,d,m in th if d>=1],1*32,.4,-.4,.6)
-    play(t,shami,[(b,min(d,.6),m-12) for b,d,m in th],3*32,.8,-.1,.4);play(t,clar,[(b,d,m-12) for b,d,m in th if b%2>=1],3*32,.6,.2,.4)
-    for s in range(5):t.at(s*32,crash(.6),.2,.6,.3)
+def mini():# it's small, it's quick, and it means it
+    t=Trk(152,48,4,1.5,.22)
+    C=[38,38,34,36,38,41,43,33]  # Dm Dm Bb C  Dm F Gm A
+    Q={38:(50,53,57),34:(46,50,53),36:(48,52,55),41:(48,53,57),43:(46,50,55),33:(49,52,57)}
+    th=seq('D5:1.5 E5:.5 F5:2 A5:1.5 G5:.5 F5:1 E5:1 D5:1.5 C5:.5 Bb4:2 C5:1.5 D5:.5 E5:1 G5:1')+seq('F5:1.5 E5:.5 D5:2 A5:1.5 Bb5:.5 C6:1 A5:1 Bb5:1.5 A5:.5 G5:1 D5:1 C#5:1.5 E5:.5 A5:2',16)
+    low=seq('D3:3 F3:1 E3:2 D3:2 Bb2:3 D3:1 C3:4 D3:3 F3:1 A3:2 F3:2 G3:3 Bb3:1 A3:4')
+    for bar in range(48):
+        b=bar*4;sec=bar//8;r=C[bar%8];q=Q[r];full=sec in(1,2,4,5);hush=sec==3
+        # the strings never stop running
+        pat=(0,0,2,0,1,0,2,1,0,0,2,0,1,2,1,2)
+        for i in range(16):
+            if hush and bar%8<4 and i%2:continue
+            m=q[pat[i]]+12;t.at(b+i*.25,strg(m,.2*t.b,(.95 if i%4==0 else .55)*(.7 if hush else 1),4200,.01),-.4,.62,.3)
+            if sec>=4 or sec==2:t.at(b+i*.25,strg(q[pat[(i+3)%16]],.2*t.b,.7 if i%4==0 else .42,3200,.01),.42,.5,.3)
+        for i in range(8):t.at(b+i*.5,strg(r if r>=36 else r+12,.4*t.b,.95 if i in(0,3,6) else .6,2400,.01),0,.72,.15)
+        t.at(b,bass(r,3.6*t.b if hush else 1.4*t.b,.9),0,.75,.12)
+        if not hush:t.at(b+1.5,bass(r,.8*t.b,.8),0,.65,.12);t.at(b+3,bass(r,.8*t.b,.85),0,.65,.12)
+        # drums: three, three, two
+        hits=((0,1),(.75,.5),(1.5,.85),(2.25,.45),(3,.9),(3.5,.55)) if full else ((0,.9),(1.5,.6),(3,.7)) if not hush else ((0,.8),)
+        for i,v in hits:t.at(b+i,taiko(v,58 if i in(0,1.5,3) else 80),(.25 if i%1 else 0),1.0,.45)
+        if full:
+            for i in (1,3):t.at(b+i,snare(.8,.2,185),.05,.7,.4)
+            for i in range(8):t.at(b+i*.5,hat(.55 if i%2 else .3),.4,.5,.15)
+        if bar%8==7 or bar%8==3 and full:
+            for i in range(8):t.at(b+2+i*.25,taiko(.35+.08*i,86+i*4),-.4+.11*i,.8,.45)
+        # everybody who isn't running
+        if full:
+            for m in (r+12 if r<41 else r,r+19 if r<41 else r+7):t.at(b,choir(m,3.7*t.b,.9,'o',.06),-.1 if m%2 else .1,.72,.7)
+            for i in (0,1.5,3):
+                for m in q:t.at(b+i,brass(m,.3*t.b if i else .5*t.b,.85 if i==0 else .65,.015),.35,.4,.4)
+        if sec in(2,5):t.at(b,choir(q[2]+12,3.7*t.b,.8,'a',.08),.2,.55,.8);t.at(b,choir(q[0]+24,3.7*t.b,.7,'a',.08),-.2,.45,.8)
+        if hush:
+            for m in q:t.at(b,strg(m,3.9*t.b,.5,1700,.4),.3,.5,.7)
+            if bar%2==0:t.at(b,bell(r+24,6*t.b,.75,1),0,.6,1)
+    play(t,brass,low,0,.75,.1,.5);play(t,strg,[(b,d,m+12) for b,d,m in low],0,.6,-.2,.5)
+    for s in (1,2,4,5):
+        play(t,strg,th,s*32,1.0,-.12,.5,cut=5200,a=.05);play(t,strg,[(b,d,m-12) for b,d,m in th],s*32,.7,.2,.5,cut=3600,a=.05)
+        if s in(2,5):play(t,brass,[(b,d,m-12) for b,d,m in th],s*32,.9,.05,.5)
+    play(t,lead,[(b,d,m) for b,d,m in th],3*32,.7,0,.8)
+    for s in (1,2,4,5):t.at(s*32,crash(.95),.2,.75,.5)
+    t.at(3*32,crash(.5),-.2,.6,.7)
     return t
 if __name__=='__main__':
     from scipy.io import wavfile;import subprocess
@@ -158,6 +182,6 @@ if __name__=='__main__':
     import real;globals().update(real.ALL)# played by people. take this line out and it's the machine again
     for k in sys.argv[1:] or J:
         real.SONG=k[2:]
-        f,a=J[k];t=f(**a);x=t.out(air={'k_over':1.0,'k_mask':.9,'k_mask2':1.1,'k_giant':1.0,'k_range':.25,'k_mini':.2}[k]);n=len(x);y=np.concatenate([x[-int(.3*SR):],x,x[:int(.6*SR)]]);wavfile.write(k+'.wav',SR,(y*32000).astype(np.int16));subprocess.run(['ffmpeg','-v','error','-y','-i',k+'.wav','-b:a','96k','-map_metadata','-1',k+'.mp3'],check=True)
+        f,a=J[k];t=f(**a);x=t.out(air={'k_over':1.0,'k_mask':.9,'k_mask2':1.1,'k_giant':1.0,'k_range':.25,'k_mini':.8}[k]);n=len(x);y=np.concatenate([x[-int(.3*SR):],x,x[:int(.6*SR)]]);wavfile.write(k+'.wav',SR,(y*32000).astype(np.int16));subprocess.run(['ffmpeg','-v','error','-y','-i',k+'.wav','-b:a','96k','-map_metadata','-1',k+'.mp3'],check=True)
         sp=np.abs(np.fft.rfft(x[:,0]))**2;fr=np.fft.rfftfreq(n,1/SR);tot=sp.sum();bands=[round(100*sp[(fr>=a)&(fr<b)].sum()/tot) for a,b in ((0,120),(120,500),(500,2000),(2000,6000),(6000,20000))]
         print(k,'len',round(t.len,3),'peak',round(float(np.abs(x).max()),2),'rms',round(float(np.sqrt((x**2).mean())),3),'bands%',bands,'sections',[round(float(np.sqrt((x[i*n//8:(i+1)*n//8]**2).mean())),2) for i in range(8)],flush=True)

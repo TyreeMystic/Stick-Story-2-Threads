@@ -62,6 +62,6 @@ for k,L in S.items():
     for i,y in enumerate(L):
         y=y/np.abs(y).max()*.82;m=int(.004*SR);y[-m*8:]*=np.linspace(1,0,m*8);wavfile.write('s.wav',SR,(y*32000).astype(np.int16));subprocess.run(['ffmpeg','-v','error','-y','-i','s.wav','-ac','1','-b:a','64k','-map_metadata','-1','s.mp3'],check=True);out[k].append(base64.b64encode(open('s.mp3','rb').read()).decode())
     print(k,len(L),sum(map(len,out[k]))//1000,'KB')
-LEN={'k_over':96.0,'k_range':40*4*60/132,'k_mask':48*4*60/148,'k_mask2':48*4*60/148,'k_giant':28*4*60/76,'k_mini':40*4*60/126}
+LEN={'k_over':96.0,'k_range':40*4*60/132,'k_mask':48*4*60/148,'k_mask2':48*4*60/148,'k_giant':28*4*60/76,'k_mini':48*4*60/152}
 mu={k:[base64.b64encode(open(k+'.mp3','rb').read()).decode(),round(v,5)] for k,v in LEN.items()}
 w=open(os.environ.get('SCARS_OUT','../part5_scars_songs.js'),'w');w.write('// songs and sounds written for Scars. made by tools/scars_audio. don’t read this file, it’s all sound\nif(typeof P5MUS_DATA!=="undefined")Object.assign(P5MUS_DATA,'+json.dumps(mu)+');\nif(typeof P5SND_DATA!=="undefined"&&P5SND_DATA.s)Object.assign(P5SND_DATA.s,'+json.dumps(out)+');\n');w.close()
