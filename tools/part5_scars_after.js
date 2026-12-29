@@ -17,7 +17,8 @@ const AF=SC5.AF={on,gone:i=>on()&&AWAY.includes(i),
   for(let i=0;i<3;i++){const u=x+w*(.2+.3*i)+(h9(i,s,511)-.5)*30,v=b-T-46-h9(i,s,512)*40,l=60+h9(i,s,513)*34;g.save();g.translate(u,v);g.rotate((h9(i,s,514)-.5)*.5);rr(g,-l/2,-8,l,16,['#6b5044','#584038','#7a5c4c'][i],3,2);for(const e of [-1,1]){g.fillStyle='#d8c8b8';g.beginPath();g.arc(e*(l/2-8),0,1.8,0,TAU);g.fill()}g.restore()}
   for(let i=0;i<h.w*.9;i++){const c=h.x+.6+h9(i,s,515)*(h.w-1.2),u=X(c),f=Y(fl(Math.floor(c))),l=22+h9(i,s,516)*34;if(i%3===0){g.save();g.translate(u,f-6);g.rotate((h9(i,s,517)-.5)*.7);rr(g,-l,-6,l*2,12,'#2c1c1e',3.4,2);K5(g,'rgba(255,120,70,.4)',1.8,[[-l*.6,0],[l*.3,1]]);g.restore()}else{F5(g,INKW,[[u-l*.5-3,f+2],[u-l*.3,f-l*.4-3],[u+l*.3,f-l*.34-3],[u+l*.5+3,f+2]]);F5(g,['#4a3a42','#5f4c54'][i%2],[[u-l*.5,f],[u-l*.28,f-l*.4],[u+l*.28,f-l*.34],[u+l*.5,f]])}}},
  home(x,y){const M=SC5.L.st();if(!M||M.fd)return;M.fd={t:0,fn:()=>{SC5.L.off();SC5.H.redo();S.en=[];S.pr=[];S.fx=[];S.lair=null;SC5.E.put(X(x),Y(y),1);S.p.b.play('idle',true);S.fade=1;S.title=null;SC5.keep()}}},
- out(x,r){SC5.L.enter('crown',x,r);const k=k9();if(!k.out){k.out=1;S.tk=null;say9([['kr','I used to think this wall was the edge of everything.'],['kr','It goes on for miles.']],()=>SC5.keep())}},
+ out(x,r){SC5.L.enter('crown',x,r);AF.first()},
+ first(){const k=k9();if(!k.out){k.out=1;S.tk=null;say9([['kr','I used to think this wall was the edge of everything.'],['kr','It goes on for miles.']],()=>SC5.keep())}},
  ok:()=>on()&&!SC5.tst,
  // the ones who made it to the Shrine
  talk(i){const k=k9(),j=J(),s=k.t[i+'9']||0,n=(k.b||[]).length;k.t[i+'9']=s+1;S.tk={x:X(HM[i]),y:Y(72)};
@@ -26,8 +27,7 @@ const AF=SC5.AF={on,gone:i=>on()&&AWAY.includes(i),
   const f=LINES.qh(1);s?f.done():say9([['qh','I saved the dyes. I left the money and saved the dyes.'],['kr','That’s very you, Hem.'],['qh','Well. Pick a colour, then.']],f.done)}};
 // ---- the street
 const at=(x,l,go,cond)=>USE.push({x,l,go,if:()=>st()&&cond()});
-{const g=USE.find(u=>u.l==='The Side Gate');g.if=()=>!on();const t=USE.find(u=>u.l==='Throat Stair'),g0=t.go;t.go=()=>AF.ok()?AF.out(235.4,7):g0()}
-at(228.6,'Out through the gate',()=>AF.out(7,58),()=>!SC5.tst);
+{const g=USE.find(u=>u.l==='The Side Gate');g.if=()=>!on();const t=USE.find(u=>u.l==='Throat Stair');t.if=()=>!on()}
 at(72,'Leave his clock',()=>{J().clock=2;snd('bell',{v:.6,r:.7});say9([['kr','It’s back where it should be, Tobb.']],()=>{kn('Tobb’s clock','It’s still ticking');SC5.keep()})},()=>J().clock===1);
 at(72,'Leave the bottle',()=>{J().drop=2;snd('glass',{v:.4,r:.9});say9([['kr','For your knees.']],()=>SC5.keep())},()=>J().drop===1&&J().clock!==1);
 at(72,'Tobb’s bench',()=>say9([['kr','He sat here every morning.'],['kr','I should have been quicker.']]),()=>J().drop!==1&&J().clock!==1);
