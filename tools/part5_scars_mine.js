@@ -15,7 +15,7 @@ for(const i of ['m1','g1','g2']){const q=who(i);NAMES[i]=[q.n,q.c]}
 const lamp9=g=>{g.fillStyle=INKW;g.beginPath();g.ellipse(1,0,14,16.4,0,0,TAU);g.fill();g.fillStyle='#e4ddd2';g.beginPath();g.ellipse(1,0,11.4,13.8,0,0,TAU);g.fill();g.fillStyle='#bdb3ac';g.beginPath();g.ellipse(-5,1,4.4,10.4,0,0,TAU);g.fill();for(const s of [-1,1])K5(g,'#1a1420',2.6,[[1.6+s*4.8,-1.4],[6+s*4.8,-1]]);K5(g,'#1a1420',1.8,[[1,6.4],[8,5.6]]);F5(g,INKW,[[-14,-7],[-11,-19],[10,-20],[15.6,-7]]);F5(g,'#4a5468',[[-11,-9],[-9,-16.6],[8.6,-17.4],[12.4,-9]]);g.fillStyle=INKW;g.beginPath();g.arc(12,-13,5.6,0,TAU);g.fill();g.fillStyle='#ffe9a8';g.beginPath();g.arc(12.6,-13,3.6,0,TAU);g.fill()};
 who('g1').mk=who('g2').mk=lamp9;
 const cine=(q,done)=>shots(q.map(s=>({...s,each:(k,n)=>{const p=S.p;p.b.update(p.x,p.y,p.f,{floor:p.y,wind:s.wd||.1});s.each&&s.each(k,n)}})),done);
-const fade=fn=>{if(!M.fd)M.fd={t:0,fn}},say9=(q,d)=>say(q,()=>{d&&d()}),tool=t=>{M.tool=t;if(S.kr){S.kr.skin=t;S.kr.on=0;S.kr.v=0}},rng=(a,b)=>{M.r=[a,b]};
+const fade=fn=>{if(!M.fd)M.fd={t:0,fn}},say9=(q,d)=>say(q,()=>{d&&d()}),tool=t=>{M.tool=t;if(S.kr){S.kr.skin=t;S.kr.on=0;S.kr.v=0}if(!t&&S.p){S.p.atk=null;S.p.cw=0;S.p.guard=0;S.p.b.lash=null}},rng=(a,b)=>{M.r=[a,b]};
 const place=L=>{M.ac={};for(const [id,x,an,f] of L)M.ac[id]={x:X(x),y:flr(X(x)),an:an||'idle',f:f||0}};
 // ---- what gets said
 const DAY={1:{need:4,
@@ -106,7 +106,8 @@ function big(sx,sy){const B=M.bg,g=ctx,h=S.p.b.j&&S.p.b.j.head;if(B)return SC5.V
 function over(g){const o=M.tr,p=S.p;if(M.open)drawSh(g,false);if(o&&o.on&&M.open){g.save();g.globalCompositeOperation='lighter';const m=g.createRadialGradient(o.x,o.y,2,o.x,o.y,60);m.addColorStop(0,'rgba(255,70,85,.6)');m.addColorStop(1,'rgba(255,60,80,0)');g.fillStyle=m;g.fillRect(o.x-60,o.y-60,120,120);g.restore();SC5.R.tri(g,o.x,o.y,1,1)}
  if(M.gl>0&&p.b.j){const h=p.b.j.head;g.save();g.globalCompositeOperation='lighter';const m=g.createRadialGradient(h[0]+7,h[1],2,h[0]+7,h[1],70);m.addColorStop(0,`rgba(255,80,95,${.9*M.gl})`);m.addColorStop(1,'rgba(255,60,80,0)');g.fillStyle=m;g.fillRect(h[0]-70,h[1]-70,150,150);g.restore()}}
 function home(){const k=k9();k.mi={done:1};M=null;S.lair=null;S.seq=null;S.en=[];if(S.kr)S.kr.skin=null;S.sv.wep='kr_knife';S.sv.kr5=['knife'];SC5.F.now();SC5.H.redo();E9.put(X(23.4),Y(24),1);S.p.hp=S.sv.max;S.p.b.heal();S.p.b.play('idle',true);SC5.keep();note('That’s as far as the story goes for now','The guard’s coat is in your Outfits');S.note.kr=1}
-const XM=SC5.X={fade:f=>fade(f),rng:(a,b)=>rng(a,b),
+const XM=SC5.X={// down here with nothing in her hands. whatever she'll own later stays out of the picture
+ bare:()=>!!M&&!M.tool,fade:f=>fade(f),rng:(a,b)=>rng(a,b),
  on:()=>!!M,off:()=>{M=null;if(S&&S.kr)S.kr.skin=null},full:()=>M&&M.cd,ride:()=>M&&M.s==='ride',st:()=>M,
  enter(d){M={d:d||1,ac:{},nd:ND.map(()=>3),r:[31.4,36],w:0};S.sv.kr5=['sword'];S.sv.wep='kr_sword';SC5.H.redo();S.seq=null;S.lair=null;S.en=[];S.fade=1;d===6||d===5&&k9().ba&&k9().ba.in?(cave(0,1),SC5.Z.enter(),SC5.keep()):d===5?(cave(1,!!k9().tri),k9().tri&&SC5.Z.open(0)):d===4?again():morning(d||1)},
  build(set,carve,led){for(let x=18;x<83;x++)carve(x,CC(x),1,CF(x)-CC(x));SC5.Z.build(carve,led);for(let x=12;x<206;x++)carve(x,cm(x),1,fm(x)-cm(x));for(let x=206;x<380;x++){const f=Math.floor(ty(x)),t=f-12;carve(x,t,1,(gap(x)||x>=TE?76:f+1)-t)}for(const [x,w,r] of SC)led(x,r,w);led(40,36,5);led(47,36,5)},
