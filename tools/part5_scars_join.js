@@ -15,8 +15,9 @@ const J=[
  [['snow','v',-5,78,72,84,0,5,72],['wood','v',-5,47,41,57,58,3,58]],
  [['wood','h',378,68,384,5],['under','h',3,22,-3,5]]];
 const dn=e=>e[0]==='crown'||e[0]==='snow'||e[0]==='mine'&&e[4]===9;
+const ST={};
 // something to climb, the same steps from both sides, and on down to the floor
-for(const q of J)for(const e of q)if(e[1]==='v'){const [id,,u,a,r0,r1,fl]=e,L=Lz.REG[id].led||(Lz.REG[id].led=[]);for(let r=a-15,n=0;r<=(fl||r1+1)-(fl?2:0);r+=3)if(r>r0&&(fl||r<=r1)){const o=((r-a)/3)&1;L.push([u+(o?3:0),r,2,r>r1?'c':'b'])}}
+for(const q of J)for(const e of q)if(e[1]==='v'){const [id,,u,a,r0,r1,fl]=e,L=Lz.REG[id].led||(Lz.REG[id].led=[]);for(let r=a-14;r<=(fl||r1+1)-(fl?1:0);r+=3)if(r>r0&&(fl||r<=r1)){const o=((r-a-1)/3)&1;const l=[u+(o?3:0),r,2,r>r1?'c':'b'];L.push(l);(ST[id]||(ST[id]=[])).push(l)}}
 // rock behind it, the same rock as whatever it's cut through
 for(const q of J)for(const e of q){const R=Lz.REG[e[0]];if(!R)continue;const near=(x,y)=>{let b=R.halls[0],d=1e9;for(const h of R.halls){const c=Lz.st9(h.c,Math.max(h.x0,Math.min(h.x1-1,x))),f=Lz.st9(h.f,Math.max(h.x0,Math.min(h.x1-1,x))),m=Math.max(0,h.x0-x,x-h.x1)+Math.max(0,c-y,y-f);if(m<d){d=m;b=h}}return R.places[b.p].g.a},add=(x0,x1,y0,y1,c)=>(R.behind||(R.behind=[])).push({x0,x1,y0,y1,c,k:'cave',open:1});
  if(e[1]==='h'){const [,,w,f,a,h]=e,s=Math.sign(a-w);add(s>0?w:a-4,s>0?a+5:w+1,f-h,f,near(w-s*2,f-2))}else{const [,,u,,r0,r1,,wx,f]=e,c=near(wx!=null?wx+4:u+2,wx!=null?f-2:dn(e)?r0-2:r1+3);add(u,u+5,r0,r1+1,c);if(wx!=null)add(u,wx+1,f-5,f,c)}}
@@ -30,7 +31,7 @@ let still=0;const JN=SC5.JN={J,
  in:()=>ends(area()).some(q=>{const e=q.e,x=tu();return e[1]==='v'&&x>e[2]-1&&x<e[2]+6&&tv()>e[4]-1}),
  deep:()=>!S||!S.p||!open()?0:Math.max(0,...ends(area()).map(q=>deep(q.e))),
  build(id,set,carve){for(const {e} of ends(id)){if(e[1]==='h'){const [,,w,f,a,h]=e,s=Math.sign(a-w),x0=s>0?w:a-4,x1=s>0?a+5:w+1;carve(x0,f-h,x1-x0,h)}
-   else{const [,,u,,r0,r1,,wx,f]=e;for(let y=r0;y<=r1;y++)for(let x=u;x<u+5;x++)set(x,y,0);if(wx!=null)carve(u,f-5,wx+2-u,5)}}},
+   else{const [,,u,,r0,r1,,wx,f]=e;for(let y=r0;y<=r1;y++)for(let x=u;x<u+5;x++)set(x,y,0);if(wx!=null)carve(u,f-5,wx+2-u,5);for(const l of ST[id]||[])for(let i=0;i<l[2];i++)set(l[0]+i,l[1],2)}}},
  // she's crossed the line: keep every bit of how she was moving, and change what's round her
  cross(q){const p=S.p,b=p.b,E=q.e,F=q.to,dx=X(E[1]==='h'?E[4]:E[2])-p.x,dy=Y(E[3])-p.y,was={x:p.x,y:p.y,vx:p.vx,vy:p.vy,g:p.g,f:p.f,dash:p.dash,sprint:p.sprint,coy:p.coy,dj:p.dj,glide:p.glide,buf:p.buf,ad:p.ad},cx=S.cam.x-p.x,cy=S.cam.y-p.y,cz=S.cam.z,fd=S.fade;
   const nx=X(F[1]==='h'?F[4]:F[2])-dx,ny=Y(F[3])-dy,h=F[1]==='h',ix=h?F[2]+(F[2]<F[4]?-3:3):F[7]!=null?F[7]+4:dn(F)?F[2]+(F[0]==='mine'?6.2:-1.5):F[2]+2,ir=h?F[3]-1:F[8]!=null?F[8]-1:(F[6]||F[4])-1;

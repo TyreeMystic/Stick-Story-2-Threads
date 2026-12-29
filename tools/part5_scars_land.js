@@ -4,7 +4,7 @@
 const {X,Y,OX,OY,mix,h9,rr,tex,K5,F5,INKW,PPL}=SC5.H,WW=382,HH=78,REG={},LIB={},FT={},CAP={},IDS=[];
 let R=null,M=null;
 const st=(A,x)=>{let i=0;while(i<A.length-1&&A[i+1][0]<=x)i++;const a=A[i],b=A[i+1];return a[2]==='/'&&b?Math.round(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])):a[1]};
-const at9=(x,y)=>x<-20||x>=WW+8||y>=HH+20?1:y<0?(y>=-6&&W5.g[W5.id(OX+x,OY+y)]!==1||R&&R.sky&&x>=0&&x<WW&&W5.g[W5.id(OX+x,OY)]!==1?0:1):W5.g[W5.id(OX+x,OY+y)];
+const at9=(x,y)=>x<-20||x>=WW+8||y>=HH+20?1:y<0?(y>=-6&&W5.g[W5.id(OX+x,OY+y)]!==1?W5.g[W5.id(OX+x,OY+y)]:R&&R.sky&&x>=0&&x<WW&&W5.g[W5.id(OX+x,OY)]!==1?0:1):W5.g[W5.id(OX+x,OY+y)];
 const floorAt=(x,h)=>{const u=Math.floor(x);let y=Math.floor(h);while(y<HH&&!at9(u,y))y++;return y},ceilAt=(x,h)=>{const u=Math.floor(x);let y=Math.floor(h);while(y>(R&&R.sky?-5:0)&&at9(u,y)!==1)y--;return y+1};
 const R9=(a,b)=>a+Math.random()*(b-a),k9=()=>S.sv.k9,say9=(q,d)=>say(q,()=>{d&&d()}),kn=(a,b)=>{note(a,b||'');S.note.kr=1};
 // which place every tile belongs to: the nearest one
