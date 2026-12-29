@@ -5,11 +5,11 @@ const {X,Y,OX,OY,K5,F5,INKW,USE}=SC5.H,E9=SC5.E,h9=(a,b)=>H0(a+511,b+77,29);
 const FR=[[137.4,32],[102.2,65],[264.9,40],[356.8,34],[188,41,'mine'],[74,70,'cave'],[154,71.3,'cave']].map(([x,y,w],i)=>({x:X(x),y:Y(y),i,w,v:0,h:62}));
 let RS=null;
 // not one of them is there until she has the triangle (k9.tri)
-const has=()=>!!S.sv.k9.tri,here=o=>has()&&(SC5.X.on()?(o.w==='cave'?SC5.X.st().got:o.w==='mine'&&SC5.X.st().s!=='cave'):!o.w&&!SC5.N.on());
-function rest(o,then){const p=S.p,k=S.sv.k9;RS={o,t:0,then};if(!o.w)k.fr=o.i;p.vx=0;p.f=o.x>=p.x?1:-1;if(Math.abs(p.x-o.x)<42)p.x=o.x-p.f*42;snd('fire',{v:.5,r:1.3});snd('magic',{v:.3,r:.7})}
+const has=()=>!!S.sv.k9.tri,here=o=>SC5.L.on()&&!SC5.X.on()?o.l===SC5.L.id():!o.l&&has()&&(SC5.X.on()?(o.w==='cave'?SC5.X.st().got:o.w==='mine'&&SC5.X.st().s!=='cave'):!o.w&&!SC5.N.on());
+function rest(o,then){const p=S.p,k=S.sv.k9;RS={o,t:0,then};if(o.l)SC5.L.st().cp=[o.x-32,o.fy||o.y];else if(!o.w)k.fr=o.i;p.vx=0;p.f=o.x>=p.x?1:-1;if(Math.abs(p.x-o.x)<42)p.x=o.x-p.f*42;snd('fire',{v:.5,r:1.3});snd('magic',{v:.3,r:.7})}
 const R=SC5.R={rest,FR,has,on:()=>!!RS,
  // back to the last one she sat at
- back(){const o=FR[S.sv.k9.fr];return o&&!SC5.X.on()?[o.x-32,o.y]:null},
+ back(){const o=FR[S.sv.k9.fr];return o&&!SC5.alt()?[o.x-32,o.y]:null},
  tick(){const p=S.p;for(const o of FR){if(!here(o)){o.v=0;continue}const d=Math.hypot(p.x-o.x,(p.y-o.y)*1.4),want=RS&&RS.o===o?1.25:clamp((210-d)/150,0,1);o.v+=(want-o.v)*.05;o.h+=((RS&&RS.o===o?42:62)-o.h)*.05;if(o.v>.5&&S.t%46===0)snd('fire',{v:.09*o.v,r:1.5,x:o.x,y:o.y});if(o.v>.3&&S.t%Math.round(26-14*Math.min(1,o.v))===0)S.fx.push({k:'d',x:o.x+R9(-5,5),y:up(o)-R9(14,30),vx:R9(-.25,.25),vy:-R9(.6,1.5),l:44,m:44,c:S.t%2?'#ff5a62':'#ff9a8a',s:R9(.8,1.7),g:-.012})}
   SC5.K.tick();if(!RS)return;const r=RS;r.t++;p.vx=0;p.b.play('kneel');p.b.update(p.x,p.y,p.f,{floor:p.y,wind:.08});if(r.t===34){p.hp=S.sv.max;p.b.heal();S.sv.w7U=0;sfx('heal');ring(r.o.x,up(r.o)-10,'#ff6a72',70);SC5.keep()}
   if(SC5.K.open()){SC5.K.step();return}if(r.t<52)return;const end=()=>{RS=null;p.b.play('idle');Input.prev={...Input.held};r.then&&r.then()};
