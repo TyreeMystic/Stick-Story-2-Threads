@@ -103,9 +103,9 @@ function rides(p){for(const o of M.ride){const x0=o.x,y0=o.y;if(o.call){const k=
 SC5.L={inner,REG,LIB,FT,CAP,floorAt,ceilAt,at9,shoot,spawn,lay,st,kn,say9,IDS,shelf,
  add(r){REG[r.id]=r;IDS.push(r.id);r.fr9=(r.fires||[]).map(([x,y])=>{const o={x:X(x),y:0,ry:y,i:SC5.R.FR.length,l:r.id,v:0,h:62};SC5.R.FR.push(o);return o})},on:()=>!!M,id:()=>M&&R.id,reg:()=>R,fgot,st:()=>M,place:here,plc,
  drop(x,y,i){M.tt.push({x,y,vx:R9(-3,3),vy:-R9(3,7),t:0,n:1})},
- enter(id,x,r){R=REG[id];const W0=M;M={sp:[],tt:[],rc:0,ev:{},...spread0(R)};SC5.H.redo();S.seq=null;S.lair=null;S.talk=null;S.pr=[];S.fx=[];M.ropes=(R.ropes||[]).map(q=>{const y=q[1]==null?0:q[3]!=null?q[3]:ceilAt(q[0],q[1]);return{x:q[0],X:X(q[0]),Y:Y(y)+4,L:q[2]*T,a:.12,va:0,k:q[4]||''}});M.gates=(R.gates||[]).map(q=>({...q}));M.ride=(R.rides||[]).map(o=>({...o,sx:o.x,sy:o.y,x:X(o.x),y:Y(o.y),u:0}));
+ enter(id,x,r){if(M&&R&&R.id!==id)for(const k in BGS)delete BGS[k];R=REG[id];const W0=M;M={sp:[],tt:[],rc:0,ev:{},...spread0(R)};SC5.H.redo();S.seq=null;S.lair=null;S.talk=null;S.pr=[];S.fx=[];M.ropes=(R.ropes||[]).map(q=>{const y=q[1]==null?0:q[3]!=null?q[3]:ceilAt(q[0],q[1]);return{x:q[0],X:X(q[0]),Y:Y(y)+4,L:q[2]*T,a:.12,va:0,k:q[4]||''}});M.gates=(R.gates||[]).map(q=>({...q}));M.ride=(R.rides||[]).map(o=>({...o,sx:o.x,sy:o.y,x:X(o.x),y:Y(o.y),u:0}));
   for(const q of PPL)if(q.l9){q.X=q.Y=-1e6}for(const o of R.fr9)o.y=Y(floorAt(o.x/T-OX,o.ry));const s=x==null?R.start:[x,r];people9();const f=floorAt(s[0],s[1]);M.cp=[X(s[0]),Y(f)];SC5.E.put(X(s[0]),Y(f),1);S.p.b.play('idle',true);M.b0=R.places[here()].bg;bgOf(M.b0);M.b1=null;S.fade=1;R.enter&&R.enter(M);if(!SC5.tst)SC5.keep()},
- off(){M=null;R=null},
+ off(){M=null;R=null;for(const k in BGS)delete BGS[k]},
  build(set,carve,led){for(const h of R.halls)for(let x=h.x0;x<h.x1;x++){const c=st(h.c,x),f=st(h.f,x);carve(x,c,1,f-c)}for(const [x,y,w,h,v] of R.solid||[])for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)set(i,j,v==null?1:v);for(const q of R.gates||[])for(let j=q.y;j<q.y+q.h;j++)for(let i=q.x;i<q.x+q.w;i++)set(i,j,1);for(const l of R.led||[])led(l[0],l[1],l[2]);R.props9=null},
  paint,back,
  amb:()=>{const p=R.places[here()];return typeof p.amb==='function'?p.amb(S.p,M):p.amb},song:()=>{const p=R.places[here()];return S.en.some(e=>e.al&&Math.abs(e.x-S.p.x)<700)?R.fight||'skirmish':p.song||'quiet'},area:()=>'l9'+here(),
