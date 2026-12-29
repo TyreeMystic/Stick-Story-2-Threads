@@ -96,7 +96,7 @@ for(const i of ['over','range','rime']){const [w,n,c]=WHO[i].nm;NM(w,n,c)}
  const ash=PPL.find(q=>q.id==='h4');if(ash)ash.x=304.8;
  const u=REG.high.use.find(q=>q.l==='Look at the third mask');if(u)u.go=()=>Lz.say9([['n','Two slits, and a red line down the middle. There’s a brass plate under it with the name scratched off.'],['kr','You’re the one who comes and gets people.']])}
 const MAIN=['over','range','third','beast','rime'],BW=SC5.BW={MAIN,done:i=>((k9()||{}).bw||[]).includes(i),wp:w=>{if(SC5.tst)return true;const i=MAIN.find(q=>WHO[q].wp===w);return !i||BW.done(i)},hot:()=>MN.on()&&MN.st().w.main};
-{const h0=SC5.PZ.hearts,q0=SC5.PZ.hard,H=['third','rime'];SC5.PZ.hearts=()=>h0()+((k9()||{}).bw||[]).filter(i=>H.includes(i)).length;SC5.PZ.hard=i=>q0(i)||H.includes(i)}
+{const q0=SC5.PZ.hard,H=['third','rime'];SC5.PZ.hard=i=>q0(i)||H.includes(i)}
 {const l0=live;live=function(...q){const r=l0(...q);if(S&&MN.on()&&!S.mode){const B=MN.st(),e=B.E[0],p=S.p;if(e.dz9>0){e.dz9--;if(e.m==='rest'&&e.b)e.b.play('kneel');if(S.t%7===0)puff(e.x+R9(-20,20),e.y-90,2,['#dfe6ee','#ffffff'],3)}if(B.i==='beast'&&Lz.beast)Lz.beast.w=Math.max(Lz.beast.w,B.st==='out'&&B.ot>150?0:30);
  // nobody drops out of the bottom of it
  if(B.st==='on'&&p.y>B.A.f+4){p.y=B.A.f;p.vy=0;p.g=true}}return r}}

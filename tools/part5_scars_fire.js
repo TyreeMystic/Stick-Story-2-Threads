@@ -15,7 +15,7 @@ const R=SC5.R={rest,FR,has,on:()=>!!RS,
   if(SC5.K.open()){SC5.K.step();return}if(r.t<52)return;const end=()=>{RS=null;p.b.play('idle');Input.prev={...Input.held};r.then&&r.then()};
   // the first time, it shows her. after that she can ask
   if(r.then&&r.t>78||pressed('confirm')||pressed('up'))SC5.K.show(end);else if(!r.then&&['left','right','jump','back','pause','attack','dash','down'].some(a=>pressed(a)))end()},
- wait:()=>!!RS&&RS.t>=52&&!RS.then,
+ wait:()=>!!RS&&RS.t>=52&&!RS.then,stop(){RS=null;FG=0},at:()=>RS&&RS.o,
  live(vis,L,sx,sy,z){for(const o of FR){if(!here(o)||!vis(o.x,o.y-30,120))continue;draw9(ctx,o.x,up(o),o.v,S.t+o.i*97);const fl=.94+.06*Math.sin(S.t*.21+o.i);L.push([sx(o.x),sy(up(o)-12),(36+140*o.v)*z*.7*fl,'#ff4a58',.14+.46*Math.min(1,o.v)])}}};
 // how high it hangs, and it's never quite still
 const up=o=>o.y-o.h+Math.sin(S.t*.035+o.i*2)*3.2;

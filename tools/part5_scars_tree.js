@@ -3,7 +3,7 @@
 const {K5,F5,h9,INKW}=SC5.H,k9=()=>S.sv.k9;
 // row,col -> [id, name, what it does, cost]. a corner costs two
 const SK={'2,2':['tri','The Triangle','Something was shut in that crystal. It isn’t any more.',0],
- '2,1':['drop','Taken Back','Everyone you beat fills your ring a little more.',1],'2,0':['heart','One More Piece','Your ring gets another heart.',1],'3,1':['walk','Keep Moving','You can heal while you move, and in the air.',1],'3,2':['ice','Frostbite','When you’re hurt, ice bursts off you and cuts whoever’s close.',1],'3,0':['half','Half the Price','Healing takes half as much.',2],
+ '2,1':['drop','Taken Back','Everyone you beat fills your ring a little more.',1],'2,0':['heart','Stitched Twice','Healing gives you back two hearts, not one.',1],'3,1':['walk','Keep Moving','You can heal while you move, and in the air.',1],'3,2':['ice','Frostbite','When you’re hurt, ice bursts off you and cuts whoever’s close.',1],'3,0':['half','Half the Price','Healing takes half as much.',2],
  '1,0':['cut','Finish It','The last hit of every combo hits twice as hard.',1],'1,1':['fury','Keep Going','Everyone you beat makes you hit harder, until something hits you.',1],'1,2':['reach','Longer Reach','Your strikes reach further.',1],'0,0':['burn','Burn Bright','With two hearts or less, everything you do hits twice as hard.',2],
  '2,3':['dash','Quick Feet','You can dash again sooner.',1],'2,4':['slow','Close One','Dash through a hit at the last moment and everything slows down.',1],'3,3':['back','Answer Back','After a perfect guard, your next hit lands more than twice as hard.',1],'3,4':['soft','Soft Steps','Guards and lanterns can’t see you from as far away.',1],'3,5':['two','Second Step','Dash twice in a row, even in the air.',1],'3,6':['thru','Straight Through','Dash through somebody and they’re the one who gets cut.',2],
  // the bottom row. further from the middle, so it's further to get to
@@ -18,7 +18,7 @@ const on=i=>i==='tri'||!!(S.sv.k9&&(S.sv.k9.sk||[]).includes(i)),can=k=>!on(SK[k
 // counted from what she's done, so nothing done before she had it is lost and nothing pays twice
 const earned=()=>{const k=k9(),j=k.j||{};return k.tri?1+(k.door?2:0)+(j.eye>=3)+(j.drop>=3)+(j.clock>=2)+(j.loaf>=3)+(j.btn?1:0)+(k.mw||[]).length:0},left=()=>earned()-(k9().sk||[]).reduce((n,i)=>n+(of(i)?SK[of(i)][3]:0),0);
 let U=null,BD=null,A9=null;
-const apply=()=>{const k=k9();S.sv.tr={};for(const i in AS)if(on(i))S.sv.tr[AS[i]]=1;k.hf=on('half')?1:0;k.mh=(on('heart')?7:6)+(SC5.PZ?SC5.PZ.hearts():0);S.sv.max=k.mh};
+const apply=()=>{const k=k9();S.sv.tr={};for(const i in AS)if(on(i))S.sv.tr[AS[i]]=1;k.hf=on('half')?1:0;k.mh=6+(SC5.PZ?SC5.PZ.hearts():0);S.sv.max=k.mh};
 SC5.K={fit:()=>apply(),on,can,earned,left,touch,ids:()=>SK,soft:()=>on('soft')?.62:1,open:()=>!!U,at:k=>{if(U&&k)U.k=U9=k;return U&&U.k},
  // somebody's down, and it wasn't one of his monsters
  kill(){const p=S.p;p.fury=(p.fury||0)+1;if(on('drop')){p.mend=Math.min(MX(),p.mend+4);ring(p.x,p.y-46,'#ff8a94',60)}},
@@ -30,7 +30,7 @@ SC5.K={fit:()=>apply(),on,can,earned,left,touch,ids:()=>SK,soft:()=>on('soft')?.
   if(pressed('back')||pressed('pause')){U=null;sfx('select');q.done&&q.done();return}
   const s=SK[q.k],dn=held('confirm')||held('jump'),hit=pressed('confirm')||pressed('jump');if(hit&&!on(s[0])&&(!can(q.k)||left()<s[3])){q.no=24;sfx('clang');return}
   if(hit&&!on(s[0]))q.ok=1;if(!dn)q.ok=0;
-  if(q.ok&&dn&&!on(s[0])){q.h++;if(q.h%8===1)snd('fire',{v:.2+q.h*.01,r:1+q.h*.02});if(q.h>=38){const k=k9();q.h=0;q.ok=0;(k.sk||(k.sk=[])).push(s[0]);apply();if(s[0]==='heart'){S.p.hp=S.sv.max;S.p.b.heal()}q.g={t:0,k:q.k};sfx('heal');snd('glass',{v:.6,r:.8});snd('boom',{v:.5});buzz(200,.4,.6);SC5.keep()}}else q.h=Math.max(0,q.h-3)}};
+  if(q.ok&&dn&&!on(s[0])){q.h++;if(q.h%8===1)snd('fire',{v:.2+q.h*.01,r:1+q.h*.02});if(q.h>=38){const k=k9();q.h=0;q.ok=0;(k.sk||(k.sk=[])).push(s[0]);apply();q.g={t:0,k:q.k};sfx('heal');snd('glass',{v:.6,r:.8});snd('boom',{v:.5});buzz(200,.4,.6);SC5.keep()}}else q.h=Math.max(0,q.h-3)}};
 let U9=null;
 // ---- the shape of it
 const S0=560,HH=S0*Math.sqrt(3)/2,X0=430,Y0=112,s0=S0/5,hh=HH/5,cell=(r,c)=>{const x=X0-r*s0/2+c*s0/2,y=Y0+r*hh;return c%2===0?[[x,y],[x+s0/2,y+hh],[x-s0/2,y+hh]]:[[x-s0/2,y],[x+s0/2,y],[x,y+hh]]},cen=P=>[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3],ins=(P,k)=>{const m=cen(P);return P.map(p=>[m[0]+(p[0]-m[0])*k,m[1]+(p[1]-m[1])*k])},pa=(g,P)=>{g.beginPath();P.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]));g.closePath()};
@@ -76,7 +76,7 @@ function draw9(){const g=ctx,q=U,t=S.t,a=clamp(q.t/14,0,1),s=SK[q.k],got=on(s[0]
  wrap(s[2],27).forEach((l,i)=>text(l,RX,276+i*30,21,'#e8cfd6','left',SF,'500'));
  if(got)text(s[0]==='tri'?'Everything else starts from here.':'Burned in. It’s yours.',RX,404,18,'#ff9a92','left',SF,'italic 500');else{text('Costs',RX,404,20,'#d8b4bd','left',SF,'500');for(let i=0;i<s[3];i++)tk(g,RX+74+i*28,398,1);if(ok&&n>=s[3])hint(['@confirm','hold to burn it in'],RX,482,'left','#fff0e2',20);else text(ok?'You need more triangles.':'It has to touch a lit one.',RX,480,18,'#c98a98','left',SF,'italic 500')}
  text('Bosses and jobs give you more.',RX,564,16,'#a8808e','left',SF,'italic 500');hint(['@left','@right','@up','@down','look','@back','get up'],X0,H-18,'center','#d8b4bd',16);g.restore()}
-const h1=hud;hud=function(sx,sy){const r=h1(sx,sy);if(SC5.world()&&S&&!S.mode){if(U)draw9();else if(SC5.R.wait())hint(['@confirm','the triangle','@back','get up'],W/2,H-40,'center','#ffd1dc',18)}return r};
+const h1=hud;hud=function(sx,sy){const r=h1(sx,sy);if(SC5.world()&&S&&!S.mode){if(U)draw9();else if(SC5.R.wait())hint(['@confirm','the triangle',...(SC5.GO&&SC5.GO.n()>1?['@map','go to another fire']:[]),'@back','get up'],W/2,H-40,'center','#ffd1dc',18)}return r};
 // what isn't one of his
 const e0=edge;edge=function(e,d,kind){d=e0(e,d,kind);if(S.kr&&SC5.world()){if(kind==='lash4'&&on('cut')){d*=2;ring(e.x,e.y-(e.h||80)*.5,'#ff8a94',74)}if(on('burn')&&S.p.hp<=2)d*=2;const p=S.p;if(on('fast')&&p.fd9>0){d*=2;p.fd9=0;ring(e.x,e.y-(e.h||80)*.5,'#ffd0c0',90)}if(on('air')&&!p.g){p.dj=true;p.ad=0;p.dcd=Math.min(p.dcd||0,4)}}return d};
 // the ones that are about getting hurt. a rest puts the first two back
@@ -85,5 +85,5 @@ let WD9=1,WK9=1;{const r0=SC5.R.rest;SC5.R.rest=function(...a){WD9=WK9=1;return 
  if(on('ward')&&WD9&&!force){WD9=0;p.inv=50;p.vx=(kx||0)*.5;snd('glass',{v:.6,r:.8});ring(p.x,p.y-46,'#ff8a94',110);puff(p.x,p.y-46,14,['#ff8a94','#ffe0d4'],5);return false}
  const hp=p.hp;let saved=0;if(on('wake')&&WK9&&hp-n<=0){WK9=0;saved=1;p.hp=n+1}const r=h0(n,kx,force,part);if(saved){if(p.hp===n+1)p.hp=hp;else{p.hp=1;p.inv=Math.max(p.inv||0,90);S.white=4;snd('heavy',{v:.8});ring(p.x,p.y-46,'#ff5a66',160)}if(p.hp===hp&&!r)WK9=1}
  if(r&&r!=='parry'&&r!=='block'&&on('bite')){let b=null,d=170;for(const e of S.en)if(e.on&&e.hp>0){const q=Math.hypot(e.x-p.x,e.y-p.y);if(q<d){d=q;b=e}}if(b)hitFoe(b,2,Math.sign(b.x-p.x||1)*4,2,'bind')}return r}}
-let VY9=0,DS9=0;{const c0=control;control=function(){const p=S.p,g0=p.g;VY9=p.g?0:Math.max(VY9,p.vy);const r=c0();if(SC5.world()&&S.sv.k9){if(!g0&&p.g){if(VY9>12.5&&on('land')){let hit=0;for(const e of S.en)if(e.on&&e.hp>0&&Math.abs(e.x-p.x)<130&&Math.abs(e.y-p.y)<70){hitFoe(e,1.4,Math.sign(e.x-p.x||p.f)*4,6,'lash4');hit=1}ring(p.x,p.y-4,'#ff8a94',hit?150:90);puff(p.x,p.y-3,16,['#d9c8ee','#ff8a94'],5);punch(0,hit?8:4);snd('thunk',{v:.8,r:.7})}VY9=0}if(DS9>0&&!(p.dash>0))p.fd9=45;DS9=p.dash||0;if(p.fd9>0&&!(p.dash>0))p.fd9--;if(on('kite')&&p.glide>3&&!S.krw&&p.vy>.95)p.vy=.95}return r}}
+let VY9=0,DS9=0;{const c0=control;control=function(){const p=S.p,g0=p.g,H9=p.hp,M9=p.mend;VY9=p.g?0:Math.max(VY9,p.vy);const r=c0();if(SC5.world()&&S.sv.k9){if(p.hp===H9+1&&p.mend<M9&&on('heart')&&p.hp<S.sv.max)p.hp++;if(!g0&&p.g){if(VY9>12.5&&on('land')){let hit=0;for(const e of S.en)if(e.on&&e.hp>0&&Math.abs(e.x-p.x)<130&&Math.abs(e.y-p.y)<70){hitFoe(e,1.4,Math.sign(e.x-p.x||p.f)*4,6,'lash4');hit=1}ring(p.x,p.y-4,'#ff8a94',hit?150:90);puff(p.x,p.y-3,16,['#d9c8ee','#ff8a94'],5);punch(0,hit?8:4);snd('thunk',{v:.8,r:.7})}VY9=0}if(DS9>0&&!(p.dash>0))p.fd9=45;DS9=p.dash||0;if(p.fd9>0&&!(p.dash>0))p.fd9--;if(on('kite')&&p.glide>3&&!S.krw&&p.vy>.95)p.vy=.95}return r}}
 }
