@@ -17,7 +17,7 @@ const R=SC5.R={rest,FR,has,on:()=>!!RS,
 const up=o=>o.y-o.h+Math.sin(S.t*.035+o.i*2)*3.2;
 const R9=(a,b)=>a+Math.random()*(b-a);
 // soft tongues of flame wrapped round the triangle: it sits down inside the fire, and the fire comes off it
-const TR=[[0,-13],[10.5,5.5],[-10.5,5.5]];
+const TR=[[0,-6.6],[6.7,5],[-6.7,5]];
 function draw9(g,x,y,v,t){const q=clamp(v,0,1.25),n=Math.min(1,q),H=30+16*q,W0=13.5+2.5*q;g.save();g.translate(x,y);g.lineCap=g.lineJoin='round';
  {const m=g.createRadialGradient(0,-8,1,0,-8,36+30*q);m.addColorStop(0,`rgba(255,60,75,${.14+.3*q})`);m.addColorStop(1,'rgba(255,50,70,0)');g.fillStyle=m;g.fillRect(-68,-76,136,136)}
  // one tongue: round at the bottom, one sharp tip, never still. x0 = where it stands, ln = which way it leans
@@ -29,7 +29,7 @@ function draw9(g,x,y,v,t){const q=clamp(v,0,1.25),n=Math.min(1,q),H=30+16*q,W0=1
  if(q>.06){tongue(0,W0*.62,H*.64,0,1.2,'#ff7468','#f0485a',n*.9);tongue(0,W0*.34,H*.46,0,2,'#ffd2bd','#ff9a86',n*.9)}
  // the triangle. it's what's burning, and it never gets any smaller
  const tri=k=>{g.beginPath();TR.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0]*k,(p[1]+1)*k-1));g.closePath()};
- g.globalAlpha=.6+.4*n;tri(1);g.strokeStyle='#4a0b1b';g.lineWidth=4.4;g.stroke();g.fillStyle='#4a0b1b';g.fill();if(q>.08){g.globalAlpha=n*(.82+.18*Math.sin(t*.11));tri(.86);g.fillStyle='#ffe3d3';g.fill()}g.globalAlpha=.6+.4*n;tri(1);g.strokeStyle=q>.35?'#ff5a66':'#b02c40';g.lineWidth=1.9;g.stroke();
+ g.globalAlpha=.6+.4*n;tri(1);g.strokeStyle='#4a0b1b';g.lineWidth=3.6;g.stroke();g.fillStyle='#4a0b1b';g.fill();if(q>.08){g.globalAlpha=n*(.82+.18*Math.sin(t*.11));tri(.86);g.fillStyle='#ffe3d3';g.fill()}g.globalAlpha=.6+.4*n;tri(1);g.strokeStyle=q>.35?'#ff5a66':'#b02c40';g.lineWidth=1.6;g.stroke();
  // loose sparks, going up and round again
  for(let i=0;i<7;i++){const u=(t*.0055+h9(i,2))%1,sx=(h9(i,3)-.5)*30+Math.sin(t*.04+i*2)*3;g.globalAlpha=(.3+.7*n)*Math.sin(u*Math.PI);g.fillStyle=i%2?'#ff6a70':'#ffb0a0';g.beginPath();g.arc(sx,-22-u*(26+20*q),.8+h9(i,4)*.6,0,TAU);g.fill()}
  g.globalAlpha=1;g.restore()}
