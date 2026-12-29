@@ -2,7 +2,7 @@
 {
 const {X,Y,OX,OY,K5,INKW}=SC5.H,Lz=SC5.L,k9=()=>S.sv.k9,FR=SC5.R.FR;
 // a piece of a heart in every room somebody hid
-for(const id in Lz.REG)for(const h of Lz.REG[id].hid||[]){if(h.id==='r_red')continue;const R=Lz.REG[id],[x,y,w,q]=h.rm;(R.finds||(R.finds=[])).push(['h',+(x+w/2+.2).toFixed(1),y+q-2])}
+for(const id in Lz.REG)for(const h of Lz.REG[id].hid||[]){if(h.id==='r_red'||/^d_/.test(h.id))continue;const R=Lz.REG[id],[x,y,w,q]=h.rm;(R.finds||(R.finds=[])).push(['h',+(x+w/2+.2).toFixed(1),y+q-2])}
 const key=o=>(o.l||'town')+':'+Math.round(o.x/T-OX),know=()=>k9().fs||(k9().fs=[]),ORD=['town','crown','mine','works','high','snow','wood','under'];
 const TOWN=['Button Street','Molar Market','Behind the Eyes','The Crown Stairs'];
 const nm=o=>{if(!o.l){const t=FR.filter(q=>!q.l&&!q.w).indexOf(o);return TOWN[t]||'Button Street'}const R=Lz.REG[o.l],x=o.x/T-OX,r=o.ry;let b=null,d=1e9;for(const h of R.halls)if(x>=h.x0&&x<h.x1){const c=Lz.st9(h.c,Math.floor(x)),f=Lz.st9(h.f,Math.floor(x)),m=Math.max(0,c-r)+Math.max(0,r-f);if(m<d){d=m;b=h}}return b?R.places[b.p].n:R.n};

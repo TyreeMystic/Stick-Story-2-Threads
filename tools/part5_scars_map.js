@@ -76,7 +76,7 @@ const pos={};for(const l of L){const q=l[2].slice().sort((a,b)=>b[2]*b[3]-a[2]*a
 return{c,pos,tr:TRC}
 }
 // ---- the place she's in
-const WW=382,HH=78,at9=(x,y)=>x<0||y<0||x>=WW||y>=HH?1:W5.g[W5.id(OX+x,OY+y)];
+const WW=382,HH=130,at9=(x,y)=>x<0||y<0||x>=WW||y>=HH?1:W5.g[W5.id(OX+x,OY+y)];
 const COL={crown:['#b8707f','#5a2a3a'],mine:['#43899c','#163e4a'],works:['#b5723a','#4e2c14'],high:['#78609a','#33244e'],snow:['#6f97b6','#284258'],wood:['#8296ab','#34465a'],under:['#6a8f50','#28401e']};
 const mode=()=>SC5.X.on()?'x':SC5.L.on()?'l':'t';
 const who=(x,y)=>{const m=mode();if(m==='l')return Lz.plc(x,y);if(m==='x'){const p=S.p;S.p={x:X(x),y:Y(y)};try{return SC5.X.area()}finally{S.p=p}}return x<42&&y<30?'room':x>233?SC5.E.area({x:X(x),y:Y(y)}):y>41?'market':'street'};

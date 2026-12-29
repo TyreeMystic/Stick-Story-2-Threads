@@ -1,6 +1,6 @@
 // ================= what she's said she'll do. the journal, and a red thread that shows her the way when she asks for it =================
 {
-const {X,Y,OX,OY,PPL,INKW,HS}=SC5.H,Lz=SC5.L,say9=Lz.say9,k9=()=>S.sv.k9,WW=382,HH=78;
+const {X,Y,OX,OY,PPL,INKW,HS}=SC5.H,Lz=SC5.L,say9=Lz.say9,k9=()=>S.sv.k9,WW=382,HH=130;
 const J=()=>k9().j||(k9().j={}),met=i=>!!(k9().t||{})[i],area=()=>SC5.X.on()?'x':Lz.on()?Lz.id():'town',px=()=>S.p.x/T-OX,py=()=>S.p.y/T-OY,man=i=>PPL.find(q=>q.id===i);
 const near=L=>L.slice().sort((a,b)=>Math.hypot(a[0]-px(),a[1]-py())-Math.hypot(b[0]-px(),b[1]-py()))[0];
 const by=(ar,i)=>{const q=man(i);if(ar==='town'&&SC5.AF.gone(i))return SC5.AF.at(i);return q&&[ar,q.x,(q.y||SC5.H.fl(Math.floor(q.x)))-1]};

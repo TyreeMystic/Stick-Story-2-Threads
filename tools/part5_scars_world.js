@@ -1,6 +1,6 @@
 // ================= Scars, the world. it is not in the Threads world: while she is in it the ground is swapped for hers, and put back when she leaves =================
 {
-const OX=150,OY=-256,LW5=382,LH5=78,{K5,F5}=SC5.kit,INKW='#150d20',N9=W5.g.length,X=v=>(OX+v)*T,Y=v=>(OY+v)*T,mix=A.mix,h9=(a,b,c=0)=>H0(a+311,b+97,c+13);
+const OX=150,OY=-256,LW5=382,LH5=130,{K5,F5}=SC5.kit,INKW='#150d20',N9=W5.g.length,X=v=>(OX+v)*T,Y=v=>(OY+v)*T,mix=A.mix,h9=(a,b,c=0)=>H0(a+311,b+97,c+13);
 let ON=0,KEEP=null,AREA='',BT=null;
 // ---- the shape of it. every number is a tile
 const fl=x=>x<51?24:x<=70?24+Math.floor((x-49)/2):x<117?34:x<119?33:x<151?32:x<153?31:x<200?30:x<202?31:32;
