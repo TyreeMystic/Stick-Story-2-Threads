@@ -11,7 +11,11 @@ const R=SC5.R={rest,FR,has,on:()=>!!RS,
  // back to the last one she sat at
  back(){const o=FR[S.sv.k9.fr];return o&&!SC5.X.on()?[o.x-32,o.y]:null},
  tick(){const p=S.p;for(const o of FR){if(!here(o)){o.v=0;continue}const d=Math.hypot(p.x-o.x,(p.y-o.y)*1.4),want=RS&&RS.o===o?1.25:clamp((210-d)/150,0,1);o.v+=(want-o.v)*.05;o.h+=((RS&&RS.o===o?42:62)-o.h)*.05;if(o.v>.5&&S.t%46===0)snd('fire',{v:.09*o.v,r:1.5,x:o.x,y:o.y});if(o.v>.3&&S.t%Math.round(26-14*Math.min(1,o.v))===0)S.fx.push({k:'d',x:o.x+R9(-5,5),y:up(o)-R9(14,30),vx:R9(-.25,.25),vy:-R9(.6,1.5),l:44,m:44,c:S.t%2?'#ff5a62':'#ff9a8a',s:R9(.8,1.7),g:-.012})}
-  if(!RS)return;const r=RS;r.t++;Input.held={};p.vx=0;p.b.play('kneel');p.b.update(p.x,p.y,p.f,{floor:p.y,wind:.08});if(r.t===34){p.hp=S.sv.max;p.b.heal();sfx('heal');ring(r.o.x,up(r.o)-10,'#ff6a72',70);SC5.keep()}if(r.t>(r.then?170:84)){RS=null;p.b.play('idle');r.then&&r.then()}},
+  SC5.K.tick();if(!RS)return;const r=RS;r.t++;p.vx=0;p.b.play('kneel');p.b.update(p.x,p.y,p.f,{floor:p.y,wind:.08});if(r.t===34){p.hp=S.sv.max;p.b.heal();S.sv.w7U=0;sfx('heal');ring(r.o.x,up(r.o)-10,'#ff6a72',70);SC5.keep()}
+  if(SC5.K.open()){SC5.K.step();return}if(r.t<52)return;const end=()=>{RS=null;p.b.play('idle');Input.prev={...Input.held};r.then&&r.then()};
+  // the first time, it shows her. after that she can ask
+  if(r.then&&r.t>78||pressed('confirm')||pressed('up'))SC5.K.show(end);else if(!r.then&&['left','right','jump','back','pause','attack','dash','down'].some(a=>pressed(a)))end()},
+ wait:()=>!!RS&&RS.t>=52&&!RS.then,
  live(vis,L,sx,sy,z){for(const o of FR){if(!here(o)||!vis(o.x,o.y-30,120))continue;draw9(ctx,o.x,up(o),o.v,S.t+o.i*97);const fl=.94+.06*Math.sin(S.t*.21+o.i);L.push([sx(o.x),sy(up(o)-12),(36+140*o.v)*z*.7*fl,'#ff4a58',.14+.46*Math.min(1,o.v)])}}};
 // how high it hangs, and it's never quite still
 const up=o=>o.y-o.h+Math.sin(S.t*.035+o.i*2)*3.2;
