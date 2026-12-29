@@ -13,8 +13,8 @@ const on=i=>i==='tri'||!!(S.sv.k9&&(S.sv.k9.sk||[]).includes(i)),can=k=>!on(SK[k
 // counted from what she's done, so nothing done before she had it is lost and nothing pays twice
 const earned=()=>{const k=k9(),j=k.j||{};return k.tri?1+(k.door?2:0)+(j.eye>=3)+(j.drop>=3)+(j.clock>=2)+(j.loaf>=3)+(j.btn?1:0)+(k.mw||[]).length:0},left=()=>earned()-(k9().sk||[]).reduce((n,i)=>n+(of(i)?SK[of(i)][3]:0),0);
 let U=null,BD=null,A9=null;
-const apply=()=>{const k=k9();S.sv.tr={};for(const i in AS)if(on(i))S.sv.tr[AS[i]]=1;k.hf=on('half')?1:0;k.mh=on('heart')?7:6;S.sv.max=k.mh};
-SC5.K={on,can,earned,left,touch,ids:()=>SK,soft:()=>on('soft')?.62:1,open:()=>!!U,at:k=>{if(U&&k)U.k=U9=k;return U&&U.k},
+const apply=()=>{const k=k9();S.sv.tr={};for(const i in AS)if(on(i))S.sv.tr[AS[i]]=1;k.hf=on('half')?1:0;k.mh=(on('heart')?7:6)+(SC5.PZ?SC5.PZ.hearts():0);S.sv.max=k.mh};
+SC5.K={fit:()=>apply(),on,can,earned,left,touch,ids:()=>SK,soft:()=>on('soft')?.62:1,open:()=>!!U,at:k=>{if(U&&k)U.k=U9=k;return U&&U.k},
  // somebody's down, and it wasn't one of his monsters
  kill(){const p=S.p;p.fury=(p.fury||0)+1;if(on('drop')){p.mend=Math.min(MX(),p.mend+4);ring(p.x,p.y-46,'#ff8a94',60)}},
  tick(){if(A9!==S.sv){A9=S.sv;apply();if(!S.p.hp||S.p.hp>S.sv.max)S.p.hp=S.sv.max}const e=earned();if(S.k9e==null)S.k9e=e;if(e>S.k9e&&!S.seq&&!S.talk&&!S.note&&!SC5.R.on()){const n=e-S.k9e;S.k9e=e;note(n>1?n+' triangles':'A triangle','Burn '+(n>1?'them':'it')+' in at a red fire');S.note.kr=1;snd('chimes',{v:.6,r:.8})}if(on('burn')&&S.p.hp<=2&&S.p.hp>0&&S.t%7===0)S.fx.push({k:'d',x:S.p.x+(Math.random()-.5)*26,y:S.p.y-20-Math.random()*50,vx:0,vy:-1.2,l:30,m:30,c:'#ff5a62',s:1.6,g:0})},
