@@ -155,7 +155,9 @@ def mini():# somebody small has decided to fight you
 if __name__=='__main__':
     from scipy.io import wavfile;import subprocess
     J={'k_over':(over,{}),'k_range':(rang,{}),'k_mask':(mask,{'hot':0}),'k_mask2':(mask,{'hot':1}),'k_giant':(giant,{}),'k_mini':(mini,{})}
+    import real;globals().update(real.ALL)# played by people. take this line out and it's the machine again
     for k in sys.argv[1:] or J:
+        real.SONG=k[2:]
         f,a=J[k];t=f(**a);x=t.out(air={'k_over':1.0,'k_mask':.9,'k_mask2':1.1,'k_giant':1.0,'k_range':.25,'k_mini':.2}[k]);n=len(x);y=np.concatenate([x[-int(.3*SR):],x,x[:int(.6*SR)]]);wavfile.write(k+'.wav',SR,(y*32000).astype(np.int16));subprocess.run(['ffmpeg','-v','error','-y','-i',k+'.wav','-b:a','96k','-map_metadata','-1',k+'.mp3'],check=True)
         sp=np.abs(np.fft.rfft(x[:,0]))**2;fr=np.fft.rfftfreq(n,1/SR);tot=sp.sum();bands=[round(100*sp[(fr>=a)&(fr<b)].sum()/tot) for a,b in ((0,120),(120,500),(500,2000),(2000,6000),(6000,20000))]
         print(k,'len',round(t.len,3),'peak',round(float(np.abs(x).max()),2),'rms',round(float(np.sqrt((x**2).mean())),3),'bands%',bands,'sections',[round(float(np.sqrt((x[i*n//8:(i+1)*n//8]**2).mean())),2) for i in range(8)],flush=True)

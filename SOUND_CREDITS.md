@@ -33,5 +33,9 @@ The giant's song ("giantA" and "giantB") was also written for this game, in part
 # Scars
 
 - Rime's fight: "scream into the clouds" by Robin Callaway, used with permission (says the game's owner)
-- The Overseer, the Range Master, the Masked Man (twice), the Sleeping Giant and the mini bosses: written for this game, in tools/scars_audio/songs.py. Every sound in them is made from scratch
-- Keys, ratchet, wheel, ice, wings, gusts, mask and growl: made for this game, in tools/scars_audio/sfx.py
+- The Overseer, the Range Master, the Masked Man (twice), the Sleeping Giant and the mini bosses: written for this game, in tools/scars_audio/songs.py, and played with real recorded instruments (tools/scars_audio/real.py):
+  - Strings, brass, woodwind, drums and gongs: VSCO 2 Community Edition by Versilian Studios (CC0), https://github.com/sgossner/VSCO-2-CE
+  - Dan tranh, strumstick, harpsichord, pipe organ, recorder, bells, anvil, ratchet, snare and cymbals: Versilian Community Sample Library (CC0), https://github.com/sgossner/VCSL
+  - Choir: Sonatina Symphonic Orchestra by Mattias Westlund, CC Sampling Plus 1.0, https://github.com/peastman/sso
+  - Electric guitar: Emilyguitar, and rock drums: Big Rusty Drums, both by Karoryfer Samples (CC0), https://github.com/sfzinstruments
+- Keys, ratchet, wheel, ice, wings, mask, growl and breaking: put together in tools/scars_audio/sfx.py from VSCO 2 CE and VCSL (above) and the lavender CC0 sounds (CC0), collected at https://github.com/Robj1925/free-sfx-library
