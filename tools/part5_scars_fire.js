@@ -6,7 +6,7 @@ const FR=[[137.4,32],[102.2,65],[264.9,40],[356.8,34],[188,41,'mine'],[74,70,'ca
 let RS=null;
 // not one of them is there until she has the triangle (k9.tri)
 const has=()=>!!S.sv.k9.tri,here=o=>SC5.L.on()&&!SC5.X.on()?o.l===SC5.L.id():!o.l&&has()&&(SC5.X.on()?(o.w==='cave'?SC5.X.st().got:o.w==='mine'&&SC5.X.st().s!=='cave'):!o.w&&!SC5.N.on());
-function rest(o,then){const p=S.p,k=S.sv.k9;RS={o,t:0,then};if(o.l)SC5.L.st().cp=[o.x-32,o.fy||o.y];else if(!o.w)k.fr=o.i;p.vx=0;p.f=o.x>=p.x?1:-1;if(Math.abs(p.x-o.x)<42)p.x=o.x-p.f*42;snd('fire',{v:.5,r:1.3});snd('magic',{v:.3,r:.7})}
+function rest(o,then){const p=S.p,k=S.sv.k9;RS={o,t:0,then};if(o.l)SC5.L.st().cp=[o.x-32,o.y];else if(!o.w)k.fr=o.i;p.vx=0;p.f=o.x>=p.x?1:-1;if(Math.abs(p.x-o.x)<42)p.x=o.x-p.f*42;snd('fire',{v:.5,r:1.3});snd('magic',{v:.3,r:.7})}
 const R=SC5.R={rest,FR,has,on:()=>!!RS,
  // back to the last one she sat at
  back(){const o=FR[S.sv.k9.fr];return o&&!SC5.alt()?[o.x-32,o.y]:null},
