@@ -2,7 +2,7 @@
 {
 const {X,Y,OX,OY,K5,F5,INKW,USE}=SC5.H,E9=SC5.E,h9=(a,b)=>H0(a+511,b+77,29);
 // x, row. never more than a short walk from trouble
-const FR=[[137.4,32],[102.2,65],[264.9,40],[356.8,34],[188,41,'mine'],[74,70,'cave']].map(([x,y,w],i)=>({x:X(x),y:Y(y),i,w,v:0,h:62}));
+const FR=[[137.4,32],[102.2,65],[264.9,40],[356.8,34],[188,41,'mine'],[74,70,'cave'],[154,71.3,'cave']].map(([x,y,w],i)=>({x:X(x),y:Y(y),i,w,v:0,h:62}));
 let RS=null;
 // not one of them is there until she has the triangle (k9.tri)
 const has=()=>!!S.sv.k9.tri,here=o=>has()&&(SC5.X.on()?(o.w==='cave'?SC5.X.st().got:o.w==='mine'&&SC5.X.st().s!=='cave'):!o.w&&!SC5.N.on());
