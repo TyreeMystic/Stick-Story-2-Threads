@@ -107,5 +107,20 @@ add('knit','Not Leaving Without It','#e58aa0',['Needles in','Needles out','Ran o
   // where it's coming undone
   rib(g,'ky',-4,v===2?10:17.6,v===2?30:34,1.3,c,{n:9,g:.2,bk:.05,wv:.6,o:1});hang(g,5,17.6,1.1,g=>{L(g,RD,.8,0,-1,0,2);O(g,NK,0,5.6,4.4);O(g,RD,0,5.6,3.6);arc(g,hi(RD,.4),.9,-2.6,4.6,0,2.6,2.8,5);arc(g,lo(RD,.4),.9,-2.8,6.4,0,4.6,2.6,7.6);arc(g,lo(RD,.4),.9,-1.4,8.4,.4,6,1,2.6)})},
  over:g=>{const [a,z]=sway();arm9(g,0,l=>{for(const u of [.2,.45,.7])for(const y of [-2.4,.4])L(g,lo(c,.17),.8,l*u,y,l*u+1.8,y+1.2,l*u,y+2.6)});curve(g,[[-10.4,.4],[-4,.2],[3,3],[9.4,1.8],[9.8,5],[3-a*.3,7.4-z*.3],[-5-a*.3,6.6-z*.3],[-11,5]],hi(c,.14),1.3);for(let i=0;i<8;i++)L(g,lo(c,.14),.8,-9+i*2.4-a*.1,1.6+Math.sin(i*.5)*1.4,-8.8+i*2.4-a*.2,5+Math.sin(i*.5)*1.4);choker(g,RD,{gem:CR})}}}},[0,0,0]);
+// ================= and out of the five big ones
+// ---- the overseer
+add('over','Under New Management','#7a2840',['Hat, coat, paperwork','Hat off','Coat off'],'She kept the keys. She burned the list.',(v,c)=>({sl:v<2?sl(c):null,body:v===2?null:skirt(41,15,34,330,.42),f:{...cl(c,GD,1),...(v<2?{sleeve:c,arm:.62,cuff:8.6}:{}),shade:lo(c,.34),inner:'#d8a24c',leg:null,shoe:'#2c1626',shortLeg:legs9([0,(g,l,q,D)=>{shorts(lo(c,.42),.3)(g,l,q,D);L(g,lo('#33203a',D),8.7,l*.5,0,l,0);L(g,lo(GD,D),1.5,l*.52,-4.2,l*.52,4.2)}],shin('#33203a'),boot('#4a1c30',.1,GD,GD)),
+ armd:(g,l,q)=>{glv('#f4e8d8',.62)(g,l,q);L(g,q?lo(c,.4):lo(c,.08),8.2,l*.34,0,l*.6,0);L(g,q?lo(GD,.35):GD,2.4,l*.6,-4.3,l*.6,4.3)},
+ behind:v===0?g=>{for(const [id,x,y,ln,w,k] of [['ov1',-4.6,13,44,6.4,'#e2d2b8'],['ov2',-3.4,15,36,6,CRM]]){rib(g,id,x,y,ln,w,k,{n:11,g:.16,bk:.12,wv:.8,o:1})}}:null,
+ top:v===0?hat(g=>{g.save();g.translate(-1.6,-13.6);g.rotate(-.3);
+  curve(g,[[-7.4,.6],[-7,-6],[-8.6,-14.4],[0,-16.4],[8.6,-14],[7,-6],[7.6,.6]],lo(c,.12),2);arc(g,hi(c,.42),1.3,5.6,-12.6,4.6,-7,5,-3);arc(g,lo(c,.5),2,-6,-12.6,-5,-7,-5.6,-2);L(g,NK,4.8,-7,-2,0,-1.2,7.2,-2);L(g,GD,3,-7,-2,0,-1.2,7.2,-2);
+  curve(g,[[-14.6,-1.6],[-6,1.2],[6,1.2],[14.6,-2],[11,3.2],[0,4.4],[-11,3.4]],c,1.8);arc(g,GD,1,-11.6,2.3,0,3.5,11.8,1.9);
+  g.save();g.translate(4.4,-5.4);g.rotate(.3);P(g,NK,-3,-6.6,3,-6.6,3,3,-3,3);P(g,'#fff2dc',-2.2,-5.8,2.2,-5.8,2.2,2.2,-2.2,2.2);L(g,'#c22f4a',1.1,-1.2,-4.2,1.2,-4.2);for(const [x,y] of [[-1,-2],[.9,-2],[0,0]])O(g,'#5a2030',x,y,.55);g.restore();g.restore()}):null,
+ deco:g=>{skin9(g);hips9(g,lo(c,.42));top9(g,CRM,-2,17.6,g=>{arc(g,'rgba(150,100,80,.4)',.8,-3,2,-2.4,8,-3,14)});
+  // waistcoat, buttoned over it, and a tie he'd have hated
+  bust(g,3.4,18.4,g=>{P(g,c,-10,2,-1.4,2,3,9.6,6.6,2,12,2,12,20,-10,20);L(g,GD,1.2,-1.4,2,3,9.6,6.6,2);arc(g,'rgba(20,8,26,.34)',4,-7,4,-5.6,10,-6.6,18);arc(g,hi(c,.24),1.1,7.6,5,8,9,6.6,14)});P(g,NK,.9,-2,4.7,-2,5,8.2,2.9,10.6,.8,8.2);P(g,'#d0304a',1.5,-1.6,4.1,-1.6,4.3,7.8,2.9,9.5,1.4,7.8);for(const y of [11.6,14.2])O(g,GD,3.4,y,.95);belt(g,17.8,'#3a1a28',3.2);
+  arc(g,GD,1,3.4,12.4,.4,15.4,-3.2,13.2)},
+ over:g=>{if(v<2)fur(g,'#a87660',10.4,5.4,-1);else choker(g,'#d0304a',{gem:GD});
+  hang(g,-4.8,18,1.2,g=>{g.strokeStyle=NK;g.lineWidth=2.9;g.beginPath();g.arc(0,3.4,3.6,0,7);g.stroke();g.strokeStyle=GD;g.lineWidth=1.4;g.stroke();for(const [a,k] of [[.7,GD],[1.5,'#d4d8e4'],[2.3,GD]]){const x=Math.cos(a)*3.6,y=3.4+Math.sin(a)*3.6,X=x+Math.cos(a)*7,Y=y+Math.sin(a)*7,n=[Math.cos(a+1.57)*2.2,Math.sin(a+1.57)*2.2];L(g,NK,2.9,x,y,X,Y);L(g,NK,2.9,X,Y,X+n[0],Y+n[1]);L(g,k,1.3,x,y,X,Y);L(g,k,1.3,X,Y,X+n[0],Y+n[1])}})}}}),[0,0,1]);
 SC5.F.minis=W;
 }
