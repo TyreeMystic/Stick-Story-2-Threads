@@ -350,8 +350,8 @@ let SNK=null;{const o=CUR;CUR=0;const cx=356,cy=162,sx=60,sy=-14,w=104,h=34,cp=[
  const ax=250,ay=172;carve(ax+3,ay+3,54,21);LAIR.none={r:0,x0:(ax+3)*T,x1:(ax+57)*T,y0:(ay+3)*T,f:(ay+24)*T};for(let j=ay;j<ay+27;j++)for(let i=ax;i<ax+60;i++)own[(j-Y0)*GW+i-X0]=0;CUR=o}
 // him. a place to stand while he's trying to hit you, and a way up
 let CL7=null;{const o=CUR;CUR=11;const ax=190,ay=178;carve(ax+3,ay+3,54,21);LAIR.dad={r:11,x0:(ax+3)*T,x1:(ax+57)*T,y0:(ay+3)*T,f:(ay+24)*T};for(let j=ay;j<ay+27;j++)for(let i=ax;i<ax+60;i++)own[(j-Y0)*GW+i-X0]=11;
- const cx=14,cy=-200,w=34,h=58;carve(cx,cy,w,h);const V=[],X1=[3,11,20,27,21,12,4,10,19,26,19];X1.forEach((x,i)=>{const y=h-6-i*4.7|0;fill(cx+x,cy+y,5,i%3===1?2:1,i%4===2?2:1);if(i===2||i===6||i===9)V.push([(cx+x+2.5)*T,(cy+y)*T])});fill(cx+15,cy+4,8,2);fill(cx+16,cy+27,2,7);fill(cx+8,cy+40,2,5);
- CL7={x0:cx*T,x1:(cx+w)*T,y0:cy*T,f:(cy+h)*T,ex:(cx+19)*T,ey:(cy+4)*T,V};for(let j=cy-2;j<cy+h+2;j++)for(let i=cx-2;i<cx+w+2;i++)own[(j-Y0)*GW+i-X0]=11;CUR=o}
+ const cx=14,cy=-200,w=34,h=58;carve(cx,cy,w,h);const V=[],X1=[3,11,20,27,21,12,4,10,19,26,19];X1.forEach((x,i)=>{const y=h-6-i*4.7|0;if(i<10)fill(cx+x,cy+y,5,i%3===1?2:1,i%4===2?2:1);if(i===2||i===6||i===9)V.push([(cx+x+2.5)*T,(cy+y)*T])});fill(cx+15,cy+7,8,2);fill(cx+16,cy+27,2,7);fill(cx+8,cy+40,2,5);
+ CL7={x0:cx*T,x1:(cx+w)*T,y0:cy*T,f:(cy+h)*T,ex:(cx+19)*T,ey:(cy+7)*T,V};for(let j=cy-2;j<cy+h+2;j++)for(let i=cx-2;i<cx+w+2;i++)own[(j-Y0)*GW+i-X0]=11;CUR=o}
 let THR=null;{const o=CUR;CUR=10;const cx=233,cy=112,w=16,h=64;carve(cx,cy,w,h);const F=(x,y,a,b,v=1)=>fill(cx+x,cy+y,a,b,v);
  // the way up: hold on, let go, hold on. nothing to stand on for a long time, and then a bit of something
  F(15,35,1,9,3);F(5,46,5,1);F(0,21,1,9,3);F(6,32,5,1);F(15,7,1,9,3);F(5,18,5,1);F(6,5,4,1);F(12,4,4,1);F(7,33,3,1,3);F(6,19,3,1,3);
