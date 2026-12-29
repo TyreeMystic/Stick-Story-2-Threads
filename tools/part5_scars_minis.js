@@ -4,7 +4,7 @@ const {X,Y,OX,OY,mix,h9,rr,K5,F5,INKW,PPL}=SC5.H,Lz=SC5.L,{FT,kn}=Lz,{dot,el,lin
 Object.defineProperty(MB,'big9',{enumerable:false,value:{n:'',s:'',fit:'n_crow',sc:1.12,hp:50,c:'#d9d2cc',d:'#8d8790',e:'#fff',h:'slits',w:'club',pc:'#ffd08a',ps:'blade',mv:['dash'],m2:'dash',z:['']}});
 let B=null;const P=()=>S.p,done=i=>(k9().mw||[]).includes(i)||(k9().bw||[]).includes(i);
 // ---- what they throw. everything lands on the same list
-const shot=o=>B.q.push({t:0,g:0,r:12,l:240,vx:0,vy:0,d:1,...o}),boom=(x,y,n=7,c)=>{punch(n,n*1.6);snd('rock',{v:.9,r:.7,x,y});puff(x,y,16,c||['#d8c8c0','#8d7480'],5,{vy:-2})};
+const shot=o=>B.q.push({t:0,g:0,r:12,l:240,vx:0,vy:0,d:1,...o}),boom=(x,y,n=7,c)=>{SC5.blow(n*.42,x);punch(n,n*1.6);snd('rock',{v:.9,r:.7,x,y});puff(x,y,16,c||['#d8c8c0','#8d7480'],5,{vy:-2})};
 const wave=(x,d,v=6.4,k='dust',h=44)=>shot({k:'wave',x,y:B.A.f,vx:d*v,r:20,h,s:k,l:110});
 const tele=(e,c='#ff5a6e')=>{ring(e.x+e.f*10,e.y-e.h*.9,c,34);snd('swish',{v:.5,r:.7,x:e.x,y:e.y})};
 // is she inside the bit that hurts

@@ -8,8 +8,13 @@ let q=null,CO=null,ck='';
 const spot=()=>{const p=S.p,x=p.x/T-OX;if(SC5.X.on())return 'still';if(SC5.L.on())return SC5.HR.inn(x,p.y/T-OY)?'still':(PL[Lz.id()]||{})[Lz.place()]||'still';if(SC5.N.on())return 'still';return x<42&&p.y<Y(30)?'-town':x<233&&p.y>Y(41)?'-town':'town'};
 // how far down the sky comes in this column. the floor under the first open place, and nothing under that
 const skyRow=x=>{if(SC5.X.on()||SC5.N.on())return -1;if(!SC5.L.on()){if(x<42||x>=LW9)return -1;let y=2;while(y<HH9&&at9(x,y)===1)y++;while(y<HH9&&at9(x,y)!==1)y++;return y}
- const R=Lz.reg(),P=PL[R.id]||{},py=S.cam.y/T-OY;let best=-1,bd=1e9;for(const h of R.halls){const c=P[h.p];if(!c||h.rm9||c[0]==='-'||c==='cave'||c==='still'||c==='forge'||x<h.x0||x>=h.x1)continue;const c0=Lz.st9(h.c,x);let y=c0;while(y<HH9&&at9(x,y)!==1)y++;const d=py<c0?c0-py:py>y?py-y:0;if(d<bd){bd=d;best=y}}return best},LW9=382,HH9=78,at9=(x,y)=>x<0||y<0||x>=LW9||y>=HH9?1:W5.g[W5.id(OX+x,OY+y)];
-{const s0=SKYY;SKYY=x=>{if(!SC5.world())return s0(x);const u=Math.floor(x/T)-OX,k=(SC5.L.on()?Lz.id():'t')+((S.cam.y/T/6)|0)+((S.t/90)|0);if(k!==ck){ck=k;CO=new Map()}let v=CO.get(u);if(v===undefined){const r=skyRow(u);v=r<0?-1e9:Y(r);CO.set(u,v)}return v}}
+ const R=Lz.reg(),P=PL[R.id]||{},py=S.cam.y/T-OY;const pl=Lz.place();let best=-1,bd=1e9;for(const h of R.halls){if(x<h.x0||x>=h.x1)continue;const c=P[h.p],shut=!c||h.rm9||c[0]==='-'||c==='cave'||c==='still'||c==='forge';const c0=Lz.st9(h.c,x);let y=c0;while(y<HH9&&at9(x,y)!==1)y++;const d=py<c0?c0-py:py>y?py-y:0;const v=d+(h.p===pl?0:.5);// if the nearest room has a roof on, that's that
+  if(v<bd){bd=v;best=shut?-1:y}}return best},LW9=382,HH9=78,at9=(x,y)=>x<0||y<0||x>=LW9||y>=HH9?1:W5.g[W5.id(OX+x,OY+y)];
+{const s0=SKYY;SKYY=x=>{if(!SC5.world())return s0(x);const u=Math.floor(x/T)-OX,k=(SC5.L.on()?Lz.id()+Lz.place():'t')+((S.cam.y/T/6)|0)+((S.t/90)|0);if(k!==ck){ck=k;CO=new Map()}let v=CO.get(u);if(v===undefined){const r=skyRow(u);v=r<0?-1e9:Y(r);CO.set(u,v)}return v}}
+// a gust: something big landed, or somebody's leaning on the weather. it's just wind, so everything that knows about wind feels it
+SC5.blow=(v,x)=>{if(!S||S.wind==null)return;const k=x==null?1:clamp(1.25-Math.abs(S.p.x-x)/900,0,1);S.wind=clamp(S.wind+v*k*(x==null?1:sg(S.p.x-x)||1),-9,9)};
+// how hard it's pulling on something hanging up. less with a roof on
+SC5.pull=()=>P5Rig.WX?P5Rig.WX*(.35+.65*(S.ex||0)):0;
 SC5.W={
  // the sky keeps its own clock in each kind of place, so walking back outside finds the weather where she left it
  tick(){const k=spot().replace('-','');if(SC5.X.on()&&S.wx&&S.wx.p>0){S.wx.k='calm';S.wx.p=0;S.lwp=0}if(!S.sv.wxs||!S.sv.wxs.k9){S.sv.wxs={k9:1};for(const w in WX)S.sv.wxs[w]=1}const L=CL[k]||CL.still,x=S.wx||(S.wx={k:'calm',p:0,r:11,left:1e9,n:0});x.r=11;x.left=1e9;x.fresh=0;if(!q||q.S!==S)q={S,k:'',M:{}};if(q.k!==k){q.k=k;q.M[k]||(q.M[k]={n:L[(Math.random()*Math.min(3,L.length))|0],t:R(1700,4200)|0})}const m=q.M[k];if(--m.t<=0){let n=L[(Math.random()*L.length)|0];if(n===m.n)n=L[(L.indexOf(n)+1)%L.length];m.n=n;m.t=R(3200,6200)|0}x.next=m.n},

@@ -85,7 +85,7 @@ W0.mv={song:{w:()=>1,cd:1,go(e,s,p){const q=e.rm;if(!q)return;const A=MN.st().A,
 // ---- running it
 const start=e=>{const q=e.rm={ph:0,k:-1,ser:-1,hid:0,dk:0,fm:1,A0:{...MN.st().A}};e.p2=e.p3=1;Q9=q;RS.begin();RS.nx=i=>{const f=PH[i];return f.t||q.done?i+1:i};enter(e,q)};
 const enter=(e,q)=>{const B=MN.st(),i=RS.i,ph=PH[i],nw=i!==q.ph||q.ser<0;q.ser=RS.ser;q.k=-1;if(!nw)return;if(i>0){B.q=B.q.filter(z=>z.k==='warm');e.done=1}q.ph=i;q.done=0;q.hid=0;q.act=null;q.cap=ph.cap?0:-1;q.wd=P().x>(B.A.x0+B.A.x1)/2?1:-1;q.wd*=-1;
- if(ph.fm&&ph.fm!==q.fm||ph.big&&i){q.fm=ph.fm||1;S.flash=.7;punch(16,30);snd('boom',{v:1,r:.7});snd('glass',{v:1,r:.5});snd('glass',{v:1,r:.8});for(let k=0;k<5;k++)puff(e.x,e.y-20-k*24,14,['#ffffff',cI()[1]],8);ring(e.x,e.y-80,'#ffffff',300);ring(e.x,e.y-80,'#ff4a68',420)}else if(i){ring(e.x,e.y-80,'#a8e0f4',220);punch(5,10);snd('eerie',{v:.4,r:.8})}e.fm=q.fm;
+ if(ph.fm&&ph.fm!==q.fm||ph.big&&i){q.fm=ph.fm||1;S.flash=.7;punch(16,30);snd('boom',{v:1,r:.7});snd('glass',{v:1,r:.5});snd('glass',{v:1,r:.8});for(let k=0;k<5;k++)puff(e.x,e.y-20-k*24,14,['#ffffff',cI()[1]],8);SC5.blow(8,e.x);ring(e.x,e.y-80,'#ffffff',300);ring(e.x,e.y-80,'#ff4a68',420)}else if(i){ring(e.x,e.y-80,'#a8e0f4',220);punch(5,10);snd('eerie',{v:.4,r:.8})}e.fm=q.fm;
  if(ph.end){e.hp=1;q.last=1;q.act=null;e.gone=0;e.air=0;B.q=[];S.flash=.9;RS.free=1}};
 const kitF=(e,q)=>{const B=MN.st(),A=B.A,p=P();let W=0,bb=0;const s=o=>shot({w8:W,...o});return{e,A,get wd(){return q.wd},at(w,b){W=Math.max(6,Math.round(w));bb=b},act(k){if(!q.act||q.act.b<bb-.3)q.act={k,b:bb,ser:RS.ser}},
  V(x,m){s({k:'lnc',x:clamp(x,A.x0+6,A.x1-6),y:A.f-60,a:Math.PI/2,r:m?26:19,l:W+15})},H(h){s({k:'lnc',x:(A.x0+A.x1)/2,y:A.f-h,a:0,r:16,l:W+15,big:1})},D(x,a){s({k:'lnc',x,y:A.f-44,a,r:15,l:W+15})},
@@ -103,7 +103,7 @@ const run9=()=>{const B=MN.st();if(!B||B.i!=='rime')return;const e=B.E[0],p=P();
  // she's had enough of this bit
  if(ph.hp&&!q.done&&e.hp<=FL[q.ph]+.001){q.done=1;e.hp=FL[q.ph];q.act=null;const n=q.ph+1,pr=PH[n].pre||0;B.q=B.q.filter(z=>z.k==='wave');e.gone=0;ring(e.x,e.y-80,'#ffffff',160);snd('glass',{v:.9,r:.9});S.stop=5;p.mend=Math.min(MX(),p.mend+6);if(pr){// right up to the edge of it, and then
    const L=LEN[q.ph],at=L-pr*4*BT;if(RS.pt<at-4*BT)RS.jump(q.ph,at)}else RS.jump(n)}
- if(ph.wind&&!p.dash)p.x+=q.wd*1.5;
+ if(ph.wind){if(!p.dash)p.x+=q.wd*1.5;S.wind+=(q.wd*7-S.wind)*.08;if(S.t%2===0)S.fx.push({k:'d',x:p.x-q.wd*R9(300,700),y:B.A.f-R9(0,320),vx:q.wd*R9(14,22),vy:R9(-.6,1),l:50,m:50,c:'#ffffff',s:R9(1.4,3.4),g:0})}
  const sq=ph.sq||0,w0=q.A0.x1-q.A0.x0;B.A.x0=lerpn(B.A.x0,q.A0.x0+w0*sq,.02);B.A.x1=lerpn(B.A.x1,q.A0.x1-w0*sq,.02);if(sq&&(e.x<B.A.x0+30||e.x>B.A.x1-30))e.x=clamp(e.x,B.A.x0+30,B.A.x1-30);
  q.dk=lerpn(q.dk,q.done?.2:ph.dk||0,.05);e.pl=Math.max(0,1-(bt%1)*1.6);
  const cp=ph.cap2&&bt>30?bt>44?ph.cap3:ph.cap2:ph.cap;q.cp=cp&&bt>3&&bt<(ph.cap2?60:14)?cp:null;
