@@ -147,7 +147,7 @@ const F9=[
    return make('drift',{body:v===0?[104,262,50,20,13,.16]:null,f:{...cl(c,null),shade:lo(c,.3),inner:lo(c,.62),leg:null,shoe:SK,boot:false,shortLeg:(g,e,s,q)=>{const [h,k,a]=e,D9=q?.3:0,S9=(A9,B9,w0,cc)=>{g.strokeStyle=cc;g.lineCap='round';g.lineWidth=w0*s;g.beginPath();g.moveTo(...A9);g.lineTo(...B9);g.stroke()},m=u=>[a[0]+(k[0]-a[0])*u,a[1]+(k[1]-a[1])*u];S9(h,[h[0]+(k[0]-h[0])*.3,h[1]+(k[1]-h[1])*.3],10,lo('#2b2433',D9));S9(m(.16),m(short?.74:.44),6.2,lo(BG,D9));for(let i=0;i<(short?6:3);i++){const p=m(.2+i*.1);g.strokeStyle=lo(BG,.36+D9*.5);g.lineWidth=.8*s;g.beginPath();g.moveTo(p[0]-3*s,p[1]+(i%2?1:-.5)*s);g.lineTo(p[0]+3*s,p[1]+(i%2?-.5:1)*s);g.stroke()}},
     armd:wrap9,
     // the cloak hangs behind her: three widths of the same cloth, torn along the bottom
-    behind:v===1?g=>scarf9(g,'#c9a98a',RD):null,deco:g=>{const [nx,ny]=nk(),sw=clamp(-nx*.05,-.35,.35);if(v===0)folds9(g,c);shape(g,SK,0,26);if(!short)long(g);
+    behind:v===1?g=>scarf9(g,mix(c,'#6e5f58',.16),lo(RD,.22)):null,deco:g=>{const [nx,ny]=nk(),sw=clamp(-nx*.05,-.35,.35);if(v===0)folds9(g,c);shape(g,SK,0,26);if(!short)long(g);
      // the red top: shaded round the back, a fold under the arm
      shape(g,RD,-1,short?11:25.4);g.save();g.beginPath();g.rect(-9,-1,18,short?12:26.4);g.clip();P(g,lo(RD,.32),-8,-1,-2.4,-1,-3.6,6,-2.6,12,-4,26,-8,26);P(g,hi(RD,.14),4.6,1,6.8,3,5.4,9,3.6,10);L(g,lo(RD,.45),.8,-3,4.6,1,6.8,4.4,5.8);L(g,lo(RD,.4),.7,-2.6,8,1.4,9,3.8,8.6);
      P(g,PE,-.8,-1,2.4,-1,1.4,5,1.2,12,1.4,26,-1.8,26,-1.6,12);P(g,CR,2.4,-1,3.6,-1,2.5,5,2.1,12,2.4,26,1.4,26,1.2,12,1.4,5);L(g,lo(PE,.4),.6,-.9,-1,-1.7,12,-1.9,26);g.restore();if(short){waist(g);L(g,lo(RD,.5),1,-4,11,0,11.8,4.4,11)}
@@ -164,7 +164,7 @@ const F9=[
      if(v===0){// where it goes over her shoulder
       const Q=[[-5.4,-4],[-1.4,-3.4],[2,.4],[1-a*.2,4.4-z*.3],[-1.6-a*.35,8.6-z*.6],[-5.4-a*.5,11-z*.8],[-9.4-a*.55,10.4-z*.8],[-9.6-a*.3,3.6-z*.3]];curve(g,Q,c,1.5);g.save();g.beginPath();Q.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.clip();const G=g.createLinearGradient(0,-3,0,11);G.addColorStop(0,'rgba(34,18,34,0)');G.addColorStop(1,'rgba(34,18,34,.36)');g.fillStyle=G;g.fillRect(-14,-6,20,20);g.restore();arc(g,lo(c,.46),.9,-4,-1.6,-5-a*.2,4,-7-a*.5,9.6-z*.7);arc(g,lo(c,.4),.8,-1.6,-.6,-1.8-a*.2,4,-3.8-a*.4,8.8-z*.6);arc(g,hi(c,.35),.9,-2.8,-1,-3.2-a*.2,3.6,-5.2-a*.4,8.6-z*.6)}
      // and wound round her neck, twice
-     const c8=v===1?'#c9a98a':c;if(v===1){// thick, and tucked under itself at the side
+     const c8=v===1?mix(c,'#6e5f58',.16):c;if(v===1){// thick, and tucked under itself at the side
       roll(g,lo(c8,.24),9,5.2,.9,1);roll(g,lo(c8,.06),8.2,4.6,-1.9,1.6);roll(g,hi(c8,.12),6.6,3.4,-4.6,1);curve(g,[[-8.6,-3],[-4.6,-4.2],[-2.6,-.4],[-4.4,4],[-8.8,4],[-10,.4]],hi(c8,.02),1.4);arc(g,lo(c8,.42),.9,-7.8,-1.6,-5.4,.4,-5.4,3.2);arc(g,hi(c8,.4),.9,-8,-2.2,-5.4,-3.2,-3.8,-1.6)}
      else{roll(g,lo(c,.14),7.6,4,.2,.8);arc(g,lo(c,.42),.9,-5.4,1.4,-.4,4.2,5.8,1.8);roll(g,hi(c,.06),6.4,3.4,-2.8,1.2)}}}})}},
  {id:'sprout',n:'Sprout',c:'#94ab45',p:95,st:['Leaves and all','Antlers','No hat'],d:'It grew back overnight. She’s stopped asking.',mk:(v,c)=>{const br='#6b4a35',bd='#e9dc6a',lf=(g,x,y,l,w,r,q)=>{g.save();g.translate(x,y);g.rotate(r);for(const [k,cc] of [[1.1,lo(c,.6)],[0,q]]){g.fillStyle=cc;g.beginPath();g.moveTo(0,-k);g.quadraticCurveTo(w+k,l*.45,0,l+k*1.4);g.quadraticCurveTo(-w-k,l*.45,0,-k);g.fill()}L(g,lo(q,.3),.7,0,1,0,l*.84);g.restore()},
