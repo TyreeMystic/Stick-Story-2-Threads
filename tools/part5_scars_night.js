@@ -10,7 +10,7 @@ const mhead=g=>{g.fillStyle=INKW;g.beginPath();g.ellipse(1,0,14.4,17,0,0,TAU);g.
 const say9=(q,d)=>say(q,d),got=i=>N.sv.includes(i);
 const floor=x=>Y(fl(clamp(Math.floor(x/T)-OX,42,231)));
 const cine=(q,done)=>shots(q.map(s=>({...s,each:(k,n)=>{const p=S.p;p.b.update(p.x,p.y,p.f,{floor:p.y,wind:.2});for(const e of S.en)if(e.b)e.b.update(e.x,e.y,e.f,{floor:e.y});s.each&&s.each(k,n)}})),done);
-const V=SC5.N={
+const V=SC5.N={mhead,
  on:()=>!!N,off:()=>{N=null},full:()=>N&&N.cg,
  ready:()=>{const k=S.sv.k9,j=k.j;return j.eye>=3||[j.loaf>=3,j.drop>=3,j.clock>=2,j.btn>=1].filter(Boolean).length>=3},
  // the stairs down to the market came in with the first bang
