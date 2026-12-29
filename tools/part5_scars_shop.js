@@ -9,7 +9,7 @@ const BK=[['crates',83.6,34],['barrel',118,33],['crates',142.5,32],['barrel',213
 const GT=[[88.6,25],[146.6,26],[157.4,24],[171,23],[187.4,19],[206.6,28],[217.4,27],[183.6,10],[187.6,6,1],[21,23],[48,57],[56.4,57],[69.6,54],[77.6,55],[87.4,59],[95.6,57,1],[102.8,56],[118,53],[122.6,56],[132.6,58],[140.6,55],[153.4,56],[59.4,71],[69.2,71,1],[225.6,31],[131.6,39]];
 const pay=(n,x,y)=>{const k=k9();k.te=Math.max(0,k.te+n);if(n>0){snd('bell',{v:.35,r:1.5+Math.random()*.3,gap:.03})}else snd('chain',{v:.4,r:1.6})},earn=(n,t)=>{pay(n);note(n+' teeth',t||'');if(S.note)S.note.kr=1;snd('bell',{v:.7,r:1});SC5.keep()};
 function smash9(o){o.dead=S.t+1;const x=X(o.x),y=Y(o.y),box=o.k==='crates';snd('thunk',{v:1,r:box?.9:1.1});snd('tear',{v:.4,r:.8});punch(S.p.f*2,2);puff(x,y-26,16,['#8a5d48','#d9b48a','#5c3a30'],5);for(let i=0;i<14;i++)S.fx.push({k:'d',x:x+R(-24,24),y:y-R(6,60),vx:R(-5,5)+S.p.f*2,vy:R(-8,-1),l:34,m:34,c:['#8a5d48','#6b4436','#b98a62'][i%3],s:R(2.4,5),g:.42});const n=Math.round((box?4:3)*(FX.luck?1.8:1)+Math.random()*2);for(let i=0;i<n;i++)TE.push({x:x+R(-10,10),y:y-R(14,40),vx:R(-3.4,3.4),vy:R(-8,-4),t:0,v:1})}
-const Q=SC5.Q={
+const Q=SC5.Q={GT,BK,earn,
  start(){BR=BK.map(([k,x,y])=>({k,x,y,dead:0}));TE=[];FX={};RAIN=[];SH=null;const k=k9();for(const [a,v] of [['te',0],['own',['own']],['fit',['own',0]],['dy',{}],['dyo',['none']],['j',{}],['gt',[]]])if(k[a]==null)k[a]=v;F.now();S.p.b.play('idle',true);HALF.splice(0,HALF.length,'Resume','Outfits','Options','Main menu')},
  shut(){SH=null;SC5.keep()},
  // true while a shop has the buttons
