@@ -190,7 +190,7 @@ XM.paint=(g,x0,y0,x1,y1)=>{const hit=(x,y,w,h)=>x<x1+2&&x+w>x0-2&&y<y1+2&&y+h>y0
   for(const [a,b] of [[118.4,145],[147.6,151]]){K5(g,INKW,20,[[X(a),Y(35)],[X(b),Y(35)]]);K5(g,'#6f7888',13,[[X(a),Y(35)],[X(b),Y(35)]]);K5(g,'#b4bece',3,[[X(a),Y(35)-4],[X(b),Y(35)-4]])}for(let x=121;x<146;x+=5)rr(g,X(x),Y(35)-12,13,24,'#8f5a3a',3,2)}
  if(hit(151,26,55,16)){wall(151,55,['#2a3040','#454d62','#5c667e','#1e2331','#717c94']);for(let i=0;i<36;i++)for(let j=0;j<13;j++){if(h9(i,j,31)>.34)continue;rr(g,X(151)+i*44-(j%2)*22,Y(33)+j*24,42,22,mix('#4a536a','#2a3040',h9(i,j,32)),2,3)}for(const x of [153,166,179,190])post(g,x,33,41);
   for(let i=0;i<6;i++){const u=X(181)+i*42,v=Y(37);K5(g,INKW,5,[[u,v-6],[u,v+4]]);F5(g,INKW,[[u-18,v+2],[u+18,v+2],[u+22,v+96],[u-22,v+96]]);F5(g,i%2?'#3a4458':'#2f384a',[[u-14,v+5],[u+14,v+5],[u+18,v+92],[u-18,v+92]])}
-  {const u=X(170),v=Y(36.4);rr(g,u-94,v-36,188,80,'#d9c9a4',3.6,3);g.fillStyle='#2a1a20';g.textAlign='center';g.font=`700 15px ${SF}`;g.fillText('DAYS SINCE ANYONE',u,v-10);g.fillText('GOT OUT',u,v+8);g.font=`700 24px ${SF}`;g.fillText('4,380',u,v+33)}
+  {const u=X(170),v=Y(36.4);rr(g,u-94,v-36,188,80,'#d9c9a4',3.6,3);g.fillStyle='#2a1a20';g.textAlign='center';g.font=`700 15px ${SF}`;g.fillText('DAYS SINCE ANYONE',u,v-10,158);g.fillText('GOT OUT',u,v+8);g.font=`700 24px ${SF}`;g.fillText('4,380',u,v+33)}
   rails(g,192,206)}
  if(x1>204)rails(g,Math.max(206,x0-1),Math.min(TE+1,x1+2));
  for(const [x,y,s,,up] of CR)if(hit(x-3,y-4,6,8))gemAt(g,x,y,s,up);
