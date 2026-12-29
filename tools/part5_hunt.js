@@ -148,7 +148,7 @@ function huTick(){if(!S||!S.p)return;huIn();huShots();const old=huE();if(!huOk()
   const tgf=e.f;e.ff+=(tgf-e.ff)*.18;if(Math.abs(e.ff-tgf)<.02)e.ff=tgf;e.dx=e.x-px;e.dy=e.y-py;if(Math.hypot(e.dx,e.dy)>200)e.dx=e.dy=0;D.tick(e)}
  if(mine)huOut(e);huListen(e,e.r);
  const F=/idle|tell|act|rec|knee|see|hurt|die/.test(e.m)&&e.td<1100;S.huf=lerpn(S.huf||0,F?1:e.m==='run'&&e.td<1300&&!e.slow?.6:0,.04)}
-const huCam=(tx,ty,tz)=>{const e=huE(),k=S.huf||0;if(!e||k<.03||S.talk||S.seq)return [tx,ty,tz];const D=HUN[e.r],X=lerpn(S.p.x+S.p.f*40,e.x,.34),Y=lerpn(S.p.y-120,e.y-e.h*.5,.24)-20;return [lerpn(tx,clamp(X,S.p.x-300,S.p.x+300),k),lerpn(ty,clamp(Y,S.p.y-260,S.p.y+110),k),lerpn(tz,D.zm||1.1,k)]};
+let huCam=(tx,ty,tz)=>{const e=huE(),k=S.huf||0;if(!e||k<.03||S.talk||S.seq)return [tx,ty,tz];const D=HUN[e.r],X=lerpn(S.p.x+S.p.f*40,e.x,.34),Y=lerpn(S.p.y-120,e.y-e.h*.5,.24)-20;return [lerpn(tx,clamp(X,S.p.x-300,S.p.x+300),k),lerpn(ty,clamp(Y,S.p.y-260,S.p.y+110),k),lerpn(tz,D.zm||1.1,k)]};
 // ---- what each of them leaves you with. small things, always on
 const huTicket=()=>{if(!huHas(0)||S.huT0>S.t)return false;S.huT0=S.t+1800;snd('bell',{v:.7,r:1.3});ring(S.p.x,S.p.y-40,'#ffcf7a',70);if(!S.note)note('Return Ticket','On the house');return true};
 const hurt5u=hurt;hurt=function(n,kx,force,...a){const p=S&&S.p;if(!p)return hurt5u(n,kx,force,...a);if(!force&&huHas(4)&&!p.guard&&!(p.inv>0)&&!S.dead&&S.t-(S.huL||0)>1200){S.huL=S.t;p.inv=46;p.vx=(kx||0)*.6;snd('clang',{v:1,r:.6});snd('gong',{v:.4,r:1.2});ring(p.x,p.y-46,'#ff9a4a',110);puff(p.x,p.y-46,16,['#5a5d68','#ff8a30'],5);punch(4,8);return 'block'}
