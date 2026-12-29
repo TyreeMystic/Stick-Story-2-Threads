@@ -11,8 +11,7 @@ SC5.hud=()=>{const g=ctx,p=S.p,sv=S.sv,n=sv.max,t=S.t;if(!U||U.s!==S||U.b.length
  g.fillStyle=IN;g.beginPath();g.arc(CX,CY,RO+5,0,TAU);g.fill();
  // the middle. it fills with whatever it is that keeps her going
  g.save();g.beginPath();g.arc(CX,CY,RI-2,0,TAU);g.clip();g.fillStyle='#24131f';g.fillRect(CX-30,CY-30,60,60);{const y=CY+RI-2-U.m*(RI*2-4),wv=(o,a)=>{g.beginPath();g.moveTo(CX-30,CY+30);for(let x=-30;x<=30;x+=4)g.lineTo(CX+x,y+Math.sin(x*.16+t*.06+o)*a);g.lineTo(CX+30,CY+30);g.closePath();g.fill()};if(U.m>.01){g.fillStyle='#8d2c45';wv(2,2.6);const q=g.createLinearGradient(0,y,0,CY+RI);q.addColorStop(0,ready?'#ffb3a8':'#f07086');q.addColorStop(1,ready?'#ff4a5e':'#b83a55');g.fillStyle=q;wv(0,1.9);for(let i=0;i<4;i++){const u=(t*.007*(1+i*.2)+i*.27)%1,v=CY+RI-u*(RI*2);if(v>y+3){g.fillStyle='rgba(255,226,220,.7)';g.beginPath();g.arc(CX+Math.sin(i*2.4+t*.02)*13,v,1.2+i%2,0,TAU);g.fill()}}}}
- // how much of it one heal costs
- {const y=CY+RI-2-MC()/MX()*(RI*2-4);g.strokeStyle='rgba(255,236,226,.55)';g.lineWidth=1.6;g.setLineDash([3,4]);g.beginPath();g.moveTo(CX-30,y);g.lineTo(CX+30,y);g.stroke();g.setLineDash([])}g.restore();
+ g.restore();
  for(let i=0;i<n;i++){const on=i<p.hp;U.b[i]+=((on?0:1)-U.b[i])*.13;if(U.f[i]>0)U.f[i]=Math.max(0,U.f[i]-.045);const a=at(i)+Q,b=at(i)+w-Q,k=U.b[i],out=U.f[i]*(on?2:3.4),m=(a+b)/2;g.save();g.translate(Math.cos(m)*out,Math.sin(m)*out);
   seg(g,a,b,RO,RI+1.4);const q=g.createLinearGradient(CX-RO,CY-RO,CX+RO,CY+RO);q.addColorStop(0,mix(mix(PK,'#ffffff',.5),'#6b2a40',k));q.addColorStop(.5,mix(PK,'#5a2038',k));q.addColorStop(1,mix(PK2,'#3a1428',k));g.fillStyle=q;g.fill();
   // where it's burned, it's the same burn she's already got

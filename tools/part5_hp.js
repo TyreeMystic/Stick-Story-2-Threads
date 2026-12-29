@@ -6,7 +6,7 @@ const hpP=sv=>{const g=sv.got||{},b=sv.buy||{},q=sv.q||{};let n=0;for(const k in
  return n+(q.pip===2?1:0)+(q.moss===2?1:0)+(sv.nt&&sv.nt.q>=3?1:0)+Math.max(0,Math.min(2,b.sp|0))+Math.max(0,Math.min(2,b.hb|0))},
  hpPet=sv=>{let n=0;for(const k in sv.got||{})if(k.startsWith('petal_'))n++;return Math.max(n,sv.pet|0)>=11},
  hpCup=sv=>Array.isArray(sv.cup)?new Set(sv.cup).size:0,
- hpOf=sv=>clamp(HP0+Math.min(6,hpP(sv)>>2)+(hpPet(sv)?1:0)+(sv.fl5?1:0)-hpCup(sv),HPL,HPM),
+ hpOf=sv=>sv.k9?sv.k9.mh||6:clamp(HP0+Math.min(6,hpP(sv)>>2)+(hpPet(sv)?1:0)+(sv.fl5?1:0)-hpCup(sv),HPL,HPM),
  hpLeft=()=>hpP(S.sv)<24;
 // an old save, once: brought down to what the same finds are worth now, and paid for the difference
 function hpMove(sv){if(!sv)return;const to=hpOf(sv);if(!sv.hpv){sv.hpv=1;const lost=Math.max(0,clamp(Math.round(+sv.max)||HP0,HPL,60)-to);if(lost){sv.ink=(sv.ink||0)+lost*HPR;sv.hpn=lost*HPR}}sv.max=to}

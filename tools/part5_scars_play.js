@@ -90,7 +90,7 @@ const knife5=g=>{const G=g.createLinearGradient(0,-2.4,0,2.4);G.addColorStop(0,'
 function held5(g,P,far,J){const q=S&&S.kr,k=q&&wNow();if(!q||q.v<.04||k==='chain'||!k)return;const h=J[2],f=S.p.f,z=q.v*(1+.35*Math.sin(Math.PI*clamp(q.v,0,1)));
  if(k==='bow'&&q.stow>.5){if(!far)return;const n=b.j.neck,m=b.j.mid,o=b.j.hip,a=Math.atan2(o[1]-n[1],o[0]-n[0]);g.save();g.translate(m[0]-6*f,m[1]-3);g.rotate(a-Math.PI/2+.42*f);g.scale(-f*z*.9,z*.9);wpK(g,'bow');K5(g,'#ffc3cc',.8,[[-10.8,-41],[-10.8,41]]);g.restore();return}
  if(far&&k!=='daggers')return;let a=q.a,x=q.x,y=q.y;if(k==='daggers'&&far){a=Math.atan2(h[1]-J[1][1],h[0]-J[1][0])-(S.p.atk?q.d||0:0)}if(two(k))y*=q.ro;g.save();g.translate(P[2][0],P[2][1]);g.rotate(a);g.scale(x*z,f*y*z);
- if(k==='sword'){K5(g,'#12080e',7,[[-5,0],[OFF+5,0]]);K5(g,'#4a1522',4.4,[[-5,0],[OFF+5,0]]);for(let i=-3;i<OFF+3;i+=3.4)K5(g,RED,.8,[[i,-2],[i+1.6,2]]);g.translate(OFF,0)}if(k==='knife')knife5(g);else wpK(g,k);if(k==='sword')g.translate(-OFF,0);
+ if(k==='sword'){K5(g,'#12080e',7,[[-5,0],[OFF+5,0]]);K5(g,'#4a1522',4.4,[[-5,0],[OFF+5,0]]);for(let i=-3;i<OFF+3;i+=3.4)K5(g,RED,.8,[[i,-2],[i+1.6,2]]);g.translate(OFF,0)}if(k==='knife')knife5(g);else if(k==='sword'&&q.skin){g.translate(-OFF,0);SC5.X.tool(g,q.skin);g.translate(OFF,0)}else wpK(g,k);if(k==='sword')g.translate(-OFF,0);
  if(two(k)&&q.v>.5){const c=q.gp/x,Y=Math.max(.4,Math.abs(y));for(const [r1,cc] of [[4.8,'#12080e'],[3.6,'#f0b4c0']]){g.fillStyle=cc;g.beginPath();g.ellipse(c,0,r1,r1/Y,0,0,TAU);g.fill()}}g.restore()}
 // ---- into the body and out again
 const own=['lp5','update','dress','sweep','reach5','recoil5','line','onDrop'];
