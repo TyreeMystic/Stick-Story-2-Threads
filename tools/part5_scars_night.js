@@ -34,7 +34,7 @@ const V=SC5.N={
   for(const o of N.fa)if(o&&!o.dn){o.t++;const f=floor(o.x);if(o.t%4===0)S.fx.push({k:'d',x:o.x+R(-30,30),y:f-R(300,420),vx:0,vy:4,l:40,m:40,c:'#ffb45a',s:2.4,g:.2});if(o.t>42){o.y+=(o.v=(o.v||4)+1.5);if(o.y>520){o.dn=1;snd('wood',{v:1.2,r:.6,x:o.x,y:f});snd('fire',{v:.9});punch(4,10);puff(o.x,f,24,['#ff9a45','#5c3a30','#ffd37a'],7,{vy:-3});if(Math.abs(p.x-o.x)<52&&p.y>f-110)hurt(1,sg(p.x-o.x)*8)}}}
   if(p.y>floor(p.x)-30&&!p.inv){for(const b of BURN)if(Math.abs(p.x-X(b))<24)hurt(1,sg(p.vx||1)*4);for(const o of N.fa)if(o&&o.dn&&Math.abs(p.x-o.x)<26)hurt(1,sg(p.x-o.x||1)*6)}
   town(p,x);if(x>207.4&&!S.lair)him()},
- live(vis,L,sx,sy,z){const g=ctx,t=S.t,p=S.p,x0=S.cam.x-W/2/z-80,x1=S.cam.x+W/2/z+80;
+ live(vis,L,sx,sy,z){const g=ctx,t=S.t,p=S.p,cx9=(W/2-sx(0))/z,x0=cx9-W/2/z-80,x1=cx9+W/2/z+80;
   const fire=(x,y,s,l=1)=>{if(x<x0||x>x1||!vis(x,y,200))return;flame5(x,y,s);if(l)L.push([sx(x),sy(y-24*s),120*s*z*.7,'#ff8a3a',.8+.2*Math.sin(t*.2+x)])};
   if(N.st===1){L.push([sx(X(28.5)),sy(Y(20.6)),460*z*.7,'#ff7a3a',.9+.1*Math.sin(t*.15)]);return}
   for(const h of SC5.H.HS){const a=X(h.x),w=h.w*T;if(a>x1||a+w<x0)continue;for(let i=0;i<h.w/2.6;i++)fire(a+26+i*104,Y(h.r)+4,1.5+h9(i,h.x)*1.3,i%2);for(let r=h.r+4,i=0;r<fl(h.x)-3;r+=5,i++)fire(a+w*(.3+.4*(i%2)),Y(r),1.3+h9(r,h.x)*.7,i%2===0)}
