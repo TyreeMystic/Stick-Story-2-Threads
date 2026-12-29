@@ -74,7 +74,7 @@ INSERTS = {
         "part5_scars_fits2.js",
         "part5_scars_world.js",
         "part5_scars_molar.js",
-        "part5_scars_shop.js", "part5_scars_eyes.js", "part5_scars_night.js", "part5_scars_mine.js", "part5_scars_fire.js", "part5_scars_tree.js", "part5_scars_film.js", "part5_scars_base.js", "part5_scars_land.js", "part5_scars_props.js", "part5_scars_brush.js", "part5_scars_rich.js", "part5_scars_ways.js", "part5_scars_die.js", "part5_scars_more.js", "part5_scars_l_crown.js", "part5_scars_l_mine.js", "part5_scars_l_works.js", "part5_scars_l_high.js", "part5_scars_l_snow.js", "part5_scars_l_wood.js", "part5_scars_l_under.js", "part5_scars_sky.js", "part5_scars_map.js", "part5_scars_hud.js", "part5_scars_arms.js", "part5_scars_after.js", "part5_scars_quest.js",
+        "part5_scars_shop.js", "part5_scars_eyes.js", "part5_scars_night.js", "part5_scars_mine.js", "part5_scars_fire.js", "part5_scars_tree.js", "part5_scars_film.js", "part5_scars_base.js", "part5_scars_land.js", "part5_scars_props.js", "part5_scars_brush.js", "part5_scars_rich.js", "part5_scars_ways.js", "part5_scars_die.js", "part5_scars_more.js", "part5_scars_l_crown.js", "part5_scars_l_mine.js", "part5_scars_l_works.js", "part5_scars_l_high.js", "part5_scars_l_snow.js", "part5_scars_l_wood.js", "part5_scars_l_under.js", "part5_scars_sky.js", "part5_scars_map.js", "part5_scars_hud.js", "part5_scars_arms.js", "part5_scars_minis.js", "part5_scars_after.js", "part5_scars_quest.js",
     ],
     "STORY5": [
         "part5_story.js",

@@ -11,7 +11,7 @@ const AS={drop:'w4',walk:'w2',ice:'w5',fury:'g7',reach:'r1',dash:'g5',slow:'g2',
 const ID=Object.keys(SK),of=i=>ID.find(k=>SK[k][0]===i),rc=k=>k.split(',').map(Number),touch=(a,b)=>{const [r,c]=rc(a),[q,d]=rc(b);return r===q?Math.abs(c-d)===1:c%2===0?q===r+1&&d===c+1:q===r-1&&d===c-1};
 const on=i=>i==='tri'||!!(S.sv.k9&&(S.sv.k9.sk||[]).includes(i)),can=k=>!on(SK[k][0])&&ID.some(j=>on(SK[j][0])&&touch(k,j));
 // counted from what she's done, so nothing done before she had it is lost and nothing pays twice
-const earned=()=>{const k=k9(),j=k.j||{};return k.tri?1+(k.door?2:0)+(j.eye>=3)+(j.drop>=3)+(j.clock>=2)+(j.loaf>=3)+(j.btn?1:0):0},left=()=>earned()-(k9().sk||[]).reduce((n,i)=>n+(of(i)?SK[of(i)][3]:0),0);
+const earned=()=>{const k=k9(),j=k.j||{};return k.tri?1+(k.door?2:0)+(j.eye>=3)+(j.drop>=3)+(j.clock>=2)+(j.loaf>=3)+(j.btn?1:0)+(k.mw||[]).length:0},left=()=>earned()-(k9().sk||[]).reduce((n,i)=>n+(of(i)?SK[of(i)][3]:0),0);
 let U=null,BD=null,A9=null;
 const apply=()=>{const k=k9();S.sv.tr={};for(const i in AS)if(on(i))S.sv.tr[AS[i]]=1;k.hf=on('half')?1:0;k.mh=on('heart')?7:6;S.sv.max=k.mh};
 SC5.K={on,can,earned,left,touch,ids:()=>SK,soft:()=>on('soft')?.62:1,open:()=>!!U,at:k=>{if(U&&k)U.k=U9=k;return U&&U.k},
