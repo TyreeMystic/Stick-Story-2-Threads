@@ -70,8 +70,10 @@ INSERTS = {
         "part5_kira.js",
         "part5_scars.js",
         "part5_scars_play.js",
+        "part5_scars_fits.js",
         "part5_scars_world.js",
         "part5_scars_molar.js",
+        "part5_scars_shop.js",
     ],
     "STORY5": [
         "part5_story.js",
