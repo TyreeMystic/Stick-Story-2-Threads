@@ -267,7 +267,7 @@ function crew5Enter(b,look,t){const l=crew5Clean(look),f=b.f||1;if(l.ent==='rest
 const crew5Win=(b,look)=>{const n='c5w_'+crew5Clean(look).win;if(b.name!==n)b.play(n);return n};
 // ================= the online pages of the menu =================
 let c5u=null,c5rg=0,c5bet=0;
-const C5MODE={coop:'Story together',vs:'Fight each other',ring:'The fight ring'},
+const C5MODE={coop:'Story together',scars:'Scars together',vs:'Fight each other',ring:'The fight ring'},
  c5in=()=>!!N5.role&&(N5.on||N5.role==='host'&&!!N5.code),
  c5code=()=>String(N5.code||'').toUpperCase().slice(0,8),
  // whatever the versus file calls its maps and rules, one kind of list comes out
@@ -299,7 +299,7 @@ const c5n=o=>o.fadd?8:5,c5add=(o,k)=>{if(o.code.length<c5n(o)){o.code+=k.toUpper
  c5let=(o,k)=>{if(Array.from(o.nm).length<12&&!(k===' '&&(!o.nm||/ $/.test(o.nm)))){o.nm+=k;sfx('blip')}else sfx('clang')},
  c5named=o=>{const s=c5save();s.look.name=crew5Name(o.nm,C5CH[s.look.c].n);saveGame();c5fresh(o);c5go(o,'char',7);sfx('bell')},
  c5fresh=o=>{crew5Settle();crew5Apply(o.b,o.pg==='char'?c5save().look:crew5Mine())};
-const c5try=(o,kind)=>{o.kind=kind;o.wt=0;c5myrd=false;c5rd.clear();o.bs.clear();N5.err='';c5go(o,'wait');try{const r=kind==='host'?N5.host(o.mode==='ring'?'vs':o.mode):N5.join(o.code);if(r&&r.catch)r.catch(e=>{o.fail=c5why(e)||'That didn’t work. Try again.'})}catch(e){o.fail=c5why(e)||'That didn’t work. Try again.'}},
+const c5try=(o,kind)=>{o.kind=kind;o.wt=0;c5myrd=false;c5rd.clear();o.bs.clear();N5.err='';c5go(o,'wait');try{const r=kind==='host'?N5.host(o.mode==='ring'?'vs':o.mode==='scars'?'coop':o.mode):N5.join(o.code);if(r&&r.catch)r.catch(e=>{o.fail=c5why(e)||'That didn’t work. Try again.'})}catch(e){o.fail=c5why(e)||'That didn’t work. Try again.'}},
  c5bye=o=>{try{N5.leave()}catch(e){}c5myrd=false;c5rd.clear();o.bs.clear();c5ring=null;c5me=null;crew5Settle()};
 const c5need=o=>{const L=c5all();return L.length<2?'Give somebody the code. Two is plenty, eight fit.':L.some(q=>!q.ready)?L.filter(q=>!q.ready).length>3?'Waiting for '+L.filter(q=>!q.ready).length+' of you to be ready.':'Waiting for '+L.filter(q=>!q.ready).map(q=>q.me?'you':q.name).join(', ').replace(/, ([^,]*)$/,' and $1')+' to be ready.':N5.role==='host'?'Everybody is ready.':'Everybody is ready. The host starts it.'};
 function c5begin(o){const L=c5all();if(L.length<2||L.some(q=>!q.ready)){sfx('clang');o.say=[c5need(o),130];return}const seed=(Math.random()*1e9)|0;o.go5=1;
@@ -396,4 +396,4 @@ function crew5Draw(m){const o=m.o5;if(!o)return;const g=ctx,Q=REG[m.r],rim=Q.rim
   const x=1000,s=crew5Stats(l);text(C.n,x,96,36,l.col.ring,'left',SF,'700');text(C.from,x,128,16,'#c9bccf','left',SF,'italic 500');let y=160;for(const t of wrapText(C.d,246,15.5,SF)){text(t,x,y,16.5,'#efe4ee','left',SF,'500');y+=22}y+=12;text(C.arm,x,y,17,'#ffb98a','left',SF,'600');y+=24;for(const t of wrapText(C.play,246,15,SF)){text(t,x,y,16,'#d8cddf','left',SF,'500');y+=21}y+=12;const bc=c5min(l.col.scarf,.42,1);for(const [n,v,a,b] of [['Health',s.hp,3.4,7],['Speed',s.run,.7,1.16],['Reach',s.reach,.72,1.26],['Power',s.dmg,.5,1.32],['Weight',s.weight,.55,1.32],['Quick',2-s.spd,.6,1.18]]){c5bar(x,y,n,v,a,b,bc);y+=23}y+=12;const hy=y;hint(['@swap',s.special],x,y,'left','#fff3dc',18);y+=28;for(const t of wrapText(s.text,246,15,SF)){text(t,x,y,16,'#d8cddf','left',SF,'500');y+=21}
   text(l.name,830,ly+40,22,'#fff','center',SF,'700');const q=L[o.sel];hint(q.lr||q.sw?['@left','@right','change','@up','@down','choose','@back','done']:['@confirm','select','@up','@down','choose','@back','done'],122,H-40,'left')}
 }
-const CREW5={apply:crew5Apply,clean:crew5Clean,stats:crew5Stats,random:crew5Random,def:crew5Default,apart:crew5Apart,CH:C5CH,WIN:C5WIN,ENT:C5ENT,special:crew5Special,cool:()=>{c5cd=0},win:crew5Win,enter:crew5Enter,MOVES,items:o=>c5items(o||c5u),get u(){return c5u}};
+const CREW5={apply:crew5Apply,clean:crew5Clean,stats:crew5Stats,random:crew5Random,def:crew5Default,apart:crew5Apart,CH:C5CH,WIN:C5WIN,ENT:C5ENT,special:crew5Special,cool:()=>{c5cd=0},win:crew5Win,enter:crew5Enter,get SC5(){return SC5},MOVES,items:o=>c5items(o||c5u),get u(){return c5u}};

@@ -44,7 +44,7 @@ Lz.ways={done,mark,key,
  hold:()=>[N,R],give(q){[N,R]=q},
  build(r,set){N=null;R=r;for(const q of r.crumb||[])for(let i=q[0];i<q[0]+q[2];i++)set(i,q[1],2);for(const h of r.hid||[])if(h.wl&&!done(r,'h'+h.id))each(h.wl,(x,y)=>set(x,y,1))},
  enter(r,M){R=r;N={r,cr:(r.crumb||[]).map(q=>({q,t:0,off:0})),bo:(r.bounce||[]).map(q=>({q,a:0})),hd:(r.hid||[]).map(h=>({...h,c:null,a:done(r,'h'+h.id)?0:1})),dt:0};for(const q of M.gates)if(done(r,gk(q))){q.off=40;each([q.x,q.y,q.w,q.h],(x,y)=>put(x,y,0))}},
- opened(q){if(R)mark(R,gk(q))},
+ opened(q){if(R)mark(R,gk(q))},open9:q=>!!R&&done(R,gk(q)),
  // is this tile somewhere she hasn't found
  dark:(x,y)=>!!N&&N.hd.some(h=>h.a>.5&&inR(h.rm,Math.floor(x),Math.floor(y))),
  prompt(M,p){for(const q of M.gates){if(q.k!=='bolt'||q.off)continue;const x=X(q.x),w=q.w*T,y=Y(q.y+q.h);if(p.y<Y(q.y)+20||p.y>y+30)continue;const d=p.x<x+w/2?x-p.x:p.x-x-w;if(d>52||d<-20)continue;const side=p.x<x+w/2?-1:1;return{x:p.x,y:p.y-122,l:side===q.s?'Slide the bolt':'Try the door',go:()=>{if(side!==q.s){snd('clang',{v:.5,r:.6});kn('Bolted','From the other side');return}q.off=1;each([q.x,q.y,q.w,q.h],(a,b)=>put(a,b,0));S.chunks=new Map();mark(R,gk(q));snd('clang',{v:.8,r:.8});snd('chain',{v:.7,r:.9});punch(3,6)}}}return null},

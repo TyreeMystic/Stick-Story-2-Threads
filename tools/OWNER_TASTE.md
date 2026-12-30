@@ -189,4 +189,5 @@ Dislikes
 - Don't call the fighting mode "Brawlhalla" anywhere.
 - Bets are teeth only. Never real money.
 - In Scars fights, everybody is their own online person holding her weapons.
+- In the Scars story together, only the host is Kira. The others are their own person.
 - A freeze or a crash comes before any new thing.
