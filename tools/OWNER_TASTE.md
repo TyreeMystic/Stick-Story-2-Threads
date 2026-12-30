@@ -173,6 +173,11 @@ Dislikes
 - Lots of enemies can be beaten by spamming. He doesn't want that.
 - What made the twin scarves good: they flowed together but weren't broken, so it took skill. Loads of upgrades, loads of ways to use them, and the things on the end (he calls them the edge) changed how they felt.
 - The Chain is "the scarf of Scars": the scarf's hold moves, then more to get on top. But never tying two people together and slamming them. That only made sense because the scarf had two tails.
+- Changing a part has to change the whole weapon: the blade, the colour, the size, a bow into a gun. Never a charm stuck on the tip ("I'd rather just skip"). As many as possible, because Threads had a lot.
+- On the sword it's called "the blade".
+- A triangle in every one of them. In the Chain it's the main thing: a ball has to be hollow with the triangle inside it. The others just need one somewhere, like an arrow with a triangle tip.
+- He wants Threads' hook and swing in Scars as well as the ropes.
+- Nothing on the screen or in a menu may overlap. He wants to see everything clearly.
 
 ## Kira moving
 

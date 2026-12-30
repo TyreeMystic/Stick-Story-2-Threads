@@ -112,3 +112,11 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 ## Tougher heavies (not released)
 - [x] Driller (`part5_scars_heavy.js`): the drill blocks the front, slow to turn, charges and digs in if he misses, spins if she stays behind him or hammers the drill. Before this any hit cancelled his swing
 - [ ] The same for the sawyer and the stag, each with its own answer
+
+## Weapons and the map (30 Dec, not released)
+- [x] Every weapon flows when it's timed, has a hold move, and learns three more (`part5_scars_flow.js`)
+- [x] 37 parts that change the whole weapon: seven for the Chain, six for each of the others. Timed hits find them
+- [x] Triangle rings to throw the Chain at and swing from (`part5_scars_warren.js`)
+- [x] The nine same-looking domes under six places are winding caves now, with shut rooms to find (`part5_scars_deep.js`)
+- [x] Big empty insides closed in, the smelters split in two, little pointless holes filled (`part5_scars_warren.js`). Outsides left open
+- [ ] A person playing it by hand: how each part feels, and the swing
