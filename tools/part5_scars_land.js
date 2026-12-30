@@ -153,7 +153,7 @@ SC5.L={settle,soft:soft9,grids:()=>grids().map(a=>a.slice()),next:next9,as:as9,f
   for(const q of M.gates)if(vis(X(q.x+q.w/2),Y(q.y+q.h/2),q.h*T+400)){g.save();gateDraw(g,q,t);g.restore();if(!q.off&&q.k!=='bars'&&q.k!=='target'&&q.k!=='bolt')L.push([sx(X(q.x+q.w/2)),sy(Y(q.y+q.h/2)),q.h*50*z*.7,q.k==='ice'?'#d8f2fb':'#7fd4ea',.8])}
   for(const b of R.belts||[])if(vis(X(b[0]+b[2]/2),Y(b[1]),b[2]*T))beltDraw(g,b,t);for(const q of R.finds||[])if(!got(q)&&vis(X(q[1]),Y(q[2]),900)){findDraw(g,q,t);L.push([sx(X(q[1])),sy(Y(q.y9)-16),80*z*.7,'#ffe9c0',.6])}
   SC5.L.ways.live(g,vis,L,sx,sy,z,t);for(const r of M.ropes)if(vis(r.X,r.Y+r.L/2,r.L+100))rope9(g,r,t);
-  for(const q of PPL)if(q.l9===R.id&&q.b&&q.b.j&&vis(q.X,q.Y,140))q.b.draw(g,{mask:q.mk,weapon:q.wp,color:q.c,back:q.d,rim:'#ffe2ea'});
+  for(const q of PPL)if(q.l9===R.id&&q.b&&q.b.j&&vis(q.X,q.Y,140))q.look?q.look(g,q,t):q.b.draw(g,{mask:q.mk,weapon:q.wp,color:q.c,back:q.d,rim:'#ffe2ea'});
   for(const q of M.sp)(q.d||ball9)(g,q,t);for(const q of M.tt){SC5.H.tooth(g,q.x,q.y,7);L.push([sx(q.x),sy(q.y),60*z*.7,'#ffe9c8',.5])}
   SC5.R.live(vis,L,sx,sy,z);R.live&&R.live(g,vis,L,sx,sy,z,t,M);if(M.gm&&M.gm.live)M.gm.live(M.gm,g,L,sx,sy,z)},
  front(){SC5.L.rich.front();const g=ctx,t=S.t;for(const p of props())if(p.L.fr&&Math.abs(X(p.x)-S.cam.x)<1100){g.save();p.L.fr(g,X(p.x),Y(p.y),p.o,t,p);g.restore()}R.front&&R.front(g,t,M);SC5.L.ways.front(g,t)},

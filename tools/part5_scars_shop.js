@@ -10,7 +10,7 @@ const GT=[[88.6,25],[146.6,26],[157.4,24],[171,23],[187.4,19],[206.6,28],[217.4,
 const pay=(n,x,y)=>{const k=k9();k.te=Math.max(0,k.te+n);if(n>0){snd('bell',{v:.35,r:1.5+Math.random()*.3,gap:.03})}else snd('chain',{v:.4,r:1.6})},earn=(n,t)=>{pay(n);note(n+' teeth',t||'');if(S.note)S.note.kr=1;snd('bell',{v:.7,r:1});SC5.keep()};
 function smash9(o){o.dead=S.t+1;const x=X(o.x),y=Y(o.y),box=o.k==='crates';snd('thunk',{v:1,r:box?.9:1.1});snd('tear',{v:.4,r:.8});punch(S.p.f*2,2);puff(x,y-26,16,['#8a5d48','#d9b48a','#5c3a30'],5);for(let i=0;i<14;i++)S.fx.push({k:'d',x:x+R(-24,24),y:y-R(6,60),vx:R(-5,5)+S.p.f*2,vy:R(-8,-1),l:34,m:34,c:['#8a5d48','#6b4436','#b98a62'][i%3],s:R(2.4,5),g:.42});const n=Math.round((box?4:3)*(FX.luck?1.8:1)+Math.random()*2);for(let i=0;i<n;i++)TE.push({x:x+R(-10,10),y:y-R(14,40),vx:R(-3.4,3.4),vy:R(-8,-4),t:0,v:1})}
 SC5.H.tooth=tooth9;const Q=SC5.Q={GT,BK,earn,
- start(){BR=BK.map(([k,x,y])=>({k,x,y,dead:0}));TE=[];FX={};RAIN=[];SH=null;const k=k9();for(const [a,v] of [['te',0],['own',['own']],['fit',['own',0]],['dy',{}],['dyo',['none']],['j',{}],['gt',[]]])if(k[a]==null)k[a]=v;F.now();S.p.b.play('idle',true);HALF.splice(0,HALF.length,'Resume','Map','Journal','Outfits','Options','Main menu')},
+ start(){BR=BK.map(([k,x,y])=>({k,x,y,dead:0}));TE=[];FX={};RAIN=[];SH=null;const k=k9();for(const [a,v] of [['te',0],['own',['own']],['fit',['own',0]],['dy',{}],['dyo',['none']],['j',{}],['gt',[]]])if(k[a]==null)k[a]=v;F.now();S.p.b.play('idle',true);HALF.splice(0,HALF.length,'Resume','Map','Journal','Outfits','What you carry','Options','Main menu')},
  busy:()=>!!SH,shut(){SH=null;SC5.keep()},
  // true while a shop has the buttons
  step(){const p=S.p,k=k9();S.sv.ink=k.te;if(SH){SH.t++;p.b.play('idle');p.b.update(p.x,p.y,1,{floor:p.y,wind:.25});if(S.kr){S.kr.on=0;S.kr.v=0}if(S.note&&++S.note.t>200)S.note=null;SH.step(SH);return true}
@@ -30,6 +30,7 @@ const PX=664,PW=566,back=()=>{const g=ctx,q=clamp(SH.t/10,0,1);g.save();g.global
  row=(i,y,on,n,r,c)=>{const g=ctx;if(on){g.fillStyle='rgba(255,90,115,.14)';g.beginPath();g.roundRect(PX-14,y-27,PW+14,40,8);g.fill();K5(g,'#ff5a73',3,[[PX-14,y+12],[PX-14+Math.min(1,SH.t/8)*150,y+11]])}text(n,PX,y,on?25:23,on?'#fff6ea':'#c9b6bd','left',SF,on?'700':'500');text(r,PX+PW-18,y,20,c||'#e8d3b4','right',SF,'600')},
  say9=(m,bad)=>{SH.m=m;SH.mt=150;SH.bad=bad},foot=(h)=>{if(SH.mt>0){SH.mt--;text(SH.m,PX,608,20,SH.bad?'#ff9a8a':'#ffe0a8','left',SF,'italic 600')}hint(h,PX,662,'left','#d8c6cf',17)},
  ud=()=>(pressed('down')?1:0)-(pressed('up')?1:0),lr=()=>(pressed('right')?1:0)-(pressed('left')?1:0),out=()=>{sfx('blip');SH=null;F.now();Input.prev={...Input.held};S.tkq=S.t+16;SC5.keep()},ok=()=>pressed('confirm')||pressed('jump'),no=()=>!ok()&&(pressed('back')||pressed('pause'));
+SC5.SHK={show:o=>{SH={t:0,...o};Input.prev={...Input.held}},st:()=>SH,back,her,head,row,foot,say9:(...a)=>say9(...a),ud,lr,out,ok,no,PX,PW,poor:n=>poor(n),pay:n=>pay(n)};
 const poor=n=>{snd('clang',{v:.4,r:1.3});say9(n-k9().te+' short.',1)};
 // ---- clothes. at Quill's it is all of them, at home it is the ones she owns
 const wear=q=>{const k=k9(),o=q.L[q.s];F.put(o.id,q.v[o.id]||0,q.try||k.dy[o.id])};
@@ -61,7 +62,7 @@ function cards(){const k=k9(),B9=[5,10,25];SH={t:0,st:0,s:0,step:q=>{if(q.st===0
   else{text('On the table',PX,200,22,'#c9b6bd','left',SF,'500');tooth9(g,PX+22,268,18);text(''+q.pot,PX+56,266,46,'#fff0dc','left',SF,'700');if(q.st===2)text(q.g<0?'She said higher':'She said lower',PX,330,22,'#e8cfd6','left',SF,'italic 500');foot(q.st===1?['@up','higher','@down','lower',...(q.w?['@confirm','take it']:[])]:[])}}}}
 // ---- the page on top of everything
 {const h0=hud;hud=function(sx,sy){const on=SC5.world()&&S;if(on&&SH){ctx.save();SH.draw(SH);ctx.restore();return}const r=h0(sx,sy);if(on&&!S.mode&&!S.seq){const g=ctx;let i=0;for(const o of BT)if(FX[o[0]]){const x=40+i++*44,y=158;rr(g,x-9,y-22,18,24,o[4],2.4,5);rr(g,x-4,y-31,8,10,'#8a6248',2);text(''+Math.ceil(FX[o[0]]/60),x,y+20,14,'#fff0dc','center',SF,'600')}}return r}}
-{const m0=menu;menu=function(...q){const r=m0.apply(this,q);if(SC5.world()&&S&&S.mode==='fit'){S.mode='';clothes(0)}return r};
+{const m0=menu;menu=function(...q){const r=m0.apply(this,q);if(SC5.world()&&S&&S.mode==='fit'){S.mode='';clothes(0)}else if(SC5.world()&&S&&S.mode==='bag'&&SC5.BAG){S.mode='';SC5.BAG.open()}return r};
  // quick, and what you wear at home
  const c0=control;control=function(){if(!SC5.world()||!FX.quick)return c0();const p=S.p,x=p.x;const r=c0();const d=p.x-x;if(Math.abs(d)>1&&Math.abs(d)<22&&!p.dash){const n=p.x+d*.28+Math.sign(d)*12;if(!solidAt(n,p.y-12)&&!solidAt(n,p.y-60))p.x+=d*.28}return r}}
 // ---- people who want something done
