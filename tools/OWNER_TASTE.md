@@ -62,6 +62,16 @@ Who talks how. Yellow and Kira must never sound the same. If you could swap the 
 - Doesn't care about killing strangers or bosses and says nothing nice over them. Does care about people she knew.
 - Doesn't believe the stories about the giant. Cares about who took her mum and gave her the scar.
 
+Picked by the owner:
+- The triangle grabs her arm: "Whoa. What the fuck." / "Get off. Get OFF."
+- A rich woman covers her nose: "You live in an eyeball, love." Or she robs her and says nothing.
+- The masked man: "You." / "What the fuck are you doing here." / "You killed my mum." / "I'm going to kill you.", said calmly.
+- After killing somebody who begged: says nothing, wipes the blade.
+- Somebody she knew dies: "No. No, no. Get up." / "Please, no. Please." She screams. Then: "I'll find him."
+- Asked about the scar: "Shaving." / "None of your business." A different lie every time.
+- Swears now and then.
+- A bad Kira line is trying to sound badass, too polite, or so quiet it could be Yellow. In a serious moment a slight joke is allowed, never a big one.
+
 The owner's own examples for her (the feel of it, not lines to paste everywhere):
 | When | Her |
 | --- | --- |
