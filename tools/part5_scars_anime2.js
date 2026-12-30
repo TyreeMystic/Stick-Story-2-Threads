@@ -118,7 +118,7 @@ const Q=(()=>{
   const body=g=>{inside(g);legs(g);skirt(g);neck(g);jumper(g);coat(g);lapels(g);arms(g)};
   const all=(g,s)=>{hairback(g);body(g);g.save();TL(g);cap(g);head(g,s);fringe(g);sides(g);g.restore()};
   const hairback=g=>{g.save();g.translate(0,100);g.scale(1.02,.84);g.translate(0,-100);back(g);g.restore()};
-  return {pen,lin,shape,cel,glow,bit,fold,lump,back:hairback,body,cap,head,fringe,sides,TL,K}})();
+  return {P,pen,lin,shape,cel,glow,bit,fold,lump,back:hairback,body,cap,head,fringe,sides,TL,K}})();
 const ZZ=3,S0=560/1970;
 // each bit of somebody painted once. B: x y w h, with their feet at 0
 const mk=(mid,L)=>{const P={};for(const n in L){const [B,f]=L[n];P[n]={B,c:null,p(){const c=P5FX.mk(Math.ceil(B[2]*ZZ),Math.ceil(B[3]*ZZ)),g=c.getContext('2d');g.lineCap=g.lineJoin='round';g.scale(ZZ,ZZ);g.translate(-B[0],-B[1]);g.scale(S0,S0);g.translate(-mid,-1850);f(g);this.c=c;return c}}}return P};
@@ -126,7 +126,7 @@ const put=(g,P,sk=0,pw=2)=>{const c=P.c||P.p(),B=P.B;if(!sk){g.drawImage(c,...B)
 const HB=[-88,-575,176,240];
 const LU=mk(-10,{back:[[-126,-515,252,312],g=>Q.back(g)],body:[[-108,-430,216,434],g=>Q.body(g)],head:[HB,g=>{Q.TL(g);Q.cap(g);Q.head(g,0);Q.fringe(g)}],shut:[HB,g=>{Q.TL(g);Q.cap(g);Q.head(g,1);Q.fringe(g)}],sides:[HB,g=>{Q.TL(g);Q.sides(g)}]});
 const ALL={t_lull:LU},stand=(P,k)=>(g,t)=>{g.imageSmoothingQuality='high';const s=Math.sin(t*.026+k)*3,b=Math.sin(t*.034+k),bl=(t+k*97)%250<6;put(g,P.back,s*1.6);put(g,P.body);g.save();g.translate(0,b);put(g,bl?P.shut:P.head);put(g,P.sides,s*.8,3);g.restore()};
-SC5.FACE.WH.t_lull[0]=stand(LU,1);SC5.FACE.WH.t_lull[1]=.163;SC5.AN2={Q,mk,stand,ALL};
+SC5.FACE.WH.t_lull[0]=stand(LU,1);SC5.FACE.WH.t_lull[1]=.163;SC5.AN2={Q,mk,put,stand,ALL};
 // out from in front of her own stall, with the dark behind her so she stands out of it
 {const F=SC5.FACE,s0=F.stand;F.stand=function(g,id,x,y,...r){if(ALL[id]){if(id==='t_lull')x-=44;g.save();g.translate(x,y-58);g.scale(.52,1);const m=g.createRadialGradient(0,0,10,0,0,84);m.addColorStop(0,'rgba(8,3,18,.62)');m.addColorStop(.6,'rgba(8,3,18,.4)');m.addColorStop(1,'rgba(8,3,18,0)');g.fillStyle=m;g.fillRect(-84,-84,168,142);g.restore()}s0.call(this,g,id,x,y,...r)}}
 {const l0=live;live=function(...q){const r=l0(...q);if(S&&SC5.world()&&S.t%8===0&&!SC5.L.on()&&S.p)o:for(const id in ALL)if(SC5.H.PPL.some(p=>p.id===id&&Math.abs(p.X-S.p.x)<3400))for(const n in ALL[id])if(!ALL[id][n].c){ALL[id][n].p();break o}return r}}
