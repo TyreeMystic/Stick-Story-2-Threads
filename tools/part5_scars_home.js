@@ -49,7 +49,7 @@ const room=g=>{if(!SC5.world()||SC5.alt()||SC5.N.on()||SC5.L.on()||!near())retur
 {const l0=live;live=function(...q){const r=l0(...q);if(!S||!S.p||!SC5.world()||SC5.OPN.on())return r;const p=S.p;
  if(M>=0){M++;if(M===70)snd('creak',{v:.16,r:.7});if(M===130)snd('v_soft',{v:.16,r:1.1});if(M>172&&Q>0){if(Q===1)snd('cloth',{v:.5,r:.8});Q=Math.max(0,Q-1/46)}if(M>2000||!SC5.world())M=-1;LV=1}else{Q=0;const w=!burnt()&&!SC5.AF?0:0;LV+=(1-LV)*.02}
  // the first time she stands in what's left, it looks where it used to look
- if(burnt()&&inside()&&!SC5.L.on()&&!SC5.N.on()){const k=k9();if(!k.wv){k.wv=1;LK=300;try{snd('wind',{v:.3,r:.6})}catch(e){}SC5.keep&&SC5.keep()}}
+ if(burnt()&&inside()&&!SC5.L.on()&&!SC5.N.on()){const k=k9();if(!k.wnd9){k.wnd9=1;LK=300;try{snd('wind',{v:.3,r:.6})}catch(e){}SC5.keep&&SC5.keep()}}
  if(LK>0){LK--;if(!inside()||p.atk||S.talk)LK=Math.min(LK,30)}
  return r}}
 // ---- the camera. waking up, and the time she comes back, are the same shot
@@ -57,6 +57,6 @@ const room=g=>{if(!SC5.world()||SC5.alt()||SC5.N.on()||SC5.L.on()||!near())retur
  const on=M>=0&&M<230||LK>0;k+=((on?1:0)-k)*(on?.2:.04);if(k>.004){const X9=WX-62,Y9=Y(21.2),z=1.98,m=M>=0&&M<3?1:.03;const t=[lerpn(c.x,b[0]+(X9-b[0])*m,k),lerpn(c.y,b[1]+(Y9-b[1])*m,k),lerpn(c.z,b[2]+(z-b[2])*m,k)];c.x=t[0];c.y=t[1];c.z=t[2]}
  // ---- and in a big fight: her and it, both, with the floor where it was. only as far back as it has to go
  const B=SC5.MN&&SC5.MN.st&&SC5.MN.st(),e=B&&B.st==='on'&&!S.talk&&B.E&&B.E.filter(e=>e&&e.hp>0&&isFinite(e.x)).sort((u,v)=>Math.abs(u.x-p.x)-Math.abs(v.x-p.x))[0];
- if(e&&B.A){const A=B.A,dx=Math.abs(e.x-p.x),up=Math.max(0,A.f-p.y-150,A.f-e.y-170),z=clamp(Math.min(W/(dx+500),H/(470+up*.8)),.92,b[2]>1.4&&dx<160?1.42:1.36),dz=z-b[2];c.z=b[2]+dz*(dz<0?.06:.018);const hw=W/2/c.z;let x=lerpn(p.x,e.x,.44)+clamp(p.vx||0,-9,9)*5;x=clamp(x,p.x-hw+150,p.x+hw-150);if(isFinite(A.x0)&&A.x1-A.x0>hw*2)x=clamp(x,A.x0+hw-70,A.x1-hw+70);c.x=b[0]+(x-b[0])*.09;const y=A.f-H/2/c.z+118/c.z*1.1;c.y=b[1]+(Math.min(y,p.y+20)-b[1])*.09}
+ if(e&&B.A){const A=B.A,dx=Math.abs(e.x-p.x),up=Math.max(0,A.f-p.y-150,A.f-e.y-170),z=clamp(Math.min(W/(dx+500),H/(470+up*.8)),B.i==='beast'?1.24:.92,b[2]>1.4&&dx<160?1.42:1.36),dz=z-b[2];c.z=b[2]+dz*(dz<0?.06:.018);const hw=W/2/c.z;let x=lerpn(p.x,e.x,.44)+clamp(p.vx||0,-9,9)*5;x=clamp(x,p.x-hw+150,p.x+hw-150);if(isFinite(A.x0)&&A.x1-A.x0>hw*2)x=clamp(x,A.x0+hw-70,A.x1-hw+70);c.x=b[0]+(x-b[0])*.09;const y=A.f-H/2/c.z+118/c.z*1.1;c.y=b[1]+(Math.min(y,p.y+20)-b[1])*.09}
  return r}}
 }

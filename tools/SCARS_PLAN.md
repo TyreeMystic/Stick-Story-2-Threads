@@ -45,7 +45,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] Rebuilt as jobs get done: market with the new shops, a graveyard. Her house stays gone
 - [x] Four shopkeepers, anime, no horns, each knows a little of something bigger: sleepy girl in a huge coat (charms), quiet boy in a fox mask (weapon looks), loud one-armed woman with a red braid (upgrades), polite man with his eyes shut (secrets and maps)
 - [x] Charms: one worn at a time. Change a move, big risk for big reward, weird ones, exploring ones
-- [ ] The Eyes: casino (roulette, cards, betting on prisoners running for their freedom), fight club, masked ball, robbing mansions. Kill everyone if you like, but the next one is guarded harder, and dying on a job loses that loot for good **(done: roulette, the Run, cards, the Pit. Three houses to rob, more and tougher guards each time, a safe, an alarm. Not done: masked ball)**
+- [ ] The Eyes: casino (roulette, cards, betting on prisoners running for their freedom), fight club, masked ball, robbing mansions. Kill everyone if you like, but the next one is guarded harder, and dying on a job loses that loot for good **(done: roulette, the Run, cards, the Pit. Three houses to rob, more and tougher guards each time, a safe, an alarm. masked ball: `part5_scars_ball.js`)**
 - [ ] Teeth harder to come by, or prices up
 - [x] Sad people: waiting for somebody dead, freezing or ill, sorry for something, forgotten
 - [x] Hints about how the giant fell: people disagree, very rare paintings by mad people, bits of body you notice
@@ -91,6 +91,18 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] Stalls, barrels and crates painted the same way
 - [x] People: cloth grain, a light side and a dark side, thinner line. Heads stay clean
 - [x] Animals shaded too. Stag, hound, hare, mole and crow redrawn with real bodies (`part5_scars_beasts.js`)
-- [ ] Gates, lifts and swinging lamps still have clean edges
-- [ ] The other animals (crab, frog, owl, cub, mite, angler) keep their old shapes
-- [ ] The opening and Button Street
+
+## The whole list (30 Dec, not released)
+- [x] Her window (`part5_scars_home.js`): the sun finds the picture, then the quilt. Same shot the first time she stands there after the fire (`k9.wnd9`)
+- [x] Crab, frog, owl, little hollow, lantern mouth and mite redrawn. Gates, lifts, lanterns, crystals and chests painted
+- [x] Something going on a long way off in each main area, and three things she does when she's stood still (`part5_scars_far.js`)
+- [x] Fight camera keeps her and the boss in the picture (`part5_scars_home.js`)
+- [x] The next area no longer covers rooms near a shaft (`side` in `part5_scars_join.js`). The lower mine was black before
+- [x] Six people in the Crown had somebody else's name. Ids in `part5_scars_folk.js` start with f now
+- [x] All 30 jobs: marker in a real place, person talks, games open and close. All 25 skills do something. Rime keeps time without sound. Shops about 40% dearer
+- [x] The masked ball: Ysolde in the market, `k9.mb9` counts wins
+- [x] Hidden bosses: the Landlord (crown 177,60), the Huntsman (wood 22,17), Shift Nine (mine 20,73), and the Guest of Honour at the ball. `k9.hb9`
+- [x] Warning noises for ordinary enemies (`part5_scars_hide.js`)
+- [ ] Every job played to its end by hand. A run from start to credits by hand. The Windows app itself
+- [ ] A bigger map. Only the three hidden rooms and the ballroom are new
+- [ ] About 15% slower to draw than 1.35.0 on the busiest bit of the street
