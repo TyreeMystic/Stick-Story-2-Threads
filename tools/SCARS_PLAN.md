@@ -86,7 +86,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] `part5_scars_alive.js`: swings, the shark under the ice, a heartbeat in the ribs, far-off shelling, lamps going out behind her
 - [ ] Still to do from the makeover list: a new look at each main area and the opening, chests and crates redrawn, Kira's own animation, camera while fighting, the 30 jobs and the skill triangle gone through one by one, teeth prices, Rime with the sound off, a run from start to credits by hand, the Windows app itself
 
-## Painted pass (30 Dec, not released)
+## Painted pass (1.37.0, released 30 Dec)
 - [x] Brush strokes, stains and scratches over every wall, floor and prop (`part5_scars_paint.js`)
 - [x] Stalls, barrels and crates painted the same way
 - [x] People: cloth grain, a light side and a dark side, thinner line. Heads stay clean
