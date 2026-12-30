@@ -111,7 +111,12 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 
 ## Tougher heavies (not released)
 - [x] Driller (`part5_scars_heavy.js`): the drill blocks the front, slow to turn, charges and digs in if he misses, spins if she stays behind him or hammers the drill. Before this any hit cancelled his swing
-- [ ] The same for the sawyer and the stag, each with its own answer
+- [x] The same for the sawyer and the stag, each with its own answer
+- [x] Online: fight at the fight ring as your own person, with one of her weapons, teeth on it (part5_scars_ring.js). From the Scars menu, Play online, or Knuckle
+- [x] Finish Threads and Scars once and Kira can be picked in the fighting mode
+- [ ] Online: the Scars story together
+- [ ] Online: cards and dice at a table, and races, for teeth
+- [ ] Betting on a fight you're only watching
 
 ## Weapons and the map (30 Dec, not released)
 - [x] Every weapon flows when it's timed, has a hold move, and learns three more (`part5_scars_flow.js`)

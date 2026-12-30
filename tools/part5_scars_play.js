@@ -1,7 +1,7 @@
 // ================= Kira in the real thing: Yellow's running, jumping, dashing, guarding, combos and swing, with her body and her weapons =================
 // nothing in here has its own movement. swing() asks wmove() what a hit is, and for her weapons the answers are the ones below
 {
-const {b,fit,RD,T5r,K5,F5,wput:wpK,RED,HOTP,BLK}=SC5.kit,np=P5Rig.np,LO=P5Rig.LOOP,CP=P5Rig.CLIP,proto=P5Rig.Body.prototype,KW=['knife','chain','bow','daggers','scythe','sword','bnc'];
+let b=SC5.kit.b;const {fit,RD,T5r,K5,F5,wput:wpK,RED,HOTP,BLK}=SC5.kit,np=P5Rig.np,LO=P5Rig.LOOP,CP=P5Rig.CLIP,proto=P5Rig.Body.prototype,KW=['knife','chain','bow','daggers','scythe','sword','bnc'];
 const isK=()=>S&&S.kr,wNow=()=>{const k=wepOf();return k.startsWith('kr_')?k.slice(3):''};
 // sp: slower or faster than the scarf. dm: how hard. everything else about the hit is Threads' own
 const KWP={knife:{n:'Her Knife',sp:.78,dm:.65,r:.86,ox:-6,c:'#dfe7f2'},chain:{n:'The Chain',sp:1,dm:1,r:1.22,ox:26,c:RED,b:[3,4,5]},bow:{n:'The Bow',sp:.95,dm:.72,r:1,ox:0,c:RED,b:[3,4,5]},daggers:{n:'Twin Daggers',sp:.74,dm:.36,r:.92,ox:-4,c:RED,b:[2,5,2]},scythe:{n:'The Scythe',sp:1.18,dm:1.3,r:1.24,ox:14,c:RED,b:[4,3,4]},sword:{n:'The Big Sword',sp:1.42,dm:1.65,r:1.24,ox:16,c:RED,b:[5,2,4]},bnc:{n:'The Triangle',sp:.8,dm:.6,r:.95,ox:2,c:RED,b:[3,4,5]}};
@@ -150,6 +150,13 @@ function draw6(L,sx,sy,z){const g=ctx,q=S.kr,p=S.p;if(p.th||wNow()==='chain')cha
  for(const o of S.karr){const v=Math.hypot(o.vx,o.vy),x=o.vx/v,y=o.vy/v;if(o.big){K5(g,'rgba(255,39,67,.28)',15,[[o.x-x*110,o.y-y*110],[o.x,o.y]]);K5(g,RED,6,[[o.x-x*80,o.y-y*80],[o.x,o.y]]);K5(g,'#fff',2.4,[[o.x-x*64,o.y-y*64],[o.x+x*6,o.y+y*6]])}K5(g,'rgba(255,39,67,.35)',4.5,[[o.x-x*48,o.y-y*48],[o.x,o.y]]);K5(g,RED,2.2,[[o.x-x*30,o.y-y*30],[o.x,o.y]]);K5(g,'#fff',.8,[[o.x-x*24,o.y-y*24],[o.x,o.y]]);F5(g,RED,[[o.x+x*8,o.y+y*8],[o.x-x*3-y*4,o.y-y*3+x*4],[o.x-x*3+y*4,o.y-y*3-x*4]]);L.push([sx(o.x),sy(o.y),80*z*.7,RED,.8])}}
 // ---- the room: a real one from the Orchard, a couple of rings, and things to hit that keep coming back
 let ROOM=null,IN=false,HALF9=null,made=[];const crowd=()=>{const a=ROOM,n=S.kr.n++;['jaw','puppet','jaw','guest'].slice(0,3+(n>1?1:0)).forEach((k,i)=>{const e=foe(k,a.x+a.w*(.34+.17*i),a.f);e.on=true;S.en.push(e);puff(e.x,e.y-30,12,['#120d18',RED],4)})};
+// the same weapon in somebody else's hands. o: {b their body, q what S.kr is for her, p who they are, k the weapon}
+SC5.ARM={KW,KWP,VX,KL,reg(){for(const k of KW){WEP['kr_'+k]={by:'The triangle',d:'',kx:1,len:1,...KWP[k],ok:s=>!!(s.kr5&&s.kr5.includes(k))};for(const n of HIT)WMC['kr_'+k+n]=MVK[k][n]}},
+ make:(x,y)=>({v:1,on:64,ta:0,tri:0,tx:x,ty:y,tl:{},rp:Array.from({length:RN5+1},()=>[x,y-40,x,y-40]),nx:x,ny:y-60,rs:0,n:0,a:0,x:1,y:1,ox:0}),
+ as(o,fn){const b0=b,k0=S.kr,p0=S.p,w0=S.sv.wep;b=o.b;S.kr=o.q;S.p=o.p;S.sv.wep='kr_'+o.k;try{return fn()}finally{b=b0;S.kr=k0;S.p=p0;S.sv.wep=w0}},
+ step(o){this.as(o,()=>{o.q.v=1;place();rope();trail()})},
+ draw(o,g,far){this.as(o,()=>{const J=far?b.j.aB:b.j.aF;if(o.k==='chain'){if(!far)chainDraw(g);return}held5(g,J,far,J);if(!far&&o.k==='bow'&&o.q.stow<=.5){const h=b.j.aF[2],a=o.q.a,c=Math.cos(a),s=Math.sin(a),f=S.p.f,pt=v=>[h[0]-c*10.8-s*v*f,h[1]-s*10.8+c*v*f],A=S.p.atk,pl=A&&A.t>1&&A.t<A.m.a,m=pl?b.j.aB[2]:[h[0]-c*10.8,h[1]-s*10.8];K5(g,'#ffc3cc',.8,[pt(-41),m,pt(41)]);if(pl)K5(g,RED,2,[m,[h[0]+c*17,h[1]+s*17]])}})},
+ light(o,g,sx,sy,z){this.as(o,()=>trailDraw(g,sx,sy,z))},say:(k,n)=>SC5.VO.swing(k,n,SWS[k])};
 // everything that puts her into the engine. only: which weapons she has. tri: whether the triangle has found her yet
 SC5.begin=o=>{const only=o.only||KW;for(const k of KW){WEP['kr_'+k]={by:'The triangle',d:'',kx:1,len:1,...KWP[k],ok:s=>!!(s.kr5&&s.kr5.includes(k))};for(const n of HIT)WMC['kr_'+k+n]=MVK[k][n]}
  const sv=edSave();sv.kr5=only.slice();sv.wep=o.wep;sv.wep2=o.wep2||'';sv.wxp={};sv.wpn=o.wep2?WK.slice():[];sv.ws5n=0;sv.tr={};sv.hu={};for(let i=0;i<11;i++)sv.hu[i]={d:1,h:2,pd:1,t:31};for(const k of KW)sv.wxp['kr_'+k]=-1e9;delete sv.ed5;

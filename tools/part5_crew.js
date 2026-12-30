@@ -179,8 +179,8 @@ const c5fitOK=(k,c)=>typeof k==='string'&&(k===C5CH[c].fit||Object.prototype.pro
 // whatever comes in, something that can be drawn goes out
 function crew5Clean(l){l=l&&typeof l==='object'?l:{};const c=typeof l.c==='string'&&Object.prototype.hasOwnProperty.call(C5CH,l.c)?l.c:'yellow',fit=c5fitOK(l.fit,c)?l.fit:C5CH[c].fit,B=c5baseCol(c,fit),I=l.col&&typeof l.col==='object'?l.col:{},col={};
  for(const [k] of C5COL){let h=c5ok(I[k])?I[k].toLowerCase():B[k].toLowerCase();if(h!==B[k].toLowerCase())h=k==='ring'?c5min(h,.34,.97):k==='scarf'?c5min(h,.2,.97):k==='scarf2'?c5min(h,.14,1):c5min(h,.07,.96);col[k]=h}
- return {v:1,c,fit,name:crew5Name(l.name,C5CH[c].n),win:C5WIN.some(q=>q[0]===l.win)?l.win:'up',ent:C5ENT.some(q=>q[0]===l.ent)?l.ent:'drop',col}}
-const crew5Key=l=>[l.c,l.fit,...C5COL.map(q=>l.col[q[0]])].join('|');
+ return {v:1,c,fit,...(C5WPN.includes(l.w)?{w:l.w}:{}),name:crew5Name(l.name,C5CH[c].n),win:C5WIN.some(q=>q[0]===l.win)?l.win:'up',ent:C5ENT.some(q=>q[0]===l.ent)?l.ent:'drop',col}}
+const C5WPN=['knife','chain','bow','daggers','scythe','sword','bnc'],crew5Key=l=>[l.c,l.fit,...C5COL.map(q=>l.col[q[0]])].join('|');
 const crew5For=c=>crew5Clean({c,name:C5CH[c]?C5CH[c].n:''});
 function crew5Default(){return crew5Clean({c:'yellow',name:'Yellow'})}
 const c5pick=a=>a[Math.random()*a.length|0];
@@ -266,8 +266,8 @@ function crew5Enter(b,look,t){const l=crew5Clean(look),f=b.f||1;if(l.ent==='rest
  const n=24,k=clamp(t/n,0,1);if(k<1){b.vy=12;b.play('air');return {dx:0,dy:-420*(1-k*k),air:true,done:false}}if(t<=n+1)b.play('heavyland',true);else if(b.done())b.play('idle');return {dx:0,dy:0,air:false,done:t>n+34}}
 const crew5Win=(b,look)=>{const n='c5w_'+crew5Clean(look).win;if(b.name!==n)b.play(n);return n};
 // ================= the online pages of the menu =================
-let c5u=null;
-const C5MODE={coop:'Story together',vs:'Fight each other'},
+let c5u=null,c5rg=0,c5bet=0;
+const C5MODE={coop:'Story together',vs:'Fight each other',ring:'The fight ring'},
  c5in=()=>!!N5.role&&(N5.on||N5.role==='host'&&!!N5.code),
  c5code=()=>String(N5.code||'').toUpperCase().slice(0,8),
  // whatever the versus file calls its maps and rules, one kind of list comes out
@@ -285,21 +285,21 @@ const c5copy=t=>{const ok=()=>{if(c5u)c5u.cp=150},old=()=>{try{const a=document.
 const c5rd=new Map();let c5myrd=false;
 N5.onMsg('ready',(from,d)=>{c5rd.set(from,!!(d&&typeof d==='object'?(d.on!=null?d.on:d.ready):d));if(c5u&&from!==N5.me)sfx('blip')});
 const c5ready=v=>{c5myrd=!!v;if(typeof N5.setReady==='function')N5.setReady(c5myrd);else N5.send('ready',{on:c5myrd})};
-const c5tell=()=>{if(c5u&&N5.role==='host')N5.send('c5:set',{mode:c5u.mode,map:c5u.map,rule:c5u.rule,rv:c5u.rv})};
-N5.onMsg('c5:set',(from,d)=>{const o=c5u;if(!o||N5.role==='host'||!d||typeof d!=='object')return;if(C5MODE[d.mode])o.mode=d.mode;const n=v=>Number.isInteger(v)&&v>=0&&v<99?v:0;o.map=n(d.map);o.rule=n(d.rule);o.rv=Array.isArray(d.rv)?d.rv.slice(0,24).map(n):[]});
+const c5tell=()=>{if(c5u&&N5.role==='host')N5.send('c5:set',{mode:c5u.mode,map:c5u.map,rule:c5u.rule,rv:c5u.rv,bet:c5bet})};
+N5.onMsg('c5:set',(from,d)=>{const o=c5u;if(!o||N5.role==='host'||!d||typeof d!=='object')return;if(C5MODE[d.mode])o.mode=d.mode;const n=v=>Number.isInteger(v)&&v>=0&&v<99?v:0;o.map=n(d.map);c5rg=o.mode==='ring'?1:0;c5bet=Number.isInteger(d.bet)?clamp(d.bet,0,500):0;o.rule=n(d.rule);o.rv=Array.isArray(d.rv)?d.rv.slice(0,24).map(n):[]});
 N5.onMsg('join',from=>{c5tell();if(c5u||S)crew5Settle();if(N5.role)N5.send('ready',{on:c5myrd});if(c5u&&c5u.pg==='room'){sfx('bell');c5u.say=['Somebody came in.',150]}});
 N5.onMsg('leave',from=>{c5rd.delete(from);if(c5u){c5u.bs.delete(from);if(c5u.pg==='room'){sfx('clang');c5u.say=['Somebody left.',150]}}});
 N5.onMsg('look',()=>{if(c5u||S)crew5Settle()});
 const c5all=()=>[{slot:N5.me,me:1,name:crew5Mine().name,look:crew5Mine(),ready:c5myrd,ping:0},...N5.list().map(q=>({slot:q.slot,name:crew5Name(q.name||q.look&&q.look.name,'Player '+(q.slot+1)),look:crew5Clean(q.look),ready:c5rd.has(q.slot)?c5rd.get(q.slot):!!q.ready,ping:q.ping,gone:q.gone||q.lost}))].sort((a,b)=>a.slot-b.slot);
 // ---- opening, moving between pages
-function c5open(m){c5me=null;c5u=m.o5={pg:c5in()?'room':'home',sel:0,t:0,hit:[],bs:new Map(),th:{},mode:N5.mode==='vs'?'vs':N5.mode==='coop'?'coop':'coop',map:0,rule:0,rv:[],code:'',b:new Body(1),bt:0,cp:0,say:null,mx:-1,my:-1};c5save();crew5Settle();crew5Apply(c5u.b,crew5Mine());return c5u}
+function c5open(m){c5me=null;c5u=m.o5={pg:c5in()?'room':'home',sel:0,t:0,hit:[],bs:new Map(),th:{},mode:N5.mode==='vs'?(c5rg?'ring':'vs'):N5.mode==='coop'?'coop':'coop',map:0,rule:0,rv:[],code:'',b:new Body(1),bt:0,cp:0,say:null,mx:-1,my:-1};c5save();crew5Settle();crew5Apply(c5u.b,crew5Mine());return c5u}
 const c5go=(o,pg,sel=0)=>{o.pg=pg;o.sel=sel;o.pt=0;o.type=o.paste=null;o.hit=[];if(pg==='code'){o.code='';o.typed=lastDevice!=='pad';o.type=(k,e)=>{if(/^[a-z]$/i.test(k)){c5add(o,k);return true}if(k==='Backspace'){o.code=o.code.slice(0,-1);sfx('blip');return true}return false};o.paste=t=>{if(o.fadd){o.code=String(t).toUpperCase().replace(/[^A-Z]/g,'').slice(0,8);o.sel=o.code.length===8?28:0;sfx('select');return}const q=(String(t).toUpperCase().match(/\b[A-Z]{5}\b/)||[String(t).toUpperCase().replace(/[^A-Z]/g,'').slice(0,5)])[0];if(q){o.code=q;o.sel=q.length===5?28:0;sfx('select')}}}
  if(pg==='name'){o.nm=c5save().look.name;o.up=1;o.typed=lastDevice!=='pad';o.sel=o.typed?43:0;o.type=(k,e)=>{if(k==='Backspace'){o.nm=Array.from(o.nm).slice(0,-1).join('');o.typed=1;sfx('blip');return true}if(k==='Enter'&&o.typed){c5named(o);return true}if(k==='Escape'){c5go(o,'char',7);sfx('blip');return true}if(k.length<=2&&k!==' '&&crew5Name(k,'')===k||k===' '){c5let(o,k);o.typed=1;return true}if(/^Arrow/.test(k))o.typed=0;return false};o.paste=t=>{o.nm=crew5Name(o.nm+t,'');o.typed=1}}};
 const c5n=o=>o.fadd?8:5,c5add=(o,k)=>{if(o.code.length<c5n(o)){o.code+=k.toUpperCase();sfx('blip');if(o.code.length===c5n(o))o.sel=28}else sfx('clang')},
  c5let=(o,k)=>{if(Array.from(o.nm).length<12&&!(k===' '&&(!o.nm||/ $/.test(o.nm)))){o.nm+=k;sfx('blip')}else sfx('clang')},
  c5named=o=>{const s=c5save();s.look.name=crew5Name(o.nm,C5CH[s.look.c].n);saveGame();c5fresh(o);c5go(o,'char',7);sfx('bell')},
  c5fresh=o=>{crew5Settle();crew5Apply(o.b,o.pg==='char'?c5save().look:crew5Mine())};
-const c5try=(o,kind)=>{o.kind=kind;o.wt=0;c5myrd=false;c5rd.clear();o.bs.clear();N5.err='';c5go(o,'wait');try{const r=kind==='host'?N5.host(o.mode):N5.join(o.code);if(r&&r.catch)r.catch(e=>{o.fail=c5why(e)||'That didn’t work. Try again.'})}catch(e){o.fail=c5why(e)||'That didn’t work. Try again.'}},
+const c5try=(o,kind)=>{o.kind=kind;o.wt=0;c5myrd=false;c5rd.clear();o.bs.clear();N5.err='';c5go(o,'wait');try{const r=kind==='host'?N5.host(o.mode==='ring'?'vs':o.mode):N5.join(o.code);if(r&&r.catch)r.catch(e=>{o.fail=c5why(e)||'That didn’t work. Try again.'})}catch(e){o.fail=c5why(e)||'That didn’t work. Try again.'}},
  c5bye=o=>{try{N5.leave()}catch(e){}c5myrd=false;c5rd.clear();o.bs.clear();c5ring=null;c5me=null;crew5Settle()};
 const c5need=o=>{const L=c5all();return L.length<2?'Give somebody the code. Two is plenty, eight fit.':L.some(q=>!q.ready)?L.filter(q=>!q.ready).length>3?'Waiting for '+L.filter(q=>!q.ready).length+' of you to be ready.':'Waiting for '+L.filter(q=>!q.ready).map(q=>q.me?'you':q.name).join(', ').replace(/, ([^,]*)$/,' and $1')+' to be ready.':N5.role==='host'?'Everybody is ready.':'Everybody is ready. The host starts it.'};
 function c5begin(o){const L=c5all();if(L.length<2||L.some(q=>!q.ready)){sfx('clang');o.say=[c5need(o),130];return}const seed=(Math.random()*1e9)|0;o.go5=1;
@@ -332,7 +332,7 @@ function c5items(o){const s=c5save(),l=s.look,back={n:'Back',go:()=>c5back(o)};
    {n:'Anybody',go:()=>{const r=crew5Random();s.look={...r,name:l.name===C5CH[l.c].n?C5CH[r.c].n:l.name};put();snd('page',{v:.8})}},
    {n:'Done',go:()=>c5back(o)}]}
  return []}
-const c5back=o=>{sfx('blip');if(o.pg==='home'){saveGame();if(N5.role&&!c5in())c5bye(o);M5.page='';M5.sel=mitems().findIndex(q=>q[0]==='Play online');M5.o5=c5u=null}else if(o.pg==='mode')c5go(o,'home',o.mode==='vs'?1:0);else if(o.pg==='join'){o.inv=null;c5go(o,'mode',o.end5?2:1)}else if(o.pg==='code')o.fadd?c5go(o,'fr',1):c5go(o,'join',3);else if(o.pg==='fr')c5go(o,'home',3);else if(o.pg==='frbl')c5go(o,'frme');else if(/^fr/.test(o.pg))c5go(o,'fr',o.pg==='frme'?2:0);else if(o.pg==='wait'){c5bye(o);o.kind==='join'?c5go(o,'join',3):c5go(o,'mode',0)}else if(o.pg==='err')c5go(o,'mode');else if(o.pg==='leave')c5go(o,'room');else if(o.pg==='room')c5go(o,'leave');else if(o.pg==='name')c5go(o,'char',7);else if(o.pg==='char'){saveGame();const r=o.ret||'home';c5fresh(o);c5go(o,r==='room'&&!c5in()?'home':r,0)}};
+let c5back=o=>{sfx('blip');if(o.pg==='home'){saveGame();if(N5.role&&!c5in())c5bye(o);M5.page='';M5.sel=mitems().findIndex(q=>q[0]==='Play online');M5.o5=c5u=null}else if(o.pg==='mode')c5go(o,'home',o.mode==='vs'?1:0);else if(o.pg==='join'){o.inv=null;c5go(o,'mode',o.end5?2:1)}else if(o.pg==='code')o.fadd?c5go(o,'fr',1):c5go(o,'join',3);else if(o.pg==='fr')c5go(o,'home',3);else if(o.pg==='frbl')c5go(o,'frme');else if(/^fr/.test(o.pg))c5go(o,'fr',o.pg==='frme'?2:0);else if(o.pg==='wait'){c5bye(o);o.kind==='join'?c5go(o,'join',3):c5go(o,'mode',0)}else if(o.pg==='err')c5go(o,'mode');else if(o.pg==='leave')c5go(o,'room');else if(o.pg==='room')c5go(o,'leave');else if(o.pg==='name')c5go(o,'char',7);else if(o.pg==='char'){saveGame();const r=o.ret||'home';c5fresh(o);c5go(o,r==='room'&&!c5in()?'home':r,0)}};
 const C5ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ',C5NMK=C5ABC+'0123456789-.\'_';
 function crew5Step(m,ud,lr,cf,bk){const o=m.o5||c5open(m);c5u=o;o.t++;o.pt=(o.pt||0)+1;if(o.cp>0)o.cp--;if(o.cp<0)o.cp++;if(o.say&&--o.say[1]<=0)o.say=null;const s=c5save();
  // holding a direction runs along the colours
@@ -396,4 +396,4 @@ function crew5Draw(m){const o=m.o5;if(!o)return;const g=ctx,Q=REG[m.r],rim=Q.rim
   const x=1000,s=crew5Stats(l);text(C.n,x,96,36,l.col.ring,'left',SF,'700');text(C.from,x,128,16,'#c9bccf','left',SF,'italic 500');let y=160;for(const t of wrapText(C.d,246,15.5,SF)){text(t,x,y,16.5,'#efe4ee','left',SF,'500');y+=22}y+=12;text(C.arm,x,y,17,'#ffb98a','left',SF,'600');y+=24;for(const t of wrapText(C.play,246,15,SF)){text(t,x,y,16,'#d8cddf','left',SF,'500');y+=21}y+=12;const bc=c5min(l.col.scarf,.42,1);for(const [n,v,a,b] of [['Health',s.hp,3.4,7],['Speed',s.run,.7,1.16],['Reach',s.reach,.72,1.26],['Power',s.dmg,.5,1.32],['Weight',s.weight,.55,1.32],['Quick',2-s.spd,.6,1.18]]){c5bar(x,y,n,v,a,b,bc);y+=23}y+=12;const hy=y;hint(['@swap',s.special],x,y,'left','#fff3dc',18);y+=28;for(const t of wrapText(s.text,246,15,SF)){text(t,x,y,16,'#d8cddf','left',SF,'500');y+=21}
   text(l.name,830,ly+40,22,'#fff','center',SF,'700');const q=L[o.sel];hint(q.lr||q.sw?['@left','@right','change','@up','@down','choose','@back','done']:['@confirm','select','@up','@down','choose','@back','done'],122,H-40,'left')}
 }
-const CREW5={apply:crew5Apply,clean:crew5Clean,stats:crew5Stats,random:crew5Random,def:crew5Default,apart:crew5Apart,CH:C5CH,WIN:C5WIN,ENT:C5ENT,special:crew5Special,cool:()=>{c5cd=0},win:crew5Win,enter:crew5Enter,MOVES,get u(){return c5u}};
+const CREW5={apply:crew5Apply,clean:crew5Clean,stats:crew5Stats,random:crew5Random,def:crew5Default,apart:crew5Apart,CH:C5CH,WIN:C5WIN,ENT:C5ENT,special:crew5Special,cool:()=>{c5cd=0},win:crew5Win,enter:crew5Enter,MOVES,items:o=>c5items(o||c5u),get u(){return c5u}};

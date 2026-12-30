@@ -182,3 +182,11 @@ Dislikes
 ## Kira moving
 
 - He hated her turning round when it squashed her flat ("really weird"). A turn is her body coming round, never a squash.
+
+## Playing with other people, and how to work
+
+- Ask real design questions instead of guessing.
+- Don't call the fighting mode "Brawlhalla" anywhere.
+- Bets are teeth only. Never real money.
+- In Scars fights, everybody is their own online person holding her weapons.
+- A freeze or a crash comes before any new thing.
