@@ -18,8 +18,8 @@ Likes
 - Different people remember the same thing differently, and some of them are wrong.
 
 Dislikes
-- Cringe: speeches, catchphrases, quips in the middle of something serious, saying the feeling out loud, "you don't have to do this", film-trailer lines.
-- Goofy in Scars. It's 18+. Dark, sad, bloody, sometimes frightening. Dry humour is fine if the person saying it isn't joking.
+- Cringe: speeches, catchphrases, quips in the middle of something serious, saying the feeling out loud, film-trailer lines.
+- Goofy in Scars. It's 18+. Dark, sad, bloody, sometimes frightening. Kira can be funny because she's rude and quick, never because the game is being silly.
 - Bosses being nice at the end. No kind last words, no lesson, no forgiveness.
 - Threads' lines turning up in Scars.
 
@@ -39,11 +39,38 @@ How he rewrites lines himself (the Nettle ending, 1.24.1). This matters more tha
 - An accusation is said straight: "Why did you kill them all."
 - Cut the last line of any sad exchange and see if it's better. It usually is.
 
-Who talks how
-- **Kira**: early twenties. Few words, blunt, tired, not cruel for fun. Doesn't care about killing strangers or bosses and never says anything nice over them. Does care about people she knew. Doesn't believe the stories about the giant and doesn't much care: she cares about who took her mum and gave her the scar.
-- **Yellow** (Threads): cool head, clever, doesn't know everything. Not a computer.
-- **The First**: polite, patient, awful.
-- **The Returning Man** (Scars): talks normally now. Angry about his scars and about losing. Hates people.
+Who talks how. Yellow and Kira must never sound the same. If you could swap the name on a line, rewrite it.
+
+**Yellow** (Threads): cold, calm, tired.
+- He's been through all of it already and then had to do more. He wanted to live a life, and he lost his wife and everything else.
+- Says as little as he can. Short, flat, no jokes, no swearing to make a point. Silence is an answer.
+- "ye." / "That doesn't matter anymore." / "You done."
+- The raw, broken lines in the table above belong to his scenes and people in his kind of grief, not to Kira's everyday talk.
+
+**Kira** (Scars): twenty-something, hot, sharp, has a mouth on her.
+- She's lost a lot too, but she's young. She still makes jokes sometimes.
+- In serious moments the jokes stop: angry and calculated.
+- Disgusted by the rich, and says it straight to their face, then plays innocent about it.
+- Swears when something's worth swearing at. Not every line.
+- When something mad happens she reacts like a real person would. Then she works it out, and then she's cold about it.
+- Will tell somebody once that they don't have to do this. Once. If they say yes they do: fine, she'll kill them, then. No pleading.
+- Doesn't care about killing strangers or bosses and says nothing nice over them. Does care about people she knew.
+- Doesn't believe the stories about the giant. Cares about who took her mum and gave her the scar.
+
+The owner's own examples for her (the feel of it, not lines to paste everywhere):
+| When | Her |
+| --- | --- |
+| A guard makes a crack about her face | "Yeah, you people are scum." "What? Who do you think you're talking to?" "Oh, sorry. Am I not meant to talk to you like that?" |
+| The masked man turns up | "What the fuck are you doing here." / "You. I'm going to beat the shit out of you." |
+| Something impossible happens | "Whoa, what the fuck." |
+| Somebody who could still walk away | "Stop. You don't have to do this." "Yes I do." "Fine. I'll just have to kill you, then." |
+
+Not too cringe: no speeches, no action-film one-liners, one good line and then get on with it.
+
+**The First**: polite, patient, awful.
+**The Returning Man** (Scars): talks normally now. Angry about his scars and about losing. Hates people.
+**The rich in the Eyes**: think she's beneath them and are shocked to be spoken to.
+**High Command**: bored, cruel, just at work.
 
 ## Story scenes
 
