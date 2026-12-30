@@ -158,3 +158,4 @@ Dislikes
 - New places looked too much like each other. They should be real caves, like Threads, and each one different.
 - Words on screen need time to be read.
 - Show him menus and movement too, not only places and bosses.
+- A hole in a wall goes through the wall she walks up to. The background is far away, so nothing can come through it.

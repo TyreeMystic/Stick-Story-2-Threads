@@ -28,8 +28,8 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 ## Looks
 - [x] Redraw every plain mini boss as grand as the main ones
 - [ ] Chests, rocks and props that match the backgrounds. Backgrounds up to Threads
-- [ ] Smoother run and turns, hair and clothes react more, better hurt and tired poses
-- [ ] Menus: dark and clean with big art of Kira, red light and triangles. Look at how similar games do it first
+- [x] Smoother run and turns, hair and clothes react more, better hurt and tired poses
+- [x] Menus: dark and clean with big art of Kira, red light and triangles. Look at how similar games do it first
 
 ## Places
 - [x] Orphan house. Boss: the matron who sold the children, sweet voice, "darling". Somebody Kira knows was sold there. Small and frightening
@@ -45,7 +45,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] Rebuilt as jobs get done: market with the new shops, a graveyard. Her house stays gone
 - [x] Four shopkeepers, anime, no horns, each knows a little of something bigger: sleepy girl in a huge coat (charms), quiet boy in a fox mask (weapon looks), loud one-armed woman with a red braid (upgrades), polite man with his eyes shut (secrets and maps)
 - [x] Charms: one worn at a time. Change a move, big risk for big reward, weird ones, exploring ones
-- [ ] The Eyes: casino (roulette, cards, betting on prisoners running for their freedom), fight club, masked ball, robbing mansions. Kill everyone if you like, but the next one is guarded harder, and dying on a job loses that loot for good **(done: roulette, the Run, cards, the Pit. Not done: masked ball, more mansions to rob, harder guards each time)**
+- [ ] The Eyes: casino (roulette, cards, betting on prisoners running for their freedom), fight club, masked ball, robbing mansions. Kill everyone if you like, but the next one is guarded harder, and dying on a job loses that loot for good **(done: roulette, the Run, cards, the Pit. Three houses to rob, more and tougher guards each time, a safe, an alarm. Not done: masked ball)**
 - [ ] Teeth harder to come by, or prices up
 - [x] Sad people: waiting for somebody dead, freezing or ill, sorry for something, forgotten
 - [x] Hints about how the giant fell: people disagree, very rare paintings by mad people, bits of body you notice
@@ -66,3 +66,12 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - `part5_scars_folk.js`: sad people, wall paintings, his notes, the Pit, the tables, the graves, the hatch. `part5_scars_open.js`: the opening.
 - `scars_audio/places.py`: the five new songs. They land in `part5_scars_songs2.js`.
 
+## After his first look (30 Dec)
+- [x] Hole goes through the real wall at the end of the street, not the background
+- [x] Nothing floats round any boss. `person()` in grand3 no longer draws `halo` for anybody
+- [x] `part5_scars_dark.js`: the Undertow is an ancient shark, and Matron, the Lodger, the General and the Returning Man are nearly black
+- [x] `part5_scars_faces.js`: Lull, Kit, Ada and Mr Vesper are tall anime people with real faces, and stand next to the list in their shops
+- [x] `part5_scars_rock.js`: each new area has its own rock, roof, walls, shelves and soil (`R.lk`)
+- [x] `part5_scars_front.js`: pause, journal, clothes, shops and bag all share `SC5.MB` / `SC5.BIG` / `SC5.SLASH`
+- [x] `part5_scars_step.js`: turning, breathing, limping, being hit
+- [x] `part5_scars_rob.js`: Pennick in the market, three houses
