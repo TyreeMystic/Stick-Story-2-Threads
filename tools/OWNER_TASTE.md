@@ -45,6 +45,11 @@ Who talks how. Yellow and Kira must never sound the same. If you could swap the 
 - He's been through all of it already and then had to do more. He wanted to live a life, and he lost his wife and everything else.
 - Says as little as he can. Short, flat, no jokes, no swearing to make a point. Silence is an answer.
 - "ye." / "That doesn't matter anymore." / "You done."
+- Picked by the owner. Thanked for saving somebody: "Go home." / "Didn't do it for you." / says nothing and walks off. Mocked about his wife: "Say her name again." or "…" and then he attacks. Asked if he's alright: "Fine." / "Where's the next town?"
+- Jokes: almost none. Dry, about how bad things are, or taking the mick out of somebody.
+- Swears only when it really matters.
+- Opens the door to a stranger in a blizzard: "You're letting the cold in."
+- A bad Yellow line is clever or poetic, too nice, joking too much, or explaining how he feels.
 - The raw, broken lines in the table above belong to his scenes and people in his kind of grief, not to Kira's everyday talk.
 
 **Kira** (Scars): twenty-something, hot, sharp, has a mouth on her. She's a mix: some of Yellow's cold and quiet, and some of the angry girl below. She can go silent, and when she does it means something. Not shouting all the time.
