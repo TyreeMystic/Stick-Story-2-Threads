@@ -57,7 +57,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] No kind last words from bosses
 - [x] After the credits Yellow's line is "You're letting the cold in."
 - [x] Foe book: Kira's own notes and drawings
-- [ ] Music and sounds for all of it, whatever suits each place **(done: a song each for the five new places. Not done: sounds of their own for the new enemies and bosses, they borrow others)**
+- [ ] Music and sounds for all of it, whatever suits each place **(done: a song each for the five new places. the five new bosses have their own warning noises, in `part5_scars_audio.js`, made from recordings already in the game. Not done: new recordings, and noises for the new ordinary enemies)**
 
 ## Where the newest things live
 - `part5_scars_dig.js`: the digger (`SC5.DIG`) that makes rooms, tunnels, drops, shelves, secrets. New props and foes. `part5_scars_l_orphan.js`, `part5_scars_l_side.js`: the five new places, their doors (`gt`) and `SC5.UP` (which area each belongs to). `SC5.L.check()` finds holes and floating things.
@@ -75,3 +75,14 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] `part5_scars_front.js`: pause, journal, clothes, shops and bag all share `SC5.MB` / `SC5.BIG` / `SC5.SLASH`
 - [x] `part5_scars_step.js`: turning, breathing, limping, being hit
 - [x] `part5_scars_rob.js`: Pennick in the market, three houses
+
+## Makeover, 1.36.0 (30 Dec, local branch `scars-makeover`, not released)
+- [x] Title: the card, outfit, place, song and triangle all come from the save that's showing. Wiping one needs asking twice, and moving off it cancels
+- [x] Pause, health ring, shop messages and weapon swap run on the game's clock (`S.t`), not on how often the screen draws. Drawing extra frames changes nothing on any menu screen
+- [x] A job she's pinned (`k9.pn`) isn't replaced when she finds a new one. The guide forgets old routes when the save changes
+- [x] `SC5.L.check()`: 59 down to 15. `shore` and `tidy` in `part5_scars_land.js`. The 15 left are the lake's stones, one shaft, a long rope, and a desk, a cell and a bell stood in front of things on purpose
+- [x] Crossing a border: 13 on foot and 8 shafts all keep her speed, and the picture doesn't jump
+- [x] All 25 bosses start, use their moves and never hit twice at once. First swings slowed for the General, the Masked Man, the Returning Man, the White Hare, the wrong one and the knitter
+- [x] `part5_scars_alive.js`: swings, the shark under the ice, a heartbeat in the ribs, far-off shelling, lamps going out behind her
+- [ ] Still to do from the makeover list: a new look at each main area and the opening, chests and crates redrawn, Kira's own animation, camera while fighting, the 30 jobs and the skill triangle gone through one by one, teeth prices, Rime with the sound off, a run from start to credits by hand, the Windows app itself
+
