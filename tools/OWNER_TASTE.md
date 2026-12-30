@@ -166,3 +166,8 @@ Dislikes
 - He didn't like any of the first three goes at the anime people (thick outlines, flat front-on faces, then strand-by-strand painted hair). The fourth (long thin face, grey coat) was "ugly" too, above all the face shape. He wants cute, like Uravity: short round face, big round shiny eyes, soft cheeks, small nose and mouth. Clothes in between: not babyish (no pillows, frills or ducks) but not too adult either, in colours that go with their hair and eyes. Same height as Kira on the street, about four and a half heads, not long and not skinny. Our own characters though, never her. The fifth is `part5_scars_anime2.js`.
 - Later the same day he went off that version ("I no longer like their current look"). He wants all four clearly grown up, stylish and a bit more revealing, still dressed for work, each with a different skull, stance and way of moving. `part5_scars_people.js` is that version. He said they looked too thin, so they're all about a third broader now (`WD` in that file). Never draw them thin. Only these four are anime people; nobody else gets a face.
 - Lull isn't based on Uravity or anybody else's character, and never will be. Same for the rest.
+
+## Weapons (30 Dec)
+
+- Kira's weapons "feel a bit poo", a bit boring. He loves the scarf in Threads, above all the twin scarves. He wants every weapon to feel as good as the scarf, each with its own way of playing.
+- Lots of enemies can be beaten by spamming. He doesn't want that.

@@ -108,3 +108,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] The journal says to sit by the red fire after the triangle. It used to point through a solid wall
 - [x] Shading on people is worked out at half size, so it costs less. The street now draws within about 7% of 1.35.0
 - [ ] A person playing it through by hand. The Windows app itself. A real graphics card
+
+## Tougher heavies (not released)
+- [x] Driller (`part5_scars_heavy.js`): the drill blocks the front, slow to turn, charges and digs in if he misses, spins if she stays behind him or hammers the drill. Before this any hit cancelled his swing
+- [ ] The same for the sawyer and the stag, each with its own answer
