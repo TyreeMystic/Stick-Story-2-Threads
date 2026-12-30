@@ -4,7 +4,7 @@ const {X,Y,OX,OY,mix,h9,rr,tex,K5,F5,INKW}=SC5.H,Lz=SC5.L,{REG,LIB,kn,say9}=Lz,{
 const hr=()=>k9().hr||(k9().hr={}),did=i=>!!((k9()||{}).hr||{})[i];
 // ---- what she can come away with
 const teeth=n=>{k9().te+=n;snd('bell',{v:.6});kn('Teeth',n+' of them')},mats=o=>{const m=k9().mt||(k9().mt={w:0,i:0,c:0});for(const k in o)m[k]=(m[k]||0)+o[k]},wear=(id)=>{const k=k9(),o=SC5.F.list.find(q=>q.id===id);k.own=k.own||['own'];if(k.own.includes(id)){teeth(60);return}k.own.push(id);snd('cloth',{v:1});snd('chimes',{v:.6});kn(o.n,'It’s hers now')};
-const dyeL=()=>{const k=k9();k.dyo=k.dyo||['none'];return SC5.F.dyes.filter(d=>!k.dyo.includes(d.id))},dye=id=>{const L=dyeL(),d=L.find(q=>q.id===id)||L[0];if(!d){teeth(30);return}k9().dyo.push(d.id);snd('ink',{v:.9});kn(d.n,'A colour for anything she owns')};
+const dyeL=()=>{const k=k9();k.dyo=k.dyo||['none'];return SC5.F.dyes.filter(d=>!k.dyo.includes(d.id)&&d.id!=='closed')},dye=id=>{const L=dyeL(),d=L.find(q=>q.id===id)||L[0];if(!d){teeth(30);return}k9().dyo.push(d.id);snd('ink',{v:.9});kn(d.n,'A colour for anything she owns')};
 const fin=(i,go)=>{if(did(i))return;hr()[i]=1;go&&go();SC5.keep()};
 const glow=(g,x,y,r,c,a)=>{g.save();g.globalCompositeOperation='lighter';const m=g.createRadialGradient(x,y,1,x,y,r);m.addColorStop(0,`rgba(${c},${a})`);m.addColorStop(1,`rgba(${c},0)`);g.fillStyle=m;g.fillRect(x-r,y-r,r*2,r*2);g.restore()},tooth=(g,x,y,s=6)=>SC5.H.tooth(g,x,y,s);
 const ring9=(g,x,y,r,w,c)=>{for(const [k,q] of [[w+4,INKW],[w,c]]){g.strokeStyle=q;g.lineWidth=k;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke()}},ask=(n,c,L,pick)=>{S.ask={f:{n,c},L,i:0,t:0,pick};S.mode='ask'};
