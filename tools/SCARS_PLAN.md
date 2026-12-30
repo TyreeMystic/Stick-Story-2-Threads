@@ -76,7 +76,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] `part5_scars_step.js`: turning, breathing, limping, being hit
 - [x] `part5_scars_rob.js`: Pennick in the market, three houses
 
-## Makeover, 1.36.0 (30 Dec, local branch `scars-makeover`, not released)
+## Makeover, first part (1.36.0, released 30 Dec)
 - [x] Title: the card, outfit, place, song and triangle all come from the save that's showing. Wiping one needs asking twice, and moving off it cancels
 - [x] Pause, health ring, shop messages and weapon swap run on the game's clock (`S.t`), not on how often the screen draws. Drawing extra frames changes nothing on any menu screen
 - [x] A job she's pinned (`k9.pn`) isn't replaced when she finds a new one. The guide forgets old routes when the save changes

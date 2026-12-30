@@ -260,10 +260,12 @@ const NUM=['q','tl','dy','ln','op'],tick=(id,t)=>{const s=st(id),F=FG[id],k=now(
  let d=t-s.lt;if(d<0||d>40)d=40;s.lt=t;const v=SPD[k]&&SPD[k][id]||.09,e=1-Math.pow(1-v,d);if(d){for(const n of NUM)s.p[n]+=((q[n]||0)-s.p[n])*e;for(const n of ['h1','h2'])if(q[n])for(const i of [0,1])s.p[n][i]+=(q[n][i]-s.p[n][i])*e}
  // eyes: never in step with each other
  const b=(t*1.0+id.charCodeAt(3)*37)%(id==='t_ada'?173:id==='t_kit'?231:287),bl=b<5||id==='t_kit'&&b>14&&b<18;s.p.lid=q.lid===2||bl?2:q.lid||0;s.p.gx=q.gx||0;s.p.mo=q.mo||'n';return s};
-let HF=1;const draw=id=>(g,t)=>{const F=FG[id],s=tick(id,t),m=g.getTransform(),z=560/F.h,lv=Math.hypot(m.a,m.b)*z<.24?1:0;g.save();g.imageSmoothingQuality='high';g.scale(z,z);g.translate(0,-F.h);setK(LW9[lv]);
- const put=(k,a=0,q)=>{if(typeof F[k]!=='function')return;const h=bake(id,k,q&&{lid:q.lid,gx:q.gx,mo:q.mo},lv),v=PV[k]||[0,900];if(!h)return;g.save();if(a){g.translate(...v);g.rotate(a);g.translate(-v[0],-v[1])}if(k==='head'&&HF<0){g.translate(-8,0);g.scale(-1,1)}g.drawImage(h.c,h.X,h.Y,h.w,h.h);g.restore()};
+// they came out too thin. everybody's broader, a bit shorter in the leg, and the head's kept its own shape on top
+const WD=1.24,TL9=.91,HX=1.13,HY=1.09;
+let HF=1;const draw=id=>(g,t)=>{const F=FG[id],s=tick(id,t),m=g.getTransform(),z=560/F.h,lv=Math.hypot(m.a,m.b)*z<.24?1:0;g.save();g.imageSmoothingQuality='high';g.scale(z*WD,z*TL9);g.translate(0,-F.h);setK(LW9[lv]);
+ const put=(k,a=0,q)=>{if(typeof F[k]!=='function')return;const h=bake(id,k,q&&{lid:q.lid,gx:q.gx,mo:q.mo},lv),v=PV[k]||[0,900];if(!h)return;g.save();if(a){g.translate(...v);g.rotate(a);g.translate(-v[0],-v[1])}if(k==='head'||k==='locks'){g.translate(0,486);g.scale(HX/WD,HY/TL9);g.translate(0,-486)}if(k==='head'&&HF<0){g.translate(-8,0);g.scale(-1,1)}g.drawImage(h.c,h.X,h.Y,h.w,h.h);g.restore()};
  setC(F,(g2,k)=>{const h=bake(id,k,null,lv);g2.drawImage(h.c,h.X,h.Y,h.w,h.h)});F.live(g,s.p,t,put);setK(1);g.restore()};
-const SIZE={t_lull:.17,t_kit:.176,t_ada:.172,t_ves:.182};
+const SIZE={t_lull:.18,t_kit:.186,t_ada:.182,t_ves:.19};
 for(const id in FG){const W9=SC5.FACE.WH[id];W9[1]=SIZE[id];const d=draw(id);W9[0]=d}
 // on the street they don't turn into their own mirror image: the head comes round and the rest of them stays put. Ada's only got the one arm, and it's always the same one
 {const F=SC5.FACE,s0=F.stand;F.stand=function(g,id,x,y,f,t){if(!FG[id])return s0.call(this,g,id,x,y,f,t);if(id==='t_lull')x-=44;g.save();g.translate(x,y-58);g.scale(.52,1);const m=g.createRadialGradient(0,0,10,0,0,84);m.addColorStop(0,'rgba(8,3,18,.62)');m.addColorStop(.6,'rgba(8,3,18,.4)');m.addColorStop(1,'rgba(8,3,18,0)');g.fillStyle=m;g.fillRect(-84,-84,168,142);g.restore();HF=f<0?-1:1;try{s0.call(this,g,id,x,y,1,t)}finally{HF=1}}}
