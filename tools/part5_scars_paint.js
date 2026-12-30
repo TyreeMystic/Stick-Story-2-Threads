@@ -41,4 +41,18 @@ P5Rig.paint9=(A9,R,C,b,q,s,o)=>{if(!SC5.on&&!(SC5.world&&SC5.world()))return 1;c
  {const z=.62*s*q,p=weave(),H9=b.j&&b.j.head,hy=H9?(H9[1]-b.y)*q+cy+19*s*q:0;
   R.globalCompositeOperation='copy';R.globalAlpha=1;R.drawImage(C.a,0,0);R.globalCompositeOperation='source-in';R.save();R.translate(cx,cy);R.scale(z*(b.f||1),z);const pt=weave.p||(weave.p=R.createPattern(p,'repeat'));R.fillStyle=pt;R.fillRect(-w/z,-h/z*1.5,w/z*2,h/z*2.5);R.restore();A9.save();A9.beginPath();A9.rect(0,hy,w,h);A9.clip();A9.globalCompositeOperation='soft-light';A9.globalAlpha=.75;A9.drawImage(C.c,0,0);A9.restore()}
  A9.globalAlpha=1;return .74};
+// ---- and the animals, which don't have a body like people do. same light, same brush, and a bit shaved off the thick line. l,u,r,d is the room round them
+const BT=[null,null,null];SC5.beast=(g,x,y,l,u,r,d,o,fn)=>{if(!lv())return fn(g);const m=g.getTransform(),q=Math.min(o.cap||3,Math.max(1,Math.hypot(m.a,m.b))),w=Math.ceil((l+r)*q),h=Math.ceil((u+d)*q);
+ for(let i=0;i<3;i++){const c=BT[i];if(!c)BT[i]=B.mk(w,h),BT[i].x=BT[i].getContext('2d');else if(c.width<w||c.height<h){c.width=Math.max(w,c.width);c.height=Math.max(h,c.height)}}
+ const [a,b,c]=BT,A=a.x,R=b.x,C=c.x,box=k=>{k.setTransform(1,0,0,1,0,0);k.globalAlpha=1;k.globalCompositeOperation='source-over'};for(const k of [A,R,C]){box(k);k.clearRect(0,0,w+2,h+2)}
+ const P=(k,s9,dx,dy)=>k.drawImage(s9,0,0,w,h,dx||0,dy||0,w,h);
+ A.save();A.beginPath();A.rect(0,0,w,h);A.clip();A.setTransform(q,0,0,q,(l-x)*q,(u-y)*q);A.lineCap='butt';A.lineJoin='miter';fn(A);A.restore();box(A);
+ // shave the line
+ {const k=(o.ink==null?1.15:o.ink)*q;if(k>.3){P(R,a);for(let i=0;i<4;i++){const t=i*TAU/4+.78;R.globalCompositeOperation='destination-in';P(R,a,Math.cos(t)*k,Math.sin(t)*k)}A.clearRect(0,0,w,h);P(A,b)}}
+ const tint=(k,col,dx,dy,al)=>{box(R);R.clearRect(0,0,w,h);P(R,a);R.globalCompositeOperation='source-in';R.fillStyle=col;R.fillRect(0,0,w,h);R.globalCompositeOperation='destination-out';P(R,a,dx,dy);C.globalAlpha=al;P(C,b);C.globalAlpha=1};
+ // everything goes on one sheet, then down over them in one go. dark side, then light side
+ const z=o.z||1;tint(C,'#1c0828',3.2*z*q,-3.4*z*q,.24);tint(C,'#1c0828',8*z*q,-7*z*q,.2);tint(C,'#ffeed8',-3*z*q,3.6*z*q,.2);
+ A.globalCompositeOperation='source-atop';P(A,c);const top=(u-(o.h||44))*q,bot=u*q+(o.fly?(o.h||44)*.5*q:0),n=A.createLinearGradient(0,top,0,bot);n.addColorStop(0,'rgba(255,240,226,.12)');n.addColorStop(.45,'rgba(20,6,30,0)');n.addColorStop(1,'rgba(20,6,30,.36)');A.fillStyle=n;A.fillRect(0,0,w,h);
+ box(R);R.clearRect(0,0,w,h);P(R,a);R.globalCompositeOperation='source-in';R.translate(l*q,u*q);const k=.62*q*z;R.scale(k*(o.f||1),k);const W=weave();R.fillStyle=weave.b||(weave.b=R.createPattern(W,'repeat'));const e=(w+h)/k;R.fillRect(-e,-e,e*2,e*2);box(R);A.globalCompositeOperation='soft-light';A.globalAlpha=.9;P(A,b);box(A);
+ g.drawImage(a,0,0,w,h,x-l,y-u,w/q,h/q)};
 }
