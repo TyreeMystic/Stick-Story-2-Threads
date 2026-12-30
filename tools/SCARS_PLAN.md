@@ -70,7 +70,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] Hole goes through the real wall at the end of the street, not the background
 - [x] Nothing floats round any boss. `person()` in grand3 no longer draws `halo` for anybody
 - [x] `part5_scars_dark.js`: the Undertow is an ancient shark, and Matron, the Parasite, the General and the Returning Man are nearly black
-- [x] `part5_scars_anime2.js` (Lull) and `part5_scars_anime3.js` (Kit, Ada, Mr Vesper): all four drawn from nothing, Kira's height, big in their shops. He picked Lull's look (30 Dec); the other three copy it
+- [x] `part5_scars_people.js`: all four shopkeepers again, as adults, with real joints. `SC5.ACT(id,'greet'|'look'|'buy'|'no',ticks)` makes them react; `pose` in each one is what they do; idle routine in `IDLE`
 - [x] `part5_scars_rock.js`: each new area has its own rock, roof, walls, shelves and soil (`R.lk`)
 - [x] `part5_scars_front.js`: pause, journal, clothes, shops and bag all share `SC5.MB` / `SC5.BIG` / `SC5.SLASH`
 - [x] `part5_scars_step.js`: turning, breathing, limping, being hit
