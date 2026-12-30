@@ -5,7 +5,7 @@ const ORD=['knife','chain','bow','daggers','sword','scythe','bnc'];
 // where each one is waiting. area, x, the row to look down from
 const AT={bow:['mine',318,44],daggers:['works',182,38],sword:['high',352,31],scythe:['snow',286,37]};
 const N9={chain:['The Chain','It reaches a long way'],bow:['The Bow','For anything too far away to reach'],daggers:['Twin Daggers','They hold on to walls'],sword:['The Big Sword','Slow, but it goes through ice'],scythe:['The Scythe','Dash through crystal with it'],bnc:['The Triangle','Not something she’s holding']};
-const SAY={bow:[['kr','That’s not a chain.'],['kr','…How many things can you be?']],daggers:[['kr','There’s two of you now.']],sword:[['kr','You got heavy.'],['kr','Good. That door’s been in my way.']],scythe:[['kr','I know this one. It was in the dream.']]};
+const SAY={bow:[['kr','That’s not a chain.'],['kr','…How many things are you?']],daggers:[['kr','There’s two of you now. Great.']],sword:[['kr','Fuck, you’re heavy.'],['kr','Good. That door’s been pissing me off.']],scythe:[['kr','I know this one. From the dream.']]};
 const own=()=>{const k=k9(),w=k.wp||[];return ORD.filter(i=>i==='knife'?!k.mi||!!(k.ba&&k.ba.f):i==='chain'?!!k.tri:w.includes(i)).sort((a,b)=>{const o=k.wo||[],p=q=>o.includes(q)?o.indexOf(q):50+ORD.indexOf(q);return p(a)-p(b)})};
 const two=()=>{const L=own(),a=(S.sv.wep||'').slice(3),i=L.indexOf(a);S.sv.wep2=L.length>1?'kr_'+L[(i+1)%L.length]:''};
 const W=SC5.W9={own,AT,has:i=>own().includes(i),next:two,
