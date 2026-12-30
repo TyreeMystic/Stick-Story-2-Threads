@@ -39,6 +39,8 @@ const SC=[
 const birds9=(g,t,a)=>{g.strokeStyle=`rgba(30,6,14,${.8*a})`;g.lineWidth=2;for(let i=0;i<13;i++){const x=((h9(i,1,3)*1500+t*(.5+h9(i,2,3)*.3))%1500)-100,y=H*(.22+h9(i,3,3)*.2)+Math.sin(t*.02+i)*8,f=Math.sin(t*.16+i*2)*4,s=.7+h9(i,4,3)*.7;g.beginPath();g.moveTo(x-7*s,y-f*s);g.quadraticCurveTo(x-2*s,y-2*s,x,y);g.quadraticCurveTo(x+2*s,y-2*s,x+7*s,y-f*s);g.stroke()}};
 // [which bit, when in it, for how long, what she says]
 const SAY=[[0,190,160,'They say he used to walk about.'],[0,372,170,'Tobb says he fell out of the sky.'],[1,30,150,'Sal says somebody pushed him.'],[1,196,190,'There’s a man on the stairs who swears he’s only asleep.'],[1,402,200,'Everyone’s got a story. I don’t believe any of them.'],[2,70,120,'And I don’t care.'],[2,214,180,'I didn’t live on him to hear about him.'],[2,412,170,'I care about the ones who came up our street.'],[3,40,130,'White masks. They took my mum.'],[3,186,110,'They left me this.'],[3,318,140,'So I don’t need to know how he fell.']];
+// long enough to read each one out loud, twice if you're slow
+for(let i=0;i<SC.length;i++){let a=[170,60,80,80][i];for(const q of SAY)if(q[0]===i){q[1]=a;q[2]=190+q[3].length*4;a+=q[2]+34}SC[i].d=a+50}
 const AT=[];{let a=0;for(const s of SC){AT.push(a);a+=s.d}AT.push(a)}const END=AT[SC.length];
 const stop=()=>{if(!P||P.out)return;P.out=1};
 const step=()=>{const p=S.p;P.t++;if(P.t===2){try{MU.stop()}catch(e){}snd('eerie',{v:.5,r:.5})}for(const [i,a] of [[0,30],[0,330],[1,300],[2,40],[2,330]])if(P.t===AT[i]+a)snd(i===2?'v_creep':'whoosh',{v:.3,r:.4});if(P.t===AT[0]+60)snd('creak',{v:.5,r:.35});if(P.t===AT[2]+2)snd('a_groan',{v:.5,r:.5});if(P.t===AT[3]+2){snd('boom',{v:.9,r:.5});snd('kratch',{v:.4,r:.7})}if(P.t%84===20&&P.t<AT[3])snd('tri_pull',{v:.1,r:.35});
@@ -47,7 +49,7 @@ const step=()=>{const p=S.p;P.t++;if(P.t===2){try{MU.stop()}catch(e){}snd('eerie
  if(P.out)P.o=(P.o||0)+1;if(P.t>=END+26||P.o>26){P=null;SC5.OPN.wake();return}
  p.b.play('stance');p.b.update(p.x,p.y,1,{floor:p.y,wind:.12})};
 const draw9=()=>{const g=ctx,t=P.t;let i=SC.length-1;while(i&&t<AT[i])i--;const n=t-AT[i],u=clamp(n/SC[i].d,0,1);g.save();SC[i].f(g,u,t);const F=i===0?Math.min(1,n/70):Math.min(1,n/26),B=(AT[i+1]-t)/26,a=1-clamp(Math.min(F,B),0,1);if(a>0){g.fillStyle=`rgba(6,2,5,${a})`;g.fillRect(0,0,W,H)}g.fillStyle='#050204';const h=54;g.fillRect(0,0,W,h);g.fillRect(0,H-h,W,h);
- for(const [s,b,d,q] of SAY){const m=t-AT[s]-b;if(m<0||m>d)continue;const k=clamp(Math.min(m/18,(d-m)/18),0,1);g.globalAlpha=k;g.shadowColor='#000';g.shadowBlur=14;const L9=s===3;text(q,L9?W*.045:W/2,L9?H*.52:H-104,L9?32:30,q==='And I don’t care.'?'#ff9a8a':'#fff0e4',L9?'left':'center',SF,'italic 600');g.shadowBlur=0;g.globalAlpha=1}
+ for(const [s,b,d,q] of SAY){const m=t-AT[s]-b;if(m<0||m>d)continue;const k=clamp(Math.min(m/18,(d-m)/18),0,1);g.globalAlpha=k;g.shadowColor='#000';g.shadowBlur=14;const L9=s===3;text(q,L9?W*.045:W/2,L9?H*.52:H-104,L9?34:33,q==='And I don’t care.'?'#ff9a8a':'#fff0e4',L9?'left':'center',SF,'italic 600');g.shadowBlur=0;g.globalAlpha=1}
  if(P.h>4){g.globalAlpha=.9;text('hold to skip',W-150,H-24,16,'#c9aebb','center',SF,'500');K5(g,'#ff4a62',3,[[W-220,H-10],[W-220+140*Math.min(1,P.h/46),H-10]])}if(P.o){g.globalAlpha=Math.min(1,P.o/26);g.fillStyle='#060205';g.fillRect(0,0,W,H)}g.restore()};
 let WK=0;
 SC5.OPN={off(){P=null;if(S&&S.p)delete S.p.b.draw;WK=0},on:()=>!!P,go(){if(!L)make();P={t:0,h:0}},st:()=>P,at:(i,n)=>{P.t=AT[i]+n},

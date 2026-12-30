@@ -148,3 +148,13 @@ Dislikes
 - Short, plain answers. Never push without a yes, each time.
 - Quick small tests in the arena (`tools/scars_test/`), not long ones.
 - He'd rather wait than get something half done. Say honestly what isn't finished.
+
+## What he said about the first try at the big update (30 Dec)
+
+- Bosses: as dark as possible. Nothing floating round or over them (he hated the paper dolls and the flags: "random ass balloons"). A weapon has to make sense for who they are (Matron's crook made her look like a shepherd). No joke props (the chimney and lamp on the fish). Big size is good. No textured or wrinkly skin on people.
+- The fish boss is a huge ancient shark.
+- Shopkeepers: proper anime people with real faces, big eyes and real hair, not ring heads. Serious, not cute. Tall enough to look like grown people next to Kira. Original characters, not copies.
+- Nothing flat or clip-art in the world. Holes in walls need a real wall round them. Graves don't go outside a shop.
+- New places looked too much like each other. They should be real caves, like Threads, and each one different.
+- Words on screen need time to be read.
+- Show him menus and movement too, not only places and bosses.
