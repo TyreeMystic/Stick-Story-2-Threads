@@ -13,48 +13,56 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] Moves (`part5_scars_moves.js`): weapon wheel (tap = next, hold = wheel, move weapons about in it), swap strike, up + attack launch and air combos, slam, chain throw (keep hold), yank to heavy foes, square cage block and freezing parry (after the First only), The Triangle weapon (10 mini bosses, bounces through everyone close, uses the ring)
 
 ## Fighting
-- [ ] Weapons page in the pause menu with reordering
-- [ ] Her wounds: cuts and blood ON the clothes and the unscarred side of the face, never the scar. By share of health lost: one hit = a little, nearly dead = the most, whatever her max is. Goes back when healed. Must work on every machine
-- [ ] Enemy wounds: stabs, bruises, cuts; more blood; sometimes guts; the big sword can split people in half
-- [ ] Bodies and dropped weapons fall, stay on the floor, then melt. Big bosses' bodies stay until she comes back
-- [ ] The triangle on her back goes faint as she gets hurt, along with the blood, and comes back when she heals (his idea)
-- [ ] Dying leaves a triangle with her teeth in it to collect
-- [ ] Smarter foes: block, dodge, punish spamming. Harder the deeper she goes
-- [ ] New foes: an ambusher in the dark; elites with boss moves (High Command masked hunters, fighters after the triangle, one of its own in each area)
-- [ ] Bosses get more moves, and do something while they wait
-- [ ] Difficulty picked at the start: easy, normal, hard, Open Wound
-- [ ] Foes' weapons go through the floor when they stand about
+- [x] Weapons page in the pause menu with reordering
+- [x] Her wounds: cuts and blood ON the clothes and the unscarred side of the face, never the scar. By share of health lost: one hit = a little, nearly dead = the most, whatever her max is. Goes back when healed. Must work on every machine
+- [x] Enemy wounds: stabs, bruises, cuts; more blood; sometimes guts; the big sword can split people in half
+- [x] Bodies and dropped weapons fall, stay on the floor, then melt. Big bosses' bodies stay until she comes back
+- [x] The triangle on her back goes faint as she gets hurt, along with the blood, and comes back when she heals (his idea)
+- [x] Dying leaves a triangle with her teeth in it to collect
+- [x] Smarter foes: block, dodge, punish spamming. Harder the deeper she goes
+- [x] New foes: an ambusher in the dark; elites with boss moves (High Command masked hunters, fighters after the triangle, one of its own in each area)
+- [x] Bosses get more moves, and do something while they wait
+- [x] Difficulty picked at the start: easy, normal, hard, Open Wound
+- [x] Foes' weapons go through the floor when they stand about
 
 ## Looks
-- [ ] Redraw every plain mini boss as grand as the main ones
+- [x] Redraw every plain mini boss as grand as the main ones
 - [ ] Chests, rocks and props that match the backgrounds. Backgrounds up to Threads
 - [ ] Smoother run and turns, hair and clothes react more, better hurt and tired poses
 - [ ] Menus: dark and clean with big art of Kira, red light and triangles. Look at how similar games do it first
 
 ## Places
-- [ ] Orphan house. Boss: the matron who sold the children, sweet voice, "darling". Somebody Kira knows was sold there. Small and frightening
-- [ ] Drowned quarter. Boss: something huge under the ice
-- [ ] The ribs. Boss: a parasite the giant caught as it rotted, still beating
-- [ ] Old battlefield. Boss: a general who thinks the war is still on
-- [ ] The Returning Man's own secret place, with notes on the way ("returns", "I'll always be"). Scarred, angry, no ink in him, talks normally: "Another one. Always another one." "You smell like him." Zips across, and higher up, twice at a time. One of the hardest. Dies sadly and Kira doesn't care. Gives his katana look, his double zip as a charm and his coat
-- [ ] More caves. Longer, taller areas. Secret rooms everywhere. Other hidden bosses. Ways that open with later weapons. New places are side places
+- [x] Orphan house. Boss: the matron who sold the children, sweet voice, "darling". Somebody Kira knows was sold there. Small and frightening
+- [x] Drowned quarter. Boss: something huge under the ice
+- [x] The ribs. Boss: a parasite the giant caught as it rotted, still beating
+- [x] Old battlefield. Boss: a general who thinks the war is still on
+- [x] The Returning Man's own secret place, with notes on the way ("returns", "I'll always be"). Scarred, angry, no ink in him, talks normally: "Another one. Always another one." "You smell like him." Zips across, and higher up, twice at a time. One of the hardest. Dies sadly and Kira doesn't care. Gives his katana look, his double zip as a charm and his coat
+- [ ] More caves. Longer, taller areas. Secret rooms everywhere. Other hidden bosses. Ways that open with later weapons. New places are side places **(done: secret rooms in the five new places, caves under every area. Not done: more hidden bosses besides the Returning Man)**
 - [ ] The whole map as big as it can be and still be good
 
 ## Town
-- [ ] Hatch in her burnt house: press up, it lifts, drop in, it closes. Leads to the Shrine with no loading
-- [ ] Rebuilt as jobs get done: market with the new shops, a graveyard. Her house stays gone
-- [ ] Four shopkeepers, anime, no horns, each knows a little of something bigger: sleepy girl in a huge coat (charms), quiet boy in a fox mask (weapon looks), loud one-armed woman with a red braid (upgrades), polite man with his eyes shut (secrets and maps)
-- [ ] Charms: one worn at a time. Change a move, big risk for big reward, weird ones, exploring ones
-- [ ] The Eyes: casino (roulette, cards, betting on prisoners running for their freedom), fight club, masked ball, robbing mansions. Kill everyone if you like, but the next one is guarded harder, and dying on a job loses that loot for good
+- [x] Hatch in her burnt house: press up, it lifts, drop in, it closes. Leads to the Shrine with no loading
+- [x] Rebuilt as jobs get done: market with the new shops, a graveyard. Her house stays gone
+- [x] Four shopkeepers, anime, no horns, each knows a little of something bigger: sleepy girl in a huge coat (charms), quiet boy in a fox mask (weapon looks), loud one-armed woman with a red braid (upgrades), polite man with his eyes shut (secrets and maps)
+- [x] Charms: one worn at a time. Change a move, big risk for big reward, weird ones, exploring ones
+- [ ] The Eyes: casino (roulette, cards, betting on prisoners running for their freedom), fight club, masked ball, robbing mansions. Kill everyone if you like, but the next one is guarded harder, and dying on a job loses that loot for good **(done: roulette, the Run, cards, the Pit. Not done: masked ball, more mansions to rob, harder guards each time)**
 - [ ] Teeth harder to come by, or prices up
-- [ ] Sad people: waiting for somebody dead, freezing or ill, sorry for something, forgotten
-- [ ] Hints about how the giant fell: people disagree, very rare paintings by mad people, bits of body you notice
+- [x] Sad people: waiting for somebody dead, freezing or ill, sorry for something, forgotten
+- [x] Hints about how the giant fell: people disagree, very rare paintings by mad people, bits of body you notice
 
 ## Story
-- [ ] New opening: red sunrise through the eye, slow look over the place, Kira talking (she's heard stories, doesn't believe them, cares about who took her mum), then she wakes up in bed, gets up, and nobody tells you anything
-- [ ] Every boss gets a proper entrance and death scene
-- [ ] Every line in Scars rewritten to the voices in OWNER_TASTE.md
-- [ ] No kind last words from bosses
-- [ ] After the credits Yellow's line is "You're letting the cold in."
-- [ ] Foe book: Kira's own notes and drawings
-- [ ] Music and sounds for all of it, whatever suits each place
+- [x] New opening: red sunrise through the eye, slow look over the place, Kira talking (she's heard stories, doesn't believe them, cares about who took her mum), then she wakes up in bed, gets up, and nobody tells you anything
+- [x] Every boss gets a proper entrance and death scene
+- [x] Every line in Scars rewritten to the voices in OWNER_TASTE.md
+- [x] No kind last words from bosses
+- [x] After the credits Yellow's line is "You're letting the cold in."
+- [x] Foe book: Kira's own notes and drawings
+- [ ] Music and sounds for all of it, whatever suits each place **(done: a song each for the five new places. Not done: sounds of their own for the new enemies and bosses, they borrow others)**
+
+## Where the newest things live
+- `part5_scars_dig.js`: the digger (`SC5.DIG`) that makes rooms, tunnels, drops, shelves, secrets. New props and foes. `part5_scars_l_orphan.js`, `part5_scars_l_side.js`: the five new places, their doors (`gt`) and `SC5.UP` (which area each belongs to). `SC5.L.check()` finds holes and floating things.
+- `part5_scars_wards.js`: Matron, the Undertow, the Lodger, General Always, the Returning Man.
+- `part5_scars_things.js`: charms (`SC5.CM`), weapon looks (`SC5.LK`), the four shopkeepers, What you carry (`SC5.BAG`), the foe book's notes (`NT`).
+- `part5_scars_folk.js`: sad people, wall paintings, his notes, the Pit, the tables, the graves, the hatch. `part5_scars_open.js`: the opening.
+- `scars_audio/places.py`: the five new songs. They land in `part5_scars_songs2.js`.
+
