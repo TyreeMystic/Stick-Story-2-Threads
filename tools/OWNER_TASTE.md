@@ -86,10 +86,18 @@ Not too cringe: no speeches, no action-film one-liners, one good line and then g
 - Not too cold, and never boring: each one still has something they want, something they're hiding or something odd about them. A bit of gallows humour is right.
 - They don't chat brightly, explain themselves, or thank her at length.
 
+Picked by the owner, about the world:
+- Walk up to somebody and you get "What." or "If you're not buying, move." They carry on working while they talk.
+- The giant: it's just home to most of them, and some pray to it. It depends where they live. The Eyes complain about it now and then. Button Street is in the teeth, rotten ones, so people there are always ill. The people underneath them are worse off again, filthy and grim.
+- High Command: scared, eyes on the floor, hate them quietly. Some say it was worse before.
+- Kira: she's trouble, keep away. They knew her mum. They stare at the scar. They do NOT blame her for the fire.
+- The worst day of somebody's life gets told flat, as if it's nothing. Or they act like it hasn't happened, or snap at her for asking. No tears on cue.
+- There is good here: small kind things, never said out loud.
+
 **The First**: polite, patient, awful.
 **The Returning Man** (Scars): talks normally now. Angry about his scars and about losing. Hates people.
-**The rich in the Eyes**: think she's beneath them and are shocked to be spoken to.
-**High Command**: bored, cruel, just at work.
+**The rich in the Eyes**: bored and cruel for fun, polite in a horrible way, act as if the rest of the world isn't there. Shocked to be spoken to.
+**High Command's guards**: bored and moaning about the shift, bullies who enjoy it, scared of whoever's above them.
 
 ## Story scenes
 
