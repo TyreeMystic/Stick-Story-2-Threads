@@ -1,6 +1,6 @@
 // ================= the four who keep the shops. actual people, with actual faces =================
 {
-const {X,Y,mix,h9,K5}=SC5.H,PI2=Math.PI*2,INK9='#120a14';
+const {X,Y,mix,h9,K5}=SC5.H,PI2=Math.PI*2,IK0='#120a14';let INK9=IK0,NH=0;
 // everything's drawn once, at one size, and the shop screen just stands closer. feet at 0, the top of the head round -560
 let LW=5;const G9=(g,a,b,c,d,...s)=>{const m=g.createLinearGradient(a,b,c,d);s.forEach((k,i)=>m.addColorStop(i/(s.length-1),k));return m},pth=(g,P)=>{g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++){const p=P[i];p.length===2?g.lineTo(...p):p.length===4?g.quadraticCurveTo(...p):g.bezierCurveTo(...p)}};
 const F9=(g,P,c,o={})=>{pth(g,P);g.closePath();if(o.ln!==0){g.strokeStyle=o.ik||INK9;g.lineWidth=(o.ln||1)*LW;g.lineJoin='round';g.stroke()}g.fillStyle=c;g.fill();if(o.in){g.save();g.clip();o.in(g);g.restore()}},S9=(g,P,c,w)=>{pth(g,P);g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke()};
@@ -58,13 +58,13 @@ const kit=(g,t)=>{const s=Math.sin(t*.034)*5,b=Math.sin(t*.04)*2,sk=['#eed0ba','
  F9(g,[[-44,-436+b],[-74,-418,-78,-376],[-78,-344,-48,-334],[0,-326,26,-340],[24,-364,2,-366],[-28,-364,-42,-378],[-36,-400,-32,-416]],G9(g,-76,-420,10,-330,...J),{in:g=>fold(g,[[[-74,-372],[-58,-366,-46,-376]],[[-52,-338],[-44,-350,-44,-364]],[[-18,-332],[-14,-346,-18,-360]]])});
  F9(g,[[42,-436+b],[72,-420,76,-380],[76,-350,44,-344],[4,-342,-20,-354],[-26,-372,-8,-382],[22,-378,40,-388],[36,-408,30,-418]],G9(g,70,-420,-16,-346,...J),{in:g=>fold(g,[[[72,-376],[56,-370,44,-382]],[[48,-346],[42,-360,42,-374]],[[14,-344],[10,-358,14,-374]]])});hand(g,-20,-368,1.75,sk,.78);
  F9(g,[[-30,-462+b],[-46,-442,-34,-420],[0,-402,36,-420],[46,-442,28,-462+b],[0,-446,-30,-462+b]],G9(g,-40,-460,30,-410,'#e08038','#b04a22','#702a18'),{in:g=>fold(g,[[[-34,-438],[0,-420,38,-440]],[[-26,-426],[0,-410,28,-424]]],'rgba(60,10,10,.45)')});
- g.save();g.translate(3,-502+b);g.rotate(.02);
+ if(!NH){g.save();g.translate(3,-502+b);g.rotate(.02);
  for(const [a,c,d,e,x,y,w] of [[-20,-40,-44,-10,-40,24,20],[-26,-46,-54,-26,-54,4,20],[-10,-50,-34,-4,-24,30,20]])H9(g,a,c,d,e,x,y,w,HR);
  head(g,{bk:2,skin:sk,bc:'#1c151d',eye:{c:['#5a2408','#c8741c','#ffcf6a'],lash:'#140c12',sh:.12,lk:1},eh:14,ew:21,br:{o:-2.4,m:1,i:3.2,w:3.8},mo:[.6,0,.2],on:g=>{S9(g,[[-20,17],[-12,24]],'rgba(150,60,56,.55)',1.8)}},t);
  F9(g,[[-31,2],[-44,-26,-36,-48],[-20,-70,4,-68],[32,-66,36,-38],[36,-24,33,-14],[28,-30,20,-38],[2,-34,-16,-34],[-25,-22,-26,0]],G9(g,-30,-66,30,-10,'#4e4049',...HR));
  for(const [a,c,d,e,x,y,w] of [[-22,-50,-36,-20,-31,16,15],[-15,-60,-30,-34,-22,-4,16],[-4,-62,-16,-30,-4,2,17],[6,-64,-2,-34,12,-4,16],[16,-62,16,-34,26,-6,15],[26,-58,34,-36,35,-2,12],[-8,-64,-30,-78,-42,-66,15],[4,-68,2,-88,-14,-86,15],[16,-66,28,-84,18,-92,13]])H9(g,a,c,d,e,x,y,w,HR,{hi:'rgba(255,170,120,.24)'});
  // it's paper. he's painted it more than once
- g.save();g.translate(-30,-34);g.rotate(-.5);g.scale(.74,.86);F9(g,[[-20,-14],[-30,-46],[-8,-30],[8,-30],[28,-46],[22,-14],[26,8,6,30],[0,36,-4,30],[-24,8,-20,-14]],G9(g,-20,-30,20,30,'#f4ece2','#cfc2b8','#94828a'),{in:g=>{for(const q of [-1,1]){F9(g,[[q*24,-40],[q*19,-20],[q*10,-28]],'#8a1f30',{ln:0});S9(g,[[q*17,-8],[q*10,-13,q*5,-5]],'#160c14',3.4);S9(g,[[q*20,6],[q*12,9]],'#8a1f30',2.4);S9(g,[[q*20,13],[q*11,14]],'#8a1f30',2.4)}F9(g,[[-4,22],[4,22],[0,28]],'#160c14',{ln:0});S9(g,[[0,-24],[0,-12]],'#8a1f30',4)}});g.restore();S9(g,[[-14,-38],[10,-46,35,-34]],'#7a1c2c',3);g.restore()};
+ g.save();g.translate(-30,-34);g.rotate(-.5);g.scale(.74,.86);F9(g,[[-20,-14],[-30,-46],[-8,-30],[8,-30],[28,-46],[22,-14],[26,8,6,30],[0,36,-4,30],[-24,8,-20,-14]],G9(g,-20,-30,20,30,'#f4ece2','#cfc2b8','#94828a'),{in:g=>{for(const q of [-1,1]){F9(g,[[q*24,-40],[q*19,-20],[q*10,-28]],'#8a1f30',{ln:0});S9(g,[[q*17,-8],[q*10,-13,q*5,-5]],'#160c14',3.4);S9(g,[[q*20,6],[q*12,9]],'#8a1f30',2.4);S9(g,[[q*20,13],[q*11,14]],'#8a1f30',2.4)}F9(g,[[-4,22],[4,22],[0,28]],'#160c14',{ln:0});S9(g,[[0,-24],[0,-12]],'#8a1f30',4)}});g.restore();S9(g,[[-14,-38],[10,-46,35,-34]],'#7a1c2c',3);g.restore()}};
 // ----------------- Ada. she made the arm she's got do the work of both
 const ada=(g,t)=>{const s=Math.sin(t*.03)*5,b=Math.sin(t*.036)*2.4,sk=['#dfa98a','#b5755f','#83484a'],HR=['#c8442a','#8a2220','#4c0f18'];
  for(const [x,d] of [[-28,0],[24,1]])F9(g,[[x-24,-292],[x-26+d*4,-180,x-18+d*4,-54],[x+17+d*4,-54],[x+25,-180,x+26,-292]],G9(g,x-22,0,x+24,0,'#231c1c','#463a36','#2a2120'),{in:g=>fold(g,[[[x-20,-184],[x+2,-172,x+20,-186]],[[x-16,-90],[x+4,-80,x+18,-92]]])});boots(g,'#38271f',-2);
@@ -77,14 +77,14 @@ const ada=(g,t)=>{const s=Math.sin(t*.03)*5,b=Math.sin(t*.036)*2.4,sk=['#dfa98a'
  F9(g,[[54,-364],[58,-316,54,-292],[52,-262,60,-232],[76,-230],[88,-262,86,-296],[88,-330,84,-362]],G9(g,54,0,86,0,sk[2],sk[0],sk[1]),{in:g=>{S9(g,[[70,-346],[78,-326,72,-306]],'rgba(110,40,44,.4)',3);S9(g,[[62,-286],[76,-280]],'rgba(255,214,196,.6)',2.4)}});
  // and what's in it
  g.save();g.translate(68,-214);g.rotate(.12);S9(g,[[0,-26],[0,148]],INK9,13);S9(g,[[0,-26],[0,148]],'#6a452e',8);F9(g,[[-27,138],[27,138],[30,150],[30,178],[-30,178],[-30,150]],G9(g,-30,138,30,178,'#7c828c','#3e424c','#1f2129'),{in:g=>S9(g,[[-28,142],[28,142]],'#c4ccd8',3)});g.restore();hand(g,68,-234,0,sk,1.15);
- g.save();g.translate(3,-503+b);g.rotate(.01);
+ if(!NH){g.save();g.translate(3,-503+b);g.rotate(.01);
  head(g,{bk:3,skin:sk,bc:'#7a1e1c',eye:{c:['#123a30','#3c8a68','#a8e0b0'],lash:'#2a1014',sh:.16,lk:1},eh:14,ew:20,br:{o:-1.4,m:1,i:3,w:4},mo:[.4,-.6,.4],on:g=>{S9(g,[[-1,13],[10,9,24,15]],'rgba(255,206,190,.75)',2.4);S9(g,[[-1,14.4],[10,10.4,24,16.4]],'rgba(110,34,40,.6)',1.1);for(let i=0;i<9;i++){g.fillStyle='rgba(120,50,40,.4)';g.beginPath();g.arc(-16+h9(i,6)*42,12+h9(i,7)*9,1,0,PI2);g.fill()}g.fillStyle='rgba(20,10,16,.24)';g.beginPath();g.ellipse(-18,20,8,4,.7,0,PI2);g.fill()}},t);
  F9(g,[[-31,6],[-44,-24,-36,-48],[-20,-70,4,-68],[32,-66,36,-38],[36,-26,33,-18],[28,-34,18,-42],[2,-38,-16,-34],[-26,-22,-26,2]],G9(g,-30,-66,30,-10,'#e0603a',...HR));
  for(const [a,c,d,e,x,y,w] of [[-22,-52,-38,-20,-30,20,14],[-12,-60,-30,-38,-23,-10,17],[2,-64,-14,-42,-14,-18,17],[14,-64,26,-46,34,-16,16],[24,-58,38,-34,33,10,11]])H9(g,a,c,d,e,x,y,w,HR,{hi:'rgba(255,190,140,.3)'});
  // goggles, up
  S9(g,[[-38,-32],[0,-54,37,-34]],INK9,10);S9(g,[[-38,-32],[0,-54,37,-34]],'#3a2822',6);for(const [x,y,w] of [[-7,-46,12.6],[19,-46,10]]){g.fillStyle=INK9;g.beginPath();g.ellipse(x,y,w+2.6,12.6,0,0,PI2);g.fill();g.fillStyle='#8a6a44';g.beginPath();g.ellipse(x,y,w,10.4,0,0,PI2);g.fill();g.fillStyle=G9(g,x-8,y-8,x+8,y+8,'#6a8a94','#1c2a34','#0e161c');g.beginPath();g.ellipse(x,y,w-3.4,7.4,0,0,PI2);g.fill();S9(g,[[x-w*.4,y-2],[x-1,y-6]],'rgba(230,250,255,.8)',1.8)}g.restore();
  // the plait
- let px=-34,py=-476+b;for(let i=0;i<9;i++){const q=17-i*1.05;for(const d of [-1,1])F9(g,[[px+d*2,py],[px+d*q,py+3,px+d*q*.7,py+19],[px-d*2,py+24]],G9(g,px-14,py,px+14,py+22,HR[0],i%2?HR[1]:HR[0],HR[2]),{ln:.7});px+=-1.6+s*.14*i*.4;py+=17}S9(g,[[px-6,py+3],[px+6,py+3]],'#d8b46a',5);H9(g,px,py+4,px-6,py+18,px-2+s*.3,py+36,13,HR)};
+ let px=-34,py=-476+b;for(let i=0;i<9;i++){const q=17-i*1.05;for(const d of [-1,1])F9(g,[[px+d*2,py],[px+d*q,py+3,px+d*q*.7,py+19],[px-d*2,py+24]],G9(g,px-14,py,px+14,py+22,HR[0],i%2?HR[1]:HR[0],HR[2]),{ln:.7});px+=-1.6+s*.14*i*.4;py+=17}S9(g,[[px-6,py+3],[px+6,py+3]],'#d8b46a',5);H9(g,px,py+4,px-6,py+18,px-2+s*.3,py+36,13,HR)}};
 // ----------------- Mr Vesper. he's already had this conversation
 const ves=(g,t)=>{const s=Math.sin(t*.026)*5,b=Math.sin(t*.03)*1.8,sk=['#e6dce2','#b9aaba','#83748c'],HR=['#4a4658','#242130','#110f18'],CO=['#34313f','#1f1d28','#0e0d14'];
  for(let i=0;i<4;i++)H9(g,-20+i*5,-530+b,-52+i*8+s*.4,-420,-40+i*6+s,-300-i*14,19,HR);
@@ -96,14 +96,14 @@ const ves=(g,t)=>{const s=Math.sin(t*.026)*5,b=Math.sin(t*.03)*1.8,sk=['#e6dce2'
  // the card. it's always the same card
  g.save();g.translate(6,-408);g.rotate(-.3+Math.sin(t*.02)*.04);F9(g,[[-13,-36],[13,-36],[13,6],[-13,6]],G9(g,-13,-36,13,6,'#e4d8b8','#a8977a'),{ln:.8,in:g=>{g.strokeStyle='#4a2438';g.lineWidth=1.6;g.strokeRect(-9.6,-32.6,19.2,35);g.fillStyle='#7a1626';g.beginPath();g.rect(-5,-27,10,17);g.fill();g.fillStyle='#e4d8b8';g.fillRect(1.6,-19,2,2);S9(g,[[-6,-4],[6,-4]],'#4a2438',1.4)}});g.restore();hand(g,12,-388,2.9,sk,.74);
  F9(g,[[-24,-468+b],[-36,-446,-32,-424],[-4,-416,4,-422],[12,-416,34,-426],[36,-448,22,-468+b],[6,-446,-24,-468+b]],G9(g,-30,-468,30,-420,CO[0],CO[2]),{in:g=>{fold(g,[[[4,-450],[4,-420]]]);S9(g,[[-27,-464],[2,-438,24,-464]],'rgba(170,150,210,.55)',2.6)}});
- g.save();g.translate(3,-505+b);g.rotate(-.02);
+ if(!NH){g.save();g.translate(3,-505+b);g.rotate(-.02);
  head(g,{bk:4,skin:sk,bc:'#2a2636',eye:{c:['#6a5a90','#c4b4ea','#f6f0ff'],lash:'#16121e',sh:.36},eh:15,ew:21,br:{o:0,m:.6,i:.8,w:2.6},mo:[-.2,.8,-.8],on:g=>{S9(g,[[-15,18],[-10,30]],'rgba(80,60,96,.35)',2.2);S9(g,[[25,16],[22,28]],'rgba(80,60,96,.3)',1.8)}},t);
  F9(g,[[-31,8],[-44,-24,-36,-48],[-20,-70,4,-68],[32,-66,35,-40],[35,-26,32,-16],[28,-32,18,-46],[8,-40,-10,-40],[-24,-26,-26,4]],G9(g,-30,-66,30,-10,'#6a657c',...HR));
  for(const [a,c,d,e,x,y,w,q] of [[-20,-54,-40,-18,-33,40,15],[-6,-62,-30,-40,-25,2,18],[6,-64,-10,-48,-17,-18,16],[13,-64,24,-52,31,-24,15],[22,-60,42,-30,33,34,13,1]])H9(g,a,c,d,e,x+s*.1,y,w,q?['#f0ecf6','#bdb4cc','#7a7090']:HR,{hi:'rgba(200,190,240,.3)'});S9(g,[[-27,-34],[-8,-54,10,-54]],'rgba(200,190,230,.35)',2.6);
  // one earring. he's never said
- S9(g,[[-31,12],[-31,20]],'#c8b8e8',1.4);g.fillStyle='#8d2038';g.beginPath();g.ellipse(-31,24,2.4,5,0,0,PI2);g.fill();g.restore()};
-const WH={t_lull:[lull,.262,'150,140,210'],t_kit:[kit,.256,'230,140,70'],t_ada:[ada,.272,'255,130,80'],t_ves:[ves,.278,'160,130,220']};
-SC5.FACE={WH,draw(g,id,t,lw=5){LW=lw;g.save();g.lineCap=g.lineJoin='round';WH[id][0](g,t);g.restore()},
+ S9(g,[[-31,12],[-31,20]],'#c8b8e8',1.4);g.fillStyle='#8d2038';g.beginPath();g.ellipse(-31,24,2.4,5,0,0,PI2);g.fill();g.restore()}};
+const WH0={t_kit:kit,t_ada:ada,t_ves:ves},WH={t_lull:[lull,.262,'150,140,210'],t_kit:[kit,.256,'230,140,70'],t_ada:[ada,.272,'255,130,80'],t_ves:[ves,.278,'160,130,220']};
+SC5.FACE={WH,body(g,id,lw,ik){LW=lw;INK9=ik||IK0;NH=1;try{WH0[id](g,0)}finally{NH=0;INK9=IK0}},draw(g,id,t,lw=5){LW=lw;g.save();g.lineCap=g.lineJoin='round';WH[id][0](g,t);g.restore()},
  // in the street
  stand(g,id,x,y,f,t){const s=WH[id][1];g.save();g.fillStyle='rgba(6,2,12,.42)';g.beginPath();g.ellipse(x,y+1,34,5,0,0,PI2);g.fill();g.translate(x,y);g.scale(s*f,s);this.draw(g,id,t,6.4);g.restore()},
  // across the counter, close enough to see what she makes of you
