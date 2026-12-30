@@ -8,6 +8,7 @@ P5Rig.CLIP.dead9=clip([0,{lean:-14,bend:-18,hd:-30,aF:70,xF:.8,aB:-60,xB:.8,fx:1
 const sink=b=>{const k=clamp((b.t-7)/13,0,1);return k*k*(3-2*k)*32*b.s};
 const burst=(x,y,k,d)=>{gore(x,y,1.1*k,Math.round(26*k),d);gore(x,y,.7*k,Math.round(12*k),-d);if(SF5()){puff(x,y,Math.round(14*k),RD,6*k,{vx:d*3,vy:-1.5,g:.22,s:1.3});for(let i=0;i<4*k;i++)stain(x+d*R(10,130),y+60,R(7,17))}};
 const pool=(g,x,y,k,s=1)=>{if(!SF5()||k<=0)return;for(const [c,m,o] of [['#3c0610',1,0],['#6e0a1c',.88,-.6]]){g.fillStyle=c;g.beginPath();for(let i=0;i<=22;i++){const a=i/22*TAU,q=62*s*k*m*(.82+.16*Math.sin(a*3+x*.1)+.1*Math.sin(a*5+x*.07));g.lineTo(x+Math.cos(a)*q,y+1.6+o+Math.sin(a)*q*.115)}g.fill()}g.strokeStyle='rgba(255,170,170,.4)';g.lineWidth=1.6;g.beginPath();g.ellipse(x-12*s*k,y,24*s*k,2.2,0,3.5,5.4);g.stroke()};
+SC5.pool9=pool;
 // everything with a body: take it off the enemy, let it fall
 SC5.fall9=(e,kx,o)=>{const d=sg(kx||-e.f||1),b=e.b;b.lash=b.trail=b.tether=null;b.play('dead9',true);const c={how:'body9',k:'mini',x:e.x,y:e.y,fy:e.y,h:e.h,f:-d,b,o:{...o},wp:o.weapon,vx:d*R(5,8),vy:-R(4.5,6.5),t:0,P:[],g:0};(S.gone||(S.gone=[])).push(c);if(S.gone.length>14)S.gone.shift();burst(e.x,e.y-54,1,d);snd('squish',{v:.9,r:.85,x:e.x,y:e.y});return c};
 GL.body9=460;
