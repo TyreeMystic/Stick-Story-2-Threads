@@ -35,6 +35,10 @@ FT.stag.draw=(g,e,t)=>{const r=Math.abs(e.vx),ph=(e.ph=(e.ph||0)+r*.03),dn=e.m==
   ant(0,'#f0b4c4');for(const [x,y] of [[14,-100],[-10,-88],[24,-77],[25,-93],[2,-68]]){for(let i=0;i<5;i++){const a=i*TAU/5+x;el(g,x+Math.cos(a)*2.6,y+Math.sin(a)*2.6,2,1.6,'#ffe0e8',a)}el(g,x,y,1.4,1.4,'#e87a94')}});
  g.translate(0,-b*.5);leg(-32,-56,0,1,'#fbf4f7');leg(26,-52,4.7,0,'#fbf4f7')})};
 
+// what he looks like doing the new ones: up on the front legs, up on the back legs, head hanging
+{const d0=FT.stag.draw;FT.stag.draw=(g,e,t)=>{const m=e.m;let a=0,px=0;if(m==='rear'){const u=e.s<16?e.s/16*.12:e.s<24?.5:Math.max(0,.5-(e.s-24)*.035);a=u;px=26}else if(m==='toss'){a=-.34*Math.max(0,1-e.s/26);px=-28}else if(m==='skid'){a=-.2*Math.max(0,1-e.s/40);px=-28}
+ const real=e.m;if(m==='skid'||m==='daze')e.m='hit';if(!a){d0(g,e,t);e.m=real;return}g.save();g.translate(e.x+px*e.f,e.y);g.rotate(a*e.f);g.translate(-e.x-px*e.f,-e.y);d0(g,e,t);g.restore();e.m=real}}
+
 FT.hound.draw=(g,e,t)=>{const r=Math.abs(e.vx),T5=e.m==='tell',run=e.m==='hit',q=T5?Math.sin(t*1.8)*2:0,ph=t*(.1+Math.min(.24,r*.05)),go=Math.min(1,r*.6),j=run?-6*Math.abs(Math.sin(t*.3)):0,C='#cf9f4c',D='#8a6330',M='#97a2ac';
  put(g,e.x+q,e.y,0,()=>{g.scale(e.f,1);
  const leg=(x,y,k,back,c)=>{const a=Math.sin(ph*2+k)*(run?.9:.5)*go+(back?.35:-.1),l=Math.max(0,Math.cos(ph*2+k))*go,p1=bend(x,y+j,a,12),p2=bend(...p1,back?a-.9-l*.5:a+.25-l*1.2,12);if(!j)p2[1]=l>.05?Math.min(-3,p2[1]):-3;limb(g,[[x,y+j,5.4],[p1[0],p1[1],3]],c);limb(g,[[p1[0],p1[1],2.8],[p2[0],p2[1],2]],M);shp(g,[[p2[0]-3,p2[1]-2],[p2[0]+3,p2[1]-2],[p2[0]+8,p2[1]+2.6],[p2[0]-3,p2[1]+2.8]],c);el(g,p1[0],p1[1],2.2,2.2,'#3c2c20');el(g,p1[0]-.5,p1[1]-.5,.9,.9,'#ffe9b8')};
