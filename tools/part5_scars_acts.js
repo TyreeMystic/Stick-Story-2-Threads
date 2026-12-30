@@ -85,4 +85,5 @@ add('snowman',{ice:under({s:'ice',c:'#a8e0f4',sn:'glass',sr:.8,pc:['#ffffff','#c
 add('over',{below:under({s:'fire',c:'#ffb040',sn:'fire',sr:.7,n:5}),wait:wait({c:'#ffb040'})});
 add('range',{zip:zip({c:'#ff5a6e'}),below:under({s:'sound',c:'#ff5a6e',sn:'clang',sr:.7,line:1,n:6,g:8})});
 add('third',{wait:wait({c:'#c8a8ff'}),bounce:hop3({c:'#c8a8ff'})});
+Object.assign(BE,{under,spin,zip,wait,hop3,ACT,beat,walk,LOOK});
 }
