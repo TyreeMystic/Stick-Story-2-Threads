@@ -19,6 +19,8 @@ const LP=()=>Lz.props().filter(p=>p.t==='lamp');
  // the way back. they go out once she's past them
  if(w==='home9'&&!SC5.MN.done('back9'))for(const l of LP()){const x=X(l.x);if(l.off==null)l.off=0;if(!l.go&&p.x>x+70&&Math.abs(p.y-Y(l.y))<260&&p.x<x+900){l.go=1;l.gt=0}if(l.go&&l.off<1){l.gt++;l.off=l.gt<26?(l.gt%7<3?.6:.1):Math.min(1,l.off+.12);if(l.gt===27)snd('latch',{v:.3,r:.5,x,y:p.y})}}
  return r}}
+// coming in from the side of a map, the picture used to jump to catch the edge of the new one. it walks there now
+{const c0=camGo5;let ez=0,wa='';camGo5=function(p,...a){const c=S.cam,b=c.x,r=c0.call(this,p,...a);if(SC5.world&&SC5.world()&&Lz.on()&&!S.seq){const w=Lz.id();if(w!==wa){wa=w;ez=150}if(ez>0){ez--;const d=c.x-b,m=Math.max(9,Math.abs(p.vx||0)*.9+3);if(Math.abs(d)>m&&Math.abs(d)<420&&Math.abs(b-p.x)<640)c.x=b+Math.sign(d)*m}}else wa='';return r}}
 // ---- and drawn
 const inkL=(g,a,b,w,c)=>{K5(g,INKW,w+3.4,[a,b]);K5(g,c,w,[a,b])};
 {const l0=Lz.live;Lz.live=function(vis,L,sx,sy,z,...a){const w=id(),g=ctx,t=S.t;
