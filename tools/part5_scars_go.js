@@ -5,14 +5,17 @@ const {X,Y,OX,OY,K5,INKW}=SC5.H,Lz=SC5.L,k9=()=>S.sv.k9,FR=SC5.R.FR;
 for(const id in Lz.REG)for(const h of Lz.REG[id].hid||[]){if(h.id==='r_red'||/^d_/.test(h.id))continue;const R=Lz.REG[id],[x,y,w,q]=h.rm;(R.finds||(R.finds=[])).push(['h',+(x+w/2+.2).toFixed(1),y+q-2])}
 const key=o=>(o.l||'town')+':'+Math.round(o.x/T-OX),know=()=>k9().fs||(k9().fs=[]),ORD=['town','crown','mine','works','high','snow','wood','under'];
 const TOWN=['Button Street','Molar Market','Behind the Eyes','The Crown Stairs'];
-const nm=o=>{if(!o.l){const t=FR.filter(q=>!q.l&&!q.w).indexOf(o);return TOWN[t]||'Button Street'}const R=Lz.REG[o.l],x=o.x/T-OX,r=o.ry;let b=null,d=1e9;for(const h of R.halls)if(x>=h.x0&&x<h.x1){const c=Lz.st9(h.c,Math.floor(x)),f=Lz.st9(h.f,Math.floor(x)),m=Math.max(0,c-r)+Math.max(0,r-f);if(m<d){d=m;b=h}}return b?R.places[b.p].n:R.n};
-const area=o=>o.l?Lz.REG[o.l].n:'The Crown Town';
+const HM=FR[6],home=()=>!!((k9().ba||{}).in);
+const nm=o=>{if(o===HM)return'The Shrine';if(!o.l){const t=FR.filter(q=>!q.l&&!q.w).indexOf(o);return TOWN[t]||'Button Street'}const R=Lz.REG[o.l],x=o.x/T-OX,r=o.ry;let b=null,d=1e9;for(const h of R.halls)if(x>=h.x0&&x<h.x1){const c=Lz.st9(h.c,Math.floor(x)),f=Lz.st9(h.f,Math.floor(x)),m=Math.max(0,c-r)+Math.max(0,r-f);if(m<d){d=m;b=h}}return b?R.places[b.p].n:R.n};
+const area=o=>o===HM?'Home':o.l?Lz.REG[o.l].n:'The Crown Town';
 // which ones she's been to. walking past is enough, it only has to have seen her
-const L9=()=>FR.filter(o=>!o.w&&know().includes(key(o))&&(o.l||!SC5.AF.on()||SC5.AF.ok())&&(!o.l||SC5.AF.ok()||Lz.on())).sort((a,b)=>ORD.indexOf(a.l||'town')-ORD.indexOf(b.l||'town')||a.x-b.x);
+// the one in the Shrine is always there, once there's a Shrine
+const L9=()=>[...(home()?[HM]:[]),...FR.filter(o=>!o.w&&know().includes(key(o))&&(o.l||!SC5.AF.on()||SC5.AF.ok())&&(!o.l||SC5.AF.ok()||Lz.on()||home())).sort((a,b)=>ORD.indexOf(a.l||'town')-ORD.indexOf(b.l||'town')||a.x-b.x)];
 let U=null;
 const GO=SC5.GO={n:()=>S&&S.sv.k9?L9().length:0,on:()=>!!U,name:nm,
  open(){const L=L9(),at=SC5.R.at();U={t:0,L,at,s:Math.max(0,L.indexOf(at)),go:0};snd('fire',{v:.5,r:.7});snd('magic',{v:.4,r:.7})},
- to(o){SC5.R.stop();S.en=[];const p=S.p;if(o.l){Lz.enter(o.l,o.x/T-OX-.8,o.ry);Lz.st().cp=[o.x-32,o.y]}else{if(Lz.on())Lz.off();SC5.H.redo();S.pr=[];S.fx=[];S.lair=null;SC5.E.put(o.x-32,o.y,1);k9().fr=o.i}p.f=1;p.hp=S.sv.max;p.b.play('kneel',true);S.fade=1;S.white=0;ring(p.x+32,p.y-50,'#ff5a66',120);puff(p.x,p.y-40,18,['#ff5a66','#7d1026','#ffd0c0'],5);snd('fire',{v:.8,r:.9});SC5.keep()},
+ to(o){SC5.R.stop();S.en=[];const p=S.p;if(o===HM){if(Lz.on())Lz.off();SC5.X.enter(6);SC5.E.put(o.x-32,o.y,1)}else{if(SC5.X.on()){k9().mi={done:1};SC5.X.off();SC5.W9.arm();SC5.H.redo()}
+ if(o.l){Lz.enter(o.l,o.x/T-OX-.8,o.ry);Lz.st().cp=[o.x-32,o.y]}else{if(Lz.on())Lz.off();SC5.H.redo();S.pr=[];S.fx=[];S.lair=null;SC5.E.put(o.x-32,o.y,1);k9().fr=o.i}}p.f=1;p.hp=S.sv.max;p.b.play('kneel',true);S.fade=1;S.white=0;ring(p.x+32,p.y-50,'#ff5a66',120);puff(p.x,p.y-40,18,['#ff5a66','#7d1026','#ffd0c0'],5);snd('fire',{v:.8,r:.9});SC5.keep()},
  step(){const q=U;q.t++;if(q.go){if(++q.go>34){const o=q.L[q.s];U=null;GO.to(o)}return}if(q.t<8)return;const d=(pressed('down')?1:0)-(pressed('up')?1:0);if(d){q.s=(q.s+d+q.L.length)%q.L.length;sfx('blip')}
   if(pressed('confirm')||pressed('jump')){if(q.L[q.s]===q.at){sfx('clang');q.no=20;return}q.go=1;snd('magic',{v:.7,r:.6});snd('fire',{v:.9,r:.6})}else if(pressed('back')||pressed('pause')||pressed('map')){U=null;sfx('select');Input.prev={...Input.held}}}};
 {const t0=SC5.R.tick;SC5.R.tick=function(){if(S&&S.sv.k9)for(const o of FR)if(o.v>.55&&!o.w&&!know().includes(key(o)))know().push(key(o));

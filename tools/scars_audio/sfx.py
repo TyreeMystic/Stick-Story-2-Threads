@@ -107,6 +107,53 @@ S['k_sqin']=[rv(np.tanh((fit9(rvs(bel(60+q*5,.55,.7)),.62)*1.1+fit9(np.r_[np.zer
 S['k_sqon']=[rv(np.tanh((fit9(bel(48,2.2,.9),2.2)+.8*fit9(real.choir(60,2.0,.8,'a',.05),2.2)+.7*fit9(real.organ(36,2.0,.7),2.2)+1.2*fit9(sub(0,.45,1.6),2.2)+.5*fit9(sp(BLH[0],.5,1.6),2.2))*1.2),1.4,.45)]
 S['k_sqcut']=[lay(.8,(sp(BLD[q%3],.85+.1*q,.4),0,.8),(sp(MH[q],1.25,.4),0,.5),(wh(q,.8,.4),0,.7),(sub(q,.7),0,1.1),(sp(G(E9(I_+'Mark Trees')+'/Legacy/*fast*')[0],1.1,.7),.02,.35),wet=.28,room=.8) for q in range(3)]
 S['k_sqtick']=[rv(np.tanh((fit9(bel(84+q*3,.35,.5),.4)+.4*fit9(sp(K('impactPlate_light')[q],1.8,.15),.4))),.5,.25) for q in range(3)]
+# ---- the triangle. glass that's been told a secret. always the same three notes
+tg=lambda m,d,v=1:ting(440*2**((m-69)/12),d,v)
+S['tri_ping']=[rv(np.tanh((fit9(tg(86+o,.5,.5),2.2)+fit9(np.r_[np.zeros(int(.09*SR)),tg(93+o,.45,.4)],2.2)*.7+fit9(np.r_[np.zeros(int(.18*SR)),tg(89+o,.6,.4)],2.2)*.6)*.9),1.8,.5) for o in (0,-5,-12)]
+S['tri_call']=[rv(np.tanh((fit9(rvs(tg(74+o,.6,.8)),1.5)*.8+sw(146.8*r,440*r,1.5,(1,.35,.3,.1),.7)*.2*np.sin(np.pi*np.linspace(0,1,int(1.5*SR)))**1.4+.55*fit9(real.choir(62+o,1.2,.7,'u',.5),1.5))*1.2),1.6,.5) for o,r in ((0,1),(3,1.19))]
+S['tri_pull']=[rv(np.tanh((sw(110,880,1.5,(1,.5,.35,.2),1.8)*.24*np.linspace(.1,1,int(1.5*SR))**1.5+fit9(rvs(bel(62,1.2,.8)),1.5)*.8+fit9(np.r_[np.zeros(int(.7*SR)),wh(1,.4,.8,4200)],1.5)*.9)*1.3),1.2,.4)]
+S['tri_burst']=[rv(np.tanh((1.3*fit9(sub(0,.4,1.8),3)+.9*fit9(sp(BLH[0],.45,2),3)+.8*fit9(sp(G(E9(I_+'Mark Trees')+'/Legacy/*fast*')[0],.6,2.5),3)+.8*fit9(bel(50,2.8,.9),3)+sw(900,60,3,(1,.4,.3,.1),.5)*.22*np.exp(-np.linspace(0,5,int(3*SR))))*1.3),1.8,.5)]
+# ---- and what the band plays while it happens. one beat is one second
+def cue(d,f,wet=.42,rv9=3.4,g=.2):
+    t=Trk(60,int(np.ceil((d+4)/4)),4,rv9,wet);t.N=int((d+4)*SR);t.L=np.zeros((t.N+9*SR,2));t.W=np.zeros_like(t.L);f(t);n=t.N;ir=lp(rng.normal(0,1,int(rv9*1.6*SR))*np.exp(-np.arange(int(rv9*1.6*SR))/SR/rv9*2.6),5200,1);ir/=np.sqrt((ir**2).sum())
+    x=t.L.mean(1)[:n];w=fftconvolve(t.W.mean(1)[:n],ir)[:n]*wet*2.2;y=x+w;y=y/np.sqrt((y**2).mean())*g;return np.tanh(y*1.4)
+def c1(t):# it notices
+    for i,m in enumerate((38,45,50,53,57,62,65,69,74,77,81)):t.at(i*.34,real.strg(m,4.05-i*.34,.35+.05*i,1500+260*i,.3),(-.5,.5)[i%2],.7,.6)
+    for m in (50,57,62):t.at(.3,real.choir(m,3.75,.8,'u',1.8),0,.8,.9)
+    x=0;g=.95
+    while x<4:t.at(x,real.taiko(.5+.12*x,44),0,.8+.1*x,.4);t.at(x+.17*g/.95,real.taiko(.3+.1*x,48),0,.7+.1*x,.4);x+=g;g=max(.24,g*.78)
+    t.at(1.9,fit9(rvs(real.crash(1,2.2)),2.17),0,1.3,.4)
+    for m in (26,38,50):t.at(4.07,real.organ(m,1.6,.8),0,.5,.8)
+    for m in (50,57,62,65,69):t.at(4.07,real.choir(m,1.4,1,'a',.02),0,.8,1);t.at(4.07,real.brass(m-12,.9,.9,.01),.2,.5,.6)
+    t.at(4.07,real.taiko(1,36),0,1.6,.7);t.at(4.1,real.taiko(1,44),0,1.2,.6);t.at(4.07,real.crash(1,3),.2,1,.7);t.at(4.07,bel(38,3,1),0,.9,.8)
+def c2(t):# so small, for all that. and then what it cost her
+    ha=lambda m,d,v:real.ins('harp',real.S_+'Harp',0).note(m,max(d,.6),v,.5,0,False)*1.3;vl=lambda m,d,v:real.ins('svl',real.S_+'Solo Violin/Arco Vib',0).note(m,d,v,.22,.05)*1.5
+    for i,(m) in enumerate((62,69,77, 60,69,76, 62,70,79, 61,69,76)):t.at(.1+i*.42,ha(m,2,.5),-.3,.8,.9)
+    for b,d,m in ((.1,.55,62),(.65,.55,69),(1.2,1.2,77),(2.4,.5,76),(2.9,.5,72),(3.4,1.1,69)):t.at(b,vl(m,d,.7),0,.9,1)
+    for b,q in ((0,(50,57,62)),(1.7,(45,52,60)),(3.3,(43,50,58))):
+        for m in q:t.at(b,real.choir(m+12,1.75,.55,'u',.5),0,.6,1);t.at(b,real.strg(m,1.75,.4,1500,.4),0,.6,.8)
+    # the night she got it
+    for m in (26,38):t.at(5,real.organ(m,6.1,.8),0,.6,.8)
+    for i,(b,q) in enumerate(((5,(50,53,57)),(6.6,(46,50,55)),(8.2,(49,52,58)),(9.7,(49,55,58)))):
+        for m in q:t.at(b,real.brass(m-12,1.5,.45+.14*i,.2),.2,.5,.7);t.at(b,real.choir(m+12,1.6,.6+.12*i,'o' if i<2 else 'a',.25),0,.7,.9)
+        for j in range(9):t.at(b+j*.17,real.strg(q[j%3]+12,.15,.5+.12*i,2400+300*i,.01),-.2,.6,.3)
+        t.at(b,real.taiko(.7+.1*i,42),0,1.1,.6);t.at(b+.8,real.taiko(.5+.1*i,48),0,.9,.6)
+    for i in range(16):t.at(9.9+i*.088,real.taiko(.35+.045*i,46+i*.5),(-.3,.3)[i%2],.9,.4)
+    t.at(9.2,fit9(rvs(real.crash(1,2.4)),2.15),0,1.4,.4)
+def c3(t):# it's hers
+    B=60/92
+    for m in (26,38,50):t.at(0,real.organ(m,8*B,.9),0,.5,.8)
+    t.at(0,real.crash(1,3.4),.2,1.1,.7);t.at(0,bel(38,3,1),0,.9,.8);t.at(0,real.taiko(1,36),0,1.6,.6);t.at(8*B,real.taiko(1,36),0,1.5,.8);t.at(8*B,real.crash(.9,3.4),0,.9,.8)
+    for b,d,m in ((0,1,62),(1,1,69),(2,2,77),(4,1,76),(5,1,79),(6,2,81)):
+        for o,f,g in ((0,real.brass,.9),(-12,real.brass,.8)):t.at(b*B,f(m+o,d*B*.95,.95,.02),.2,g,.6)
+        t.at(b*B,real.strg(m,d*B,1,4400,.02),-.2,1,.6);t.at(b*B,real.choir(m,d*B,1,'a',.03),0,.95,.9)
+    for i,q in enumerate(((50,57,62,65),(48,57,60,64))):
+        for m in q:t.at(i*4*B,real.choir(m,4*B,.9,'a',.05),0,.6,.9);t.at(i*4*B,real.strg(m,4*B,.8,2600,.05),0,.6,.6)
+    for i in range(16):t.at(i*.5*B,real.strg(38,.3*B,.95 if i%3==0 else .6,2000,.01),-.1,.8,.3)
+    for i in (0,1.5,3,4,5.5,6,6.5,7,7.33,7.66):t.at(i*B,real.taiko(.9,46+i),(-.2,.2)[int(i*2)%2],1.1,.5)
+    for m in (38,50,57,62,66,69,74):t.at(8*B,real.choir(m,2.6,.85,'a',.05),0,.75,1);t.at(8*B,real.strg(m,2.8,.7,2800,.05),0,.6,.8)
+    for m in (38,45,50,54,57):t.at(8*B,real.brass(m,2.2,.8,.04),.2,.6,.7)
+S['k_tri1']=[cue(4.3,c1)];S['k_tri2']=[cue(11.3,c2,.46,3.8,.17)];S['k_tri3']=[cue(8.2,c3,.4,3.2,.24)]
 # ---- things that happen a long way off
 far=lambda x,c=1500,w=1.1:rv(lp(x,c),1.4,w)
 A9=S
@@ -146,6 +193,11 @@ def hum9():
         x=real.choir(m,d,.6,'u',.8);x=np.pad(x,(0,max(0,len(y)-len(x))))[:len(y)];y+=.7*x
     return rv(lp(y,1800),1.4,.5)
 LP['l_hum']=loop(hum9(),14,1.2)
+def triL():# what it does when nobody's asking it to do anything
+    d=15;n=int(d*SR);t=np.arange(n)/SR;y=np.zeros(n)
+    for f,g,b,p in ((146.8,1,.19,0),(220,.7,.23,1),(174.6*2,.42,.31,2),(587.3,.2,.4,.5),(880,.13,.27,3),(1396.9,.07,.5,1.7)):y+=g*(np.sin(2*np.pi*f*t)+np.sin(2*np.pi*(f*1.0023)*t+p))*(.62+.38*np.sin(2*np.pi*b*t+p))
+    return rv(np.tanh(y*.35)+.25*bp(rng.normal(0,1,n),2400,5200)*(.5+.5*np.sin(2*np.pi*.21*t))*.12,1.8,.5)
+LP['l_tri']=loop(triL(),12,1)
 # a heart, the size of a street
 def hb():
     y=np.zeros(int(14*SR));
@@ -165,6 +217,7 @@ for k,y in LP.items():# .2 of the end before it and .3 of the start after it, so
 print('loops',{k:len(v[0])//1000 for k,v in lo.items()},'all sounds',sum(len(b) for v in out.values() for b in v)//1000,'KB')
 LEN={'k_over':96.0,'k_range':40*4*60/132,'k_mask':48*4*60/148,'k_mask2':48*4*60/148,'k_giant':28*4*60/76,'k_mini':48*4*60/152,
  'k_a_crown':28*4*60/66,'k_a_mine':24*4*60/60,'k_a_works':40*4*60/92,'k_a_high':24*4*60/56,'k_a_snow':24*4*60/54,'k_a_wood':48*3*60/84,'k_a_under':32*4*60/72,
+ 'k_cave':24*4*60/60,'k_cave2':40*4*60/92,
  'k_first0':16*4*60/58,'k_first':48*4*60/148,'k_first1':48*4*60/148,'k_first2':48*4*60/148}
 mu={k:[base64.b64encode(open(k+'.mp3','rb').read()).decode(),round(v,5)] for k,v in LEN.items()}
 w=open(os.environ.get('SCARS_OUT','../part5_scars_songs.js'),'w');w.write('// songs and sounds written for Scars. made by tools/scars_audio. don’t read this file, it’s all sound\nif(typeof P5MUS_DATA!=="undefined")Object.assign(P5MUS_DATA,'+json.dumps(mu)+');\nif(typeof P5SND_DATA!=="undefined"&&P5SND_DATA.s)Object.assign(P5SND_DATA.s,'+json.dumps(out)+');\nif(typeof P5SND_DATA!=="undefined"&&P5SND_DATA.l)Object.assign(P5SND_DATA.l,'+json.dumps(lo)+');\n');w.close()

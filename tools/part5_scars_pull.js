@@ -6,15 +6,15 @@ const one=()=>!!(SC5.sm&&k9()&&!k9().smw),rec=()=>G.save.scN||(G.save.scN={n:0,w
 const HOLD=45,LEN=92,CUT=50;let Q=null,SE=null;
 const free=()=>{if(Q&&Q.b){if(Q.od)Q.b.draw=Q.od;else delete Q.b.draw}Q=null};
 const start=(p)=>{const b=p.b,q=S.kr,m=b.j.mid;Q={t:0,b,od:Object.prototype.hasOwnProperty.call(b,'draw')?b.draw:null,dr:b.draw,x0:q.tx,y0:q.ty,x:q.tx,y:q.ty,r:5,a:0,on:1,gone:0,out:0,l:0,cx:m[0],cy:m[1],cut:one()};
- b.draw=function(g,o){const q=Q;if(!q||q.b!==this)return Object.getPrototypeOf(this).draw.call(this,g,o);if(q.gone)return;const [x,y,s,r]=pose();g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);g.translate(-q.cx,-q.cy);q.dr.call(this,g,o);g.restore()};snd('magic',{v:.5,r:.6});snd('drone',{v:.4})};
+ b.draw=function(g,o){const q=Q;if(!q||q.b!==this)return Object.getPrototypeOf(this).draw.call(this,g,o);if(q.gone)return;const [x,y,s,r]=pose();g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);g.translate(-q.cx,-q.cy);q.dr.call(this,g,o);g.restore()};snd('magic',{v:.4,r:.6});snd('tri_call',{v:.9,r:.85})};
 // where her middle is, how big, how far round
 const pose=()=>{const q=Q;if(q.out){const e=1-Math.pow(1-clamp(q.t/22,0,1),3);return [q.cx,q.cy,Math.max(.02,e),(1-e)*-3*S.p.f]}const u=q.l;return [lerpn(q.cx,q.x,Math.pow(u,1.5)),lerpn(q.cy,q.y,Math.pow(u,.9)),Math.max(.02,1-Math.pow(u,2.6)),u*u*3.4*S.p.f]};
 const step=p=>{const q=Q,t=++q.t,m=p.b.j.mid;q.cx=m[0];q.cy=m[1];
  const e=ez(t/26),X1=q.cx,Y1=p.y-128;if(!q.sn){q.x=lerpn(q.x0,X1,e);q.y=lerpn(q.y0,Y1,e)+Math.sin(t*.12)*2;q.r=lerpn(5,25,ez((t-6)/26));q.a+=.03+.16*ez((t-30)/50)}
- if(t===24){snd('whip',{v:.8,r:.8});snd('kjing',{v:.7,r:1.2})}if(t>24&&t<LEN&&t%9===0&&!q.sn)snd('swish',{v:.3,r:.6+t*.008});
+ if(t===24){snd('tri_pull',{v:1});snd('whip',{v:.8,r:.8});snd('kjing',{v:.7,r:1.2})}if(t>24&&t<LEN&&t%9===0&&!q.sn)snd('swish',{v:.3,r:.6+t*.008});
  if(q.cut){if(t<CUT)q.l=.3*ez((t-28)/22);else if(t===CUT){q.sn=1;q.vy=0;snd('tear',{v:1,r:.7});snd('whip',{v:1,r:.6});snd('boom',{v:.8,r:.7});punch(6,14);for(let i=0;i<16;i++)S.fx.push({k:'d',x:q.x,y:q.y,vx:R(-5,5),vy:R(-5,4),l:30,m:30,c:RED,s:2.2,g:.1})}else{q.l=Math.max(0,q.l-.03-(t-CUT)*.006);if(q.l===0&&!q.th){q.th=1;snd('soft',{v:1,r:.5});snd('squish',{v:.6,r:.7});S.shake=Math.max(S.shake,5)}}}
  else{q.l=Math.pow(clamp((t-30)/50,0,1),1.7);if(t>30&&t<80&&t%2===0){const a=R(0,TAU),r=R(40,90);S.fx.push({k:'d',x:q.x+Math.cos(a)*r,y:q.y+Math.sin(a)*r,vx:-Math.cos(a)*r*.07,vy:-Math.sin(a)*r*.07,l:16,m:16,c:Math.random()<.4?HOTP:RED,s:1.8,g:0})}
-  if(t===80){q.gone=1;snd('boom',{v:.8,r:.8});snd('chimes',{v:.6,r:.6});punch(4,10);ring(q.x,q.y,RED,120)}if(t>80)q.r=25*(1-ez((t-80)/10))}
+  if(t===80){q.gone=1;snd('tri_burst',{v:.8,r:1.1});punch(4,10);ring(q.x,q.y,RED,120)}if(t>80)q.r=25*(1-ez((t-80)/10))}
  if(t>=LEN){q.on=0;S.dead=q.cut?66:78}};
 {const d0=SC5.die9;SC5.die9=(n,p)=>{if(n===1){free();if(one())lost(p)}const k=k9();
  if(!Q&&n===HOLD-1&&p.g&&S.kr&&S.kr.tri&&k&&k.tri&&p.b.j&&!(SC5.X.bare&&SC5.X.bare()))start(p);
@@ -45,7 +45,7 @@ const win=()=>{const k=k9(),r=rec();k.smw=1;r.w++;r.b=Math.max(r.b||0,beat(k));r
 const opts=()=>SE.k==='w'?[['Keep playing',()=>{SE=null;S.fade=1}],['Main menu',()=>leave()]]:[['Try again',()=>SC5.SM.go(1)],['Main menu',()=>leave()]];
 {const l0=live;live=function(p,mk){if(S&&SE&&SC5.world()){const q=SE;q.u=(q.u||0)+1;S.fade=0;if(q.u===2&&q.k==='x')snd('gong',{v:.5,r:.5});if(q.u>70){const L=opts(),d=(pressed('down')||pressed('right')?1:0)-(pressed('up')||pressed('left')?1:0);if(d){q.i=(q.i+d+L.length)%L.length;sfx('blip')}if((pressed('confirm')||pressed('jump'))&&!q.go){sfx('select');if(q.k==='x'&&q.i===0)q.go=1;L[q.i][1]()}}return}
  const r=l0(p,mk);if(S&&S.p&&SC5.world()&&k9()&&!SE){const k=k9(),q=Q;if(!S.mode)k.tm=(k.tm||0)+1;
-  if(q&&!S.dead){if(!q.out){if(q.gone){q.gone=0;q.out=1;q.t=0;q.sn=0;snd('magic',{v:.5,r:1.2})}else free()}else{q.t++;const m=q.b.j&&q.b.j.mid||[S.p.x,S.p.y-40],e=ez((q.t-8)/20);q.cx=m[0];q.cy=m[1];q.x=lerpn(m[0],S.kr.tx,e);q.y=lerpn(m[1],S.kr.ty,e);q.r=lerpn(30*Math.min(1,q.t/6),5,e);q.a+=.2*(1-e);if(q.t>28)free()}}
+  if(q&&!S.dead){if(!q.out){if(q.gone){q.gone=0;q.out=1;q.t=0;q.sn=0;snd('tri_ping',{v:.8});snd('magic',{v:.4,r:1.2})}else free()}else{q.t++;const m=q.b.j&&q.b.j.mid||[S.p.x,S.p.y-40],e=ez((q.t-8)/20);q.cx=m[0];q.cy=m[1];q.x=lerpn(m[0],S.kr.tx,e);q.y=lerpn(m[1],S.kr.ty,e);q.r=lerpn(30*Math.min(1,q.t/6),5,e);q.a+=.2*(1-e);if(q.t>28)free()}}
   if(one()&&k.fin&&!S.dead&&!S.talk&&!SC5.END.on())win()}return r};
  const h0=hud;hud=function(sx,sy){h0(sx,sy);if(S&&SE&&SC5.world())draw()}}
 // ---- the end of it. her word for it is the one on the title, so it gets the same cut

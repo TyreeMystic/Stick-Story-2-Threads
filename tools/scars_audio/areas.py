@@ -175,9 +175,51 @@ def fight(lv):# lv 0 polite. lv 1 not. lv 2 nothing like it
     if lv==2:
         for s in range(0,48,8):t.at(s*4,bell(48,3,.9),0,.6,.8)
     return t
-AR={'k_first0':(f0,16*4*60/58),'k_first':(lambda:fight(0),48*4*60/148),'k_first1':(lambda:fight(1),48*4*60/148),'k_first2':(lambda:fight(2),48*4*60/148),'k_a_crown':(crown,28*4*60/66),'k_a_mine':(minea,24*4*60/60),'k_a_works':(worksa,40*4*60/92),'k_a_high':(higha,24*4*60/56),'k_a_snow':(snowa,24*4*60/54),'k_a_wood':(wooda,48*3*60/84),'k_a_under':(undera,32*4*60/72)}
+# ---- under it all. D minor, and everything in it comes in threes
+TP=[(38,(50,53,57)),(33,(48,52,57)),(43,(50,55,58)),(45,(49,52,57)),(38,(50,53,57)),(36,(48,52,55)),(34,(46,50,53)),(45,(49,52,57))]
+TT='D4:1 A4:1 F5:2 E5:1 C5:1 A4:2 Bb4:1 D5:1 G5:2 F5:1 E5:1 C#5:2 D5:1 F5:1 A5:2 G5:1 E5:1 C5:2 Bb4:1 F5:1 D5:2 E5:2 C#5:2'
+def cave():# it's been shut in there a very long time, and it's heard her
+    t=Trk(60,24,4,4.4,.42);m1=seq(TT)
+    for bar in range(24):
+        b=bar*4;s=bar//8;r,q=TP[bar%8];lo=r if r>=36 else r+12
+        t.at(b,organ(lo,3.95*t.b,.5+.12*s),0,.5,.9);t.at(b,strg(lo,3.9*t.b,.55,800,.5),0,.7,.5)
+        for i,m in enumerate(q):t.at(b,trem(m,3.95*t.b,.3+.13*s),-.5+.5*i,.62,.8)
+        for m in (q[0]+12,q[2]+12):t.at(b,choir(m,3.9*t.b,(.5,.7,.95)[s],'u' if s<2 else 'a',.5),-.25 if m==q[0]+12 else .25,.75,1)
+        # a heart
+        t.at(b,taiko(.7+.1*s,42),0,1,.7);t.at(b+.42,taiko(.45+.1*s,46),0,.9,.7)
+        if s>0:t.at(b+2,taiko(.5+.1*s,42),0,.9,.7);t.at(b+2.42,taiko(.35,46),0,.8,.7)
+        arp(t,b,q,(0,1,2,3,4,5,4,3,2,3,4,5),1/3,harp,.34+.06*s,.45,-.35,4)
+        if bar%2==0:t.at(b,bell(q[2]+24,5*t.b,.3+.1*s),.5,.42,1)
+        if s==2:
+            for m in q:t.at(b,brass(m,3.7*t.b,.5,.35),.25,.34,.8)
+            for i in range(12):t.at(b+i/3,strg(q[(0,1,2)[i%3]]+12,.3*t.b,.5*(1 if i%3==0 else .7),2600,.01),-.3,.42,.4)
+    play(t,vln,m1,0,.6,.05,1);play(t,hrn,[(b,d,m-12) for b,d,m in m1],32,.75,.2,.9);play(t,vln,[(b,d,m) for b,d,m in m1],32,.45,-.15,.9)
+    play(t,strg,m1,64,.95,-.1,.8,cut=3400,a=.08);play(t,brass,[(b,d,m-12) for b,d,m in m1],64,.7,.2,.7);t.at(64,crash(.6,3),.2,.6,.8);t.at(32,crash(.35,3),.2,.5,.8);return t
+def cave2():# it's hers
+    t=Trk(92,40,4,2.6,.3);m1=seq(TT);m2=seq('A5:3 F5:1 G5:2 E5:2 F5:3 D5:1 E5:2 C#5:2 D5:2 A5:2 C6:3 Bb5:1 A5:2 F5:2 G5:2 E5:2')
+    for bar in range(40):
+        b=bar*4;s=bar//8;r,q=TP[bar%8];lo=r if r>=36 else r+12;soft=s==3
+        for i in range(8):
+            v=(1,.5,.5,.85,.5,.5,.85,.5)[i];t.at(b+i*.5,strg(lo+(12 if i in(3,6) else 0),.36*t.b,v*(.6 if soft else .9),2000,.01),-.2,.72,.25)
+        if not soft:
+            t.at(b,taiko(1,44),0,1,.45);t.at(b+1.5,taiko(.7,52),-.25,.9,.45);t.at(b+3,taiko(.75,48),.25,.9,.45);t.at(b,kick(.9),0,.8,.15);t.at(b+2,snare(.6),0,.5,.45)
+            if s in(2,4):
+                for i in (.75,1,2.25,2.5,3.5,3.75):t.at(b+i,taiko(.42,60),(-.4,.4)[int(i*4)%2],.7,.4)
+        else:t.at(b,taiko(.6,42),0,1,.7)
+        for i in range(12):t.at(b+i/3,(harp if soft else strg)(q[(0,1,2)[i%3]]+24,.3*t.b,.42*(1 if i%3==0 else .7),*(() if soft else (3800,.01))),.4,.4,.5)
+        for m in q:t.at(b,brass(m,(3.6 if s in(2,4) else 1.3)*t.b,.4 if soft else .62,.03),.3,.34,.5)
+        pad(t,b,[m+12 for m in q],3.9,.5,2600,.42,.2)
+        for m in (q[0]+12,q[2]+12):t.at(b,choir(m,3.85*t.b,(.7,.8,.95,.8,1)[s],'a' if s in(2,4) else 'o',.15),-.25 if m==q[0]+12 else .25,.72,.85)
+        if s==4:t.at(b,organ(lo,3.9*t.b,.7),0,.45,.7)
+        if bar%8==7:
+            for i in range(6):t.at(b+2+i/3,taiko(.5+.09*i,48+i),(-.3,.3)[i%2],.9,.4)
+        if bar%8==0:t.at(b,crash(.7,3),.2,.6,.6);t.at(b,bell(50,3,.8),0,.55,.8)
+    play(t,hrn,[(b,d,m-12) for b,d,m in m1],0,.95,.15,.7);play(t,strg,m1,32,.95,-.1,.6,cut=3800,a=.04);play(t,brass,[(b,d,m-12) for b,d,m in m1],32,.7,.2,.5)
+    play(t,strg,m2,64,1,-.1,.6,cut=4200,a=.04);play(t,choir,m2,64,.75,.1,.9,vow='a',a=.08);play(t,vln,m2,96,.75,0,.9)
+    play(t,strg,m2,128,1,-.1,.6,cut=4400,a=.03);play(t,brass,[(b,d,m-12) for b,d,m in m1],128,.95,.2,.5);play(t,choir,m2,128,.8,.1,.9,vow='a',a=.08);return t
+AR={'k_cave':(cave,24*4*60/60),'k_cave2':(cave2,40*4*60/92),'k_first0':(f0,16*4*60/58),'k_first':(lambda:fight(0),48*4*60/148),'k_first1':(lambda:fight(1),48*4*60/148),'k_first2':(lambda:fight(2),48*4*60/148),'k_a_crown':(crown,28*4*60/66),'k_a_mine':(minea,24*4*60/60),'k_a_works':(worksa,40*4*60/92),'k_a_high':(higha,24*4*60/56),'k_a_snow':(snowa,24*4*60/54),'k_a_wood':(wooda,48*3*60/84),'k_a_under':(undera,32*4*60/72)}
 if __name__=='__main__':
     from scipy.io import wavfile;import subprocess
     for k in sys.argv[1:] or AR:
-        real.SONG=k[4:];f,l=AR[k];t=f();assert abs(t.len-l)<1e-6;x=t.out(drive=1.1 if k!='k_first2' else 1.5,rms=.2 if k in('k_first','k_first1','k_first2') else .13,air=.35);n=len(x);y=np.concatenate([x[-int(.3*SR):],x,x[:int(.6*SR)]]);wavfile.write(k+'.wav',SR,(y*32000).astype(np.int16));subprocess.run(['ffmpeg','-v','error','-y','-i',k+'.wav','-b:a','56k','-map_metadata','-1',k+'.mp3'],check=True)
+        real.SONG=k[4:];f,l=AR[k];t=f();assert abs(t.len-l)<1e-6;x=t.out(drive=1.1 if k!='k_first2' else 1.5,rms=.2 if k in('k_first','k_first1','k_first2','k_cave2') else .13,air=.35);n=len(x);y=np.concatenate([x[-int(.3*SR):],x,x[:int(.6*SR)]]);wavfile.write(k+'.wav',SR,(y*32000).astype(np.int16));subprocess.run(['ffmpeg','-v','error','-y','-i',k+'.wav','-b:a','56k','-map_metadata','-1',k+'.mp3'],check=True)
         print(k,round(t.len,2),'peak',round(float(np.abs(x).max()),2),'quarters',[round(float(np.sqrt((x[i*n//8:(i+1)*n//8]**2).mean())),3) for i in range(8)],flush=True)
