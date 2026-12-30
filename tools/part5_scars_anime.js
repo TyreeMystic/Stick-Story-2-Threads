@@ -105,7 +105,7 @@ const put=(g,P,sk=0)=>{const c=part(P);if(!sk){g.drawImage(c,P.B[0],P.B[1],P.B[2
  const N=14,h=P.B[3]/N;for(let i=0;i<N;i++){const v=i/(N-1);g.drawImage(c,0,i*h*Z,c.width,h*Z+1,P.B[0]+sk*v*v+Math.sin(v*5+sk*.2)*sk*.12,P.B[1]+i*h,P.B[2],h+.6)}};
 // back hair, body, head, what hangs in front, the top of the hair. bk: when they blink
 const stand9=(P,bk,ny=-440)=>(g,t)=>{g.imageSmoothingQuality='high';const s=Math.sin(t*.028+bk)*5,b=Math.sin(t*.034+bk)*1.6,bl=(t+bk*97)%250<6;P.back&&put(g,P.back,s*1.4);P.neck&&put(g,P.neck);put(g,P.body);g.save();g.translate(0,b*.8+ny);g.rotate(Math.sin(t*.019+bk)*.012);g.translate(0,-ny);put(g,bl?P.shut:P.head);P.locks&&put(g,P.locks,s);put(g,P.top);g.restore()};
-const ALL={t_lull:PARTS};SC5.FACE.WH.t_lull[0]=stand9(PARTS,1);
+const ALL={};
 // ----------------- everybody else is made of the same things
 const person9=(id,bk,o)=>{const H=[o.hx==null?3:o.hx,o.hy||-500],hs=o.hs||.95,at=(g,f)=>{g.save();g.translate(...H);g.scale(hs,hs);f(g);g.restore()},HB=[-110,-630,220,240],P=ALL[id]={
   body:{B:[-125,-480,250,490],p(g,c){SC5.FACE.body(g,id,2.3,o.ik);brush(c,g,this.B,{sd:101+bk,j:18,wm:16,tw:.3,fl:(x,y)=>Math.PI/2+x*.0025,ps:[[1800,24,6,.18],[3400,14,3.2,.24],[3600,8,2,.28]]});lightUp(g,this.B,{r:.5,b:[-250,0,.42]})}},

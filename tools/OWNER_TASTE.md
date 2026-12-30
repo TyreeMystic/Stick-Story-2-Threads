@@ -163,3 +163,4 @@ Dislikes
 - Anything that comes out of a hole has to fit inside the hole.
 - The fish's neighbour is called the Parasite, not the Lodger.
 - Anime people: he shared fan art as the look to aim for. Round face, big low eyes, small chin, thin neck, thin coloured lines (never thick black), hair in clumps with a shine, soft shading. The first try (long face, sausage hair, black outlines) was "very ugly". `part5_scars_anime.js` is the way to do it. Original characters only, and nobody's drawing gets traced.
+- He didn't like any of the first three goes at the anime people (thick outlines, flat front-on faces, then strand-by-strand painted hair). The fourth is `part5_scars_anime2.js`: head turned, tapered lines, hair in big shapes, a real pose with weight and one arm doing something, only a light brush on top.
