@@ -1,9 +1,14 @@
 // ================= what she gets for it: something to wear, something for the wall, and off the worst three of them, a heart =================
 {
 const {X,Y,mix,K5,F5,INKW}=SC5.H,{WHO,K9,kit:{shot,NM}}=SC5.MN,{dot}=SC5.L.kit,k9=()=>S.sv.k9,HARD=['wrong','stag','knit'],R9=(a,b)=>a+Math.random()*(b-a),P=()=>S.p;
-const O={bell:'His bell, stuffed with a sock',duo:'Two smiles, and nobody in them',boil:'His goggles. Still warm',wrong:'A bit of her mirror',hare:'His sash. He tied it on her himself',stag:'A bit of antler. It buzzes',frog:'The spare crown. It was a tooth mug',sleep:'His nightcap. He won’t notice',drill:'A drill bit. The good one',paint:'His second best brush',judge:'The little hammer',snowman:'A carrot',lumber:'The head off his axe',knit:'A ball of red'};
+const O={bell:'His bell, stuffed with a sock',duo:'Two smiles, and nobody in them',boil:'His goggles. Still warm',wrong:'A bit of her mirror',hare:'His sash. He tied it on her himself',stag:'A bit of antler. It buzzes',frog:'The spare crown. It was a tooth mug',sleep:'His nightcap. He won’t notice',drill:'A drill bit. The good one',paint:'His second best brush',judge:'The little hammer',snowman:'A carrot',lumber:'The head off his axe',knit:'A ball of red',matron:'All of her keys',tow:'A tooth. It’s longer than her arm',lodger:'Something in a jar',general:'A medal. He won’t miss it',back9:'A cup. There were two'};
 // ---- the wall, over her bed. each of them hangs off the thread by a loop, 24 across
 const rd=(g,c,w,x,y,r,a=0,b=TAU)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(x,y,r,a,b);g.stroke()},T9={
+ matron:g=>{rd(g,INKW,4.4,0,3,5);rd(g,'#d9a441',2,0,3,5);for(const a of [-.6,0,.6]){const x=Math.sin(a)*20,y=6+Math.cos(a)*18;K5(g,INKW,4,[[Math.sin(a)*4,8],[x,y]]);K5(g,'#d9a441',2,[[Math.sin(a)*4,8],[x,y]]);K5(g,'#d9a441',2,[[x,y],[x+4,y-1]])}},
+ tow:g=>{F5(g,INKW,[[-8,0],[8,0],[5,14],[0,29],[-5,14]]);F5(g,'#eafff4',[[-5.4,2],[5.4,2],[3,13],[0,24],[-3,13]]);K5(g,'#8cc8bc',1.6,[[2,4],[1,17]])},
+ lodger:g=>{rr(g,-8,2,16,22,'rgba(190,230,230,.6)',3,4);rr(g,-7,-2,14,6,'#8a5430',2.6,2);dot(g,0,14,5.4,INKW);dot(g,0,14,4,'#d0485a');dot(g,-1,13,1.4,'#ffd0a0')},
+ general:g=>{F5(g,INKW,[[-6,-2],[6,-2],[6,10],[0,14],[-6,10]]);F5(g,'#8a2434',[[-4,0],[4,0],[4,9],[0,12],[-4,9]]);dot(g,0,19,7,INKW);dot(g,0,19,5,'#d9a441');dot(g,0,19,2,'#fff0b0')},
+ back9:g=>{F5(g,INKW,[[-9,4],[9,4],[7,22],[-7,22]]);F5(g,'#efe2d6',[[-6.6,6],[6.6,6],[5,20],[-5,20]]);rd(g,INKW,4.4,9,12,4);rd(g,'#efe2d6',1.8,9,12,4);K5(g,'#c22f4a',1.8,[[-6,10],[6,10]])},
  bell:g=>{F5(g,INKW,[[-4,-1],[4,-1],[8,8],[12,19],[-12,19],[-8,8]]);F5(g,'#e0ab50',[[-2.6,1],[2.6,1],[6,9],[9,16.6],[-9,16.6],[-6,9]]);K5(g,'#ffe9b0',1.6,[[-3,4],[-6,14]]);dot(g,0,20,2.8,INKW)},
  duo:g=>{for(const [x,y,r] of [[-6,7,7.6],[5,13,7.6]]){dot(g,x,y,r,INKW);dot(g,x,y,r-1.9,'#efe8e0');rd(g,INKW,1.3,x-2.2,y-.6,1.4,Math.PI,TAU);rd(g,INKW,1.3,x+2.2,y-.6,1.4,Math.PI,TAU);rd(g,INKW,1.3,x,y+1,2.8,.3,Math.PI-.3)}},
  boil:g=>{K5(g,INKW,5,[[-12,4],[0,0],[12,4]]);K5(g,'#7a4e36',2.4,[[-12,4],[0,0],[12,4]]);for(const x of [-6,6]){dot(g,x,10,7.4,INKW);dot(g,x,10,5.8,'#d9a441');dot(g,x,10,4.2,'#8a3018');dot(g,x-1,9,2.4,'#ffb858')}},
