@@ -20,6 +20,8 @@ const draw=g=>{if(!D.length&&!SH.length&&!SX.length)return;g.save();const sq=S.s
   strand(g,q,-22,4.4,[[1.7,'#12040a'],[1,RED],[.35,HOTP]],3);strand(g,q,21,5,[[1.6,'#12040a'],[1,sq?'#3f7dff':'#c21a36'],[.35,sq?'#d6e6ff':HOTP]],3);strand(g,q,0,12,[[1.28,'#12040a'],[1,'#8f0f28'],[.72,RED],[.3,'#ffe3e6']],1.6)}
  for(const q of SH){const l=1-q.t/13,k=1+q.t*.012;g.globalAlpha=.85*Math.pow(l,1.4);g.drawImage(q.c,q.x-CW/2*k,q.y-CH/2,CW*k,CH)}
  for(const q of SX){const l=1-q.t/q.l,V=T5r(q.x,q.y,q.r*(.4+.6*l),q.a);g.globalAlpha=Math.min(1,l*1.8);K5(g,'#12040a',2.6,V,1);K5(g,q.r>4?RED:HOTP,1.2,V,1)}g.restore()};
+// the ground under all of it can change its numbers when one place turns into the next
+SC5.D9=(x,y)=>{for(const q of D)for(const o of q.P){o.x+=x;o.y+=y}for(const q of SH){q.x+=x;q.y+=y}for(const q of SX){q.x+=x;q.y+=y}};
 {const t0=wTick;wTick=function(...a){const r=t0.apply(this,a);if(S&&S.kr)tick();return r};
  const g0=gliderDraw;gliderDraw=function(p){if(S&&S.kr&&p===S.p){draw(ctx);for(const f of SC5.bk9)f(ctx)}return g0.apply(this,arguments)}}
 }

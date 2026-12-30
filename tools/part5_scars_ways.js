@@ -40,6 +40,8 @@ function pool(g,h,t,L,sx,sy,z){const C=HZ[h.k],x0=X(h.x),x1=X(h.x+h.w),y=Y(h.y),
  if(melt)for(let i=0;i<h.w;i++){const k=((t*.7+i*31)%150)/150;g.globalAlpha=(1-k)*.9;dot(g,x0+h9(i,7)*(x1-x0)+Math.sin(k*7+i)*16,y-k*150,1.8,C[2])}g.globalAlpha=1;
  if(L)for(let i=0;i<=h.w/7;i++)L.push([sx(Math.min(x1,x0+i*7*T)),sy(y),300*z*.7,C[1],melt?.75:.5])}
 Lz.ways={done,mark,key,
+ // whose doors and drums these are, so another place can borrow this for a moment
+ hold:()=>[N,R],give(q){[N,R]=q},
  build(r,set){N=null;R=r;for(const q of r.crumb||[])for(let i=q[0];i<q[0]+q[2];i++)set(i,q[1],2);for(const h of r.hid||[])if(h.wl&&!done(r,'h'+h.id))each(h.wl,(x,y)=>set(x,y,1))},
  enter(r,M){R=r;N={r,cr:(r.crumb||[]).map(q=>({q,t:0,off:0})),bo:(r.bounce||[]).map(q=>({q,a:0})),hd:(r.hid||[]).map(h=>({...h,c:null,a:done(r,'h'+h.id)?0:1})),dt:0};for(const q of M.gates)if(done(r,gk(q))){q.off=40;each([q.x,q.y,q.w,q.h],(x,y)=>put(x,y,0))}},
  opened(q){if(R)mark(R,gk(q))},

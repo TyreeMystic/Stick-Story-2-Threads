@@ -168,5 +168,5 @@ function draw0(g,r,cx,cy,z,alpha,open=0,sky=0){const s=want(r),R=P5World.REG[r].
  s.L.forEach((o,i)=>{const v=o.v;if(!v)return;if(i===0){const q=1+(z-1)*.03,w=v.w*q*1.04,h=v.h*q*1.04;g.drawImage(v.c,W/2-w/2-Math.tanh((cx-mx)/5000)*18,H/2-h/2-Math.tanh((cy-my)/3000)*14,w,h);if(HK.f)HK.f(g,r,alpha);return}
   g.globalAlpha=alpha*(i===3?1-open*.88:i===2?1-open*.3:1);if(g.globalAlpha<.02)return;const k=v.k,q=1+(z-1)*k*1.25,w=LW*q,h=LH*q,up=sky?Math.max(0,sky-cy)*k*.55:0,dy=120*Math.tanh((cy-my)*k*.55/120)-Math.min(620,up),y=H/2-h*.585-dy*q,x=W/2-w/2-(cx-mx)*k*q;if(v.once){const m=(w-W)/2;g.drawImage(v.c,W/2-w/2-Math.max(-m,Math.min(m,(cx-mx)*k*q)),y,w,h)}else{let a=((x%w)+w)%w-w;for(;a<W;a+=w)g.drawImage(v.c,a,y,w+1,h)}});
  g.restore()}
-return {HK,layer,sky,hand,creases,shard:(...a)=>shard(...a),cloud,leafy,roofs,wins,want,work,ready,draw,dab,br,mix,noise,limb,curve,poly,mk,orb,cache,get queue(){return queue}};
+return {soft:f=>{slow5=1;try{return f()}finally{slow5=0}},HK,layer,sky,hand,creases,shard:(...a)=>shard(...a),cloud,leafy,roofs,wins,want,work,ready,draw,dab,br,mix,noise,limb,curve,poly,mk,orb,cache,get queue(){return queue}};
 })();
