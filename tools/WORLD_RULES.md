@@ -22,3 +22,10 @@
 - Big caves can drip. Small ones and crawlways can't.
 - Anything that hangs up moves in the wind (`sw` on a prop). Big landings push the air (`SC5.blow`).
 - When it rains, the wind's strong. Stronger in a storm.
+
+## The map (30 Dec)
+
+- He wanted Scars' map to feel like a second version of Threads' map and it doesn't yet. Some places are far too open.
+- He likes open places, but only where they make sense, like outside. In between he wants tight, winding places like Threads.
+- No random holes in a wall or a ceiling. A hole going up has to lead to a real secret, never a dead end.
+- No little floating things, nothing popping in, nothing glitching. Polished.
