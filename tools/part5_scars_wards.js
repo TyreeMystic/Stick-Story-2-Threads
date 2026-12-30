@@ -86,8 +86,8 @@ K9.tail9={t(q,p,A){if(q.t===2)q.d9=q.x<(A.x0+A.x1)/2?1:-1;if(q.t<q.w8&&q.t%7===0
  // moss, hanging off it
  for(let i=0;i<5;i++){const x=-40+i*20,s=Math.sin(t*.05+i)*5;g.strokeStyle='#3f9a7c';g.lineWidth=3;g.beginPath();g.moveTo(x,26-i*3);g.quadraticCurveTo(x-6+s,44,x-3+s,58+(i%3)*9);g.stroke()}
  g.restore();g.restore();IK.c='#10163c'};SC5.BE.ACT.tow=()=>0}
-// ================= the Lodger. it caught him when he was already ill
-WHO.lodger={ar:'ribs',n:'The Lodger',s:'He was sick long before he fell',x0:30,x1:80,r:72,edge:'tooth',te:34,foes:[{hp:72,h:150,w:62,heavy:1,z:1.4,pf:['#ffd0a0','#8a2440'],sp:1.7,rg:180,end:'It’s stopped. It’s very quiet in here now'}],
+// ================= the Parasite. it caught him when he was already ill
+WHO.lodger={ar:'ribs',n:'The Parasite',s:'He was sick long before he fell',x0:30,x1:80,r:72,edge:'tooth',te:34,foes:[{hp:72,h:150,w:62,heavy:1,z:1.4,pf:['#ffd0a0','#8a2440'],sp:1.7,rg:180,end:'It’s stopped. It’s very quiet in here now'}],
  mv:{
   leap:{w:(e,D)=>D>130?2.4:1.2,go:(e,s)=>{const r=leap(e,s,26,{v:17,w:110,h:54,wv:6.6,c:['#ff9a7a','#8a2440']});e.sqL=s<26?s/26*.24:e.air?-.16:Math.max(0,.3-(s-e.ld)*.02);if(e.ld===s)snd('squish',{v:1,r:.5});return r}},
   // its legs go down through the floor and come up under you

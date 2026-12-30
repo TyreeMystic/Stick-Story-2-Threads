@@ -69,7 +69,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 ## After his first look (30 Dec)
 - [x] Hole goes through the real wall at the end of the street, not the background
 - [x] Nothing floats round any boss. `person()` in grand3 no longer draws `halo` for anybody
-- [x] `part5_scars_dark.js`: the Undertow is an ancient shark, and Matron, the Lodger, the General and the Returning Man are nearly black
+- [x] `part5_scars_dark.js`: the Undertow is an ancient shark, and Matron, the Parasite, the General and the Returning Man are nearly black
 - [x] `part5_scars_faces.js`: Lull, Kit, Ada and Mr Vesper are tall anime people with real faces, and stand next to the list in their shops
 - [x] `part5_scars_rock.js`: each new area has its own rock, roof, walls, shelves and soil (`R.lk`)
 - [x] `part5_scars_front.js`: pause, journal, clothes, shops and bag all share `SC5.MB` / `SC5.BIG` / `SC5.SLASH`

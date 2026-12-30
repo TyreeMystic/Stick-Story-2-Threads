@@ -159,3 +159,7 @@ Dislikes
 - Words on screen need time to be read.
 - Show him menus and movement too, not only places and bosses.
 - A hole in a wall goes through the wall she walks up to. The background is far away, so nothing can come through it.
+- Nothing ends in a straight vertical line. Blend one place into the next, and break the edge up with rock.
+- Anything that comes out of a hole has to fit inside the hole.
+- The fish's neighbour is called the Parasite, not the Lodger.
+- Anime people: he shared fan art as the look to aim for. Round face, big low eyes, small chin, thin neck, thin coloured lines (never thick black), hair in clumps with a shine, soft shading. The first try (long face, sausage hair, black outlines) was "very ugly". `part5_scars_anime.js` is the way to do it. Original characters only, and nobody's drawing gets traced.
