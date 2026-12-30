@@ -16,7 +16,8 @@ SC5.BIG=(g,b,x,y,z,o={})=>{if(!b||!b.j)return;const h=lay(),px=o.px||0,py=o.py||
 SC5.SLASH=(g,x,y,w,k)=>{if(k<=0)return;const e=x+(w+96)*k;g.save();g.shadowColor=RED;g.shadowBlur=16;g.fillStyle='#8a0e26';g.beginPath();g.moveTo(x-30,y+4);g.lineTo(x+(e-x)*.24,y-18);g.lineTo(e,y-7);g.lineTo(x+(e-x)*.84,y+13);g.lineTo(x+(e-x)*.14,y+18);g.closePath();g.fill();g.restore();K5(g,'#ff5a70',1.6,[[x-30,y+4],[x+(e-x)*.24,y-18],[e,y-7]])};
 const tri=(g,x,y,r,a=Math.PI/2)=>{const V=T5r(x,y,r,a);K5(g,'#12080e',r*.7,V,1);K5(g,RED,r*.36,V,1);K5(g,HOTP,r*.13,V,1)};
 let P9={t:0,s:-1,a:0,l:0};
-{const m0=menus;menus=function(){if(!(SC5.world&&SC5.world()&&S&&S.mode==='pause'&&k9()&&!N5.on))return m0();const g=ctx,t=S.t,k=k9();if(S.t-P9.l>4&&S.t!==P9.l||P9.m!==S.sv)P9={t:0,s:-1,a:0,m:S.sv};P9.l=S.t;P9.w=(P9.w||0)+1;P9.t++;if(P9.s!==S.sel){P9.s=S.sel;P9.a=0}P9.a++;const n=P9.t,q=ez(n/16);
+{const m0=menus;menus=function(){if(!(SC5.world&&SC5.world()&&S&&S.mode==='pause'&&k9()&&!N5.on))return m0();const g=ctx,t=S.t,k=k9();// S.t keeps going in here, so it's the clock. drawing it more often doesn't hurry it
+  if(S.t-P9.l>4||P9.m!==S.sv)P9={t0:S.t-1,s:-1,m:S.sv};P9.l=S.t;if(P9.s!==S.sel){P9.s=S.sel;P9.a0=S.t-1}P9.t=S.t-P9.t0;P9.a=S.t-P9.a0;const n=P9.t,q=ez(n/16);
  SC5.MB(g,n,{k:n/16});SC5.BIG(g,S.p.b,925+(1-q)*70,862,7.6,{px:S.p.x,py:S.p.y,a:q});
  if(k.tri){const x=700-(1-q)*40,y=214+Math.sin(n*.04)*7;P5FX.add(x,y,120,RED,.4*q);g.save();g.globalAlpha=q;tri(g,x,y,30,Math.sin(n*.03)*.16);g.restore()}
  g.save();g.globalAlpha=q;const nm=SC5.L.on()?SC5.L.name&&SC5.L.name()||REG[S.reg].n:REG[S.reg].n;text(nm,96,112,44,'#fff1ec','left',SF,'italic 700');text([(k.mh||6)+' hearts',(k.te||0)+' teeth',(k.mw||[]).length?(k.mw||[]).length+' of them dead':'' ,k.tm&&!k.tmx?hmS(k.tm/60):''].filter(Boolean).join('   ·   '),98,146,17,'#b98f9c','left',SF,'500');g.restore();

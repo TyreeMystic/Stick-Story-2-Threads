@@ -3,14 +3,17 @@
 const {T5r,RED,HOTP,K5,b,kDraw,place5,menuWord}=SC5.kit,Lz=SC5.L,ez=v=>{v=clamp(v,0,1);return v*v*(3-2*v)},h1=(i,s)=>{const v=Math.sin(i*127.1+s*311.7)*43758.5453;return v-Math.floor(v)};
 const PLC={crown:'out',mine:'heap',works:'city',high:'fog',snow:'pass',wood:'wood',under:'street',void:'sp'},WTH={crown:'ash',mine:'ember',works:'rain',high:'cloud',snow:'snow',wood:'leaf',under:'ash',void:'star'},TN={snow:'#dfe9ff',works:'#a9bcd8',mine:'#ffb08a',high:'#e6e0f0',wood:'#d0dcc0',under:'#ffcaa0',crown:'#ffc8bc',void:'#c8d2ff'};
 let C=null;
-const sv=m=>m.sm?G.save.scars9s:G.save.scars9;
+// whichever save it is the menu's talking about: the long one, or the one life
+const sv=m=>m&&m.sm?G.save.scars9s:G.save.scars9;
 const where=o=>!o||!o.k9?null:o.k9.sq?'void':o.rg&&Lz.REG[o.rg[0]]?o.rg[0]:null;
 const nameOf=o=>o.rg&&Lz.REG[o.rg[0]]?Lz.REG[o.rg[0]].n:(o.k9.mi||{}).on?'The mine':o.k9.hm?'Button Street':'Under Button Street';
 // she wears what she had on
-SC5.dress9=on=>{C=null;if(!on){SC5.unplay();return}const o=G.save.scars9||G.save.scars9s,k=o&&o.k9;try{if(k&&k.fit)SC5.F.put(k.fit[0],k.fit[1]||0,k.dy&&k.dy[k.fit[0]]);b.play('k_idle',true)}catch(e){SC5.unplay()}};
-SC5.song9=()=>{const id=where(G.save.scars9);if(!id)return 'skirmish';const P=Lz.REG[id].places,v=P&&Object.values(P).find(q=>q.song);const s=id==='void'?'k_first':v&&v.song;return s&&typeof P5MUS_DATA!=='undefined'&&P5MUS_DATA[s]?s:'skirmish'};
+SC5.dress9=on=>{C=null;if(!on){SC5.unplay();return}const o=sv(M5),k=o&&o.k9,f=k&&k.fit||['own',0];try{SC5.F.put(f[0],f[1]||0,k&&k.dy&&k.dy[f[0]]||undefined);b.play('k_idle',true)}catch(e){SC5.unplay()}};
+SC5.song9=()=>{const id=where(sv(M5));if(!id)return 'skirmish';const P=Lz.REG[id].places,v=P&&Object.values(P).find(q=>q.song);const s=id==='void'?'k_first':v&&v.song;return s&&typeof P5MUS_DATA!=='undefined'&&P5MUS_DATA[s]?s:'skirmish'};
 // ---- the picture. painted once per place, then only moved
 const pic=(g,id,t)=>{if(id){const R=Lz.REG[id],k=PLC[id];try{const B=Lz.bgOf(k,R);g.save();R.bg[k].draw(g,B,SC5.H.X(150)+t*.5,SC5.H.Y(R.my||40)+Math.sin(t*.004)*10,1.06,t);g.restore();return}catch(e){g.restore();PLC[id]=null;C=null}}place5(g,t,1.06,W/2+Math.sin(t*.004)*9,H/2+4,1,0,0)};
+// both halves of the cut show the same picture, so it only gets drawn the once
+let PC=null;const shot=(g,id,t)=>{const s=g.getTransform().a||1,w=Math.round(W*s),h=Math.round(H*s);if(!PC||PC.width!==w||PC.height!==h)PC=P5FX.mk(w,h);const c=PC.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.setTransform(s,0,0,s,0,0);pic(c,id,t);return PC};
 const lit=t=>.78+.22*Math.sin(t*.031)+.05*Math.sin(t*.17);
 // the cut: from up on the right, down past her, off the bottom
 const LN=[[1330,-40],[560,760]],at=v=>{const c=Math.sin(Math.PI*v)*34;return [lerpn(LN[0][0],LN[1][0],v)+c*.707,lerpn(LN[0][1],LN[1][1],v)+c*.68]},nx=.707,ny=.68;
@@ -37,12 +40,12 @@ const card=(g,m,a)=>{const o=sv(m),x=1232;if(a<=0)return;g.save();g.globalAlpha=
  text([h+' hearts',(k.te||0)+' teeth',n?n+(n===1?' small boss':' small bosses'):'',k.tm&&!k.tmx?hmS(k.tm/60):''].filter(Boolean).join('   ·   '),x,684,17,'#c9a9b4','right',SF,'500');
  L.forEach((d,i)=>{const X=x-8-(L.length-1-i)*25;if(i===5){g.strokeStyle=d?'#6aa8ff':'rgba(160,190,240,.35)';g.lineWidth=2.4;g.strokeRect(X-6,705-6,12,12)}else if(d)triAt(g,X,706,7.5);else K5(g,'rgba(220,170,185,.35)',1.8,T5r(X,706,7.5),1)});g.restore()};
 const BL=(g,x,y,w,k)=>{if(k<=0)return;const X=x-34,e=X+(w+110)*k;g.save();g.shadowColor=RED;g.shadowBlur=18;g.fillStyle='#8f0f28';g.beginPath();g.moveTo(X,y+5);g.lineTo(X+(e-X)*.3,y-17);g.lineTo(e,y-8);g.lineTo(X+(e-X)*.86,y+13);g.lineTo(X+(e-X)*.2,y+19);g.closePath();g.fill();g.restore();K5(g,'#ff5a70',1.8,[[X,y+5],[X+(e-X)*.3,y-17],[e,y-8]])};
-SC5.menu9=(g,m,t,I,sh)=>{const id=where(G.save.scars9),cl=id&&TN[id]||'#dbe6ff',q=ez(I?sh:1);
+SC5.menu9=(g,m,t,I,sh)=>{const id=where(sv(m)),cl=id&&TN[id]||'#dbe6ff',q=ez(I?sh:1);
  if(!C||C.id!==id)C={id};
- const o=7+q*5;g.save();side(g,-1);g.translate(nx*-o*.4+ny*o,ny*-o*.4-nx*o);pic(g,id,t);g.restore();g.save();side(g,1);g.translate(nx*o*.4-ny*o,ny*o*.4+nx*o);pic(g,id,t);g.restore();
+ const o=7+q*5;{const P=shot(g,id,t);g.save();side(g,-1);g.translate(nx*-o*.4+ny*o,ny*-o*.4-nx*o);g.drawImage(P,0,0,W,H);g.restore();g.save();side(g,1);g.translate(nx*o*.4-ny*o,ny*o*.4+nx*o);g.drawImage(P,0,0,W,H);g.restore()}
  g.fillStyle='rgba(8,3,14,.34)';g.fillRect(0,0,W,H);air(g,WTH[id],t,0);cut(g,t,.35+.65*q);
  // her, and what follows her
- const kx=1000,ky=617,z=3.35,D=G.save.scars9&&G.save.scars9.k9;rock(g,cl);g.fillStyle='rgba(4,2,8,.55)';g.beginPath();g.ellipse(kx,ky+3,84,9,0,0,TAU);g.fill();
+ const kx=1000,ky=617,z=3.35,D=(sv(m)||{}).k9;rock(g,cl);g.fillStyle='rgba(4,2,8,.55)';g.beginPath();g.ellipse(kx,ky+3,84,9,0,0,TAU);g.fill();
  if(!D||D.tri){const N=b.j&&b.j.aF[0];if(N){const X=kx-34*z+Math.sin(t*.023)*6,Y=ky-84*z+Math.sin(t*.045)*9,hx=kx+(N[0]-3)*z,hy=ky+(N[1]+2)*z;for(const [w,c] of [[5,'rgba(255,40,70,.2)'],[1.9,RED],[.7,HOTP]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(X,Y+14);g.bezierCurveTo(X-14,Y+80,hx-60,hy+50,hx,hy);g.stroke()}P5FX.add(X,Y,110,RED,.45);triAt(g,X,Y,21,Math.sin(t*.03)*.2);
   if(D&&D.sq){const x=kx+40*z,y=ky-78*z+Math.sin(t*.04+2)*8;for(const [w,c] of [[1.6,'#4a86ff'],[.6,'#d6e6ff']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y+14);g.bezierCurveTo(x+10,y+80,hx+80,hy+40,hx,hy);g.stroke()}P5FX.add(x,y,100,'#4a86ff',.4);for(const [w,c] of [[11,'#0a0c18'],[6,'#3f7dff'],[2,'#d6e6ff']]){g.strokeStyle=c;g.lineWidth=w;g.lineJoin='round';g.strokeRect(x-14,y-14,28,28)}}}}
  kDraw(g,kx,ky,z,'#ffc4d0');air(g,WTH[id],t,1);P5FX.vignette('5,2,10',.8);

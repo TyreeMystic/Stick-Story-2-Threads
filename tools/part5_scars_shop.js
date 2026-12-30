@@ -28,7 +28,7 @@ const PX=664,PW=566,back=()=>{const g=ctx,q=clamp(SH.t/10,0,1);g.save();g.global
  her=()=>{const g=ctx,p=S.p,b=p.b;if(!b.j)return;g.save();g.translate(330,620);g.scale(5,5);g.translate(-p.x,-p.y);b.draw(g,{rim:'#ffe2ea',rd:1.1,color:'#ffd1dc',back:'#dc9fab'});g.restore()},
  head=(a,c)=>{text(a,PX,78,40,'#fff0e2','left',SF,'italic 700');text(c,PX,108,18,'#c9aebb','left',SF,'italic 500');purse()},purse=()=>{const g=ctx;tooth9(g,W-126,70,11);text(''+k9().te,W-104,68,28,'#fff0dc','left',SF,'700')},
  row=(i,y,on,n,r,c)=>{const g=ctx;if(on){g.font=`700 25px ${SF}`;SC5.SLASH(g,PX+4,y-7,Math.max(130,Math.min(PW-190,g.measureText(n).width)),Math.min(1,SH.t/8))}text(n,PX,y,on?25:23,on?'#fff6ea':'#c9b6bd','left',SF,on?'700':'500');text(r,PX+PW-18,y,20,c||'#e8d3b4','right',SF,'600')},
- say9=(m,bad)=>{SH.m=m;SH.mt=150;SH.bad=bad},foot=(h)=>{if(SH.mt>0){SH.mt--;text(SH.m,PX,608,20,SH.bad?'#ff9a8a':'#ffe0a8','left',SF,'italic 600')}hint(h,PX,662,'left','#d8c6cf',17)},
+ say9=(m,bad)=>{SH.m=m;SH.mt=S.t+150;SH.bad=bad},foot=(h)=>{if(SH.mt>S.t)text(SH.m,PX,608,20,SH.bad?'#ff9a8a':'#ffe0a8','left',SF,'italic 600');hint(h,PX,662,'left','#d8c6cf',17)},
  ud=()=>(pressed('down')?1:0)-(pressed('up')?1:0),lr=()=>(pressed('right')?1:0)-(pressed('left')?1:0),out=()=>{sfx('blip');SH=null;F.now();Input.prev={...Input.held};S.tkq=S.t+16;SC5.keep()},ok=()=>pressed('confirm')||pressed('jump'),no=()=>!ok()&&(pressed('back')||pressed('pause'));
 SC5.SHK={show:o=>{SH={t:0,...o};Input.prev={...Input.held}},st:()=>SH,back,her,head,row,foot,say9:(...a)=>say9(...a),ud,lr,out,ok,no,PX,PW,poor:n=>poor(n),pay:n=>pay(n)};
 const poor=n=>{snd('clang',{v:.4,r:1.3});say9(n-k9().te+' short.',1)};
