@@ -171,3 +171,9 @@ Dislikes
 
 - Kira's weapons "feel a bit poo", a bit boring. He loves the scarf in Threads, above all the twin scarves. He wants every weapon to feel as good as the scarf, each with its own way of playing.
 - Lots of enemies can be beaten by spamming. He doesn't want that.
+- What made the twin scarves good: they flowed together but weren't broken, so it took skill. Loads of upgrades, loads of ways to use them, and the things on the end (he calls them the edge) changed how they felt.
+- The Chain is "the scarf of Scars": the scarf's hold moves, then more to get on top. But never tying two people together and slamming them. That only made sense because the scarf had two tails.
+
+## Kira moving
+
+- He hated her turning round when it squashed her flat ("really weird"). A turn is her body coming round, never a squash.
