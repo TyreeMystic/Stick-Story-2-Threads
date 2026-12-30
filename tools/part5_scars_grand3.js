@@ -5,7 +5,7 @@ const ink=(g,w,c,pa)=>{pa();g.lineJoin=g.lineCap='round';g.strokeStyle=IK.c;g.li
 const tip=(e,D,N)=>e.dk?Math.atan2(D[0]-N[0],N[1]-D[1])*Math.min(1,e.dk*3):0;
 // one person: what's behind them, a coat, sleeves, a skirt to the floor, a body, a neck, a ring, whatever's on it, and what's in their hand
 const person=(F,o)=>{F.look=(g,e,t)=>{IK.c=o.ink;const P=pose(e),{j,f,N,H,D,wg,fl,v,at}=P,wind=-v*.05-f*.15,hx=D[0]+f*1,hy=D[1]-1,q=P;P.hx=hx;P.hy=hy;P.wind=wind;P.t=t;P.e=e;g.lineCap=g.lineJoin='round';g.save();noHole(g,hx,hy,(o.R||15.4)-4.8);
-  if(o.halo){g.save();g.globalAlpha*=1-(e.dk||0);g.beginPath();g.rect(hx-500,hy-500,1000,fl-hy+500);g.clip();o.halo(g,P);g.restore()}o.back&&o.back(g,P);
+  /* nothing floats round anybody. he can't stand it */o.back&&o.back(g,P);
   if(o.coat){const n=o.cn||7,C=[];for(let i=0;i<n;i++){const u=i/(n-1),[ax,ay]=at(-.02+u*.6,-10-u*3);C.push(strand(e,'ct'+i,ax,ay,10,(o.cl||17)-u*4,{w:wind*(1.5-u*.6),fl:fl+1,ph:i*.7,s:.2,dx:f*(o.cx||8)*(1-u*.5)}))}sheet(g,C,lg(g,0,N[1],0,fl,...o.coat),{hem:o.hem||7,tr:o.tr||0,ink:3,edge:o.edge,ew:o.ew||4,dk:'rgba(10,4,16,.38)',lt:'rgba(255,220,200,.08)',fd:'rgba(10,4,16,.45)',rim:o.rim,fn:o.coatf&&(h=>o.coatf(h,C,P))})}
   const sleeve=(A,far)=>{const c=far?o.sl[1]:o.sl[0];limb(g,A,(o.aw||11)*(far?.9:1),(o.aw||11)*(far?.76:.84),c);const [,b,d]=A,a=Math.atan2(d[1]-b[1],d[0]-b[0]);if(o.cuff){g.save();g.translate(d[0]-Math.cos(a)*6,d[1]-Math.sin(a)*6);g.rotate(a);const w=(o.aw||11);g.fillStyle=IK.c;g.fillRect(-4.6,-w*.66,9,w*1.32);g.fillStyle=o.cuff;g.fillRect(-3,-w*.52,6,w*1.04);g.restore()}dotk(g,d[0],d[1],o.hr||4.4,far?o.hd[1]:o.hd[0]);if(!far)o.arm&&o.arm(g,P,A)};
   sleeve(j.aB,1);
