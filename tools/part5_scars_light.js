@@ -39,6 +39,10 @@ let FG=null;const front=()=>{if(FG)return FG;const mk=(w,h,f)=>{const a=P5FX.mk(
 const FP=[[0,58,1],[1,76,0],[2,98,1],[1,121,0],[0,140,1],[1,166,0],[2,186,1],[0,207,1],[1,214,0]];
 {const h0=hud;hud=function(sx,sy,...r){if(here()&&!S.mode&&!S.dead&&hi()&&!S.seq){const g=ctx,z=S.cam.z,k=cv.width/W;g.save();
  // it's been raining for three years. everything's got a bit of itself in the ground
- const X0=S.cam.x-W/2/z,n0=Math.floor(X0/T)-SC5.H.OX-1,n1=n0+Math.ceil(W/z/T)+3;let a=n0,ya=floorX(clamp(n0,43,235));g.globalCompositeOperation='screen';for(let x=n0+1;x<=n1;x++){const y=x===n1?-1:floorX(clamp(x,43,235));if(y===ya)continue;const u0=Math.max(0,sx(X(a))),u1=Math.min(W,sx(X(x))),v=sy(Y(ya)),hh=Math.min(150*z,v),dh=15*z;if(u1-u0>4&&v>30&&v<H-4&&a>=42){g.save();g.beginPath();g.rect(u0,v,u1-u0,dh);g.clip();g.translate(0,v*2);g.scale(1,-1);g.globalAlpha=.42;g.drawImage(cv,u0*k,(v-hh)*k,(u1-u0)*k,hh*k,u0+Math.sin(S.t*.05)*.8,v-dh,u1-u0,dh);g.restore()}a=x;ya=y}
+ const X0=S.cam.x-W/2/z,n0=Math.floor(X0/T)-SC5.H.OX-1,n1=n0+Math.ceil(W/z/T)+3;let a=n0,ya=floorX(clamp(n0,43,235));g.globalCompositeOperation='screen';for(let x=n0+1;x<=n1;x++){const y=x===n1?-1:floorX(clamp(x,43,235));if(y===ya)continue;let u0=sx(X(a)),u1=sx(X(x));const v=sy(Y(ya)),hh=Math.min(150*z,v),dh=15*z;
+  // not across the front of somebody's stall, if the stall's stood lower down
+  for(const q of PPL)if(STL[q.id]&&q.X>0&&Math.abs(q.Y-Y(ya))>6){const d=q.sd||1,s0=sx(q.X+(d>0?-8:-138)),s1=sx(q.X+(d>0?138:8));if(s1>u0&&s0<u1){if(s0-u0>u1-s1)u1=s0;else u0=s1}}
+  // and it dies away at both ends. nothing stops in a straight line
+  if(u1-u0>30&&v>30&&v<H-4&&a>=42&&u1>0&&u0<W){const e=Math.min(46*z,(u1-u0)/2),P=[];for(let i=0;i<6;i++){P.push([u0+e*i/6,u0+e*(i+1)/6,(i+.5)/6],[u1-e*(i+1)/6,u1-e*i/6,(i+.5)/6])}P.push([u0+e,u1-e,1]);g.save();g.translate(0,v*2);g.scale(1,-1);const wb=Math.sin(S.t*.05)*.8;for(let [p,q,al] of P){p=Math.max(0,p);q=Math.min(W,q);if(q-p<.5)continue;g.globalAlpha=.42*al;g.drawImage(cv,p*k,(v-hh)*k,(q-p)*k,hh*k,p+wb,v-dh,q-p,dh)}g.restore()}a=x;ya=y}
  g.globalCompositeOperation='source-over';const F=front();for(const [i,x,dn] of FP){const c=F[i],s=.92*z,u=W/2+(X(x)-S.cam.x)*1.42*z,w=c.width*s,h=c.height*s;if(u<-w||u>W+w)continue;g.globalAlpha=.94;g.drawImage(c,u-w/2,dn?H-h*.62:-h*.12,w,h)}g.restore()}return h0.call(this,sx,sy,...r)}}
 }
