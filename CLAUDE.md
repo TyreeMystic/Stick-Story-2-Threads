@@ -14,6 +14,7 @@ Work from source in `tools/`. Never open `game/index.html`, `tools/vendor/`, `pa
 
 ## Owner's rules
 
+- Working on Scars: read `tools/SCARS_PLAN.md` for what is done and what is left, and tick things off.
 - Read `tools/OWNER_TASTE.md` before writing dialogue, drawing, or designing anything. Add to it when he says what he likes or doesn't.
 - Test Scars fights in the arena: `python3 tools/scars_test/bench.py test.js` (`arena()`, `summon('hound')`, `fight()`; the bot's memory is in that folder).
 - Never break saves.
