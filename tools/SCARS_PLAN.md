@@ -92,7 +92,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] People: cloth grain, a light side and a dark side, thinner line. Heads stay clean
 - [x] Animals shaded too. Stag, hound, hare, mole and crow redrawn with real bodies (`part5_scars_beasts.js`)
 
-## The whole list (30 Dec, not released)
+## The whole list (1.38.0, released 30 Dec)
 - [x] Her window (`part5_scars_home.js`): the sun finds the picture, then the quilt. Same shot the first time she stands there after the fire (`k9.wnd9`)
 - [x] Crab, frog, owl, little hollow, lantern mouth and mite redrawn. Gates, lifts, lanterns, crystals and chests painted
 - [x] Something going on a long way off in each main area, and three things she does when she's stood still (`part5_scars_far.js`)
@@ -104,7 +104,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] Hidden bosses: the Landlord (crown 177,60), the Huntsman (wood 22,17), Shift Nine (mine 20,73), and the Guest of Honour at the ball. `k9.hb9`
 - [x] Warning noises for ordinary enemies (`part5_scars_hide.js`)
 - [x] The Ear (`part5_scars_l_ear.js`), off the crypt in High Command. Needs the chain. Ten rooms, seven horns to listen to, Lisle, and the Listener at the end
-- [x] A bot has finished the jobs (not the Shrine repairs, and it was moved to the end of the vine race), and the story from the first night to the credits. It cheats: it can't die, and it hops past jumps it can't do
+- [x] A bot has finished the jobs (it was moved to the end of the vine race), and the story from the first night to the credits. It cheats: it can't die, and it hops past jumps it can't do
 - [x] The journal says to sit by the red fire after the triangle. It used to point through a solid wall
 - [x] Shading on people is worked out at half size, so it costs less. The street now draws within about 7% of 1.35.0
 - [ ] A person playing it through by hand. The Windows app itself. A real graphics card
