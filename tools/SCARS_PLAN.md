@@ -103,8 +103,8 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] The masked ball: Ysolde in the market, `k9.mb9` counts wins
 - [x] Hidden bosses: the Landlord (crown 177,60), the Huntsman (wood 22,17), Shift Nine (mine 20,73), and the Guest of Honour at the ball. `k9.hb9`
 - [x] Warning noises for ordinary enemies (`part5_scars_hide.js`)
-- [x] The Ear (`part5_scars_l_ear.js`), off the crypt in High Command. Needs the chain. Eleven rooms, seven horns to listen to, Lisle, and the Listener at the end
-- [x] A bot has played every job to its end, and the story from the first night to the credits. It cheats: it can't die, and it hops past jumps it can't do
+- [x] The Ear (`part5_scars_l_ear.js`), off the crypt in High Command. Needs the chain. Ten rooms, seven horns to listen to, Lisle, and the Listener at the end
+- [x] A bot has finished the jobs (not the Shrine repairs, and it was moved to the end of the vine race), and the story from the first night to the credits. It cheats: it can't die, and it hops past jumps it can't do
 - [x] The journal says to sit by the red fire after the triangle. It used to point through a solid wall
-- [x] Shading on people costs about a third of what it did
+- [x] Shading on people is worked out at half size, so it costs less. The street now draws within about 7% of 1.35.0
 - [ ] A person playing it through by hand. The Windows app itself. A real graphics card
