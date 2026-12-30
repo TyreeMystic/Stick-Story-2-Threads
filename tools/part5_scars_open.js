@@ -50,7 +50,7 @@ const draw9=()=>{const g=ctx,t=P.t;let i=SC.length-1;while(i&&t<AT[i])i--;const 
  for(const [s,b,d,q] of SAY){const m=t-AT[s]-b;if(m<0||m>d)continue;const k=clamp(Math.min(m/18,(d-m)/18),0,1);g.globalAlpha=k;g.shadowColor='#000';g.shadowBlur=14;const L9=s===3;text(q,L9?W*.045:W/2,L9?H*.52:H-104,L9?32:30,q==='And I don’t care.'?'#ff9a8a':'#fff0e4',L9?'left':'center',SF,'italic 600');g.shadowBlur=0;g.globalAlpha=1}
  if(P.h>4){g.globalAlpha=.9;text('hold to skip',W-150,H-24,16,'#c9aebb','center',SF,'500');K5(g,'#ff4a62',3,[[W-220,H-10],[W-220+140*Math.min(1,P.h/46),H-10]])}if(P.o){g.globalAlpha=Math.min(1,P.o/26);g.fillStyle='#060205';g.fillRect(0,0,W,H)}g.restore()};
 let WK=0;
-SC5.OPN={on:()=>!!P,go(){if(!L)make();P={t:0,h:0}},st:()=>P,at:(i,n)=>{P.t=AT[i]+n},
+SC5.OPN={off(){P=null;if(S&&S.p)delete S.p.b.draw;WK=0},on:()=>!!P,go(){if(!L)make();P={t:0,h:0}},st:()=>P,at:(i,n)=>{P.t=AT[i]+n},
  // and then she wakes up, and that's all anybody tells you
  wake(){WK=230;S.fade=1;S.title=null;const p=S.p,x=SC5.H.X(21.9);p.b.warp(x-p.x,0);p.x=x;p.f=1;p.vx=0;snd('cloth',{v:.6,r:.8});for(const k in Input.held)Input.prev[k]=Input.held[k]}};
 {const s0=SC5.story;SC5.story=function(f){P=null;WK=0;const r=s0.call(this,f);if(f&&!SC5.sm&&!SC5.tst&&SC5.world())SC5.OPN.go();return r}}

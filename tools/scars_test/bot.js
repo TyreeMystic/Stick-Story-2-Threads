@@ -7,7 +7,7 @@ const go=(x,y)=>{S.p.x=X(x);S.p.y=Y(y);S.p.vx=S.p.vy=0;S.cam.x=S.p.x;S.cam.y=S.p
 const KNOWS={arena:['works',152,20],all:['bow','daggers','sword','scythe'],main:['over','range','third','beast','rime'],
  // foes that don't get pulled, thrown or launched
  heavy:['driller','sawyer','stag']};
-const ready=(o={})=>{const q=k();q.tri=1;q.mi={done:1};q.ba={in:1,f:1,ar:[]};q.out=1;q.gt=q.gt||[];if(o.weps!==0)q.wp=KNOWS.all.slice();if(o.bw)q.bw=o.bw;if(o.first)q.bw=[...KNOWS.main,'first'];SC5.tst=o.tst||0};
+const ready=(o={})=>{SC5.OPN&&SC5.OPN.off();const q=k();q.tri=1;q.mi={done:1};q.ba={in:1,f:1,ar:[]};q.out=1;q.gt=q.gt||[];if(o.weps!==0)q.wp=KNOWS.all.slice();if(o.bw)q.bw=o.bw;if(o.first)q.bw=[...KNOWS.main,'first'];SC5.tst=o.tst||0};
 const quiet=()=>{S.noteQ=[];S.note=S.title=null;if(S.talk)chat()};
 // the arena: one long flat floor with nobody on it
 const arena=(o={})=>{ready(o);const [a,x,r]=o.at||KNOWS.arena;SC5.L.enter(a,x,r);run(8);chat();S.en=[];const y=SC5.L.floorAt(x,r);S.p.x=X(x);S.p.y=Y(y);S.p.vx=S.p.vy=0;S.cam.x=S.p.x;S.cam.y=S.p.y-90;S.p.f=1;run(4);S.en=[];SC5.W9.arm(o.wep||'chain');quiet();S.fade=0};
