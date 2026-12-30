@@ -18,7 +18,8 @@ const J=[
  [['wood','h',370,77,384,5],['drown','h',3,48,-3,5]],
  [['mine','h',3,60,-3,5],['ribs','h',378,58,384,5]],
  [['works','h',376,74,384,5],['war','h',3,56,-3,5]],
- [['under','h',376,75,384,5],['home9','h',3,48,-3,5]]];
+ [['under','h',376,75,384,5],['home9','h',3,48,-3,5]],
+ [['high','h',370,75,384,5],['ear9','h',3,56,-3,5]]];
 // how much of the way through there is past the line. off the side of a map it goes on as far as she can see
 const lg=e=>e[1]==='h'&&e[0]!=='town'&&(e[4]<0||e[4]>378)?22:5;
 const dn=e=>e[0]==='crown'||e[0]==='snow'||e[0]==='mine'&&e[4]===9;
