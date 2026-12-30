@@ -60,7 +60,11 @@ const SP=()=>M.sp||(M.sp=[]),shoot=(x,y,vx,vy,o)=>SP().push({x,y,vx,vy,t:0,g:0,r
 // a place or a game can point the camera: [x,y,zoom]
 {const c0=huCam;huCam=function(x,y,z){const q=M&&!S.dead&&R.cam&&R.cam(M);return q?[q[0],q[1],q[2]||z]:c0(x,y,z)}}
 const alone=e=>!S.en.some(q=>q!==e&&/tell|hit/.test(q.m)&&Math.abs(q.x-e.x)<500);
-function lTick(e){const p=S.p,F=FT[e.lt],b=e.b,dx=p.x-e.x,D=Math.abs(dx),dy=p.y-e.y;if(D>1500)return;e.s++;if(e.hit)e.hit--;if(e.sl&&++e.sl.t>12)e.sl=null;if(e.hp<=0)return;if(F.tick){F.tick(e,p,dx,D,dy);return}
+// on the end of her chain. in they come, over the top of whatever's in between, and it takes them a moment to know where they are
+const PULL=15;const pull9=(e,p)=>{const q=e.pl9,b=e.b,u=++q.t/PULL,k=1-Math.pow(1-Math.min(1,u),2.2),F=FT[e.lt];if(q.t===1){const s=sg(e.x-p.x)||p.f;let tx=p.x+s*58;const u9=v=>at9(Math.floor((v-X(0))/T),Math.floor((p.y-30-Y(0))/T))===1;if(u9(tx))tx=p.x+s*30;q.x=e.x;q.y=e.y;q.tx=tx;const r=floorAt((tx-X(0))/T,(p.y-50-Y(0))/T);q.ty=F.fly?p.y-54:Math.abs(Y(r)-p.y)<T*5?Y(r):p.y;e.sl=null}
+ e.vx=0;e.x=lerpn(q.x,q.tx,k);e.y=lerpn(q.y,q.ty,k)-Math.sin(Math.PI*k)*(F.fly?0:26);e.f=sg(p.x-e.x)||e.f;if(b){b.play('hurt');b.update(e.x,e.y,e.f,{air:true,floor:1e6})}
+ if(q.t>=PULL){e.pl9=null;e.y=q.ty;const x=(e.x-X(0))/T,f=Math.round((e.y-Y(0))/T);if(!F.fly){let a=Math.floor(x),c=a;while(a>1&&at9(a-1,f)&&!at9(a-1,f-1)&&!at9(a-1,f-2)&&x-a<14)a--;while(c<WW-2&&at9(c+1,f)&&!at9(c+1,f-1)&&!at9(c+1,f-2)&&c-x<14)c++;e.A=X(a)+26;e.B=X(c+1)-26;e.fy=e.hy=e.y}e.hx=e.x;e.al=1;e.m='hurt';e.s=SC5.K.on('drag')?-62:-34;puff(e.x,e.y-6,8,['#d9c8ee','#ff9aa8'],3);snd('soft',{v:.8,r:.8,x:e.x,y:e.y});punch(2,4)}};
+function lTick(e){const p=S.p,F=FT[e.lt],b=e.b,dx=p.x-e.x,D=Math.abs(dx),dy=p.y-e.y;if(D>1500)return;if(e.pl9&&e.hp>0){pull9(e,p);return}e.s++;if(e.hit)e.hit--;if(e.sl&&++e.sl.t>12)e.sl=null;if(e.hp<=0)return;if(F.tick){F.tick(e,p,dx,D,dy);return}
  const same=Math.abs(dy)<(F.vy||130),near=D<(e.al?F.lose||620:F.see||380)&&same&&!S.talk&&!S.dead;if(near&&!e.al){e.al=1;e.m='seen';e.s=0;snd('swish',{v:.4,r:1.5,x:e.x,y:e.y})}if(e.al&&!near&&e.m==='run'){e.al=0;e.m='walk';e.s=0}
  if(S.talk){b.play('stance');b.update(e.x,e.y,e.f,{floor:e.y});return}
  if(e.m==='walk'){if(e.wt>0){e.wt--;b.play('idle');e.vx*=.8;if(!e.wt)e.f*=-1}else{const v=F.walk||1.3;e.vx=v*e.f;b.play('walk');b.ph=(b.ph+v/(DIST.walk*b.s))%1;if(e.f>0&&e.x>=Math.min(e.B,e.hx+230)||e.f<0&&e.x<=Math.max(e.A,e.hx-230)){e.wt=70+h9(e.ix,e.s)*90|0}}}
@@ -138,7 +142,7 @@ SC5.L={soft:soft9,grids:()=>grids().map(a=>a.slice()),next:next9,as:as9,forget(i
   S.sv.ab.grip=!!(S.sv.kr5&&S.sv.kr5.includes('daggers'));gates(p);SC5.L.ways.tick(M,p,t);finds(p);belts(p);if(ropes(p))return true;rides(p);if(SC5.JN.tick())return true;
   // a step she can just walk up
   const l=(held('right')?1:0)-(held('left')?1:0);if(l&&p.g&&!p.atk&&!p.guard){const u=Math.floor((p.x+l*18)/T-OX),r=Math.round(p.y/T-OY);if(at9(u,r-1)===1&&!at9(u,r-2)&&!at9(u,r-3)&&!at9(Math.floor(p.x/T-OX),r-3)){p.vy=-8.1;p.vx=l*Math.max(3.4,Math.abs(p.vx));p.g=false;p.coy=0;p.b.play('air')}}return false},
- live(vis,L,sx,sy,z){const g=ctx,t=S.t;for(const p of props()){if(!(p.L.lit||p.L.an||p.L.sw))continue;const x=X(p.x),y=Y(p.y);if(!vis(x,y,(p.w+p.h)*T+200))continue;
+ live(vis,L,sx,sy,z){const g=ctx,t=S.t;for(const p of props()){if(!(p.L.lit||p.L.an||p.L.sw))continue;const x=X(p.x),y=Y(p.y);if(!vis(x,y,(p.w+p.h+(p.o.l||0))*T+200))continue;
    if(p.L.sw){// it's only hanging there: the wind takes it, and so does she if she goes past it
     const q=p.q9||(p.q9={a:0,v:0,k:t,n:h9(p.x*7|0,p.y|0)}),n=Math.min(4,t-q.k),P=S.p,l=(p.o.l||(p.h||2)*.8)*T+30;q.k=t;for(let i=0;i<n;i++){const w=SC5.pull()*(1+.35*Math.sin(t*.05+q.n*6)+.2*Math.sin(t*.13+q.n*9));q.v+=-q.a*(9/(l+60))*.3+(-w*.0021)*p.L.sw;if(Math.abs(P.x-(x-Math.sin(q.a)*l))<26&&P.y>y&&P.y-84<y+l)q.v+=-clamp(P.vx,-12,12)*.0016*p.L.sw;q.v*=.982;q.a=clamp(q.a+q.v,-1.1,1.1)}
     g.save();g.translate(x,y);g.rotate(q.a);g.translate(-x,-y);p.L.d(g,x,y,p.o,p);g.restore()}if(p.L.an){g.save();p.L.an(g,x,y,p.o,t,p,L,sx,sy,z);g.restore()}if(p.L.lit)for(const [dx,dy,r,c,a] of p.L.lit){const s=p.o.s||1;const qa=p.q9?p.q9.a:0;L.push([sx(x+dx*s*(p.o.f||1)-Math.sin(qa)*(dy*s+(p.o.l||0)*T)),sy(y+dy*s),r*s*z*.7,p.o.lc||c,a*(.93+.07*Math.sin(t*.06+x))])}}

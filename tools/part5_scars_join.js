@@ -27,9 +27,9 @@ for(const q of J)for(const e of q){const R=Lz.REG[e[0]];if(!R)continue;const LG=
 const area=()=>Lz.on()?Lz.id():'town',ends=id=>{const o=[];J.forEach((q,i)=>q.forEach((e,k)=>{if(e[0]===id)o.push({e,i,k,to:q[1-k]})}));return o};
 const tu=()=>S.p.x/T-OX,tv=()=>S.p.y/T-OY;
 // how far into the dark she is: 0 out in the open, 1 where the two maps meet
-const deep=e=>{const x=tu(),y=tv();if(e[1]==='h'){const [,,w,f,a,h]=e;if(y<f-h-2||y>f+2)return 0;const s=Math.sign(a-w),n=(x-w)*s;return n<-1.5?0:clamp((n+1.5)/(Math.abs(a-w)+1.5),0,n>Math.abs(a-w)?1:1)}
+const deep=e=>{const x=tu(),y=tv();if(e[1]==='h'){const [,,w,f,a,h]=e;if(y<f-h-2||y>f+2)return 0;const s=Math.sign(a-w),n=(x-w)*s;return n<-1.5||n>Math.abs(a-w)+3?0:clamp((n+1.5)/(Math.abs(a-w)+1.5),0,1)}
  const [,,u,a,r0,r1,,wx,f]=e,down=dn(e);
- if(wx!=null&&x<=wx+1.5&&x>=u-1&&y<=f+.5&&y>f-6)return clamp((wx+1.5-x)/6,0,.72);if(x<u-.6||x>u+5.6)return 0;const lip=down?r0:r1+1,n=down?y-lip:lip-(y-2.2),d=down?a-lip:lip-(a-2.2);if(n<-.5)return 0;return clamp(wx!=null?.72+.28*n/d:(n+.5)/(d+.5),0,1)};
+ if(wx!=null&&x<=wx+1.5&&x>=u-1&&y<=f+.5&&y>f-6)return clamp((wx+1.5-x)/6,0,.72);if(x<u-.6||x>u+5.6)return 0;const lip=down?r0:r1+1,n=down?y-lip:lip-(y-2.2),d=down?a-lip:lip-(a-2.2);if(n<-.5||n>d+4)return 0;return clamp(wx!=null?.72+.28*n/d:(n+.5)/(d+.5),0,1)};
 let still=0;const JN=SC5.JN={J,
  in:()=>ends(area()).some(q=>{const e=q.e,x=tu();return e[1]==='v'&&x>e[2]-1&&x<e[2]+6&&tv()>e[4]-1}),
  deep:()=>!S||!S.p||!open()?0:Math.max(0,...ends(area()).map(q=>deep(q.e))),
@@ -44,7 +44,7 @@ let still=0;const JN=SC5.JN={J,
   Object.assign(p,was,{x:nx,y:ny,safe:null});b.warp(nx-was.x,ny-was.y);S.cam.x=nx+cx;S.cam.y=ny+cy;S.cam.z=cz;S.fade=0;p.atk=null;S.title=null;
   // it's all still there. only which side is 'here' has changed
   if(ready)S.chunks=ready.ch;Lz.forget();Lz.left(oid,oM,oG,oC,oW);const ox=nx-was.x,oy=ny-was.y;S.fx=fx;for(const f of fx)if(f.x!=null){f.x+=ox;f.y+=oy}if(dec)for(const d of dec){d.x+=ox;d.y+=oy}S.dec=dec;SC5.D9&&SC5.D9(ox,oy);const K9=S.kr;if(K9){for(const a of ['tx','nx'])K9[a]+=ox;for(const a of ['ty','ny'])K9[a]+=oy;for(const r of K9.rp||[]){r[0]+=ox;r[1]+=oy;r[2]+=ox;r[3]+=oy}K9.tl={}}b.update(p.x,p.y,p.f,{air:!p.g,floor:p.g?p.y:1e6});return true},
- tick(){if(!open()||S.dead||S.seq||S.mode||S.talk)return false;const x=tu(),y=tv();if(Lz.on()&&Lz.id()==='crown'&&!k9().out&&S.p.g&&JN.deep()===0&&SC5.AF.ok())SC5.AF.first();for(const q of ends(area())){const e=q.e;if(deep(e)<.5)continue;const hz=e[1]==='h',a=hz?e[4]:e[3],s=hz?Math.sign(e[4]-e[2]):dn(e)?1:-1,n=hz?(x-a)*s:(y-a)*s;if(n>.12&&(hz||x>e[2]-.6&&x<e[2]+5.6))return JN.cross(q)}return false}};
+ tick(){if(!open()||S.dead||S.seq||S.mode||S.talk)return false;const x=tu(),y=tv();if(Lz.on()&&Lz.id()==='crown'&&!k9().out&&S.p.g&&JN.deep()===0&&SC5.AF.ok())SC5.AF.first();for(const q of ends(area())){const e=q.e;if(deep(e)<.5)continue;const hz=e[1]==='h',a=hz?e[4]:e[3],s=hz?Math.sign(e[4]-e[2]):dn(e)?1:-1,n=hz?(x-a)*s:(y-a)*s;if(n>.12&&n<3&&(hz||x>e[2]-.6&&x<e[2]+5.6))return JN.cross(q)}return false}};
 // the way out of the street isn't there until the gate's gone
 const open=()=>S&&S.sv.k9&&SC5.world()&&!SC5.N.on()&&!SC5.X.on()&&(Lz.on()||SC5.AF.on());
 {const o=SC5.E.open;SC5.E.open=function(set,carve,led){o.call(this,set,carve,led);if(S&&S.sv&&S.sv.k9&&SC5.AF.on())JN.build('town',set,carve)}}
