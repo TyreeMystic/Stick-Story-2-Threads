@@ -114,9 +114,70 @@ def undera():# G minor. people live here. that's what makes it hard to leave
         if s==3:
             for m in (q[0],q[2]):t.at(b,choir(m+12,3.8*t.b,.65,'a',.35),-.1,.5,.9)
     play(t,clar,m1,0,.5,.1,.7);play(t,vln,m1,32,.65,0,.8);play(t,bsn,[(b,d,m-12) for b,d,m in m2],32,.35,.25,.7);play(t,strg,m2,64,.75,-.1,.7,cut=2900,a=.12);play(t,hrn,[(b,d,m-12) for b,d,m in m1],64,.45,.25,.8);play(t,vln,m1,96,.65,.05,.9);play(t,strg,m2,96,.55,-.2,.8,cut=2600,a=.15);return t
-AR={'k_a_crown':(crown,28*4*60/66),'k_a_mine':(minea,24*4*60/60),'k_a_works':(worksa,40*4*60/92),'k_a_high':(higha,24*4*60/56),'k_a_snow':(snowa,24*4*60/54),'k_a_wood':(wooda,48*3*60/84),'k_a_under':(undera,32*4*60/72)}
+# ---- the First. C minor, and he's always on time
+FP=[(36,(48,51,55)),(44,(48,51,56)),(41,(48,53,56)),(43,(47,50,55)),(36,(48,51,55)),(39,(46,51,55)),(44,(48,51,56)),(43,(47,50,55))]
+T1='G4:1.5 C5:.5 Eb5:1 D5:1 C5:3 G4:1 Ab4:1.5 C5:.5 F5:1 Eb5:1 D5:4 Eb5:1.5 G5:.5 C5:1 Eb5:1 Bb4:3 G4:1 Ab4:1 C5:1 Eb5:1 C5:1 B4:4'
+T2='C5:2 G5:2 Ab5:3 G5:1 F5:2 C5:2 D5:4 G5:2 Eb5:2 G5:1 F5:1 Eb5:1 Bb4:1 C5:2 Eb5:2 D5:2 B4:2'
+def f0():# his place. it's very big and there's nobody else in it
+    t=Trk(58,16,4,4.6,.46);P=FP
+    for bar in range(16):
+        b=bar*4;r,q=P[bar%8]
+        for m in (r+12 if r<40 else r,)+q:t.at(b,organ(m,3.95*t.b,.45),.1,.34,1)
+        t.at(b,strg(r,3.9*t.b,.5,700,.6),0,.6,.6);pad(t,b,[m+12 for m in q],3.95,.36,2400,.42,1.1)
+        for m in (q[0]+12,q[2]+12):t.at(b,choir(m,3.9*t.b,.7 if bar>7 else .5,'a' if bar>7 else 'u',.6),-.2 if m==q[0]+12 else .2,.62,1)
+        arp(t,b,q,(0,2,1,3,2,4,3,5),.5,harp,.36,.42,-.4,3)
+        if bar%2==0:t.at(b,bell(q[1]+24,5*t.b,.35),.5,.4,1)
+        if bar%4==0:t.at(b,taiko(.6,40),0,1,.9)
+    play(t,vln,[(b*2,d*2,m) for b,d,m in seq('G5:2 C5:2 Eb5:3 D5:1 C5:2 F5:2 D5:4 G5:2 Eb5:2 Bb4:3 G4:1 C5:2 Ab4:2 B4:4')],0,.55,0,1);return t
+def fight(lv):# lv 0 polite. lv 1 not. lv 2 nothing like it
+    t=Trk(148,48,4,1.7 if lv<2 else 1.4,.24);P=FP;m1=seq(T1);m2=seq(T2)
+    for bar in range(48):
+        b=bar*4;s=bar//8;r,q=P[bar%8];rr=r if r>=38 else r+12;hot=lv>0 or s in(3,5);B9=s in(2,)and lv<2
+        # the clock in him
+        for i in range(8):
+            v=(1,.45,.6,.45,.8,.45,.65,.55)[i]
+            if lv==0 and not hot:t.at(b+i*.5,pluck(q[(0,1,2,1,0,2,1,2)[i]]+(12 if i%2 else 0),.5,.55*v),-.35 if i%2 else .1,.62,.4)
+            else:
+                t.at(b+i*.5,strg(rr,.34*t.b,v*.85,2100,.01),-.2,.72,.25)
+                if lv==2:t.at(b+i*.5+.25,strg(rr,.2*t.b,v*.55,2300,.01),-.2,.55,.2)
+        if lv==0 and not hot:
+            t.at(b,strg(rr,1.8*t.b,.6,900,.1),0,.7,.3);t.at(b+2,pluck(rr+12,.8,.6),.2,.7,.3)
+            for i in (1,3):t.at(b+i,ratch(.2,2,.03),.5,.22,.5)
+        else:
+            for m in (r,r+12):t.at(b,strg(m,.5*t.b,.8,1500,.01),0,.6,.2)
+            t.at(b,kick(.95),0,.95,.12);t.at(b+2,snare(.8),0,.72,.3)
+            if lv or bar%2:t.at(b+1.5,kick(.7),0,.85,.1)
+            for i in range(8):t.at(b+i*.5,hat(.3 if i%2 else .45),.3,.35,.1)
+            if lv==2:
+                for i in (.5,1,2.5,3,3.25,3.5):t.at(b+i,kick(.62),0,.75,.1)
+                t.at(b+3.5,snare(.5),.1,.5,.3)
+            t.at(b,taiko(.9,46),0,.95,.4);t.at(b+2.5,taiko(.55,54),.15,.85,.4)
+            for m in q:t.at(b,brass(m,(.6 if bar%2 else 1.4)*t.b,.62,.02),.3,.36,.45);t.at(b+3,brass(m,.4*t.b,.5,.02),.3,.3,.4)
+        if s>=1:pad(t,b,[m+12 for m in q],3.9,.42 if lv<2 else .55,2300,.4,.25)
+        if lv or s>=3:
+            for m in (q[0]+12,q[2]+12):t.at(b,choir(m,3.8*t.b,.75+.1*lv,'o' if lv else 'u',.2),-.25 if m==q[0]+12 else .25,.55,.8)
+        if lv==2:
+            for m in (rr,)+q:t.at(b,organ(m,3.9*t.b,.75),.05,.36,.6)
+            for i in range(16):t.at(b+i*.25,strg(q[(0,1,2,1)[i%4]]+24,.22*t.b,.5*(1 if i%4==0 else .7),4200,.008),.45,.36,.4)
+        elif lv==1 and s%2:
+            for i in range(8):t.at(b+i*.5,strg(q[(0,1,2,1,0,2,1,2)[i]]+24,.36*t.b,.5,3600,.01),.45,.36,.4)
+        if bar%8==7 and hot:
+            for i in range(6):t.at(b+2.5+i*.25,taiko(.5+.08*i,50+i),(-.3,.3)[i%2],.8,.4)
+    lead=[(harp if 0 else vln),strg,strg][lv];g=[.72,.95,1][lv]
+    play(t,vln,m1,0,.62 if lv==0 else .5,.1,.6);play(t,lead,m1,32,g*.8,0,.6,**({} if lead is vln else dict(cut=3600,a=.04)))
+    play(t,clar if lv==0 else brass,[(b,d,m-12) for b,d,m in m1],64,.5 if lv==0 else .7,.2,.5);play(t,strg,m2,64,.8,-.1,.6,cut=3400,a=.05);play(t,strg,m2,96,.95,-.1,.6,cut=4000,a=.04)
+    if lv:play(t,brass,[(b,d,m-12) for b,d,m in m2],96,.8,.2,.5);play(t,strg,m1,128,.95,-.1,.6,cut=4000,a=.04);play(t,brass,[(b,d,m-12) for b,d,m in m1],128,.8,.2,.5)
+    else:play(t,vln,m1,128,.6,0,.6);play(t,strg,[(b,d,m-12) for b,d,m in m1],160,.6,-.1,.6,cut=2600,a=.08)
+    play(t,vln if lv==0 else strg,m2,160,.7 if lv==0 else 1,.05,.6,**({} if lv==0 else dict(cut=4200,a=.03)))
+    if lv==2:play(t,choir,[(b,d,m) for b,d,m in m2 if d>=1],160,.9,0,.8,vow='a') if 0 else [t.at(160+b,choir(m,d*t.b*.95,.95,'a',.08),0,.75,.8) for b,d,m in m2]
+    for s in range(6):
+        if hot or lv or s in(3,5):t.at(s*32,crash(.6,3),.2,.5,.6)
+    if lv==2:
+        for s in range(0,48,8):t.at(s*4,bell(48,3,.9),0,.6,.8)
+    return t
+AR={'k_first0':(f0,16*4*60/58),'k_first':(lambda:fight(0),48*4*60/148),'k_first1':(lambda:fight(1),48*4*60/148),'k_first2':(lambda:fight(2),48*4*60/148),'k_a_crown':(crown,28*4*60/66),'k_a_mine':(minea,24*4*60/60),'k_a_works':(worksa,40*4*60/92),'k_a_high':(higha,24*4*60/56),'k_a_snow':(snowa,24*4*60/54),'k_a_wood':(wooda,48*3*60/84),'k_a_under':(undera,32*4*60/72)}
 if __name__=='__main__':
     from scipy.io import wavfile;import subprocess
     for k in sys.argv[1:] or AR:
-        real.SONG=k[4:];f,l=AR[k];t=f();assert abs(t.len-l)<1e-6;x=t.out(drive=1.1,rms=.13,air=.35);n=len(x);y=np.concatenate([x[-int(.3*SR):],x,x[:int(.6*SR)]]);wavfile.write(k+'.wav',SR,(y*32000).astype(np.int16));subprocess.run(['ffmpeg','-v','error','-y','-i',k+'.wav','-b:a','72k','-map_metadata','-1',k+'.mp3'],check=True)
+        real.SONG=k[4:];f,l=AR[k];t=f();assert abs(t.len-l)<1e-6;x=t.out(drive=1.1 if k!='k_first2' else 1.5,rms=.2 if k in('k_first','k_first1','k_first2') else .13,air=.35);n=len(x);y=np.concatenate([x[-int(.3*SR):],x,x[:int(.6*SR)]]);wavfile.write(k+'.wav',SR,(y*32000).astype(np.int16));subprocess.run(['ffmpeg','-v','error','-y','-i',k+'.wav','-b:a','56k','-map_metadata','-1',k+'.mp3'],check=True)
         print(k,round(t.len,2),'peak',round(float(np.abs(x).max()),2),'quarters',[round(float(np.sqrt((x[i*n//8:(i+1)*n//8]**2).mean())),3) for i in range(8)],flush=True)

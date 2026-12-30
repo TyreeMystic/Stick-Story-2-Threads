@@ -1,7 +1,7 @@
 // ================= who gets which song, and the noises things make =================
 {
-const TUNE={over:'k_over',range:'k_range',third:'k_mask',beast:'k_giant',rime:'bram'},has=k=>typeof P5MUS_DATA!=='undefined'&&P5MUS_DATA[k];
-SC5.tune=B=>{let k=TUNE[B.i]||'k_mini';const e=B.E[0];if(B.i==='third'){if(e.mk)k='k_mask2';else if(e.p2)MU.get('k_mask2')}return has(k)?k:'bram'};
+const TUNE={over:'k_over',range:'k_range',third:'k_mask',beast:'k_giant',first:'k_first',rime:'bram'},has=k=>typeof P5MUS_DATA!=='undefined'&&P5MUS_DATA[k];
+SC5.tune=B=>{let k=TUNE[B.i]||'k_mini';const e=B.E[0];if(B.i==='first'&&e.f1){const n=e.f1.ph;if(n<4)MU.get(n?'k_first2':'k_first1');k=n>2?'k_first2':n?'k_first1':k}if(B.i==='third'){if(e.mk)k='k_mask2';else if(e.p2)MU.get('k_mask2')}return has(k)?k:'bram'};
 // a gust you can hear
 {const b0=SC5.blow;let l9=-99;SC5.blow=(v,x)=>{b0(v,x);if(S&&Math.abs(v)>3.4&&Math.abs(S.t-l9)>40){l9=S.t;snd('kgust',{v:clamp(Math.abs(v)*.075,.2,.6),r:.9+Math.random()*.25})}}}
 // what they sound like before they do it. at: how far into the move, then the noise

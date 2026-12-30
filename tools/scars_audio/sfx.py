@@ -96,6 +96,17 @@ W['w_sword_s']=[lay(.85,(wh(q,.4,.8,3600),0,1),(wh(q+4,.27,.85,800),0,1.1),(sp(M
 W['w_sword_S']=[lay(1.3,(wh(q,.3,1.1,3000),0,1),(wh(q+2,.21,1.2,650),0,1.2),(sp(MSW[0],.5+.06*q,1),.06,.8),(sub(q,.5,.7),.3,.6),wet=.28,room=.7) for q in range(2)]
 W['w_sword_h']=[lay(.8,(sp(PLH[q],.66,.6),0,.9),(sp(PH[q],.62,.5),0,1),(sp(BLD[q%3],.6,.4),0,.6),(sub(q,.58,.5),0,1.3),wet=.18) for q in range(3)]
 W['w_sword_H']=[lay(1.7,(sp(PLH[q+2],.45,1.2),0,1),(sp(BLH[q],.42,1.4),0,.45),(sp(PH[q+1],.45,.8),0,1),(sp(MH[q],.42,1.1),.01,.7),(sub(q,.42,.9),0,1.6),(sp(G(LV+'75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_*.ogg')[q],.8,1.1),.05,.6),wet=.35,room=1.0,drive=2.2) for q in range(2)]
+# ---- the square. it hums, and it's very sure of itself
+def sw(f0,f1,d,h=(1,.5,.3,.16),p=1):
+    n=int(d*SR);u=np.linspace(0,1,n)**p;ph=np.cumsum(f0*(f1/f0)**u)/SR*2*np.pi;return sum(a*np.sin(ph*(k+1)) for k,a in enumerate(h))
+bel=lambda m,d,v=.6:real.bell(m,d,v,1)
+def fit9(x,d):
+    n=int(d*SR);x=x[:n];return np.pad(x,(0,n-len(x)))
+rvs=lambda x:x[::-1]
+S['k_sqin']=[rv(np.tanh((fit9(rvs(bel(60+q*5,.55,.7)),.62)*1.1+fit9(np.r_[np.zeros(int(.42*SR)),wh(q,.5,.5,3000)],.62)*.9+sw(90,240,.62)*.16*np.linspace(0,1,int(.62*SR))**2)*1.3),.9,.45) for q in range(2)]
+S['k_sqon']=[rv(np.tanh((fit9(bel(48,2.2,.9),2.2)+.8*fit9(real.choir(60,2.0,.8,'a',.05),2.2)+.7*fit9(real.organ(36,2.0,.7),2.2)+1.2*fit9(sub(0,.45,1.6),2.2)+.5*fit9(sp(BLH[0],.5,1.6),2.2))*1.2),1.4,.45)]
+S['k_sqcut']=[lay(.8,(sp(BLD[q%3],.85+.1*q,.4),0,.8),(sp(MH[q],1.25,.4),0,.5),(wh(q,.8,.4),0,.7),(sub(q,.7),0,1.1),(sp(G(E9(I_+'Mark Trees')+'/Legacy/*fast*')[0],1.1,.7),.02,.35),wet=.28,room=.8) for q in range(3)]
+S['k_sqtick']=[rv(np.tanh((fit9(bel(84+q*3,.35,.5),.4)+.4*fit9(sp(K('impactPlate_light')[q],1.8,.15),.4))),.5,.25) for q in range(3)]
 # ---- things that happen a long way off
 far=lambda x,c=1500,w=1.1:rv(lp(x,c),1.4,w)
 A9=S
@@ -126,6 +137,15 @@ LP['l_cold']=loop(bp(L9(G(FD+'Air Vent*')[0],.45),90,700)+.35*hp(L9(G(FD+'Outsid
 LP['l_hall']=loop(lp(L9(G(FD+'Bathroom*')[0],.38),420),13)
 LP['l_stream']=loop(np.tile(sp(G(LV+'100-cc0-sfx-2/*loop_water_02*')[0],.9),3),12)
 LP['l_boil']=loop(lp(np.tile(sp(G(LV+'30-cc0-sfx-loops/water_boiling*')[0],.7),4),2400),12)
+# the hum. it comes from his side of the wall
+def hum9():
+    d=17;y=np.zeros(int(d*SR))
+    for m,g,p in ((36,1,0),(43,.6,1.3),(48,.7,2.1),(55,.4,.7),(60,.3,3)):
+        x=np.r_[real.organ(m,d,.6)[:int(d*SR)]];x=np.pad(x,(0,max(0,len(y)-len(x))))[:len(y)];y+=x*g*(1+.35*np.sin(2*np.pi*np.arange(len(y))/SR*(2/14)+p))
+    for m in (48,55,60):
+        x=real.choir(m,d,.6,'u',.8);x=np.pad(x,(0,max(0,len(y)-len(x))))[:len(y)];y+=.7*x
+    return rv(lp(y,1800),1.4,.5)
+LP['l_hum']=loop(hum9(),14,1.2)
 # a heart, the size of a street
 def hb():
     y=np.zeros(int(14*SR));
@@ -144,6 +164,7 @@ for k,y in LP.items():# .2 of the end before it and .3 of the start after it, so
     n=len(y);z=np.r_[y[-int(.2*SR):],y,y[:int(.4*SR)]];wavfile.write('s.wav',SR,(np.clip(z,-.99,.99)*32000).astype(np.int16));subprocess.run(['ffmpeg','-v','error','-y','-i','s.wav','-ac','1','-b:a','48k','-map_metadata','-1','s.mp3'],check=True);lo[k]=[base64.b64encode(open('s.mp3','rb').read()).decode(),round(n/SR,4)]
 print('loops',{k:len(v[0])//1000 for k,v in lo.items()},'all sounds',sum(len(b) for v in out.values() for b in v)//1000,'KB')
 LEN={'k_over':96.0,'k_range':40*4*60/132,'k_mask':48*4*60/148,'k_mask2':48*4*60/148,'k_giant':28*4*60/76,'k_mini':48*4*60/152,
- 'k_a_crown':28*4*60/66,'k_a_mine':24*4*60/60,'k_a_works':40*4*60/92,'k_a_high':24*4*60/56,'k_a_snow':24*4*60/54,'k_a_wood':48*3*60/84,'k_a_under':32*4*60/72}
+ 'k_a_crown':28*4*60/66,'k_a_mine':24*4*60/60,'k_a_works':40*4*60/92,'k_a_high':24*4*60/56,'k_a_snow':24*4*60/54,'k_a_wood':48*3*60/84,'k_a_under':32*4*60/72,
+ 'k_first0':16*4*60/58,'k_first':48*4*60/148,'k_first1':48*4*60/148,'k_first2':48*4*60/148}
 mu={k:[base64.b64encode(open(k+'.mp3','rb').read()).decode(),round(v,5)] for k,v in LEN.items()}
 w=open(os.environ.get('SCARS_OUT','../part5_scars_songs.js'),'w');w.write('// songs and sounds written for Scars. made by tools/scars_audio. don’t read this file, it’s all sound\nif(typeof P5MUS_DATA!=="undefined")Object.assign(P5MUS_DATA,'+json.dumps(mu)+');\nif(typeof P5SND_DATA!=="undefined"&&P5SND_DATA.s)Object.assign(P5SND_DATA.s,'+json.dumps(out)+');\nif(typeof P5SND_DATA!=="undefined"&&P5SND_DATA.l)Object.assign(P5SND_DATA.l,'+json.dumps(lo)+');\n');w.close()

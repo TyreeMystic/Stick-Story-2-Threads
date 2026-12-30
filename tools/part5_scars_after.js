@@ -4,9 +4,9 @@ const {X,Y,fl,mix,h9,rr,K5,F5,INKW,PPL,USE,HS,LINES}=SC5.H,Q9=SC5.Q,k9=()=>S.sv.
 const say9=(q,d)=>say(q,()=>{d&&d()}),kn=(a,b)=>{note(a,b||'');S.note.kr=1};
 const HM={q2:157.4,qh:160.6,q3:149.4},AWAY=['q1','q2','q3','qh','q5'];
 const on=()=>!!(SC5.world()&&S&&S.sv.k9&&(k9().mi||{}).done&&!SC5.N.on()),st=()=>on()&&!SC5.alt();
-const AF=SC5.AF={on,gone:i=>on()&&AWAY.includes(i),
+const AF=SC5.AF={on,gone:i=>on()&&AWAY.includes(i)&&(!k9().hm||i==='q1'),
  // where to find somebody, now. nobody's where they were
- at:i=>i==='q1'?['town',72,fl(72)-1]:HM[i]?sv9(i)?['x',HM[i],71]:['town',{q2:109.6,q3:99.4,qh:170.4}[i],fl({q2:109,q3:99,qh:170}[i])-1]:null,
+ at:i=>k9().hm&&i!=='q1'?null:i==='q1'?['town',72,fl(72)-1]:HM[i]?sv9(i)?['x',HM[i],71]:['town',{q2:109.6,q3:99.4,qh:170.4}[i],fl({q2:109,q3:99,qh:170}[i])-1]:null,
  // what a fire does to a house: soot up from every window, a bite out of the wall, boards over what's left
  char(g,h){const x=X(h.x),w=h.w*T,y=Y(h.r),b=Y(Math.max(fl(h.x),fl(h.x+h.w-1))+1),H9=b-y,s=h.x;g.save();g.beginPath();g.rect(x+10,y+14,w-20,H9-14);g.clip();const m=g.createLinearGradient(0,y,0,b);m.addColorStop(0,'rgba(14,8,14,.62)');m.addColorStop(.5,'rgba(18,9,14,.34)');m.addColorStop(1,'rgba(10,5,10,.7)');g.fillStyle=m;g.fillRect(x,y,w,H9);
   for(let i=0;i<h.w*9;i++)A.dab(g,x+h9(i,s,501)*w,y+h9(i,s,502)*H9,50+h9(i,s,503)*110,9+h9(i,s,504)*20,1.45+(h9(i,s,505)-.5)*.5,i%4?'#120a12':'#3a2430',.36,i);
@@ -26,7 +26,7 @@ const AF=SC5.AF={on,gone:i=>on()&&AWAY.includes(i),
   if(i==='q3'){if(n>=12&&!j.btn){j.btn=1;return say9([['q3','You found all of them?'],['kr','All twelve.'],['q3','I’m going to sew them on really tight this time.']],()=>Q9.earn(40,'Wren’s been saving up'))}if(!j.btn)return say9(s?[['q3',n+' out of twelve. I counted.']]:[['q3','My buttons are still up on the roofs.'],['kr','I’ll get them.'],['q3','You don’t have to. It’s just buttons.'],['kr','I know. I’ll get them.']]);return say9([['q3','Hob let me hit the anvil. It’s really loud.']])}
   const f=LINES.qh(1);s?f.done():say9([['qh','I saved the dyes. I left the money and saved the dyes.'],['kr','That’s very you, Hem.'],['qh','Well. Pick a colour, then.']],f.done)}};
 // ---- the street
-const at=(x,l,go,cond)=>USE.push({x,l,go,if:()=>st()&&cond()});
+const at=(x,l,go,cond)=>USE.push({x,l,go,if:()=>st()&&!(k9().hm&&x!==72)&&cond()});
 {const g=USE.find(u=>u.l==='The Side Gate');g.if=()=>!on();const t=USE.find(u=>u.l==='Throat Stair');t.if=()=>!on()}
 at(72,'Leave his clock',()=>{J().clock=2;snd('bell',{v:.6,r:.7});say9([['kr','It’s back where it should be, Tobb.']],()=>{kn('Tobb’s clock','It’s still ticking');SC5.keep()})},()=>J().clock===1);
 at(72,'Leave the bottle',()=>{J().drop=2;snd('glass',{v:.4,r:.9});say9([['kr','For your knees.']],()=>SC5.keep())},()=>J().drop===1&&J().clock!==1);
@@ -37,6 +37,12 @@ at(99.4,'Where Wren was',()=>{if((k9().b||[]).length>=12&&!J().btn){J().btn=1;sa
 at(170.4,'Hem’s shop',()=>say9([['kr','There’s thread all over the floor.'],['kr','She’d hate that.']]),()=>true);
 {const o4=LINES.q4,o7=LINES.q7;LINES.q4=(s,n)=>{if(!on()||J().loaf===1)return o4(s,n);return s%2?[['q4','It stopped at ten past three. I can’t get it going again.'],['kr','You will.']]:[['q4','I was up here the whole time. I watched it.'],['kr','There’s nothing you could have done.'],['q4','I know. That’s what I keep thinking about.']]};
  LINES.q7=s=>{const j=J();if(!on()||j.drop>=3||j.drop===1)return o7(s);if(j.drop===2){j.drop=3;const q=[['q7','You went up there.'],['kr','I left it on his bench.'],['q7','…Good. Here. Don’t argue.']];q.done=()=>Q9.earn(25,'From Dregs');return q}j.drop=1;const q=[['q7','This was for Tobb. It’s paid for.'],['q7','I can’t sell it, and I can’t keep looking at it.'],['kr','I’ll take it to him.']];q.done=()=>SC5.keep();return q}}
+// and when she's brought them all back
+{const BK={q2:[[['q2','The oven’s still standing. I’ve no idea how.'],['kr','I’ll have a loaf, then.'],['q2','You’ll have two.']],[['q2','I’m up at four again. I’ve never been so happy about it.']]],
+ q3:[[['q3','I sang the whole time we were under.'],['kr','Did it help?'],['q3','A man cried. I think it was the good sort.']],[['q3','Can I hold the square?'],['kr','No.'],['q3','Can I hold the triangle?'],['kr','…No.']]],
+ qh:[[['qh','There’s thread everywhere. I’ll be sweeping until spring.'],['kr','I’ll do the floor.'],['qh','You’ll do it badly.'],['kr','Yes.']]],
+ q5:[[['q5','It’s very bright up here.'],['kr','You get used to it.'],['q5','I’d forgotten the wind moves things.']],[['q5','Nobody’s banged on anything all day.'],['kr','Do you miss it?'],['q5','Ask me again tomorrow.']]]};
+ for(const i in BK){const o=LINES[i];LINES[i]=(s,n)=>{if(!on()||!k9().hm)return o?o(s,n):[];const k=k9(),c=(k.bk||(k.bk={}))[i]=((k.bk[i]||0)+1),L=BK[i];if(i==='qh'&&c>1&&o)return o(s,n);return L[(c-1)%L.length].slice()}}}
 // ash, still coming down
 {const l0=live;live=function(p,mk){const r=l0(p,mk);if(S&&st()&&S.p.y<Y(40)&&S.p.x>X(44)&&S.p.x<X(233)){if(S.t%4===0)S.fx.push({k:'d',x:S.cam.x+R(-560,560),y:S.cam.y-R(200,380),vx:R(-.5,.3),vy:R(.7,1.5),l:240,m:240,c:S.t%3?'#8a8088':'#5c5058',s:R(1,2.4),g:0});if(S.t%16===0){const h=HS[S.t/16%HS.length|0];if(Math.abs(X(h.x+h.w/2)-S.p.x)<900)S.fx.push({k:'d',x:X(h.x+R(1,h.w-1)),y:Y(h.r)-4,vx:R(-.2,.5),vy:-R(.6,1.4),l:90,m:90,c:'#3a3038',s:R(4,8),g:-.004})}}return r}}
 }

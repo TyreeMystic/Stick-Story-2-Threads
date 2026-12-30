@@ -44,3 +44,4 @@ The giant's song ("giantA" and "giantB") was also written for this game, in part
 
 - Weapon swings and hits (`w_*`), far-off sounds (`a_*`) and place loops (`l_*`) are layered in `tools/scars_audio/sfx.py` from CC0 recordings in the lavender free-sfx-library (rubberduck packs, Kenney impact sounds, Organic Wooshes, Kitchen Knives, Fans and Drones, metal interactions) and VSCO 2 CE / VCSL drums, bells and gong (CC0).
 - The seven area songs (`k_a_*`) were written for the game in `tools/scars_audio/areas.py` and played on VSCO 2 CE, VCSL (both CC0) and Sonatina Symphonic Orchestra (Creative Commons Sampling Plus 1.0) instruments.
+- The First's songs (`k_first0`, `k_first`, `k_first1`, `k_first2`), his hum (`l_hum`) and the square's sounds (`k_sq*`) were written for the game in `tools/scars_audio/areas.py` and `sfx.py`, on the same instruments.
