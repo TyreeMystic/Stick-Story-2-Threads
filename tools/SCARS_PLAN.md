@@ -103,6 +103,8 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] The masked ball: Ysolde in the market, `k9.mb9` counts wins
 - [x] Hidden bosses: the Landlord (crown 177,60), the Huntsman (wood 22,17), Shift Nine (mine 20,73), and the Guest of Honour at the ball. `k9.hb9`
 - [x] Warning noises for ordinary enemies (`part5_scars_hide.js`)
-- [ ] Every job played to its end by hand. A run from start to credits by hand. The Windows app itself
-- [ ] A bigger map. Only the three hidden rooms and the ballroom are new
-- [ ] About 15% slower to draw than 1.35.0 on the busiest bit of the street
+- [x] The Ear (`part5_scars_l_ear.js`), off the crypt in High Command. Needs the chain. Eleven rooms, seven horns to listen to, Lisle, and the Listener at the end
+- [x] A bot has played every job to its end, and the story from the first night to the credits. It cheats: it can't die, and it hops past jumps it can't do
+- [x] The journal says to sit by the red fire after the triangle. It used to point through a solid wall
+- [x] Shading on people costs about a third of what it did
+- [ ] A person playing it through by hand. The Windows app itself. A real graphics card
