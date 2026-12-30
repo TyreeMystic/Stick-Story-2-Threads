@@ -267,7 +267,7 @@ function crew5Enter(b,look,t){const l=crew5Clean(look),f=b.f||1;if(l.ent==='rest
 const crew5Win=(b,look)=>{const n='c5w_'+crew5Clean(look).win;if(b.name!==n)b.play(n);return n};
 // ================= the online pages of the menu =================
 let c5u=null,c5rg=0,c5bet=0;
-const C5MODE={coop:'Story together',scars:'Scars together',vs:'Fight each other',ring:'The fight ring'},
+const C5MODE={coop:'Story together',scars:'Scars together',vs:'Fight each other',ring:'The fight ring',table:'The tables'},
  c5in=()=>!!N5.role&&(N5.on||N5.role==='host'&&!!N5.code),
  c5code=()=>String(N5.code||'').toUpperCase().slice(0,8),
  // whatever the versus file calls its maps and rules, one kind of list comes out
@@ -299,7 +299,7 @@ const c5n=o=>o.fadd?8:5,c5add=(o,k)=>{if(o.code.length<c5n(o)){o.code+=k.toUpper
  c5let=(o,k)=>{if(Array.from(o.nm).length<12&&!(k===' '&&(!o.nm||/ $/.test(o.nm)))){o.nm+=k;sfx('blip')}else sfx('clang')},
  c5named=o=>{const s=c5save();s.look.name=crew5Name(o.nm,C5CH[s.look.c].n);saveGame();c5fresh(o);c5go(o,'char',7);sfx('bell')},
  c5fresh=o=>{crew5Settle();crew5Apply(o.b,o.pg==='char'?c5save().look:crew5Mine())};
-const c5try=(o,kind)=>{o.kind=kind;o.wt=0;c5myrd=false;c5rd.clear();o.bs.clear();N5.err='';c5go(o,'wait');try{const r=kind==='host'?N5.host(o.mode==='ring'?'vs':o.mode==='scars'?'coop':o.mode):N5.join(o.code);if(r&&r.catch)r.catch(e=>{o.fail=c5why(e)||'That didn’t work. Try again.'})}catch(e){o.fail=c5why(e)||'That didn’t work. Try again.'}},
+const c5try=(o,kind)=>{o.kind=kind;o.wt=0;c5myrd=false;c5rd.clear();o.bs.clear();N5.err='';c5go(o,'wait');try{const r=kind==='host'?N5.host(/^(ring|table)$/.test(o.mode)?'vs':o.mode==='scars'?'coop':o.mode):N5.join(o.code);if(r&&r.catch)r.catch(e=>{o.fail=c5why(e)||'That didn’t work. Try again.'})}catch(e){o.fail=c5why(e)||'That didn’t work. Try again.'}},
  c5bye=o=>{try{N5.leave()}catch(e){}c5myrd=false;c5rd.clear();o.bs.clear();c5ring=null;c5me=null;crew5Settle()};
 const c5need=o=>{const L=c5all();return L.length<2?'Give somebody the code. Two is plenty, eight fit.':L.some(q=>!q.ready)?L.filter(q=>!q.ready).length>3?'Waiting for '+L.filter(q=>!q.ready).length+' of you to be ready.':'Waiting for '+L.filter(q=>!q.ready).map(q=>q.me?'you':q.name).join(', ').replace(/, ([^,]*)$/,' and $1')+' to be ready.':N5.role==='host'?'Everybody is ready.':'Everybody is ready. The host starts it.'};
 function c5begin(o){const L=c5all();if(L.length<2||L.some(q=>!q.ready)){sfx('clang');o.say=[c5need(o),130];return}const seed=(Math.random()*1e9)|0;o.go5=1;

@@ -115,8 +115,8 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] Online: fight at the fight ring as your own person, with one of her weapons, teeth on it (part5_scars_ring.js). From the Scars menu, Play online, or Knuckle
 - [x] Finish Threads and Scars once and Kira can be picked in the fighting mode
 - [x] Online: the Scars story together. The host is Kira, everybody else is their own person (part5_scars_two.js, test: node tools/sim/two.cjs)
-- [ ] Online: cards and dice at a table, and races, for teeth
-- [ ] Betting on a fight you're only watching
+- [x] Online: cards and dice at a table, and races, for teeth. Bones, Queens and the Run (part5_scars_table.js, test: node tools/sim/table.cjs). Play online, The tables, or Madame Ivoire
+- [x] Betting on a fight you're only watching (part5_scars_table.js, test: node tools/sim/ringbet.cjs)
 
 ## Weapons and the map (30 Dec, not released)
 - [x] Every weapon flows when it's timed, has a hold move, and learns three more (`part5_scars_flow.js`)
