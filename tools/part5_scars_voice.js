@@ -27,12 +27,13 @@ const M9={sky:['l_cold.12','a_bell.003.34.8 a_groan.005.34.9'],top:['l_cold.16',
  melt:['l_stream.24','a_ice.005.26.9'],street:['l_stream.05','a_wheel.003.24.9 a_bell.002.24.9 a_hammer.003.18.9'],market:['l_hall.06','a_wheel.004.26.9 a_hammer.004.2.9'],well:['l_stream.16','a_chain.006.36.8 a_voices.002.26.8'],garden:['l_stream.08','a_glassy.004.24.9'],baths:['l_stream.2 l_boil.1','a_voices.002.2.9'],bandit:['l_cold.06','a_hammer.005.26.8 a_chain.004.26.9'],bridge:['l_cold.12 l_stream.06','a_groan.007.36.8'],forest:['l_stream.06','a_groan.003.24.9 a_beast.001.22.9'],door:['l_heart.08','a_bell.0016.24.8'],loom:['l_works.06','a_wheel.009.34.9 a_groan.004.26.9'],pipe:['l_pump.1 l_stream.12','a_bang.006.32.6 a_groan.004.3.7']};
 // each part of the world has one song that is its own. the places that were always odd keep the odd one they had
 const SG={crown:'sky top throat',mine:'haul cage dig spoil',works:'gate yard roofs smelt coal',high:'stair masks vault chap',snow:'thaw snow ice',wood:'pine lake rods throne root',under:'street market well bridge forest door bandit'};
+A.void=['k_first0','eerie.1 drone2.12 l_hall.16 l_hum.3','stone','stone',.6,['chimes',.004,.3,.5]];M9.void=['','a_glassy.006.3.6 a_voices.005.36.6'];WH.void={v:'void'};
 const mk=([s,b,f,l,e,x])=>({s,b:b.split(' ').map(q=>[q.replace(/[.0-9]+$/,''),+('0'+q.match(/\.\d+$/)[0])]).filter(q=>q[0]!=='thunder'),f,l,e,o:e<.16,x}),V={};
 const NN=q=>{const m=q.match(/^([a-z_]+)(\.\d+)(\.\d+)(\.\d+)?$/);return [m[1],+m[2],+m[3],+(m[4]||1)]};
 for(const k in A){const v=V[k]=mk(A[k]),m=M9[k];if(m){for(const q of m[0].split(' '))if(q)v.b.push([q.replace(/[.0-9]+$/,''),+q.match(/\.\d+$/)[0]]);v.z=m[1].split(' ').filter(Boolean).map(NN)}}
 // the same kind of place in two parts of the world plays that part's song, so it's looked up by both
-const VR={},vr=(id,k)=>{const n=WH[id][k],v=V[n];if(!v)return null;if(!SG[id].split(' ').includes(n))return v;const q=id+n;return VR[q]||(VR[q]={...v,s:'k_a_'+id})};
-for(const id in WH)for(const k in REG[id].places){const v=vr(id,k);if(v)REG[id].places[k].song=v.s}
+const VR={},vr=(id,k)=>{const n=WH[id][k],v=V[n];if(!v)return null;if(!(SG[id]||'').split(' ').includes(n))return v;const q=id+n;return VR[q]||(VR[q]={...v,s:'k_a_'+id})};
+for(const id in WH)if(REG[id])for(const k in REG[id].places){const v=vr(id,k);if(v)REG[id].places[k].song=v.s}
 // the town: cobbles and a clock. the market under it: a cellar with a lot of people in
 V.town=mk(['title','night.12 clock.05 drone2.05','stone','wood',.2,['bell',.0008,.12,.8]]);V.molar=mk(['marrow','drops.14 drone.14 mach.04','stone','wood',.44,['coin',.004,.2,.9]]);V.room=mk(['above','clock.12 fire.08','wood','wood',.1,null]);V.house=l=>({...l,f:'wood',l:'wood',e:.1,o:false,b:l.b.map(q=>[q[0],q[1]*.45])});
 const HS=new Map();let U=null,UT=-1;
