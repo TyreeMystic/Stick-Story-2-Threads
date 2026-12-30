@@ -14,6 +14,8 @@ Work from source in `tools/`. Never open `game/index.html`, `tools/vendor/`, `pa
 
 ## Owner's rules
 
+- Read `tools/OWNER_TASTE.md` before writing dialogue, drawing, or designing anything. Add to it when he says what he likes or doesn't.
+- Test Scars fights in the arena: `python3 tools/scars_test/bench.py test.js` (`arena()`, `summon('hound')`, `fight()`; the bot's memory is in that folder).
 - Never break saves.
 - No switch-back settings for changes. Each build keeps its own release instead. Leave existing settings alone.
 - Pictures of the game show regular Yellow, not the K.ealo skin.
