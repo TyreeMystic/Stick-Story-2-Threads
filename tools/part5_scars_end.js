@@ -1,6 +1,6 @@
 // ================= the names of everybody who made the noises. and then one more walk =================
 {
-const {h9,rr,tex,K5,F5,INKW,mix}=SC5.H,Lz=SC5.L,FS=SC5.FS,{glow,strand,lock}=SC5.GR,{skirt,cape,cl,shape,belt,make}=SC5.F.kit,{dot,line}=Lz.kit,{dress9}=Lz.mk,R9=(a,b)=>a+Math.random()*(b-a),sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},k9=()=>S.sv.k9,TAU9=Math.PI*2;
+const {h9,rr,tex,K5,F5,INKW,mix}=SC5.H,Lz=SC5.L,FS=SC5.FS,{glow}=SC5.GR,{skirt,cape,cl,shape,belt,make}=SC5.F.kit,{dot,line}=Lz.kit,{dress9}=Lz.mk,R9=(a,b)=>a+Math.random()*(b-a),sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},k9=()=>S.sv.k9,TAU9=Math.PI*2;
 let E=null;const held9=()=>Input.held.confirm||Input.held.back;
 const CR=[['big','Stick Story 2'],['sub','Scars'],['gap'],['h','A game by'],['t','TyreeMystic'],['gap'],['h','Rime’s song'],['t','“scream into the clouds”'],['s','by Robin Callaway'],['gap'],['h','Played on'],['t','VSCO 2 Community Edition'],['t','Versilian Community Sample Library'],['s','Versilian Studios'],['t','Sonatina Symphonic Orchestra'],['s','Mattias Westlund, CC Sampling Plus 1.0'],['t','Emilyguitar and Big Rusty Drums'],['s','Karoryfer Samples'],['gap'],['h','Bangs, chains, wind and doors'],['t','Kenney, rubberduck, lavender'],['s','given away for free'],['gap'],['h','For'],['t','Tobb'],['gap'],['gap'],['t','Thank you for playing.']];
 const HT={big:84,sub:58,h:34,t:42,s:30,gap:74};
@@ -66,8 +66,6 @@ const drawW=()=>{const g=ctx,q=E,t=q.t;if(q.st==='cut'){g.fillStyle='#000';g.fil
  // her
  {const x=q.x,y=gy(x)+2,a=q.st==='walk'?.13+.17*q.gl:q.st==='fall'?.06:.03;g.save();g.translate(x,y);g.rotate(a*q.wd+(q.kn>3?.03:0));g.translate(-x,-y);const N=q.b.j.neck;
   const tx=N[0]-24+Math.sin(t*.06)*2-7*q.gl,ty=N[1]-20+Math.sin(t*.05)*3;g.strokeStyle='#8a1428';g.lineWidth=1.6;g.beginPath();g.moveTo(N[0],N[1]);g.quadraticCurveTo(tx+6,ty+18,tx,ty+5);g.stroke();
-  // a scarf, and it'd rather be somewhere else
-  for(let i=0;i<2;i++)lock(g,strand(q,'sc'+i,N[0]-4,N[1]+1+i*2,11,8.4-i*1.4,{w:-(1.7+1.5*q.gl)*q.wd-.1,g:.42,ph:i*1.6,s:.75,f:.16,fl:y,dx:8}),8-i*1.6,['#d8304a','#a3172f','#6a0e20'],'rgba(255,170,170,.5)');
   if(q.gl>.3&&q.st!=='open')g.translate(Math.sin(t*.9)*.7*q.gl,0);q.b.draw(g,{color:'#f4ead8',rim:q.op>.2?'#ffcf8a':'#cfe0f8'});{const fx=N[0],fy=N[1]+2.4;for(const [k,c] of [[1.6,INKW],[0,'#866e5e']])for(let i=0;i<8;i++){const a=Math.PI*(.02+i/7*.96);g.fillStyle=c;g.beginPath();g.arc(fx+Math.cos(a)*9.4,fy+Math.sin(a)*4-1,4+k,0,TAU9);g.fill()}for(let i=0;i<12;i++)line(g,'rgba(40,26,22,.6)',.9,[fx-10+i*1.8,fy+Math.sin(i*2)*1.5],[fx-12+i*1.8,fy+4+Math.sin(i*3)])}glow(g,tx,ty,26,'255,60,90',.5);g.lineJoin='round';for(const [w,c] of [[5,'#12060a'],[2.8,'#ff3b58']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(tx,ty-8);g.lineTo(tx+7,ty+5);g.lineTo(tx-7,ty+5);g.closePath();g.stroke()}
   const H9=q.b.j.hip;FS.box(g,H9[0]-27-5*q.gl,H9[1]-2+Math.sin(t*.045)*2.4,9,.6);g.restore()}
  // it's over her ankles
