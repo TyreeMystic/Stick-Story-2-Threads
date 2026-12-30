@@ -41,13 +41,13 @@ How he rewrites lines himself (the Nettle ending, 1.24.1). This matters more tha
 
 Who talks how. Yellow and Kira must never sound the same. If you could swap the name on a line, rewrite it.
 
-**Yellow** (Threads): cold, calm, tired.
+**Yellow** (Threads): cold, calm, tired. The Nettle ending is how he sounds, except he's angrier there than usual because he's just killed everyone. Some of his jokes in Threads were good and some were bad: keep the dry ones, lose the cute ones.
 - He's been through all of it already and then had to do more. He wanted to live a life, and he lost his wife and everything else.
 - Says as little as he can. Short, flat, no jokes, no swearing to make a point. Silence is an answer.
 - "ye." / "That doesn't matter anymore." / "You done."
 - The raw, broken lines in the table above belong to his scenes and people in his kind of grief, not to Kira's everyday talk.
 
-**Kira** (Scars): twenty-something, hot, sharp, has a mouth on her.
+**Kira** (Scars): twenty-something, hot, sharp, has a mouth on her. She's a mix: some of Yellow's cold and quiet, and some of the angry girl below. She can go silent, and when she does it means something. Not shouting all the time.
 - She's lost a lot too, but she's young. She still makes jokes sometimes.
 - In serious moments the jokes stop: angry and calculated.
 - Disgusted by the rich, and says it straight to their face, then plays innocent about it.
@@ -66,6 +66,10 @@ The owner's own examples for her (the feel of it, not lines to paste everywhere)
 | Somebody who could still walk away | "Stop. You don't have to do this." "Yes I do." "Fine. I'll just have to kill you, then." |
 
 Not too cringe: no speeches, no action-film one-liners, one good line and then get on with it.
+
+**Everybody else in the world**: a bit colder than you'd first write them. They live inside a corpse, in a town that's turned into an outpost, with guards on every corner. It's a depressing life and they're used to it. They're tired, careful who hears them, and don't cheer up for a stranger.
+- Not too cold, and never boring: each one still has something they want, something they're hiding or something odd about them. A bit of gallows humour is right.
+- They don't chat brightly, explain themselves, or thank her at length.
 
 **The First**: polite, patient, awful.
 **The Returning Man** (Scars): talks normally now. Angry about his scars and about losing. Hates people.

@@ -41,7 +41,7 @@ SC5.VO={at(){if(!SC5.world()||!S||!S.p)return null;if(UT===S.t)return U;UT=S.t;l
  // a real blade, a real chain, and something heavy underneath. s a swing, S the last one, h it landed, H the last one landed
  swing(k,n,q){const j=R(.95,1.05),big=n==='lash4',s=(a,v,r)=>snd(a,{v,r:r*j,gap:0,j:.05});
   if(k==='bow'){s('w_bow_s',.7,big?.8:1);return}
-  if(!snd('w_'+k+(big?'_S':'_s'),{v:{knife:.58,chain:.68,daggers:.58,scythe:.78,sword:.9}[k]*(big?1.2:1),r:j,gap:0,j:.05})&&q)s(q[0],q[1],q[2]);
+  if(!snd('w_'+(k==='bnc'?'daggers':k)+(big?'_S':'_s'),{v:{knife:.58,chain:.68,daggers:.58,scythe:.78,sword:.9,bnc:.6}[k]*(big?1.2:1),r:j,gap:0,j:.05})&&q)s(q[0],q[1],q[2]);
   if(k==='chain')s('whip',big?.55:.35,big?.7:.9)},
- hit(k,big,e){snd('w_'+k+(big?'_H':'_h'),{v:{knife:1,chain:1.1,daggers:.95,bow:1.05,scythe:1.15,sword:1.3}[k]*(big?1.2:1),gap:.05,j:.06,x:e&&e.x,y:e&&e.y})}};
+ hit(k,big,e){snd('w_'+(k==='bnc'?'daggers':k)+(big?'_H':'_h'),{v:{knife:1,chain:1.1,daggers:.95,bow:1.05,scythe:1.15,sword:1.3,bnc:1}[k]*(big?1.2:1),gap:.05,j:.06,x:e&&e.x,y:e&&e.y})}};
 }
