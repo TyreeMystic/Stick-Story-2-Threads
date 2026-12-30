@@ -120,4 +120,10 @@ light(l1,'#ffc8a0',.3,900);light(l2,'#ffb890',.3,1000);light(l3,'#ffd090',.5,600
 use(R,30,47,'Read the post',()=>say9([['n','A row of notches. Every one of them has the same word next to it. “Returns.”']]));use(R,56,47,'Read the post',()=>say9([['n','“I’ll always be”'],['n','That’s all there is of it.'],['kr','Be what?']]));
 use(R,182,47,'Try the door',()=>say9([['n','It isn’t locked. There’s one chair, and one cup, and a second cup still in its paper.'],['kr','You built yourself a home, and then you walked up and down outside it.']]),60);
 Lz.add(R)}
+// what's in the way of each of them, on the side she comes from. and which place they belong to
+SC5.UP={orph:'crown',drown:'wood',ribs:'mine',war:'works',home9:'under'};
+const gt=(id,q)=>(Lz.REG[id].gates||(Lz.REG[id].gates=[])).push(q);
+gt('crown',{k:'slots',x:379,y:35,w:1,h:5});gt('wood',{k:'ice',x:370,y:72,w:1,h:5});gt('mine',{k:'crystal',x:3,y:55,w:1,h:5});gt('works',{k:'target',x:376,y:69,w:1,h:5,sw:[371.5,70.6]});
+(Lz.REG.under.hid||(Lz.REG.under.hid=[])).push({id:'rm9',rm:[376,70,6,5],wl:[376,70,1,5]});
+for(const id in SC5.UP)for(const k in Lz.REG[id].places)Lz.REG[id].places[k].big=Lz.REG[id].n;
 }

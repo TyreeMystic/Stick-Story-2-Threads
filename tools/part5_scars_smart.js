@@ -1,7 +1,7 @@
 // ================= they learn. hit somebody the same way three times and they'll be ready for the fourth. and the ones worth being scared of =================
 {
 const {X,Y,OX,OY,mix,h9,rr,K5,F5,INKW}=SC5.H,Lz=SC5.L,{FT}=Lz,{dot,el,line,at}=Lz.kit,{hood,cap9,dress9}=Lz.mk,{skirt,cape,cl,shape,belt,cuffs,wraps}=SC5.F.kit,k9=()=>S.sv.k9,R9=(a,b)=>a+Math.random()*(b-a),on=()=>!!(S&&S.kr&&SC5.world()&&Lz.on());
-const DEEP={crown:0,mine:1,works:2,high:3,snow:4,wood:5,under:6},DFK=['easy','normal','hard','ink'],DFN=['Easy','Normal','Hard','Open Wound'];
+const DEEP={crown:0,mine:1,works:2,high:3,snow:4,wood:5,under:6,orph:1.5,war:4,drown:5.5,ribs:6.5,home9:8},DFK=['easy','normal','hard','ink'],DFN=['Easy','Normal','Hard','Open Wound'];
 const FO=SC5.FO={df:()=>Math.max(0,DFK.indexOf((k9()&&k9().df)||'normal')),dl(){const d=DEEP[Lz.on()?Lz.id():''];return clamp((d==null?4:d)+[-2,0,1.5,2.5][FO.df()],0,9)},DFN,DFK};
 // ---- easy, normal, hard, open wound. it's Threads' own numbers underneath
 {const s0=SC5.story;SC5.story=function(f){const r=s0.call(this,f);const k=k9();if(k){if(f&&SC5.ndf){k.df=SC5.ndf;SC5.ndf=null;SC5.keep&&SC5.keep()}if(k.df&&k.df!=='normal')S.sv.df=k.df;else delete S.sv.df}return r}}

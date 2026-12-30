@@ -18,7 +18,7 @@ const J=[
  [['wood','h',370,77,384,5],['drown','h',3,48,-3,5]],
  [['mine','h',3,60,-3,5],['ribs','h',378,58,384,5]],
  [['works','h',376,74,384,5],['war','h',3,56,-3,5]],
- [['under','h',378,64,384,5],['home9','h',3,48,-3,5]]];
+ [['under','h',376,75,384,5],['home9','h',3,48,-3,5]]];
 // how much of the way through there is past the line. off the side of a map it goes on as far as she can see
 const lg=e=>e[1]==='h'&&e[0]!=='town'&&(e[4]<0||e[4]>378)?22:5;
 const dn=e=>e[0]==='crown'||e[0]==='snow'||e[0]==='mine'&&e[4]===9;
@@ -29,7 +29,7 @@ for(const q of J)for(const e of q)if(e[1]==='v'){const [id,,u,a,r0,r1,fl]=e,L=Lz
 // rock behind it, the same rock as whatever it's cut through
 for(const q of J)for(const e of q){const R=Lz.REG[e[0]];if(!R)continue;const LG=lg(e);const near=(x,y)=>{let b=R.halls[0],d=1e9;for(const h of R.halls){const c=Lz.st9(h.c,Math.max(h.x0,Math.min(h.x1-1,x))),f=Lz.st9(h.f,Math.max(h.x0,Math.min(h.x1-1,x))),m=Math.max(0,h.x0-x,x-h.x1)+Math.max(0,c-y,y-f);if(m<d){d=m;b=h}}return R.places[b.p].g.a},add=(x0,x1,y0,y1,c)=>(R.behind||(R.behind=[])).push({x0,x1,y0,y1,c,k:'cave',open:1});
  if(e[1]==='h'){const [,,w,f,a,h]=e,s=Math.sign(a-w);add(s>0?w:a-LG+1,s>0?a+LG:w+1,f-h,f,near(w-s*2,f-2))}else{const [,,u,,r0,r1,,wx,f]=e,c=near(wx!=null?wx+4:u+2,wx!=null?f-2:dn(e)?r0-2:r1+3);add(u,u+5,r0,r1+1,c);if(wx!=null)add(u,wx+1,f-5,f,c)}}
-const area=()=>Lz.on()?Lz.id():'town',ends=id=>{const o=[];J.forEach((q,i)=>q.forEach((e,k)=>{if(e[0]===id)o.push({e,i,k,to:q[1-k]})}));return o};
+const area=()=>Lz.on()?Lz.id():'town',ends=id=>{const o=[];J.forEach((q,i)=>q.forEach((e,k)=>{if(e[0]===id&&!(q[1-k][0]==='home9'&&Lz.ways.dark(378.5,72.5)))o.push({e,i,k,to:q[1-k]})}));return o};
 const tu=()=>S.p.x/T-OX,tv=()=>S.p.y/T-OY;
 // how far into the dark she is: 0 out in the open, 1 where the two maps meet
 const deep=e=>{const x=tu(),y=tv();if(e[1]==='h'){const [,,w,f,a,h]=e;if(y<f-h-2||y>f+2)return 0;const s=Math.sign(a-w),n=(x-w)*s;return n<-1.5||n>Math.abs(a-w)+3?0:clamp((n+1.5)/(Math.abs(a-w)+1.5),0,1)}
