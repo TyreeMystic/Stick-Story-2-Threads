@@ -73,7 +73,7 @@ SC5.J={list:()=>Q,cur,way,here:here9,shown:()=>!!G9,show(){G9={t:0,w:null}}};
   if(G9){G9.t++;if(G9.off&&++G9.off>18)G9=null;else if(G9.t%12===1){const q=cur(),t=q&&here9(q),n=q?q.id+q.s():'';if(G9.n!==n){G9.n=n;G9.h=G9.t}G9.q=q;G9.w=t?way(t):null}}
   // anything new goes in the book
   if(S.t%30===0&&!SC5.N.on()&&S.sv.k9){const on=live9().map(q=>q.id),sv=S.sv;if(!KN||KN.sv!==sv)KN={sv,L:new Set(on)};for(const i of on)if(!KN.L.has(i)){KN.L.add(i);const q=Q.find(q=>q.id===i);TO={n:q.n,t:0};if(!k9().aq||k9().aq==='main'||!on.includes(k9().aq))k9().aq=i}}
-  if(TO&&++TO.t>300)TO=null;const r=l0(p,mk);lead();return r}}
+  if(TO&&!(G9&&!G9.off)&&++TO.t>300)TO=null;if(TO&&G9&&G9.q&&G9.q.n===TO.n&&!TO.t)TO=null;const r=l0(p,mk);lead();return r}}
 // ---- drawn
 
 // ---- anything the game tells her: a scrap cut off the jacket, burnt down one side like she is, stitched on while you read it
@@ -98,7 +98,7 @@ function scrap(n){const g=ctx,M=Math.max(n.long?680:340,170+((n.a||'')+(n.b||'')
 {const h0=hud;hud=function(sx,sy){const n9=SC5.world&&SC5.world()&&S&&S.note;if(n9)S.note={a:'',b:'',t:0};const w9=SC5.world&&SC5.world()&&S&&S.sv.wep2;if(w9)S.sv.wep2='';let r;try{r=h0(sx,sy)}finally{if(n9)S.note=n9;if(w9)S.sv.wep2=w9}if(w9&&!S.mode&&!S.seq&&!S.dead&&!SC5.Q.busy()&&!SC5.K.open()&&!SC5.P.on()&&!SC5.N.on()&&!(SC5.X.bare&&SC5.X.bare())&&SC5.own9(S.sv.wep))hands(w9);if(n9&&!S.mode&&!SC5.Q.busy()&&!SC5.K.open()&&!SC5.P.on()&&!(SC5.X.on()&&SC5.X.full()))scrap(n9);if(!SC5.world()||!S||S.mode||S.seq||SC5.Q.busy()||SC5.K.open()||SC5.P.on())return r;const g=ctx;
  if(G9&&G9.q){const q9=G9,q=G9.q,t=G9.t,al=Math.min(1,t/12)*(q9.off?clamp(1-q9.off/18,0,1):1);g.save();g.globalAlpha=al;
   g.globalAlpha=al*clamp((330-(t-(q9.h||0)))/40,0,1);const a=q.at(),nw=!G9.w&&a&&a[0]!==area();const m=g.createLinearGradient(W/2-330,0,W/2+330,0);m.addColorStop(0,'rgba(18,8,16,0)');m.addColorStop(.5,'rgba(18,8,16,.72)');m.addColorStop(1,'rgba(18,8,16,0)');g.fillStyle=m;g.fillRect(W/2-330,28,660,66);text(q.n,W/2,50,25,'#fff0e2','center',SF,'italic 700');text(q.s()+(nw?'. It’s in '+an(a[0]).replace(/^The /,'the '):''),W/2,77,17,'#ffb3bf','center',SF,'600');g.restore()}
- if(TO&&!S.talk){const u=Math.min(1,TO.t/14,(300-TO.t)/30);g.save();g.globalAlpha=u;SC5.R.tri(g,W-34,40,.9,.8);text(TO.n,W-56,36,19,'#fff0e2','right',SF,'700');text('In the journal',W-56,58,15,'#ffb3bf','right',SF,'italic 600');g.restore()}return r}}
+ if(TO&&TO.t&&!(G9&&!G9.off)&&!S.talk){const u=Math.min(1,TO.t/14,(300-TO.t)/30);g.save();g.globalAlpha=u;SC5.R.tri(g,W-34,40,.9,.8);text(TO.n,W-56,36,19,'#fff0e2','right',SF,'700');text('In the journal',W-56,58,15,'#ffb3bf','right',SF,'italic 600');g.restore()}return r}}
 // ---- the book
 let B={i:0,t:0};const rows=()=>{const a=live9(),d=Q.filter(q=>q.on()&&q.done());return[...a.map(q=>[q,0]),...d.map(q=>[q,1])]};
 {const m0=menu;menu=function(...q){if(!(SC5.world&&SC5.world()&&S&&S.mode==='jour'))return m0(...q);const L=rows();B.t++;const d=(pressed('down')?1:0)-(pressed('up')?1:0);if(d&&L.length){B.i=(B.i+d+L.length)%L.length;WHO=null;snd('paper',{v:.4,r:1.3})}B.i=Math.min(B.i,L.length-1);if(pressed('back')||pressed('pause')){S.mode='pause';B.t=0;WHO=null;return}if(pressed('quest')){const r=L[B.i];if(r&&!r[1])k9().aq=r[0].id;S.mode='';WHO=null;G9={t:0,w:null};snd('cloth',{v:.5,r:1.4});Input.prev={...Input.held};return}if(pressed('confirm')||pressed('jump')){const r=L[B.i];if(r&&!r[1]){k9().aq=r[0].id;snd('cloth',{v:.7});snd('bell',{v:.3,r:1.3});SC5.keep()}else sfx('clang')}}}

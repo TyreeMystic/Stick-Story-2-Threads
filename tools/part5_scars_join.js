@@ -59,11 +59,13 @@ const nearest=()=>{const c=S.cam;let b=null,d=1e9;for(const q of ends(area())){c
 const land9=q=>{const f=q.to;return f[1]==='h'?[f[2]+(f[2]<f[4]?-3:3),f[3]-2]:[f[7]!=null?f[7]+4:f[2]+2,f[8]!=null?f[8]-2:(f[6]||f[4])-1]};
 const box=(q,m)=>{const e=q.e,f=m.L;return m.hz?[m.s>0?f:f-T*13,Y(e[3]-e[5]-3),T*13,(e[5]+6)*T]:null};
 let bad={},AM=null;
+// the first time a big picture's used is the slow time, so that happens out of sight, one layer at a go
+const WM={};let WC=null;const warm9=(id,k)=>{const key=id+'|'+k;if(WM[key]===true)return false;const q=WM[key]||(WM[key]=Object.values(Lz.bgOf(k,Lz.REG[id])||{}).map(v=>v&&v.c||v).filter(v=>v&&v.getContext));if(S.t%3)return true;const c=q.pop();if(!c){WM[key]=true;return false}if(!WC){WC=document.createElement('canvas');WC.width=WC.height=8}WC.getContext('2d').drawImage(c,0,0,8,8);ctx.save();ctx.globalAlpha=.004;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(WC,0,0,1,1);ctx.restore();return true};
 function side(vis,L,sx,sy,z,r0,rest){const N=nearest();if(!N||N.d>58||SC5.MN.on())return;const q=N.q,id=q.to[0];if(id!=='town'&&!Lz.REG[id])return;const o=Lz.next(id,...land9(q)),m=seam(q),[dx,dy]=off9(q),cx=(W/2-sx(0))/z,cy=(H/2-sy(0))/z,hw=W/2/z,hh=H/2/z;
  const S0=CS*T,seen=m.hz?(m.s>0?cx+hw>m.L-T*3:cx-hw<m.L+T*3):(m.s>0?cy+hh>m.L-T*3:cy-hh<m.L+T*3);
  if(!seen){// not in sight yet. get it ready
-  if(id!=='town'&&o.M.b0&&!Lz.soft(id,o.M.b0,4))return;if(S.t%4)return;
-  Lz.as(o,()=>{const gx=Math.floor((m.mx+dx+(m.hz?m.s*T*9:0))/S0),gy=Math.floor((m.my+dy+(m.hz?0:m.s*T*7))/S0);for(const [a,b] of [[0,0],[0,-1],[0,1],...(m.hz?[[m.s,0],[m.s,-1],[m.s,1],[-m.s,0],[-m.s,-1]]:[[1,0],[-1,0],[1,m.s],[-1,m.s],[0,m.s*2]])])if(!S.chunks.has((gx+a)+','+(gy+b))){chunk(gx+a,gy+b);return}});return}
+  if(id!=='town'&&o.M.b0){if(!Lz.soft(id,o.M.b0,4))return;if(warm9(id,o.M.b0))return}
+  Lz.as(o,()=>{const gx=Math.floor((m.mx+dx+(m.hz?m.s*T*9:0))/S0),gy=Math.floor((m.my+dy+(m.hz?0:m.s*T*7))/S0);SC5.ahead([[0,0],[0,-1],[0,1],...(m.hz?[[m.s,0],[m.s,-1],[m.s,1],[-m.s,0],[-m.s,-1]]:[[1,0],[-1,0],[1,m.s],[-1,m.s],[0,m.s*2]])].map(([a,b])=>[gx+a,gy+b]))});return}
  const M9=ctx.getTransform(),a=M9.a/z,c=cvs(0),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,c.width,c.height);const ex=M9.e+cx*M9.a-W/2*a,ey=M9.f+cy*M9.d-H/2*a;
  g.save();g.setTransform(a,0,0,a,ex,ey);let miss=0;
  Lz.as(o,()=>{g.fillStyle='#0c0812';g.fillRect(-9,-9,W+18,H+18);g.save();SC5.H.back(g,cx+dx,cy+dy,z);g.restore();g.translate(W/2,H/2);g.scale(z,z);g.translate(-cx-dx,-cy-dy);for(let gy=Math.floor((cy+dy-hh)/S0);gy*S0<cy+dy+hh;gy++)for(let gx=Math.floor((cx+dx-hw)/S0);gx*S0<cx+dx+hw;gx++){if(m.hz?(m.s>0?(gx+1)*S0<m.L+dx-T*4:gx*S0>m.L+dx+T*4):(m.s>0?(gy+1)*S0<m.L+dy-T*4:gy*S0>m.L+dy+T*4))continue;const k=chunk(gx,gy);if(k)g.drawImage(k,gx*S0,gy*S0,S0+1.8/z,S0+1.8/z);else miss=1}});
