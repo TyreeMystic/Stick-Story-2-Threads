@@ -12,7 +12,7 @@ const quiet=()=>{S.noteQ=[];S.note=S.title=null;if(S.talk)chat()};
 // the arena: one long flat floor with nobody on it
 const arena=(o={})=>{ready(o);const [a,x,r]=o.at||KNOWS.arena;SC5.L.enter(a,x,r);run(8);chat();S.en=[];const y=SC5.L.floorAt(x,r);S.p.x=X(x);S.p.y=Y(y);S.p.vx=S.p.vy=0;S.cam.x=S.p.x;S.cam.y=S.p.y-90;S.p.f=1;run(4);S.en=[];SC5.W9.arm(o.wep||'chain');quiet();S.fade=0};
 // summon(kind, how many tiles away, how many of them)
-const summon=(t,d=4,n=1,gap=2)=>{const L=[],r=Math.round(S.p.y/40+256),F=SC5.L.FT[t];for(let i=0;i<n;i++){const e=SC5.L.spawn(t,tx()+S.p.f*(d+i*gap),F.fly?r-3:r-4);L.push(e)}return n===1?L[0]:L};
+const summon=(t,d=4,n=1,gap=2)=>{const L=[],r=Math.round(S.p.y/40+256),F=SC5.L.FT[t];for(let i=0;i<n;i++){const e=SC5.L.spawn(t,tx()+S.p.f*(d+i*gap),F.fly?r-3:r-4);L.push(e)}st([]);quiet();return n===1?L[0]:L};
 const hold=(wep)=>{SC5.W9.arm(wep);S.kr.on=60;S.kr.v=1};
 // how it fights: walk in, hit, get out of the way when something winds up. returns what happened
 const fight=(max=1500,say)=>{const p=S.p,h0=p.hp=S.sv.max;let n=0,hurtN=0,last=p.hp;while(S.en.some(e=>e.hp>0)&&n<max){const e=S.en.filter(e=>e.hp>0).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0],dx=e.x-p.x,D=Math.abs(dx),w=[],danger=/tell/.test(e.m)&&e.s>12||e.m==='hit'&&e.s<10;if(danger&&D<170){if(n%14===0)w.push('dash',dx>0?'left':'right');else w.push(dx>0?'left':'right')}else if(D>70)w.push(dx>0?'right':'left');else if(n%5===0)w.push('attack',...(Math.sign(dx)!==p.f?[dx>0?'right':'left']:[]));st(w);quiet();n++;if(p.hp<last){hurtN+=last-p.hp;p.hp=S.sv.max}last=p.hp;say&&say(n,e)}return{win:!S.en.some(e=>e.hp>0),ticks:n,hurt:hurtN}};
