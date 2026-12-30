@@ -17,6 +17,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [ ] Her wounds: cuts and blood ON the clothes and the unscarred side of the face, never the scar. By share of health lost: one hit = a little, nearly dead = the most, whatever her max is. Goes back when healed. Must work on every machine
 - [ ] Enemy wounds: stabs, bruises, cuts; more blood; sometimes guts; the big sword can split people in half
 - [ ] Bodies and dropped weapons fall, stay on the floor, then melt. Big bosses' bodies stay until she comes back
+- [ ] The triangle on her back goes faint as she gets hurt, along with the blood, and comes back when she heals (his idea)
 - [ ] Dying leaves a triangle with her teeth in it to collect
 - [ ] Smarter foes: block, dodge, punish spamming. Harder the deeper she goes
 - [ ] New foes: an ambusher in the dark; elites with boss moves (High Command masked hunters, fighters after the triangle, one of its own in each area)
