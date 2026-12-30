@@ -23,6 +23,22 @@ Dislikes
 - Bosses being nice at the end. No kind last words, no lesson, no forgiveness.
 - Threads' lines turning up in Scars.
 
+How he rewrites lines himself (the Nettle ending, 1.24.1). This matters more than anything above when a scene is meant to hurt.
+
+| What was there | What he changed it to |
+| --- | --- |
+| "You're late." "For what?" "I know what for, now." | "Why..." "what?" "Why did you kill them all." |
+| "They're still dead." | "dead." |
+| "Are you cold?" "Yeah." "Good. That means you're still there." | "Are you cold?" "......" |
+| "Oh. I can't tell." | "wh...why." |
+| "It's too tight." "It isn't." "…No. It isn't." | "I....." "ye." "I didn't even hurt you, did I." |
+| "…" "Don't wait up." | "…" |
+
+- When it hurts, no clever line, no metaphor, no neat closing remark. Say the raw thing, or can't get it out, or say nothing.
+- Broken words, trailing off and one-word answers are right in grief and shock. So is silence.
+- An accusation is said straight: "Why did you kill them all."
+- Cut the last line of any sad exchange and see if it's better. It usually is.
+
 Who talks how
 - **Kira**: early twenties. Few words, blunt, tired, not cruel for fun. Doesn't care about killing strangers or bosses and never says anything nice over them. Does care about people she knew. Doesn't believe the stories about the giant and doesn't much care: she cares about who took her mum and gave her the scar.
 - **Yellow** (Threads): cool head, clever, doesn't know everything. Not a computer.
