@@ -136,6 +136,11 @@ const BKP2=[
   A:[{w:'navyY',a:'bk_look',x:270,y:BKF,s:1.85}],m:(g,t)=>bkNone(g,t,740,BKF+3,1.1,-1),f:(g,t)=>bkMotes(g,t,24,['#ffe8c0'],.25,2.2,1)},
  {r:11,w:['rgba(60,70,150,.35)','rgba(255,180,130,.45)'],G:null,b:(g,t)=>{bkGlow(g,820,120,420,'#fff0c0',.75);bkMoon(g,820,120,46,'#fff8e0',.5);bkFog(g,t,300,'#ffe0cc',.8,.6);bkFog(g,t+300,230,'#f0b0a8',.5,.4);bkPic(g,bkPalm(),190,140)},
   A:[{w:'navyY',a:'bk_up',x:436,y:236,s:1.6,ns:1}],f:(g,t)=>{bkFog(g,t+90,400,'#fff0dc',.95);bkFog(g,t+500,425,'#ffdcc8',.9,-1);bkMotes(g,t,30,['#fff8e0'],-.6,2.6,1)}}];
+// the one with no number on it
+const BKQ={r:0,w:['rgba(120,50,50,.4)','rgba(20,10,22,.5)'],G:{deep:'#0a0710',edge:'#2a1c2c',cap:'#8a5a5c'},
+  b:(g,t)=>{bkGlow(g,420,150,620,'#e07a5e',.75);bkPic(g,bkFell(),0,Math.sin(t*.012)*1.5);bkFog(g,t,372,'#8a5a5c',.6);bkPic(g,bkCity('q','#0a0710','#1c1220',374,46,77,'#ffb45a'),0,0)},
+  A:[{w:'home',a:'bk_look',x:90,y:BKF,s:1.2}],
+  f:(g,t)=>{bkFog(g,t+400,392,'#c08a80',.4,-1);g.save();g.textAlign='center';g.lineJoin='round';for(let i=0;i<5;i++){const u=(t*.0016+i*.2)%1;g.globalAlpha=Math.sin(u*Math.PI)*.9;g.font=`italic 700 ${30+(i%3)*12}px ${SF}`;const x=150+i*205+Math.sin(t*.01+i*2)*10,y=200-u*130+(i%2)*34;g.lineWidth=6;g.strokeStyle='#1a0c14';g.strokeText('?',x,y);g.fillStyle='#ffd8b0';g.fillText('?',x,y)}g.restore();bkMotes(g,t,50,['#d8b0a0','#8a6a70'],1.1,2.8)}};
 // ---- the words. the first one
 const SF1=[
  ['Somebody took Pink','Blue and Pink were walking home when Red stepped out of the fire. He took her. Blue went after him, and won, and it still wasn’t enough. Red only worked for somebody.'],
@@ -146,7 +151,17 @@ const SF1=[
  ['Grim came for all of them','Then Death turned up and took them one at a time. The only one who knew how it ended was Yellow, a lot older, who had already lived it. They won. Everybody came home.'],
  ['Then there was Violet','She was a healer. She stopped people robbing the hurt, and she made too much soup. Yellow moved in, and for a while that was the whole story.'],
  ['Sombra wanted him to watch','Sombra made shadows out of people. He took Green, and Cyan, and a piece of who Yellow used to be. Blue went after him alone, so that nobody else would have to. Blue didn’t come back.'],
- ['The end of the war','Yellow finished it at the old tower, in the rain. The night Sombra died, all the ink in the city dried up. By the time it was over he had won, and there was hardly anybody left to tell.']];
+ ['The end of the war','Yellow finished it at the old tower, in the rain. The night Sombra died, all the ink in the city dried up. He had won. But Violet had died, and there was hardly anybody left to tell.']];
+// and the bit in the middle that nobody can tell you about. it hasn't got a number
+const SFQ=['The giant fell','Nobody agrees on this part. Who was he? Where did he come from? Did he trip, or did somebody push him, or did he just lie down? And did he know there was a city underneath?'];
+const bkFell=()=>bkPaint('fell',BKW,BKH,(g,d)=>{const R0='#17111f',R1='#33263e',R2='#57405a',rim='#e8a08a',top=()=>{g.moveTo(452,250);g.bezierCurveTo(476,226,500,214,528,196);g.bezierCurveTo(560,96,650,62,724,104);g.bezierCurveTo(790,146,850,186,920,180);g.bezierCurveTo(960,172,990,120,1030,74);g.bezierCurveTo(1062,40,1100,60,1150,130)};
+ // on his side: shoulder, back, and a knee going off the edge of the page. his head's come to rest on the rooftops
+ g.fillStyle=R0;g.beginPath();top();g.lineTo(1150,440);g.lineTo(440,440);g.fill();
+ g.beginPath();g.ellipse(330,226,146,138,-.2,0,TAU);g.ellipse(338,224,80,74,-.2,0,TAU,true);g.fill('evenodd');
+ d(300,170,70,1130,430,[R0,R1,R2,R0],66,15,.6,.7);
+ g.save();g.globalCompositeOperation='source-atop';g.strokeStyle=rim;g.lineCap='round';g.lineWidth=9;g.beginPath();top();g.stroke();g.beginPath();g.ellipse(330,226,143,135,-.2,3.3,6.1);g.stroke();g.globalAlpha=.55;g.lineWidth=5;g.beginPath();g.ellipse(338,224,83,77,-.2,.3,2.7);g.stroke();
+ // it went right through the ring when he landed
+ g.globalAlpha=1;g.strokeStyle='#07050b';g.lineWidth=6;g.lineJoin='round';g.beginPath();g.moveTo(224,128);g.lineTo(248,146);g.lineTo(244,162);g.lineTo(276,180);g.stroke();g.restore()});
 // ---- this one. each page says which bit of the story has to be behind you
 const sfK=(sv,k,a,b)=>sv[k]==='kill'?a:b;
 const SF2=[
@@ -159,7 +174,7 @@ const SF2=[
  [sv=>!!sv.issa,()=>['Where the Rain Goes Up','At the top of the well sat Issa, Nettle’s sister, in a coat with a button missing, listening for her dad. Yellow found her buttons, and did her coat up for her, all the way to the top.']],
  [sv=>!!sv.none,()=>['No One','The one who laid the table had a face for everybody except himself. He wanted one person to look at him and know his name. Nobody could remember it. Not even him.']],
  [sv=>!!(sv.fin||sv.stay||sv.vh||sv.dad),sv=>['He was only keeping them warm','The thing under the city was a dad. He lay down to keep his two girls alive, and all that ink was waking him up. Yellow climbed him, right up into the sky. '+(sv.stay?'But he had drunk every cup, and at the top there was a house with the light on. He stayed.':sv.vh?'He got the ink out of him, and nobody had to die for it. Not this time.':'He told him that it had worked. That they were warm. And then he let him go.')]]];
-function sfPages(){const sv=G.save.p5W2,L=SF1.map((p,i)=>({t:p[0],c:p[1],d:BKP1[i],k:'The first Stick Story',n:i+1,of:SF1.length}));if(sv&&sv.got){const s={...sv,ms:sv.ms||{c:1,s:0}},Q=SF2.filter(p=>{try{return p[0](s)}catch(e){return false}});Q.forEach((p,i)=>{const [t,c]=p[1](s);L.push({t,c,d:BKP2[SF2.indexOf(p)],k:'Threads',n:i+1,of:Q.length})})}return L}// ---- turning up to a page: everybody on it gets dressed, and the place behind them painted
+function sfPages(){const sv=G.save.p5W2,L=SF1.map((p,i)=>({t:p[0],c:p[1],d:BKP1[i],k:'The first Stick Story',n:i+1,of:SF1.length}));L.push({t:SFQ[0],c:SFQ[1],d:BKQ,k:'Somewhere in between',n:'?'});if(sv&&sv.got){const s={...sv,ms:sv.ms||{c:1,s:0}},Q=SF2.filter(p=>{try{return p[0](s)}catch(e){return false}});Q.forEach((p,i)=>{const [t,c]=p[1](s);L.push({t,c,d:BKP2[SF2.indexOf(p)],k:'Threads',n:i+1,of:Q.length})})}return L}// ---- turning up to a page: everybody on it gets dressed, and the place behind them painted
 let BKO=null;
 const bkOpen=d=>{if(BKO&&BKO.d===d)return BKO;BKI.clear();BKO={d,t:0,q:0,a:0,L:d.A.map(o=>bkMake(o))};return BKO};
 const bkOne=(g,f)=>{g.save();try{f()}catch(e){window.er9='book '+e.stack}g.restore()};
@@ -174,5 +189,5 @@ function sfDraw(q){if(!q)return;const p=q.L[q.i],g=ctx,o=bkOpen(p.d),x=(W-BKW)/2
  g.save();g.beginPath();g.rect(x,y,BKW,BKH);g.clip();g.translate(x,y);g.fillStyle='#0c0812';g.fillRect(0,0,BKW,BKH);if(rdy){bkScene(g,o,o.t);if(o.a<1){g.globalAlpha=1-o.a;g.fillStyle='#0c0812';g.fillRect(0,0,BKW,BKH);g.globalAlpha=1}}g.restore();
  // the paper goes round the picture, and the paint stops where the paper tears
  g.fillStyle='#eadfc6';g.beginPath();out();for(let i=0;i<=44;i++)g[i?'lineTo':'moveTo'](x+4+bkR(i,74+q.i)*5+(BKW-14)*i/44,y+3+bkR(i,72+q.i)*9);for(let i=0;i<=16;i++)g.lineTo(x+BKW-3-bkR(i,73+q.i)*9,y+8+(BKH-16)*i/16);for(let i=44;i>=0;i--)g.lineTo(x+4+bkR(i,75+q.i)*5+(BKW-14)*i/44,y+BKH-3-bkR(i,71+q.i)*10);for(let i=16;i>=0;i--)g.lineTo(x+3+bkR(i,76+q.i)*9,y+8+(BKH-16)*i/16);g.closePath();g.fill('evenodd');
- const by=y+BKH;text(p.k,x+10,by+28,16,'#9a3040','left',SF,'italic 700');text(p.n+' of '+p.of,x+BKW-10,by+28,16,'#8a7458','right',SF,'600');text(p.t,W/2,by+42,34,'#2a1620','center',SF,'700');g.strokeStyle='#c4182e';g.lineWidth=3;g.beginPath();g.moveTo(W/2-110,by+64);g.quadraticCurveTo(W/2,by+59,W/2+110,by+65);g.stroke();gdWrap(p.c,BKW-120,`500 21px ${SF}`).forEach((l,i)=>text(l,W/2,by+95+i*29,21,'#3a2830','center',SF,'500'));
+ const by=y+BKH;text(p.k,x+10,by+28,16,'#9a3040','left',SF,'italic 700');text(p.of?p.n+' of '+p.of:p.n,x+BKW-10,by+28,16,'#8a7458','right',SF,'600');text(p.t,W/2,by+42,34,'#2a1620','center',SF,'700');g.strokeStyle='#c4182e';g.lineWidth=3;g.beginPath();g.moveTo(W/2-110,by+64);g.quadraticCurveTo(W/2,by+59,W/2+110,by+65);g.stroke();gdWrap(p.c,BKW-120,`500 21px ${SF}`).forEach((l,i)=>text(l,W/2,by+95+i*29,21,'#3a2830','center',SF,'500'));
  hint(['@left','@right','page','@back','close'],W/2,H-18,'center','#cdbfe0',16);g.restore()}
