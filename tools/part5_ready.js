@@ -5,7 +5,7 @@
   folk9=()=>{if(!S.in&&!S.seq&&!V5.on)try{lifeTick()}catch(e){}},plain=()=>S&&S.p&&!S.in&&!S.seq&&!S.pan&&!V5.on&&!S.dead&&!(typeof SC5!=='undefined'&&SC5.world&&SC5.world());
  const w0=draw5;draw5=function(){if(!plain()){if(S)S.g9=null;return w0()}
   if(!S.near)near9();
-  if(S.fade<.5)S.g9d=0;else if(S.fade>.9&&!S.g9&&(!S.g9d||!S.chunks.size)){S.g9={n:0,q:0};near9();folk9();for(let i=0;i<90;i++)camGo5(S.p)}
+  if(S.fade<.5)S.g9d=0;else if(S.fade>.9&&!S.g9&&(!S.g9d||!S.chunks.size)){S.g9={n:0,q:0};if(S.op==null)S.op=S.room||0;near9();folk9();for(let i=0;i<90;i++)camGo5(S.p)}
   const g=S.g9;if(!g)return w0();
   S.fade=1;if(S.title)S.title.t=0;if(S.born)S.born.t=0;S.prp=null;const r=w0();
   g.n++;g.q=S.painted||S.built?0:g.q+1;if(g.q>3&&g.n>7||g.n>45){S.g9=null;S.g9d=1}return r};
