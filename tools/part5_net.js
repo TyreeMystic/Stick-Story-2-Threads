@@ -121,6 +121,8 @@ const n5Busy=()=>!S||!!(S.seq||S.mode||S.dead||S.in||S.born||S.fs7||typeof docum
 const n5Fit=q=>!!q&&!!q.on&&!q.gone&&!q.busy&&!q.down&&!q.dead&&n5Now()-q.srx<650;       // here, and able to look after a fight
 const n5Dist=(q,x,y)=>Math.hypot(q.x-x,(q.y-y)*1.3);
 function n5Watch(){const p=S.p,b=p.b;if(b.name!==n5m.an||b.t<n5m.bt){n5m.ac=n5m.ac+1&255;n5m.an=b.name}n5m.bt=b.t;if(p.atk!==n5m.ak){n5m.ak=p.atk;if(p.atk)n5m.akc=n5m.akc+1&255}}
+// how often somebody hears where I am, in frames. a fight wants every one of them
+const n5Every=D=>N5.mode==='vs'?N5.pl.size>4?2:1:D<1500?N5.pl.size>3?3:2:D<3200?6:12;
 function n5Send(){const p=S.p,b=p.b,v=n5V,now=n5Now();let i=0;const u1=x=>v.setUint8(i++,x),i1=x=>v.setInt8(i++,Math.max(-127,Math.min(127,Math.round(x)))),u2=x=>{v.setUint16(i,x&65535);i+=2},i2=x=>{v.setInt16(i,Math.max(-32767,Math.min(32767,Math.round(x))));i+=2};
  u1(0xA5);u1(1);u1(N5.me);u1(0);u2(n5w.seq=n5w.seq+1&65535);v.setUint32(i,Math.round(now*8)%4294967296);i+=4;v.setFloat32(i,p.x);v.setFloat32(i+4,p.y);i+=8;i1(p.vx*4);i1(p.vy*4);
  const an=n5Names().indexOf(b.name),sw=p.th&&p.th.st==='on'&&p.th.t.k==='ring'&&held('tool'),th=p.th?{out:1,on:2,back:3}[p.th.st]||0:N5.rv?4:0;u1(an<0?255:an);u1(n5m.ac);u1(Math.min(255,b.t));
@@ -130,7 +132,7 @@ function n5Send(){const p=S.p,b=p.b,v=n5V,now=n5Now();let i=0;const u1=x=>v.setU
  // and whatever I am looking after
  const ni=i++;let n=0;if(N5.mode==='coop'&&!n5m.solo){const L=n5m.own||[],m=L.length,k=m>10?(n5w.seq&1):-1;for(let j=0;j<m&&n<24&&i<1270;j++){if(k>=0&&(j&1)!==k)continue;const e=L[j],q=e.n5;const st=N5ST.indexOf(e.st);if(st<0)continue;
    u2(q.id);u2(q.ep);i2((e.x-p.x)*4);i2((e.y-p.y)*4);i1(e.vx*4);i1(e.vy*4);u1(st);i2(e.s||0);u1((e.f>0?1:0)|(e.g?2:0)|(S.t-(q.lh||-999)<90?4:0)|(e.up5?8:0));u1(Math.min(255,e.stun||0));u1(Math.round(Math.max(0,Math.min(1,e.up==null?1:e.up))*255));u2(Math.max(0,Math.min(65535,Math.round(e.hp*64))));i1((e.rot||0)*40);n++}}
- v.setUint8(ni,n);const tk=n5w.tk,big=N5.pl.size>3;for(const q of N5.pl.values())if(!q.gone){const L=n5w.L.get(q.slot);if(!L)continue;const D=q.on?Math.hypot(q.x-p.x,q.y-p.y):0,st=D<1500?big?3:2:D<3200?6:12;if((tk+q.slot)%st)continue;L.sq=(L.sq||0)+1&65535;v.setUint16(4,L.sq);const f=n&&D<1900;v.setUint8(ni,f?n:0);n5FastTx(L,n5BF.slice(0,f?i:ni+1))}}
+ v.setUint8(ni,n);const tk=n5w.tk;for(const q of N5.pl.values())if(!q.gone){const L=n5w.L.get(q.slot);if(!L)continue;const D=q.on?Math.hypot(q.x-p.x,q.y-p.y):0,st=n5Every(D);if((tk+q.slot)%st)continue;L.sq=(L.sq||0)+1&65535;v.setUint16(4,L.sq);const f=n&&D<1900;v.setUint8(ni,f?n:0);n5FastTx(L,n5BF.slice(0,f?i:ni+1))}}
 // what arrived. put away by the time it was sent, not the time it got here
 function n5Read(q,v,now){let i=4;const seq=v.getUint16(4);i=6;const t=v.getUint32(i)/8;i+=4;const o={t,seq,x:v.getFloat32(i),y:v.getFloat32(i+4),vx:v.getInt8(i+8)/4,vy:v.getInt8(i+9)/4,an:v.getUint8(i+10),ac:v.getUint8(i+11),at:v.getUint8(i+12),fl:v.getUint16(i+13),hp:v.getUint8(i+15),max:v.getUint8(i+16),ti:v.getInt8(i+17),ak:v.getUint8(i+18),akc:v.getUint8(i+19),akt:v.getUint8(i+20),gm:v.getUint8(i+21)/200,th:v.getUint8(i+22),g:0,tx:0,ty:0};i+=23;
  if(!isFinite(o.x)||!isFinite(o.y)||Math.abs(o.x)>5e4||Math.abs(o.y)>5e4){N5.st.bad++;return}o.g=o.fl>>1&1;if(o.th&7){o.tx=v.getInt16(i)/4;o.ty=v.getInt16(i+2)/4;i+=4}
@@ -147,7 +149,7 @@ function n5Samp(B,rt,o={}){const n=B.length,R=n5S;if(!n)return null;let i=n-1;wh
  const k=Math.min(rt-a.t,150)/16.667;R.ex=1;R.vx=a.vx;R.vy=a.vy;let x=a.x+a.vx*k*(1-k*.03),y=a.y+(a.g||o.fly?a.vy*k*(a.g?0:1):a.vy*k+.25*k*k);
  if(S&&!o.free){const s=sg(a.vx),w=o.w||12;for(let j=1;j<=4&&s;j++){const X=a.x+(x-a.x)*j/4;if(solidAt(X+s*w,a.y-24)){x=a.x+(x-a.x)*(j-1)/4;break}}if(!a.g&&!o.fly&&y>a.y){const f=floorY(x,a.y-6,4);if(f!=null&&y>f)y=f}}R.x=x;R.y=y;return R}
 // their clock runs a little behind so there is always a next note to walk towards. how far behind depends on how bad the line is
-function n5Clock(q,now){if(q.tmin==null)return;if(!(q.jt>now)){q.jt=now+400;const J=q.jit.slice().sort((a,b)=>a-b),p=J.length?J[Math.min(J.length-1,Math.floor(J.length*.95))]:0,ls=q.got>40?q.lost/(q.lost+q.got):0;q.loss=ls;q.want=Math.max(50,Math.min(240,q.iv+p+14+(ls>.02?Math.min(50,q.iv):0)))}
+function n5Clock(q,now){if(q.tmin==null)return;if(!(q.jt>now)){q.jt=now+400;const J=q.jit.slice().sort((a,b)=>a-b),p=J.length?J[Math.min(J.length-1,Math.floor(J.length*.95))]:0,ls=q.got>40?q.lost/(q.lost+q.got):0;q.loss=ls;q.want=N5.mode==='vs'?Math.max(30,Math.min(200,q.iv+p+6+(ls>.02?Math.min(34,q.iv):0))):Math.max(50,Math.min(240,q.iv+p+14+(ls>.02?Math.min(50,q.iv):0)))}
  q.dl=q.dl==null?q.want:q.dl+Math.max(-.5,Math.min(1.5,(q.want-q.dl)*.05));const w=now-q.tmin-q.dl;if(q.rt==null||Math.abs(w-q.rt)>450){q.rt=w;q.cut=1}else{const e=w-q.rt-16.667;q.rt+=16.667*(1+Math.max(-.14,Math.min(.14,e/320)))}}
 function n5Walk(q){const now=n5Now();n5Clock(q,now);if(!q.buf.length||q.rt==null)return;while(q.buf.length>3&&q.buf[2].t<q.rt-300)q.buf.shift();
  for(let i=0;i<q.ev.length;i++)if(q.ev[i].t<=q.rt||now-q.ev[i].at>700){const e=q.ev[i];q.ev.splice(i--,1);try{e.f()}catch(x){n5Oops(x,'late')}}
@@ -191,7 +193,7 @@ function n5Hud(sx,sy){if(!S||S.mode&&S.mode!=='ask')return;n5TeamHud(sx,sy);cons
 const n5Feed=s=>{N5.feed.push({s:String(s).slice(0,80),t:n5Now()});if(N5.feed.length>8)N5.feed.shift()};
 function n5Tick(){try{if(N5.mk){for(const q of N5.pl.values())if(q.mock)n5Mock(q);return}n5Keep5();if(!N5.role)return;if(!S){return}
   for(const q of N5.pl.values())n5Walk(q);if(!S)return;if(N5.mode==='coop'&&N5.play)n5Story();if(!S||!N5.on)return;n5Team();n5Watch();n5w.tk++;let near=1e9;for(const q of N5.pl.values())if(q.on&&!q.gone)near=Math.min(near,Math.hypot(q.x-S.p.x,q.y-S.p.y));else if(!q.gone)near=0;n5m.solo=near>2600;
-  if([...N5.pl.values()].some(q=>{const D=!q.on?0:Math.hypot(q.x-S.p.x,q.y-S.p.y);return !q.gone&&(n5w.tk+q.slot)%(D<1500?N5.pl.size>3?3:2:D<3200?6:12)===0}))n5Send();if(n5w.tk%30===0)n5Slow()}catch(e){n5Oops(e,'tick')}}
+  if([...N5.pl.values()].some(q=>{const D=!q.on?0:Math.hypot(q.x-S.p.x,q.y-S.p.y);return !q.gone&&(n5w.tk+q.slot)%n5Every(D)===0}))n5Send();if(n5w.tk%30===0)n5Slow()}catch(e){n5Oops(e,'tick')}}
 // the things that hardly ever change
 const n5Place=()=>!S?'':S.pan?'pan:'+S.pan.r:S.cl7?'cl7':S.fs7?'fs7':S.lair?'l:'+S.lair.id:S.hr?'hr'+S.hr.n:S.mem?'mem':S.in?'in':S.snk?'snk':S.chim?'chim':S.fir?'fir':S.thr?'thr':'';
 function n5Slow(f){const o=[wepOf(),S.p.b.fit,n5Place(),N5.tie?N5.tie.s:-1,S.p.b.dy5||''],k=o.join();if(k===n5m.sl&&!f&&n5w.tk%600)return;n5m.sl=k;n5Out('_me',o)}
