@@ -179,7 +179,7 @@ const c5fitOK=(k,c)=>typeof k==='string'&&(k===C5CH[c].fit||Object.prototype.pro
 // whatever comes in, something that can be drawn goes out
 function crew5Clean(l){l=l&&typeof l==='object'?l:{};const c=typeof l.c==='string'&&Object.prototype.hasOwnProperty.call(C5CH,l.c)?l.c:'yellow',fit=c5fitOK(l.fit,c)?l.fit:C5CH[c].fit,B=c5baseCol(c,fit),I=l.col&&typeof l.col==='object'?l.col:{},col={};
  for(const [k] of C5COL){let h=c5ok(I[k])?I[k].toLowerCase():B[k].toLowerCase();if(h!==B[k].toLowerCase())h=k==='ring'?c5min(h,.34,.97):k==='scarf'?c5min(h,.2,.97):k==='scarf2'?c5min(h,.14,1):c5min(h,.07,.96);col[k]=h}
- return {v:1,c,fit,...(C5WPN.includes(l.w)?{w:l.w}:{}),name:crew5Name(l.name,C5CH[c].n),win:C5WIN.some(q=>q[0]===l.win)?l.win:'up',ent:C5ENT.some(q=>q[0]===l.ent)?l.ent:'drop',col}}
+ return {v:1,c,fit,...(C5WPN.includes(l.w)?{w:l.w}:{}),...(typeof l.v==='string'&&(l.v==='none'||V5.ARM&&V5.ARM.includes(l.v))?{v:l.v}:{}),name:crew5Name(l.name,C5CH[c].n),win:C5WIN.some(q=>q[0]===l.win)?l.win:'up',ent:C5ENT.some(q=>q[0]===l.ent)?l.ent:'drop',col}}
 const C5WPN=['knife','chain','bow','daggers','scythe','sword','bnc'],crew5Key=l=>[l.c,l.fit,...C5COL.map(q=>l.col[q[0]])].join('|');
 const crew5For=c=>crew5Clean({c,name:C5CH[c]?C5CH[c].n:''});
 function crew5Default(){return crew5Clean({c:'yellow',name:'Yellow'})}
@@ -272,7 +272,7 @@ const C5MODE={coop:'Story together',scars:'Scars together',vs:'Fight each other'
  c5code=()=>String(N5.code||'').toUpperCase().slice(0,8),
  // whatever the versus file calls its maps and rules, one kind of list comes out
  c5list=x=>!x?[]:(Array.isArray(x)?x.map((q,i)=>[q&&(q.id!=null?q.id:q.k!=null?q.k:null)!=null?(q.id!=null?q.id:q.k):typeof q==='string'?q:i,q]):Object.entries(x)).filter(q=>q[1]&&typeof q[1]!=='function').map(([id,q])=>({id,n:typeof q==='string'?q:q.n||q.name||q.title||String(id),d:q.d||q.s||q.desc||'',v:q.v||q.vals||q.opts||q.options,q})),
- c5maps=()=>c5list(V5.MAPS),c5rules=()=>c5list(V5.RULES),c5opt=r=>Array.isArray(r.v)&&r.v.length>1,c5vn=v=>v&&typeof v==='object'?String(v.n||v.name||v.id):v===true?'On':v===false?'Off':v===0?'None':String(v),c5vv=v=>v&&typeof v==='object'&&v.id!=null?v.id:v;
+ c5maps=()=>c5list(V5.MAPS),c5rules=()=>c5list(V5.RULES).filter(r=>r.id!=='sky'||!(c5u&&c5u.mode==='ring')),c5opt=r=>Array.isArray(r.v)&&r.v.length>1,c5vn=v=>v&&typeof v==='object'?String(v.n||v.name||v.id):v===true?'On':v===false?'Off':v===0?'None':String(v),c5vv=v=>v&&typeof v==='object'&&v.id!=null?v.id:v;
 // everything the wire can say, in plain words
 const C5SAY=[[/full/i,'That room is full. Eight is the most.'],[/already|started|in progress|playing/i,'They have already started. Wait for them to finish.'],[/version|mismatch|old/i,'You have different versions of the game. Update both.'],[/not.?found|no.?such|no.?room|unavailable|invalid.?id|bad.?code/i,'No room has that code. Check it and try again.'],[/taken|in.?use/i,'That code was taken. Try again.'],[/time|answer/i,'Nobody answered. Check the code, or ask them to open the room again.'],[/browser|incompat|webrtc|unsupported/i,'This browser can’t play online.'],[/kick/i,'You were taken out of the room.'],[/host.*(left|gone|closed)|closed|ended/i,'The room closed.'],[/network|server|socket|broker|disconnect|offline|internet|lost|ssl/i,'Can’t reach the others. Check your connection and try again.']],
  c5why=e=>{const s=String(e&&(e.type||e.message)||e||'').trim();if(!s)return '';for(const [r,t] of C5SAY)if(r.test(s))return t;return /^[A-Z].{8,90}$/.test(s)&&/ /.test(s)?s:'That didn’t work. Try again.'},
