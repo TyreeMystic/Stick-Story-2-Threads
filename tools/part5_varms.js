@@ -10,8 +10,8 @@ Object.assign(MV,{w_shock:{d:11,b:8,g:.07,a:74,s:6,h:12},w_moonb:{d:7,b:5,g:.045
 // punches: his ordinary moves without the scarf in them. quick, and you have to be close
 const FM={};{const w0=wmove;wmove=function(n){if(!V5.on||S.sv.wep!=='fist')return w0(n);const m=MOVES[n];if(!m)return m;if(FM[n])return FM[n];const sp=n==='lashD'||n==='slide'?1:.76,q=v=>Math.max(1,Math.round(v*sp));return FM[n]={...m,wp:'fist',sp,a:q(m.a),b:Math.max(q(m.a)+2,q(m.b)),n:q(m.n),r:m.r*.66,ox:m.ox*.55,l:null}}}
 V5.armOf=l=>l&&(l.v==='none'||ARM.includes(l.v))?l.v:HM[l&&l.c]||'none';V5.ARM=ARM;
-V5.dress=f=>{f.brn=f.chl=f.clk=f.bit=f.snp=0;if(f.w)return;const c=V5.s.c;f.tw=c&&c.arms==='sky'?'fist':V5.armOf(f.look)};
-V5.take=(f,k)=>{f.tw=k;const [x,y]=pos(f);ring(x,y-46,WEP[k].c,90);snd('twirl',{v:.6,r:1.2,x,y});V5.s.words.push({t:WEP[k].n,x,y:y-118,c:WEP[k].c,l:54,z:18})};
+V5.dress=f=>{f.brn=f.chl=f.clk=f.bit=f.snp=0;const c=V5.s.c,a=c&&c.arms;if(f.w&&(a==='sky'||a==='drawer'))f.w=null;if(f.w)return;f.tw=a==='sky'?'fist':V5.modeW(f)||f.pw5||V5.armOf(f.look)};
+V5.take=(f,k)=>{f.tw=k;if(k==='fist'){V5.s.words.push({t:'Bare hands',x:f.p.x,y:f.p.y-118,c:'#ffd37a',l:54,z:18});return}const [x,y]=pos(f);ring(x,y-46,WEP[k].c,90);snd('twirl',{v:.6,r:1.2,x,y});V5.s.words.push({t:WEP[k].n,x,y:y-118,c:WEP[k].c,l:54,z:18})};
 let Z=[],TH=[],itm=0,sd0=null;const R9=(a,b)=>a+Math.random()*(b-a);
 // ---- swinging it. the one holding it says what came out, and every screen runs the same thing
 function out(w,f,o={}){const z={w,s:f.slot,x:Math.round(o.x!=null?o.x:f.p.x),y:Math.round(o.y!=null?o.y:f.p.y),f:f.p.f,r:o.r||0};go(z);send('arm',z)}

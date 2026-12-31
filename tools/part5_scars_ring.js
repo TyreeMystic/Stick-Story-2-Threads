@@ -22,7 +22,7 @@ const on=f=>{const b=f.b9||body(f);if(f.ab&&f.ab!==b)off(f);if(!b||!b.j)return;
  if(b.draw!==f.ad9){const d0=b.draw;f.ad9=b.draw=function(g,o){if(f.dead>0||f.out||!f.ao||!this.j)return d0.call(this,g,o);const e=f.loc?null:f.off,w=far=>{g.save();if(e)g.translate(e.ox,e.oy);A9.draw(f.ao,g,far);g.restore()};w(true);d0.call(this,g,o);w(false)}}};
 const put=s=>{for(const f of s.F){if(!f.w)continue;if(f.gone)off(f);else on(f)}};
 let paid=null;
-{const arms=s=>V5.on&&s.c&&(s.c.ring||s.F.some(f=>f.look.c==='kira')),st0=V5.start;V5.start=o=>{o=o||{};st0(o);const s=V5.s;if(arms(s))arm9(s)};
+{const arms=s=>V5.on&&s.c&&!/^(sky|drawer)$/.test(s.c.arms)&&(s.c.ring||s.F.some(f=>f.look.c==='kira')),st0=V5.start;V5.start=o=>{o=o||{};st0(o);const s=V5.s;if(arms(s))arm9(s)};
  const arm9=s=>{if(s.F.some(f=>f.w))return;A9.reg();S.sv.kr5=A9.KW.slice();ar=[];paid=null;for(const f of s.F){if(!s.c.ring&&f.look.c!=='kira')continue;f.w=A9.KW.includes(f.look.w)?f.look.w:f.bot?A9.KW[(f.slot*3+s.c.seed)%A9.KW.length]:f.look.c==='kira'?'chain':'knife'}put(s)};
  const sp0=V5.stop;V5.stop=(...a)=>{const s=V5.s;if(arms(s)){if(s.c.ring&&s.ph!=='res'&&s.ph!=='wait')settle(s,-1);for(const f of s.F)off(f);ar=[]}return sp0(...a)};
  const t0=V5.tick;V5.tick=()=>{t0();const s=V5.s;if(!arms(s))return;if(!s.F.some(f=>f.w))arm9(s);put(s);if(s.ph==='play'||s.ph==='end')arrows(s);if(s.c.ring&&s.ph==='res'&&paid!==s.c)settle(s,s.winT)}}
