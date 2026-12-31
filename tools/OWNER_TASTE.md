@@ -204,3 +204,4 @@ Dislikes
 - Never lose somebody's place or save without saying so. Playing a chapter again keeps where they were.
 - The fight ring: in the story you bet on yourself against whoever comes out. Online it's one against one.
 - Fast travel in Scars: open her map at a fire and pick a red triangle on it, the way Threads picks a branch on its map. Not a list.
+- Changing your character: tabs and big pictures of everything, not rows of tiny dots and text. Going over something tries it on.

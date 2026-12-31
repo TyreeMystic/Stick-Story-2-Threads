@@ -16,7 +16,10 @@ const trip=(f,q)=>{q.gone=1;const p=f.p;if(f.loc){as(f,()=>{p.atk=p.th=p.zip=nul
 N5.onMsg('vs:trp',(a,d)=>{const q=d&&PL.find(q=>q.i===d.i&&!q.gone),f=d&&by(d.s);if(V5.on&&q&&f&&!f.loc)trip(f,q)});
 function bits(){for(const q of PL){q.t++;q.sq*=.86;if(q.t>(q.k==='drum'?600:1100))q.gone=1;if(q.gone)continue;for(const f of F9()){if(!f.loc||!live5(f))continue;const p=f.p;
   if(q.k==='drum'){if(Math.abs(p.x-q.x)<42&&p.y>q.y-40&&p.y<q.y+16&&(p.vy>0||p.g&&q.t>20)&&!(f.ht>0)&&!p.zip&&(f.drm||0)<S.t){f.drm=S.t+16;as(f,()=>{p.vy=-17.5;p.y=q.y-34;p.dj=true;p.ad=0;p.dive=0;p.g=false;p.coy=0;p.fall=0;p.bump=22;p.b.play('flip',true)});q.sq=1;snd('heavy',{v:.6,x:q.x,y:q.y});snd('thunk',{v:1,r:.7,x:q.x,y:q.y});ring(q.x,q.y-30,'#fff2b8',90)}}
-  else if(q.t>28&&f.slot!==q.s&&f.team!==(by(q.s)||{}).team&&p.g&&Math.abs(p.x-q.x)<46&&Math.abs(p.y-q.y)<16&&!(f.inv5>0)&&!(p.dash>0)){trip(f,q);break}}}PL=PL.filter(q=>!q.gone)}
+  else if(q.t>28&&f.slot!==q.s&&f.team!==(by(q.s)||{}).team&&p.g&&Math.abs(p.x-q.x)<46&&Math.abs(p.y-q.y)<16&&!(f.inv5>0)&&!(p.dash>0)){trip(f,q);break}}}PL=PL.filter(q=>!q.gone);
+ for(const f of F9())if(f.loc){const k=(f.bigT>0?1:0)+(f.bts>0?2:0)+(f.shd?4:0);if(k!==f.wrn||k&&(S.t+f.slot*7)%40===0){f.wrn=k;send('wr',{s:f.slot,g:f.bigT||0,b:f.bts||0,h:f.shd?1:0})}}}
+// whoever's wearing it says so
+N5.onMsg('vs:wr',(a,d)=>{const f=V5.on&&d&&by(d.s);if(f&&!f.loc){f.bigT=clamp(+d.g||0,0,420);f.bts=clamp(+d.b||0,0,480);f.shd=d.h?1:0}});
 // ---- how big, how quick. worked out on every screen from the same few numbers
 function sizes(){const a=arm();for(const f of F9()){f.k0=f.k0||f.k;const giant=a==='big'&&hop5===f.slot,hold=a==='fuse'&&fs&&fs.s===f.slot;if(f.dead>0){f.bts=f.bigT=f.shd=0}if(f.bts>0)f.bts--;if(f.bigT>0)f.bigT--;const g=giant||f.bigT>0,key=(g?1:0)+(f.bts>0?2:0)+(hold?4:0);f.giant=g;if(f.k5!==key){f.k5=key;const k=f.k0;f.k={...k,spd:k.spd*(f.bts>0?1.32:1)*(g?.93:1)*(hold?1.12:1),jmp:k.jmp*(f.bts>0?1.13:1)*(g?1.04:1),pow:k.pow*(giant?1.08:g?1.2:1),wt:k.wt*(giant?1.3:g?1.4:1)}}
   const s=C5CH[f.look.c].s;f.gz=lerpn(f.gz||1,g?1.45:1,.14);for(const b of [f.p.b,f.q&&f.q.b])if(b)b.s=s*(Math.abs(f.gz-1)<.01?1:f.gz);if(f.bts>0&&S.t%4===0){const [x,y]=pos(f);S.fx.push({k:'d',x:x+R(-12,12),y:y-R(0,16),vx:0,vy:-.6,l:18,m:18,c:'#7fe0ff',s:R(2,4),g:0})}}}
@@ -28,7 +31,7 @@ V5.modeW=f=>arm()==='drawer'?(DL||(DL=drawer()),dw(f)):null;
 V5.worth=(z,a)=>arm()!=='big'||a.slot===hop5||z.s===hop5?1:0;
 const least=x=>F9().filter(f=>f.slot!==x&&!f.gone).sort((a,b)=>(V5.s.sc.pts[a.slot]||0)-(V5.s.sc.pts[b.slot]||0)||a.slot-b.slot)[0];
 const crown=s=>{hop5=s;const f=by(s);if(!f)return;const [x,y]=pos(f);ring(x,y-50,'#ffb056',240);snd('boom',{v:.8,r:.6});V5.s.words.push({t:f.name+' is the big one',x,y:y-150,c:'#ffb056',l:80,z:26})};
-V5.koed=z=>{if(arm()==='big'&&z.s===hop5){const a=by(z.by),n=a&&a.slot!==z.s?a:least(z.s);if(n)crown(n.slot)}if(arm()==='fuse'&&fs&&fs.s===z.s&&ref())pass(null)};
+V5.koed=z=>{if(arm()==='big'&&z.s===hop5&&ref()){const a=by(z.by),n=a&&a.slot!==z.s?a:least(z.s);if(n){crown(n.slot);send('bg5',hop5)}}if(arm()==='fuse'&&fs&&fs.s===z.s&&ref())pass(null)};
 // ---- the lit one. hit somebody and it's theirs
 const LEN=()=>Math.max(300,660-V5.s.ck/14|0),tell=()=>send('fus',fs);
 function pass(s,keep){const L=F9().filter(f=>live5(f));if(s==null){const Q=L.filter(f=>!fs||f.slot!==fs.s);s=(Q.length?Q[Math.random()*Q.length|0]:L[0]||{}).slot;if(s==null){fs=null;tell();return}}fs={s,t:keep?fs.t:LEN(),im:S.t+34};fs.d=fs.t;tell();got()}
@@ -44,7 +47,7 @@ V5.want5=(f,o)=>{const p=f.p;if(arm()==='fuse'&&fs){if(fs.s===f.slot){const q=F9
  for(const q of PL)if(q.k==='snare'&&q.s!==f.slot&&f.bot>1&&p.g&&Math.abs(q.y-p.y)<20&&Math.abs(q.x-p.x)<110&&(q.x-p.x)*(pos(o)[0]-p.x)>0&&!p.dcd)return [p.x+Math.sign(q.x-p.x)*30,p.y-160,1];return null};
 V5.pick5=(f,E)=>arm()==='big'&&f.slot!==hop5?E.find(q=>q.slot===hop5)||null:null;
 // ---- somewhere to practise. nobody loses anything
-const PR={d:0,on:()=>arm()==='prac'},DN=['Stands still','Jumps about','Guards','Fights back'];V5.PR=PR;
+const PR={d:0,on:()=>arm()==='prac'},DN=['Stands still','Jumps about','Guards','Fights back'];V5.PR=PR;V5.now5=()=>({fs,hop5,PL});
 V5.practise=(look,map)=>{V5.start({map:map||'tide',rules:'first5',arms:'prac',items:false,time:0,solo:1,players:[{slot:0,look,name:look.name},{slot:1,look:crew5Clean({c:look.c==='tully'?'ida':'tully',name:'Dummy',v:'none'}),name:'Dummy',bot:2}]})};
 V5.dummy=f=>{if(!PR.on()||!f.bot||PR.d===3)return null;const h={},p=f.p;if(PR.d===1&&S.t%70<20)h.jump=true;if(PR.d===2)h.parry=S.t%200<185;if(!p.g&&p.x<V5.s.A.cx-60)h.right=true;else if(!p.g&&p.x>V5.s.A.cx+60)h.left=true;if(p.g&&Math.abs(p.x-V5.s.A.cx)>330)h[p.x<V5.s.A.cx?'right':'left']=true;if(!p.g&&p.y>V5.s.spans.reduce((m,s)=>Math.max(m,s.y),-1e9)-20&&p.dj&&S.t%8===0)h.jump=true;return h};
 const wipe=()=>{for(const f of F9()){f.fr=0;f.brn=f.chl=f.clk=f.bit=f.snp=0;f.p.mend=V.FULL;f.p.b.heal()}};
@@ -54,7 +57,7 @@ const nextW=d=>{const f=V.me();if(!f||f.w)return;const A=['none',...V5.ARM],i=A.
 {const t0=V5.tick;V5.tick=()=>{const s=V5.s;if(cc!==s.c){cc=s.c;PL=[];fs=null;DL=null;hop5=s.c?s.c.players[(s.c.seed||0)%s.c.players.length].slot:0;PR.d=0;for(const f of s.F)f.k0=f.k5=null}
   t0();if(!V5.on)return;const q=V5.s;if(q.pm&&q.c.solo)return;if(q.ph==='count'&&q.pt<3)PL=[];sizes();if(q.ph!=='play'&&q.ph!=='end')return;bits();const a=arm();if(a==='fuse')fuse();
   if(a==='drawer'){if(!DL)DL=drawer();for(const f of q.F)if(f.loc&&live5(f)&&!f.p.atk&&f.tw!==dw(f)){V5.take(f,dw(f))}}
-  if(a==='big'&&q.ck%60===7){const g=by(hop5);if(!g||g.gone){const n=least(hop5);if(n)crown(n.slot)}if(ref())send('bg5',hop5)}
+  if(a==='big'&&q.ck%60===7){const g=by(hop5);if(ref()){if(!g||g.gone){const n=least(hop5);if(n)crown(n.slot)}send('bg5',hop5)}}
   if(a==='prac'){for(const f of q.F){if(f.bot&&f.fr>250)f.fr=250;f.p.mend=Math.max(f.p.mend,V.FULL*(f.bot?0:1))}const m=V.me();if(m&&pressed('cycle'))nextW(1);if(m&&PR.cd&&!m.bot)m.c5[0]=0}}}
 N5.onMsg('vs:bg5',(a,s)=>{if(V5.on&&!ref()&&by(s)&&hop5!==s)crown(s)});
 // ---- drawing
