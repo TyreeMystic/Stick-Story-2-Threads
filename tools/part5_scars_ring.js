@@ -64,5 +64,5 @@ const kira9=()=>{const g=G.save;if(!g.kira9){const d=[1,2,3].some(k=>{const v=sl
 {const m0=menuOpen;menuOpen=function(...q){const r=m0.apply(this,q),n=!G.save.kira9;kira9();if(n&&G.save.kira9&&M5)SC5.kiraNew=1;return r}}
 // her throw. there's no scarf to do it with, so it's a chain
 {const d0=V5.draw;V5.draw=(L,sx,sy,z)=>{const s=V5.s;if(s.ph!=='res')for(const f of s.F){const b=body(f);if(!b||!b.k9b||!b.tether||!b.j||f.dead>0||f.out)continue;const h=b.j.aF[2],t=b.tether,D=Math.hypot(t.x-h[0],t.y-h[1]),n=Math.max(2,D/9|0),a=Math.atan2(t.y-h[1],t.x-h[0]);for(let i=0;i<n;i++){const u=(i+.5)/n;ctx.save();ctx.translate(h[0]+(t.x-h[0])*u,h[1]+(t.y-h[1])*u+Math.sin(u*Math.PI)*(t.slack||0)*.2);ctx.rotate(a);for(const [w,c] of [[4.4,'#12080e'],[2.6,RC]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(0,0,D/n*.5+1,i%2?.8:2.4,0,0,TAU);ctx.stroke()}ctx.restore()}}d0(L,sx,sy,z)}}
-SC5.RING={hold:on,drop:off,kira:kira9,open:open9,least,bet:()=>c5bet,te,get ar(){return ar}};
+SC5.RING={arms:()=>A9.KW.map(k=>[k,...WN[k]]),setW,hold:on,drop:off,kira:kira9,open:open9,least,bet:()=>c5bet,te,get ar(){return ar}};
 }
