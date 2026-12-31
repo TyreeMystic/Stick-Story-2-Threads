@@ -134,5 +134,6 @@ INSERTS = {
     ],
     "ARTS5": [
         "part5_arts.js",
+        "part5_seal.js",
     ],
 }

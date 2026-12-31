@@ -76,13 +76,14 @@ function gate(m,side){let y=1e9;for(let c=m-1;c<m+3;c++)for(let j=Y0+2;j<Y0+GH-2
 let GY=0;const H5=7;
 function shaft(x,y0,y1,w,thin){for(let y=y0;y<y1;y++){const a=Math.round(sm(y,4,x)*1.6),b=Math.round(sm(y,5,x+9)*1.6);carve(x-a,y,w+a+b,1)}for(let y=y1-(thin?3:4),k=0;y>y0+2+(thin?0:3);y-=ri(3,4),k++){const s=k%2;fill(s?x-1:x+w-3,y,4,1,2);for(const i of s?[x-1]:[x+w])if(at(i,y)!==1)set(i,y,2)}}
 // ---------- hidden places ----------
+const FLUE=[];// shafts it dug and then found no room beside. finished off at the end
 const solid=(x,y,w,h)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(at(i,j)!==1||!inn(i-2,j-2)||!inn(i+2,j+2))return false;return true};
 function hide(names,kind,prize,o={}){for(let n=0;n<2500;n++){const q=RM[names[Math.floor(rnd()*names.length)]];if(!q)continue;CUR=q.r;
   if(kind==='false'||kind==='weak'||kind==='ember'){const s=rnd()<.5,f=q.y,w=ri(7,11),h=ri(5,7),x=s?q.x+q.w:q.x-w-2,W=2;if(q.taken.some(t=>s?t[1]>=q.x+q.w-3:t[0]<=q.x+2))continue;if(!solid(x+(s?1:-1),f-h-1,w+2,h+3)||at(s?q.x+q.w-2:q.x+1,f-1)!==0||at(s?q.x+q.w-2:q.x+1,f)!==1)continue;
    const a=s?x+W:x;for(let i=0;i<w;i++){const u=Math.sin(Math.PI*(i+.5)/w);const t=Math.max(4,Math.round(h*Math.pow(u,.4)));carve(a+i,f-t,1,t)}const c=kind==='false'?6:kind==='weak'?7:5;const gx=s?x-1:x+w-1;fill(gx,f-4,W+2,4,c);if(s)for(let i=q.x+q.w-3;i<gx;i++)carve(i,f-4,1,4);else for(let i=gx+W+2;i<q.x+3;i++)carve(i,f-4,1,4);
    q.taken.push(s?[q.x+q.w-4,q.x+q.w]:[q.x,q.x+3]);SECRET.push([a,f-h,w,h,kind,gx,s?1:-1,q.r]);return put(prize,a+(w>>1)+(s?1:-1),f,o)}
   if(kind==='crack'){const x=q.x+5+Math.floor(rnd()*(q.w-13)),f=flr(q,x);if(q.taken.some(t=>x-3<=t[1]&&x+6>=t[0])||q.fl[x-q.x-1]!==q.fl[x-q.x]||q.fl[x-q.x+3]!==q.fl[x-q.x]||!solid(x-4,f+1,11,8))continue;if(at(x+1,f)!==1)continue;level(q,x-1,5);carve(x-2,f+1,8,5);carve(x-1,f+6,1,0);fill(x,f,3,1,4);fill(x-2,f+3,2,1,2);q.taken.push([x-2,x+5]);SECRET.push([x-2,f+1,8,5,kind,0,0,q.r]);return put(prize,x+4,f+6,o)}
-  if(kind==='high'){const x=q.x+6+Math.floor(rnd()*(q.w-14)),t=q.top[x-q.x],h=ri(8,11);if(!solid(x-3,t-h-3,14,h))continue;carve(x,t-h,3,h+2);const s=rnd()<.5;const a=s?x+3:x-7;if(!solid(a,t-h-1,7,5))continue;carve(a,t-h,7,4);SECRET.push([Math.min(a,x),t-h,10,4,kind,0,0,q.r]);return put(prize,a+3,t-h+4,o)}}
+  if(kind==='high'){const x=q.x+6+Math.floor(rnd()*(q.w-14)),t=q.top[x-q.x],h=ri(8,11);if(!solid(x-3,t-h-3,14,h))continue;carve(x,t-h,3,h+2);const s=rnd()<.5;const a=s?x+3:x-7;if(!solid(a,t-h-1,7,5)){FLUE.push([x,t-h,h,q.r]);continue}carve(a,t-h,7,4);SECRET.push([Math.min(a,x),t-h,10,4,kind,0,0,q.r]);return put(prize,a+3,t-h+4,o)}}
  return null}
 const free=(q,x)=>!q.taken.some(t=>x>=t[0]&&x<=t[1]);
 function drop(n,k,o={},up){const q=RM[n]||n;CUR=q.r;for(let i=0;i<90;i++){let x,y;if(up&&q.isl.length&&i<50)[x,y]=q.isl[Math.floor(rnd()*q.isl.length)];else{x=q.x+4+Math.floor(rnd()*(q.w-8));y=flr(q,x);if(i<60&&!free(q,x))continue}const w=k==='rest'||k==='trunk'||k==='skill'||k==='view'||k==='drum'?1:0;let ok=(at(x,y)===1||at(x,y)===2)&&at(x,y-1)===0&&at(x,y-2)===0;for(let j=1;j<=w&&ok;j++)ok=at(x-j,y)!==0&&at(x+j,y)!==0&&at(x-j,y)!==3&&at(x+j,y)!==3&&at(x-j,y-1)===0&&at(x+j,y-1)===0;if(ok&&!OBJ.some(b=>b.k!=='ring'&&Math.abs(b.x-px(x))<(w?96:64)&&Math.abs(b.y-y*T)<70))return put(k,x,y,o)}return null}
@@ -331,7 +332,9 @@ const supAll=()=>{SUP.length=0;const WQ=RM['k.wheel'],WH=(x,y)=>x>=WQ.x-3&&x<=WQ
  for(let y=Y0+3;y<Y0+GH-3;y++)for(let x=X0+3;x<X0+GW-3;x++){if(at(x,y)!==2||HID[id(x,y)]||!OKS[id(x,y)])continue;let e=x;while(at(e+1,y)===2&&!HID[id(e+1,y)])e++;const nr=(a,d)=>at(a+d,y)===1?1:at(a+2*d,y)===1&&at(a+d,y)===0&&e-x>1?2:0,l=nr(x,-1),r=nr(e,1);if(!(l&&r)&&!PAINB(x,y)){if(l||r){const s=l?-1:1,g=(l||r)-1,wx=l?x-1-g:e+1+g;SUP.push({x0:x,x1:e,y,k:'br',s,g,u:at(wx,y+1)===1?1:at(wx,y-1)===1?-1:0,r:own[id(x,y)]})}else sup(x,e,y,0,own[id(x,y)])}x=e}
  for(const l of isR)if(!PAINB(l.x,l.y))sup(l.x,l.x+l.w-1,l.y,1,own[id(l.x,l.y)]);
  // the shelves with a prize on them hang off the roof, or stand on something
- for(const o of SWING)if(o.t==='p'&&at(o.x,o.y)===1&&at(o.x+4,o.y)===1&&!(at(o.x-1,o.y)===1&&at(o.x-1,o.y+1)===1)&&!(at(o.x+5,o.y)===1&&at(o.x+5,o.y+1)===1)){let y=o.y;while(at(o.x,y-1)===1&&at(o.x+4,y-1)===1)y--;if(at(o.x,y-6)===1&&at(o.x+4,y-6)===1)y-=6;sup(o.x,o.x+4,y,1,own[id(o.x,o.y)]);const s=SUP[SUP.length-1];if(s.a&&s.b)s.k='hang';else{if(y<o.y){SUP.pop();sup(o.x,o.x+4,o.y,1,own[id(o.x,o.y)])}const q=SUP[SUP.length-1];q.k=q.c&&q.d?'post':'fly'}}};supAll();
+ for(const o of SWING)if(o.t==='p'&&at(o.x,o.y)===1&&at(o.x+4,o.y)===1&&!(at(o.x-1,o.y)===1&&at(o.x-1,o.y+1)===1)&&!(at(o.x+5,o.y)===1&&at(o.x+5,o.y+1)===1)){let y=o.y;while(at(o.x,y-1)===1&&at(o.x+4,y-1)===1)y--;if(at(o.x,y-6)===1&&at(o.x+4,y-6)===1)y-=6;sup(o.x,o.x+4,y,1,own[id(o.x,o.y)]);const s=SUP[SUP.length-1];if(s.a&&s.b)s.k='hang';else{if(y<o.y){SUP.pop();sup(o.x,o.x+4,o.y,1,own[id(o.x,o.y)])}const q=SUP[SUP.length-1];q.k=q.c&&q.d?'post':'fly';if(q.k==='fly'&&y<o.y){SUP.pop();sup(o.x,o.x+4,y,1,own[id(o.x,o.y)]);SUP[SUP.length-1].k='fly'}}}
+ // slabs of rock that ended up in mid air: something has to be holding them
+ for(const [a,b,y] of [[63,70,-118],[78,80,-118],[59,63,-76],[59,64,-63],[269,277,-46],[233,238,-31],[-50,-47,4],[15,19,14],[239,242,117],[238,242,130],[239,243,144],[238,242,158],[343,346,142]])if(at(a,y)===1&&at(b,y)===1&&!SUP.some(s=>Math.abs(s.y-y)<2&&s.x0<=b&&s.x1>=a))sup(a,b,y,1,reg[id(a,y)]<12?reg[id(a,y)]:0)};supAll();
 for(let x=X0;x<X0+GW;x++)for(let k=0;k<2;k++){set(x,Y0+k,1);set(x,Y0+GH-1-k,1)}for(let y=Y0;y<Y0+GH;y++)for(let k=0;k<2;k++){set(X0+k,y,1);set(X0+GW-1-k,y,1)}
 // every bit of rock belongs to whichever area it touches first
 // ---------- seventeen rooms sewn shut inside the rock. each one has somebody in it who never left ----------
@@ -419,6 +422,18 @@ const DW5={sea:684,z:[[520,700,4560,1080],[3040,1080,5480,1360],[2720,1360,3720,
  // things to swim round
  for(const [x,y,w,h] of [[92,31,3,3],[108,27,4,3],[114,32,6,2],[99,33,4,1],[124,27,2,2],[72,42,5,3],[84,43,3,2],[80,39,4,1],[84,27,2,2],[160,22,3,2],[122,23,2,1]])fill(x,y,w,h);
  OBJ.push({k:'rest',x:px(166),y:24*T,r:0,id:'rest_dw'});CUR=o}
+// ---------- no hole for nothing: every shaft that was left empty gets its room, or gets filled back in ----------
+{const full=(x,y,w,h)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(at(i,j)!==1)return false;return true},gift=(x,y)=>edit({o:[['+','ink',px(x),y*T,{nu:1}]]}),o=CUR;
+ for(const [x,y,h,r] of FLUE){let n=0;while(n<h&&[0,1,2].every(i=>at(x+i,y+n)===0)&&at(x-1,y+n)===1&&at(x+3,y+n)===1)n++;if(n<4)continue;CUR=r;const a=[x+3,x-7].find(a=>full(a,y-1,7,6)&&full(a<x?a-1:a+7,y-1,1,6));if(a==null){fill(x,y,3,n);continue}carve(a,y,7,4);SECRET.push([Math.min(a,x),y,10,4,'high',0,0,r,1]);gift(a+3,y+4)}
+ // the dry well in Skywell, and the bottom corner of the long ridge
+ for(const s of [1,-1]){const x=s>0?67:52,a=s>0?69:52,gx=s>0?66:58;if(!full(x,-25,9,7))continue;CUR=2;carve(a,-23,7,4);fill(gx,-23,4,4,7);SECRET.push([a,-24,7,5,'weak',gx,s,2,1]);gift(a+3+s,-19);break}
+ if(at(-157,-139)===0&&at(-157,-138)===1)gift(-157,-138);
+ // crumbs of rock hanging on nothing, and the bits of an old wall in front of the Carnival's scaffold
+ for(const [x,y,h] of [[269,12,2],[-95,58,1],[-89,58,1],[241,59,1],[336,99,1],[-35,143,1],[375,-82,24]])for(let j=y;j<y+h;j++)if(at(x,j)===1)set(x,j,0);
+ {const i=OBJ.findIndex(o=>o.id==='pot_-89_58');if(i>=0)OBJ.splice(i,1)}
+ // a shelf under the lever in the Quiet, and boards over the gap a page was floating on
+ CUR=5;for(const [x,y] of [[311,84],[256,107]])for(let i=0;i<4;i++)if(at(x+i,y)===0){set(x+i,y,2);OKS[id(x+i,y)]=1}
+ CUR=o}
 redo();
-return {DW5,edit,redo,SECRET2:SECRET,HID,STR,SUP,PROP,HNG,LG,CLB,T,X0,Y0,GW,GH,g,reg,dep,at,set,id,REG,OBJ,HOME,SWING,PAIN,SAW,RIDE,BOSS,SPAWN,WIND,ROOMS,ARENA,HARD,END,MNDS,LAIR,CHIM,FIRE,THR,SNK,CL7,NETT,NPC,SECRET,SKY,LOG,rng,hash,reach};
+return {FLUE,DW5,edit,redo,SECRET2:SECRET,HID,STR,SUP,PROP,HNG,LG,CLB,T,X0,Y0,GW,GH,g,reg,dep,at,set,id,REG,OBJ,HOME,SWING,PAIN,SAW,RIDE,BOSS,SPAWN,WIND,ROOMS,ARENA,HARD,END,MNDS,LAIR,CHIM,FIRE,THR,SNK,CL7,NETT,NPC,SECRET,SKY,LOG,rng,hash,reach};
 })();

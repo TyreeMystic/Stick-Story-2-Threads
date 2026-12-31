@@ -5,7 +5,7 @@ const mzOn=()=>!!(S&&S.sv&&S.sv.md5&&S.sv.run)&&!RU5&&!V5.on&&!S.sv.ed5,thOn=()=
 const MZA='ABCDEFGHJKLMNPQRSTUVWXYZ',mzCode=()=>Array.from({length:6},()=>MZA[Math.random()*MZA.length|0]).join(''),mzHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h||1};
 const mzMix=(n,seed)=>{const r=W5.rng(mzHash(seed)),a=Array.from({length:n},(_,i)=>i);for(let i=0;i<4;i++)r();for(let i=n-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // ---- everything you can pick up swaps places with something else you can pick up. moves, doors and people stay where they are, so there's always a way through
-const MZP=(()=>{const L=W5.OBJ.filter(o=>/^(spool|charm|moth|petal|needle|gadget|trunk|button|ink)$/.test(o.k)&&!o.crew&&o.id&&[1,2,4].includes(at(Math.floor(o.x/T),Math.round(o.y/T)))).sort((a,b)=>a.id<b.id?-1:1);return {L,at:L.map(o=>[o.x,o.y,o.r,o.sec])}})();let mzNow='';
+const MZP=(()=>{const L=W5.OBJ.filter(o=>/^(spool|charm|moth|petal|needle|gadget|trunk|button|ink)$/.test(o.k)&&!o.crew&&!o.nu&&o.id&&[1,2,4].includes(at(Math.floor(o.x/T),Math.round(o.y/T)))).sort((a,b)=>a.id<b.id?-1:1);return {L,at:L.map(o=>[o.x,o.y,o.r,o.sec])}})();let mzNow='';
 function mzPlace(seed){if(mzNow===(seed||''))return;mzNow=seed||'';const M=seed?mzMix(MZP.L.length,'things'+seed):null;MZP.L.forEach((o,i)=>{const p=MZP.at[M?M[i]:i];o.x=p[0];o.y=p[1];if(p[2]===undefined)delete o.r;else o.r=p[2];o.sec=p[3]});RGN=null;if(S){S.near=null;S.fnd=null}}
 // and whoever has a weapon has somebody else's
 const MZW=['spade','shears','bell','needle','mirror','moths','firework','key','camera','anchor','clock'];
