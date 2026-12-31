@@ -94,7 +94,7 @@ function each(){if(!C)return;if(!N5.on){if(S&&SC5.world()){const g=C.g;undress()
 // Knuckle's door. she can't leave halfway through a step, so it waits for the end of one
 {const u0=update;update=function(){const r=u0.apply(this,arguments);if(SC5.RING.want){const w=SC5.RING.want;SC5.RING.want=0;if(S&&SC5.world()&&!N5.on){menuOpen();SC5.RING.open(M5,w===2?'table':'ring')}else if(S)note('Not now','You’re already playing with people')}return r}}
 // ---- the way in
-{const i0=c5items;c5items=function(o){const L=i0(o);if(o.pg==='home'){const i=L.findIndex(q=>q.n==='Fight each other');L.splice(i<0?1:i,0,{n:'Scars together',go:()=>{o.end5=0;o.mode='scars';c5go(o,'mode')},d:'Kira’s story. The host is her. Everybody else is themselves.'})}
+{const i0=c5items;c5items=function(o){const L=i0(o);if(o.pg==='home'){const i=L.findIndex(q=>q.n==='Fight each other');L.splice(i<0?1:i,0,SC5.open9()?{n:'Scars together',go:()=>{o.end5=0;o.mode='scars';c5go(o,'mode')},d:'Kira’s story. The host is her. Everybody else is themselves.'}:{n:'Scars together  (locked)',dim:1,go:()=>sfx('clang'),d:'Finish the story first. You can still join a friend’s.'})}
   if(o.mode==='scars'&&o.pg==='room'){const j=L.findIndex(q=>/^Save slot/.test(q.n));if(j>=0)L.splice(j,1);const c=L.find(q=>q.n==='Start');if(c&&N5.role==='host')c.d=G.save.scars9?'You carry on from where you left her.':'From the beginning.'}return L};
  const b0=c5begin;c5begin=function(o){if(o.mode!=='scars')return b0(o);const L=c5all();if(L.length<2||L.some(q=>!q.ready)){sfx('clang');o.say=[c5need(o),130];return}o.go5=1;sfx('heavy');CO.host()}}
 }

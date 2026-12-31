@@ -178,6 +178,7 @@ Dislikes
 - A triangle in every one of them. In the Chain it's the main thing: a ball has to be hollow with the triangle inside it. The others just need one somewhere, like an arrow with a triangle tip.
 - He wants Threads' hook and swing in Scars as well as the ropes.
 - Nothing on the screen or in a menu may overlap. He wants to see everything clearly.
+- Scars is on the main menu for everybody, but locked until the main story is finished.
 
 ## Kira moving
 
