@@ -15,8 +15,9 @@ function deathTick(){const p=S.p,sv=S.sv,b=p.b,n=S.dead;
  if(n===70){D5.ring={x:D5.hx,y:D5.hy,vx:R(-1.4,1.4),vy:-3.4,a:0,b:0,u:1};snd('bell',{v:.5,r:1.6})}
  const q=D5.ring;if(q&&n>70){q.vy+=.5;q.x+=q.vx;q.y+=q.vy;q.a+=q.vx*.09;if(q.y>-14){q.y=-14;if(q.vy>1.6){snd('bell',{v:.18+q.vy*.03,r:1.5+q.b*.12});puff(p.x+q.x,p.y,4,'#ffd84a',2,{vy:-1})}q.vy*=-.46;q.b++;q.vx*=.8}if(n>104){if(n===105)snd('twirl',{v:.6});q.u=Math.max(0,1-(n-104)/20)}}
  if(n===126){snd('magic',{v:.5,r:.7});ring(p.x,p.y-24,'#ff4a5e',70)}
- if(n>46&&n<150&&(pressed('confirm')||pressed('jump')||pressed('attack')))S.dead=150;
- S.fade=clamp((S.dead-150)/24,0,1);if(S.dead>178){const s=sv.rest;start(null,s?{}:{x:230,y:600});if(S&&!S.seq&&!S.in)S.born={t:0}}}
+ // he gets to finish. tapping does nothing; let go of everything and then hold a button on purpose, and it fades out from wherever it is
+ const hb=held('confirm')||held('jump')||held('attack');if(n>20&&!hb)D5.fr=1;D5.hk=hb&&D5.fr&&n>46?(D5.hk||0)+1:0;if(D5.hk>32&&n<140&&!D5.out)D5.out=1;else if(D5.out)D5.out++;
+ S.fade=clamp(Math.max((S.dead-150)/24,(D5.out||0)/24),0,1);if(S.dead>178||D5.out>28){const s=sv.rest;start(null,s?{}:{x:230,y:600});if(S&&!S.seq&&!S.in)S.born={t:0}}}
 function deathDraw(L,sx,sy,z){const p=S.p,n=S.dead,D5=S.dth;if(!D5||!D5.c)return false;const cut=n<16?0:clamp((n-16)*1.42,0,-D5.hy-11),K5=[-2,-22];ctx.save();ctx.translate(p.x,p.y);
  // the ball of thread he is turning into
  const rd=17*Math.pow(D5.ball,.5);if(rd>1&&n<132){ctx.fillStyle=INK;ctx.beginPath();ctx.arc(K5[0],K5[1]+(17-rd)*.6+4,rd+2,0,TAU);ctx.fill();ctx.save();ctx.beginPath();ctx.arc(K5[0],K5[1]+(17-rd)*.6+4,rd,0,TAU);ctx.clip();ctx.fillStyle='#8e1230';ctx.fillRect(-40,-60,80,80);for(let i=0;i<13;i++){ctx.strokeStyle=D5.th.length?D5.th[(i*7)%D5.th.length].c:THR[i%3];ctx.lineWidth=2.4;ctx.beginPath();const a=i*.9+n*.05;ctx.ellipse(K5[0],K5[1]+4,rd*1.05,rd*(.25+.6*((i*37%10)/10)),a,0,TAU);ctx.stroke()}ctx.restore()}

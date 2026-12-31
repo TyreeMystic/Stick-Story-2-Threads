@@ -9,7 +9,7 @@
   for(let d=1;q.length;d++){const n=[];for(const i of q){const x=i%GW;for(const k of [1,-1,GW,-GW]){const j=i+k;if(j<0||j>=N||k===1&&x===GW-1||k===-1&&x===0||reg[j]!==255)continue;reg[j]=reg[i];dep[j]=Math.min(d,12);n.push(j)}}q=n}
   if(CL.size>2)CL.delete(CL.keys().next().value);const r={reg,dep};CL.set(k,r);return r};
  const inn=(p,x,y,m)=>x>p.x0-m&&x<p.x1+m&&y>p.y0-m&&y<p.y1+m;
- const w0=draw5;draw5=function(){if(!S||!S.p||V5.on||S.in||S.pan||S.sv.ed5||typeof Q7on==='function'&&Q7on())return w0();if(!P)find();
+ const w0=draw5;draw5=function(){if(!S||!S.p||V5.on||typeof SC5!=='undefined'&&SC5.world&&SC5.world()||S.in||S.pan||S.sv.ed5||typeof Q7on==='function'&&Q7on())return w0();if(!P)find();
   const p=S.p,c=S.seq?camAt(S.seq):[S.cam.x,S.cam.y],far=Math.hypot(c[0]-p.x,c[1]-p.y)>700;OP=P.map(q=>inn(q,p.x,p.y-24,8)||far&&inn(q,c[0],c[1],0));
   const k=OP.map(v=>v?1:0).join('');if(k!==key){key=k;S.chunks.clear();S.mapC=null}if(S.fog)rgn5();
   const D=deep(k),g=W5.g,r0=W5.reg,d0=W5.dep,shut=o=>P.some((q,i)=>!OP[i]&&inn(q,o.x,o.y-8,0)),cut=L=>L&&L.filter(o=>!shut(o)),n0=S.near,p0=W5.PROP,h0=W5.HNG,s0=W5.SUP;

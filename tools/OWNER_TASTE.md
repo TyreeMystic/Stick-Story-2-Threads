@@ -195,3 +195,6 @@ Dislikes
 - Menus: a few big lines, with tabs inside tabs. Not cluttered, not squished, not boring.
 - The names are "Stick Story 2: Threads" and "Stick Story 2: Scars". Both menus show "Stick Story 2" over the big word.
 - The pages in "The story so far" have to be in the new engine style. The old stick drawings are hated.
+- A death always plays to the end. Pressing buttons as you die must not cut it short.
+- After a load, a death or a journey the screen stays black until everything is there. Nothing appears while you're watching.
+- A hole has to lead somewhere. A room you can't get into must not show through the rock.
