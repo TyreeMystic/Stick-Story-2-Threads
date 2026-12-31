@@ -77,7 +77,7 @@ function draw9(){const g=ctx,q=U,t=S.t,a=clamp(q.t/14,0,1),s=SK[q.k],got=on(s[0]
  wrap(s[2],27).forEach((l,i)=>text(l,RX,276+i*30,21,'#e8cfd6','left',SF,'500'));
  if(got)text(s[0]==='tri'?'Everything else starts from here.':'Burned in. It’s yours.',RX,404,18,'#ff9a92','left',SF,'italic 500');else{text('Costs',RX,404,20,'#d8b4bd','left',SF,'500');for(let i=0;i<s[3];i++)tk(g,RX+74+i*28,398,1);if(ok&&n>=s[3])hint(['@confirm','hold to burn it in'],RX,482,'left','#fff0e2',20);else text(ok?'You need more triangles.':'It has to touch a lit one.',RX,480,18,'#c98a98','left',SF,'italic 500')}
  text('Bosses and jobs give you more.',RX,564,16,'#a8808e','left',SF,'italic 500');hint(['@left','@right','@up','@down','look','@back','get up'],X0,H-18,'center','#d8b4bd',16);g.restore()}
-const h1=hud;hud=function(sx,sy){const r=h1(sx,sy);if(SC5.world()&&S&&!S.mode){if(U)draw9();else if(SC5.R.wait())hint(['@confirm','the triangle',...(SC5.GO&&SC5.GO.n()>1?['@map','go to another fire']:[]),'@back','get up'],W/2,H-40,'center','#ffd1dc',18)}return r};
+const h1=hud;hud=function(sx,sy){const r=h1(sx,sy);if(SC5.world()&&S&&!S.mode){if(U)draw9();else if(SC5.R.wait())hint(['@confirm','the triangle',...(SC5.GO&&SC5.GO.n()>1?['@map','fast travel']:[]),'@back','get up'],W/2,H-40,'center','#ffd1dc',18)}return r};
 // what isn't one of his
 const e0=edge;edge=function(e,d,kind){d=e0(e,d,kind);if(S.kr&&SC5.world()){if(kind==='lash4'&&on('cut')){d*=2;ring(e.x,e.y-(e.h||80)*.5,'#ff8a94',74)}if(on('burn')&&S.p.hp<=2)d*=2;const p=S.p;if(on('fast')&&p.fd9>0){d*=2;p.fd9=0;ring(e.x,e.y-(e.h||80)*.5,'#ffd0c0',90)}if(on('air')&&!p.g){p.dj=true;p.ad=0;p.dcd=Math.min(p.dcd||0,4)}}return d};
 // the ones that are about getting hurt. a rest puts the first two back
