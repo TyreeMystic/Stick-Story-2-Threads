@@ -112,7 +112,7 @@ const paper=(g,x,y,w,h,s)=>{g.save();g.translate(x,y);g.rotate((h9(s,1,77)-.5)*.
 const wrapT=(g,s,x,y,w,l,f,c)=>{g.font=f;g.fillStyle=c;g.textAlign='left';let q='',n=0;for(const z of s.split(' ')){if(g.measureText(q+z).width>w){g.fillText(q,x,y+n++*l);q=''}q+=z+' '}g.fillText(q,x,y+n*l);return n+1};
 // ================= and the page itself: weapons, charms, the book
 const TB=['Weapons','Charms','The book'];
-SC5.BAG={open(p=0){K.show({pg:p,s:0,gb:-1,step:q=>{const d=K.ud(),h=K.lr(),tab=pressed('tool')||pressed('bag');if(q.gb<0&&(tab||h&&q.pg!==0&&q.pg!==2&&0)){q.pg=(q.pg+1)%3;q.s=0;snd('paper',{v:.6,r:1.1});return}
+SC5.BAG={open(p=0){K.show({pg:p,s:0,gb:-1,step:q=>{const d=K.ud(),h=K.lr(),tab=pressed('tool');if(q.gb<0&&(tab||h&&q.pg!==0&&q.pg!==2&&0)){q.pg=(q.pg+1)%3;q.s=0;snd('paper',{v:.6,r:1.1});return}
   if(q.pg===0){const L=SC5.W9.own(),l2=ownL();if(q.gb>=0){if(d){const n=clamp(q.gb+d,0,L.length-1);if(n!==q.gb){SC5.MV.order(q.gb,n);q.gb=n;q.s=n;snd('chain',{v:.4,r:1.3})}}else if(K.ok()||K.no()){q.gb=-1;sfx('select')}return}if(d&&L.length){q.s=(q.s+d+L.length)%L.length;sfx('blip')}else if(h){const i=l2.indexOf(k9().lk||'red');k9().lk=l2[(i+h+l2.length)%l2.length];snd('ink',{v:.5});SC5.keep()}else if(pressed('dash')&&L.length)SC5.FW.next(L[q.s]);else if(K.ok()&&L.length){q.gb=q.s;snd('chain',{v:.5})}else if(K.no())K.out();return}
   if(q.pg===1){const L=chL(0);if(d&&L.length){q.s=(q.s+d+L.length)%L.length;sfx('blip')}else if(K.ok()&&L.length){L[q.s].go();snd('chimes',{v:.4,r:1.2});SC5.keep()}else if(K.no())K.out();return}
   if(d||h){q.s=(q.s+(d*6||h)+ORD9.length)%ORD9.length;snd('paper',{v:.4,r:1.2+Math.random()*.2})}else if(K.no())K.out()},
