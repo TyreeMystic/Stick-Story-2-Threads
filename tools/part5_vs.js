@@ -36,7 +36,7 @@ const MV={lash1:{d:5,b:3.4,g:.014,a:24,s:5,h:13},lash2:{d:6,b:4.2,g:.02,a:28,s:6
  airlash:{d:8,b:5.4,g:.055,a:42,s:7,h:10},top:{d:3,b:4,g:.03,a:70,s:3,h:9},lashU:{d:8,b:8.4,g:.056,a:86,s:7,h:9},lashD:{d:9,b:7.6,g:.062,a:-90,s:8,h:11},slide:{d:7,b:7,g:.042,a:68,s:6,h:10},
  crack:{d:19,b:9.4,g:.112,a:34,s:14,h:12},dive:{d:11,b:7.4,g:.07,a:-90,s:9,h:10},hook:{d:3,b:0,g:0,a:0,s:5,h:20},boom:{d:15,b:9,g:.075,a:62,s:9,h:12},bell:{d:6,b:11,g:.05,a:40,s:6,h:12},
  burst:{d:0,b:9,g:.02,a:40,s:4,h:8},fire:{d:5,b:7.4,g:.03,a:84,s:4,h:8},ink:{d:12,b:14.5,g:.03,a:88,s:5,h:12},slap:{d:20,b:9,g:.08,a:82,s:13,h:14}};
-const SPLAT=15,TORN=65,FULL=24,LV=[0,{re:24,go:.55,gd:.16,py:.05,cb:.4,tc:.06,bu:.1,gr:.12,er:34},{re:13,go:.8,gd:.38,py:.2,cb:.75,tc:.35,bu:.5,gr:.3,er:16},{re:6,go:.96,gd:.62,py:.45,cb:.97,tc:.7,bu:.9,gr:.5,er:6}];
+const SPLAT=15,TORN=65,FULL=24,LV=[0,{re:24,go:.55,gd:.16,py:.05,cb:.4,tc:.06,bu:.1,gr:.12,er:34},{re:13,go:.8,gd:.38,py:.2,cb:.75,tc:.35,bu:.5,gr:.3,er:16},{re:6,go:.96,gd:.72,py:.5,cb:.98,tc:.7,bu:.9,gr:.5,er:6}];
 let bangs=[],beams=[],F=[],c=null,A=null,M=null,prev=null,old=null,ph='',pt=0,ck=0,sc=null,nid=0,pr=[],items=[],lamps=[],fires=[],words=[],thr=[],plats=[],spans=[],hop=[],hand=null,votes={},pm=null,cd=0,said=null,stats={},readyS=new Set(),winT=-1,sel=0,mapI=0,dbg=null,itN=0,slow=0,miss=0;
 const rnd=(a,b)=>H0(c.seed%9973,a,b),online=()=>N5.on&&!c.solo,by=s=>F.find(f=>f.slot===s),mine=()=>N5.on?N5.me:0,me=()=>F.find(f=>f.slot===mine()&&!f.bot);
 const refS=()=>{let m=1e9;for(const f of F)if(!f.bot&&!f.gone)m=Math.min(m,f.slot);return m},ref=()=>!online()||refS()===mine(),own=f=>f.bot?ref():f.slot===mine();
@@ -241,6 +241,17 @@ const fxs5=()=>{for(const q of bangs)q.t++;bangs=bangs.filter(q=>q.t<q.m);for(co
 
 // ---- somebody to practise on. three sorts: slow, decent, and annoying
 const under5=(x,y)=>{let b=-1,bd=1e9;spans.forEach((s,i)=>{if(x>s.x0-12&&x<s.x1+12&&s.y>=y-6&&s.y-y<bd){bd=s.y-y;b=i}});return b};
+// how to get back on: try it in the head first. each try is letters, j a jump and a a dash, and the fewest that land win
+const WAYS=['','j','a','aj','ja'];
+function wayBack(f,N,I){const p=f.p,top=6*(crew5Stats(f.look).run||1)*(f.k.spd||1),ju=11.3*(crew5Stats(f.look).jump||1)*(f.k.jmp||1),dash=!p.dcd&&!(p.ad>0);let best=null,bd=1e9;
+ for(const s of spans){if(s.y>I-20)continue;const far=Math.abs(clamp(p.x,s.x0,s.x1)-p.x);if(far>760)continue;
+  for(const k of WAYS){if(k.includes('j')&&!p.dj||k.includes('a')&&!dash)continue;let x=p.x,y=p.y,vx=p.vx,vy=p.vy,i=0,da=0,dd=0,ok=0,t=0;
+   for(;t<95;t++){const q=clamp(x,s.x0+16,s.x1-16)-x,d=Math.abs(q)>5?sg(q):0;if(i<k.length&&!da&&(i===0||k[i-1]==='a'||vy>2)){if(k[i]==='j')vy=-ju;else{da=13;dd=d||p.f}i++}
+    if(da){da--;x+=dd*12.8;vy=0;vx=dd*6}else{vx+=(d*top-vx)*(d?.11:.03);vy=Math.min(15.5,vy+(vy<0?.5:.62));x+=vx;const y0=y;y+=vy;if(vy>=0&&y0<=s.y+2&&y>=s.y&&x>s.x0-6&&x<s.x1+6){ok=1;break}
+     if(d&&y>s.y+8&&solidAt(x+d*14,y-30)){ok=vy>-3?1:0;break}if(vy<0&&solidAt(x,y-64))vy=0}
+    if(y>s.y+(vy<0?900:260)||y>OUT().b-20)break}
+   if(ok){const c=k.length*160+t+(s===N?0:60)+far*.05;if(c<bd){bd=c;best={s,k}}break}}}
+ if(best)return best;let d=1e9;for(const s of spans){if(s.y>I-20)continue;const q=Math.abs(clamp(p.x,s.x0+20,s.x1-20)-p.x)+Math.max(0,p.y-s.y)*.6;if(q<d){d=q;best={s,k:'',lost:1}}}return best}
 function brain(f){const p=f.p,B=f.ai,L=LV[f.bot]||LV[2],h={},rn=Math.random,done=()=>{f.in.p=f.in.h;f.in.h=h};B.t++;B.cd=Math.max(0,(B.cd||0)-1);const tap=k=>{if(!f.in.h[k])h[k]=true},dir=d=>{if(d>0)h.right=true;else if(d<0)h.left=true};
  if(ph!=='play'||f.dead>0){done();return}
  if(f.ht>0){dir(p.x<A.cx?1:-1);if(p.vy<0)h.down=true;if(B.tq!==f.cmb){B.tq=f.cmb;B.tech=rn()<L.tc;B.bur=rn()<L.bu*.5}if(B.tech){const s=sg(p.vx),nx=p.x+p.vx*5,ny=p.y+p.vy*5;if(solidAt(nx+s*12,p.y-30)||solidAt(p.x,ny+4)||p.vy>3&&at(Math.floor(p.x/T),Math.floor(ny/T))===2)tap('parry')}if(B.bur&&f.cmb>2&&p.mend>=FULL&&f.fr>40)tap('heal');done();return}
@@ -258,18 +269,27 @@ function brain(f){const p=f.p,B=f.ai,L=LV[f.bot]||LV[2],h={},rn=Math.random,done
  let mv=Math.abs(ex)>(o&&nx===b5&&!want?62:16)?sg(ex):0;
  if(p.g){if(N&&Cu&&nx!==B.a){const up=Cu.y-N.y;if(up>10){const gp=Math.max(0,N.x0-p.x,p.x-N.x1);if(N.k===1&&gp<12&&p.x>N.x0&&p.x<N.x1)mv=p.x-N.x0<N.x1-p.x?-1:1;else if(gp<190||gp<330&&(mv>0?Cu.x1-p.x:p.x-Cu.x0)<40)tap('jump')}else if(Cu.k===2&&p.x>N.x0-10&&p.x<N.x1+10&&N.y>Cu.y+10){h.down=true;tap('jump')}else{const e=mv>0?Cu.x1-p.x:p.x-Cu.x0,gap=Math.max(0,N.x0-Cu.x1,Cu.x0-N.x1);if(gap>30&&e<46)tap('jump')}}
   else if(Cu&&mv){const e=mv>0?Cu.x1-p.x:p.x-Cu.x0;if(e<44&&under5(p.x+mv*70,p.y)<0)mv=0}}
- else{const un=under5(p.x,p.y-10),bad=un<0||spans[un].y>I;let R0=N;if(bad){let d=1e9;for(const s of spans){if(s.y>I-20)continue;const q=Math.abs(clamp(p.x,s.x0+20,s.x1-20)-p.x)+Math.max(0,p.y-s.y)*1.3-(s===N&&p.y<s.y+50?230:0);if(q<d){d=q;R0=s}}if(R0){const q=clamp(p.x,R0.x0+26,R0.x1-26)-p.x;mv=Math.abs(q)>8?sg(q):0;if(p.cling)tap('jump');else if(p.vy>1.5&&p.y>R0.y-26){if(p.dj)tap('jump');else if(!p.dcd&&Math.abs(q)>40&&p.y<R0.y+70)tap('dash');else if(!p.th&&S.ringL.length&&B.t%14===0){h.up=true;h.tool=true}}}}
-  else if(R0&&p.vy>1&&p.dj&&p.y>R0.y-20&&R0.y<(Cu?Cu.y:1e9)-10)tap('jump');if(p.vy<0&&f.in.h.jump)h.jump=true;if(p.th&&p.th.st==='on'){h.tool=true;if(p.vy<-1&&Math.abs(p.vx)>4||p.th.n>70)tap('jump')}}
+ else{const un=under5(p.x,p.y-10),bad=un<0||spans[un].y>I;let R0=N;
+  if(bad){if(B.pl==null||B.t-B.pt>=[0,15,7,2][f.bot]||B.pl.k&&B.pl.k!=='j'&&p.dash){B.pl=wayBack(f,N,I);B.pt=B.t}const w=B.pl,s=w&&w.s;
+   if(s){const q=clamp(p.x,s.x0+16,s.x1-16)-p.x;mv=Math.abs(q)>7?sg(q):0;const k=w.k&&w.k[0];if(p.cling){mv=p.cling;if(p.vy>.4)tap('jump')}else if(k==='j'&&p.dj){tap('jump');B.pl=null}else if(k==='a'&&!p.dcd){dir(sg(q)||p.f);tap('dash');B.pl=null}
+    else if(w.lost){if(p.dj&&p.vy>1)tap('jump');else if(!p.dcd&&!(p.ad>0)&&Math.abs(q)>30){dir(sg(q));tap('dash')}else if(!p.th&&S.ringL.length&&B.t%14===0){h.up=true;h.tool=true}else if(f.bot>1&&f.c5[0]<=0&&!p.atk&&/finch|ansel/.test(f.look.c)){h.up=true;tap('swap')}}}}
+  else{B.pl=null;if(R0&&p.vy>1&&p.dj&&p.y>R0.y-20&&R0.y<(Cu?Cu.y:1e9)-10)tap('jump')}
+  if(p.vy<0&&f.in.h.jump)h.jump=true;if(p.th&&p.th.st==='on'){h.tool=true;if(p.vy<-1&&Math.abs(p.vx)>4||p.th.n>70)tap('jump')}
+  if(bad&&!p.stun){const [q,z]=o?[Math.abs(dx),Math.abs(dy)]:[999,999];if(B.eg>0&&q<100&&z<64&&!p.atk&&!B.cd){tap('attack');B.cd=22}B.eg=Math.max(0,(B.eg||0)-1);if(mv&&!h.left&&!h.right)dir(mv);done();return}}
+ // somebody is out there trying to get back. go and meet them, if there is a way home afterwards
+ if(p.g&&o&&f.bot>1&&Cu&&!p.stun&&!p.atk&&under5(ox,oy-10)<0&&ad<300&&dy>-150&&dy<150){const s=sg(dx),e=s>0?Cu.x1-p.x:p.x-Cu.x0;if(e>34)mv=s;else{mv=0;if(ad<(f.bot>2?210:130)&&p.dj&&!p.dcd&&rn()<.03*f.bot*L.go){dir(s);tap('jump');B.eg=40}}}
  // fighting
  if(o&&!p.stun){const nm=ob?ob.name:'',fac=ob&&ob.f===-sg(dx||1),sw=/^(kr_|lash|airlash|slide|crack|top|beat|c5s)/.test(nm),gd=nm==='guard',hurtO=o.loc?o.ht>4:nm==='hurt';
   if(sw&&!B.sw){B.sw=1;const q=rn();B.df=ad<170&&fac&&Math.abs(dy)<110?(q<L.gd?(rn()<L.py?'parry':'guard'):q<L.gd+.09*f.bot?'dash':''):'';B.dt=B.df==='parry'?1:L.re*.3|0;B.dl=16}else if(!sw)B.sw=0;
   if(B.df&&!p.atk){if(B.dt-->0){}else if(B.df==='dash'){if(!p.dcd){dir(rn()<.6?-sg(dx):sg(dx));tap('dash')}B.df=''}else{h.parry=true;mv=0;near=1;if(!sw&&--B.dl<0||B.df==='parry'&&p.guard>13||p.guard>46)B.df=''}}
   if(!h.parry&&!B.cd){if(B.hold>0){if(--B.hold)h.attack=true}
    else if(gd&&ad<260&&ad>40&&Math.abs(dy)<70&&rn()<L.gr*.2){dir(dx);tap('tool');B.cd=30;near=1}
-   else if(ad<(p.atk?112:96)&&dy>-70&&dy<56&&(p.g||(p.airn||0)<2)){if(hurtO?rn()<L.cb:rn()<.12+L.go*.24){mv=sg(dx);if(!p.g&&dy>30&&ad<44&&p.vy>-2)h.down=true;tap('attack');near=1;if(!hurtO&&p.combo%4===3)B.cd=L.er}else near=ad<70}
+   else if(ad<(p.atk?112:96)&&dy>-70&&dy<56&&(p.g||(p.airn||0)<2)){if(hurtO?rn()<L.cb:rn()<[0,.2,.3,.46][f.bot]){mv=sg(dx);if(!p.g&&dy>30&&ad<44&&p.vy>-2)h.down=true;tap('attack');near=1;if(!hurtO&&p.combo%4===3)B.cd=L.er}else near=ad<70}
    else if(ad<74&&dy<=-56&&dy>-190){if(rn()<(hurtO?L.cb:.2)){h.up=true;if(p.g&&dy<-120)tap('jump');else tap('attack')}}
    else if(!p.g&&ad<50&&dy>40&&dy<150&&p.vy>-3){if(rn()<.3+L.go*.3){h.down=true;tap('attack')}}
    else if(p.g&&ad>130&&ad<270&&Math.abs(dy)<50&&!p.dcd&&rn()<.02*f.bot){mv=sg(dx);dir(mv);tap('dash');B.sl=8}
+   else if(f.bot>1&&p.g&&(o.fr||0)>70&&ad>90&&ad<250&&Math.abs(dy)<60&&!sw&&rn()<(hurtO||nm==='land'||nm==='heavyland'?.12:.02)*(f.bot-1)){dir(dx);h.attack=true;B.hold=36}
+   else if(f.bot>2&&p.g&&sw&&ob.t>12&&ad>100&&ad<250&&Math.abs(dy)<50&&!p.dcd&&rn()<.3){mv=sg(dx);dir(mv);tap('dash');B.sl=8}
    else if(p.g&&ad>120&&ad<240&&rn()<(hurtO?.05:f.tw&&f.tw!=='none'&&f.tw!=='fist'?.014:0)*f.bot){h.attack=true;B.hold=36}
    if(B.sl>0&&--B.sl<4)tap('attack')}
   if(f.item?ad<360&&ad>90&&Math.abs(dy)<150&&rn()<.05:f.c5[0]<=0&&!p.atk&&!h.parry&&(f.look.c==='perrin'?sw&&ad<150:ad<(f.look.c==='morrow'?230:/tully|ansel/.test(f.look.c)?210:105))&&Math.abs(dy)<70&&rn()<.012*f.bot+(f.look.c==='perrin'?.05:0)){dir(dx);tap('swap')}
