@@ -23,7 +23,7 @@ const palAt=(x,y)=>{const R=Lz.reg();return R.places[Lz.plc(x,y)].g};
 const SPR=new Map();
 Lz.brush={treat,palAt,mk,deep,lite,
  // a whole chunk's worth at once
- layer(g,x0,y0,x1,y1,fn){const tr=g.getTransform(),L=mk(g.canvas.width,g.canvas.height),l=L.getContext('2d');l.setTransform(tr);l.lineCap=l.lineJoin='round';if(!fn(l))return;treat(L,tr,X(x0),Y(y0),(x1-x0+1)*T,(y1-y0+1)*T,palAt);g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(L,0,0);g.restore()},
+ layer(g,x0,y0,x1,y1,fn){const tr=g.getTransform(),L=mk(g.canvas.width,g.canvas.height),l=L.getContext('2d');l.setTransform(tr);l.lineCap=l.lineJoin='round';if(!fn(l))return;treat(L,tr,X(x0),Y(y0),(x1-x0+1)*T,(y1-y0+1)*T,palAt);g.save();g.setTransform(1,0,0,1,0,0);g===ctx?g.drawImage(L,0,0,W,H):g.drawImage(L,0,0);g.restore()},
  // one thing, painted once and kept. drawn about 0,0 in a box [left,top,width,height]
  sprite(key,x,y,[bx,by,bw,bh],fn,o={}){const pk=Lz.id()+Lz.plc(x/T-OX,y/T-OY-.5),k=pk+key;let s=SPR.get(k);if(!s){const q=1.8;s=mk(bw*q,bh*q);const g=s.getContext('2d');g.scale(q,q);g.translate(-bx,-by);g.lineCap=g.lineJoin='round';fn(g);const G=palAt(x/T-OX,y/T-OY-.5),tr=g.getTransform();treat(s,tr,bx,by,bw,bh,()=>G,{...o});SC5.skin&&SC5.skin(s,g,bx,by,bw,bh);if(SPR.size>140)SPR.delete(SPR.keys().next().value);SPR.set(k,s)}return s},
  stamp(g,key,x,y,b,fn,o){const s=Lz.brush.sprite(key,x,y,b,fn,o);g.drawImage(s,x+b[0],y+b[1],b[2],b[3])}};
