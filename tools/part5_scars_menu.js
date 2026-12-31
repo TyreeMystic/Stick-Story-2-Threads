@@ -48,7 +48,8 @@ SC5.menu9=(g,m,t,I,sh)=>{const id=where(sv(m)),cl=id&&TN[id]||'#dbe6ff',q=ez(I?s
  const kx=1000,ky=617,z=3.35,D=(sv(m)||{}).k9;rock(g,cl);g.fillStyle='rgba(4,2,8,.55)';g.beginPath();g.ellipse(kx,ky+3,84,9,0,0,TAU);g.fill();
  if(!D||D.tri){const N=b.j&&b.j.aF[0];if(N){const X=kx-34*z+Math.sin(t*.023)*6,Y=ky-84*z+Math.sin(t*.045)*9,hx=kx+(N[0]-3)*z,hy=ky+(N[1]+2)*z;for(const [w,c] of [[5,'rgba(255,40,70,.2)'],[1.9,RED],[.7,HOTP]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(X,Y+14);g.bezierCurveTo(X-14,Y+80,hx-60,hy+50,hx,hy);g.stroke()}P5FX.add(X,Y,110,RED,.45);triAt(g,X,Y,21,Math.sin(t*.03)*.2);
   if(D&&D.sq){const x=kx+40*z,y=ky-78*z+Math.sin(t*.04+2)*8;for(const [w,c] of [[1.6,'#4a86ff'],[.6,'#d6e6ff']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y+14);g.bezierCurveTo(x+10,y+80,hx+80,hy+40,hx,hy);g.stroke()}P5FX.add(x,y,100,'#4a86ff',.4);for(const [w,c] of [[11,'#0a0c18'],[6,'#3f7dff'],[2,'#d6e6ff']]){g.strokeStyle=c;g.lineWidth=w;g.lineJoin='round';g.strokeRect(x-14,y-14,28,28)}}}}
- kDraw(g,kx,ky,z,'#ffc4d0');air(g,WTH[id],t,1);P5FX.vignette('5,2,10',.8);
+ // whatever goes wrong with what she's wearing, the words still have to be there
+ try{kDraw(g,kx,ky,z,'#ffc4d0')}catch(e){window.er9='menu '+e.stack;SC5.unplay()}air(g,WTH[id],t,1);P5FX.vignette('5,2,10',.8);
  const k=g.createLinearGradient(0,0,760,0);k.addColorStop(0,'rgba(7,3,12,.94)');k.addColorStop(.5,'rgba(7,3,12,.74)');k.addColorStop(1,'rgba(7,3,12,0)');g.fillStyle=k;g.fillRect(0,0,760,H);
  if(m.page==='opt'){optDraw(m);return}
  if(I&&sh<1){g.fillStyle=`rgba(6,4,12,${1-sh})`;g.fillRect(0,0,W,H)}menuWord(I||null,g);if(I)return;

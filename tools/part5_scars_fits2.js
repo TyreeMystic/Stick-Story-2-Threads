@@ -1,8 +1,9 @@
 // ================= more of what she wears, off the owner's own pictures. same rules: three ways each, the cloth moves, and the last one is the lightest =================
 {
 const {make,skirt,cape,cl,lo,hi,shape,belt,L,P,O,arc,curve,pants,cuffs,IN,GD,GL,CRM,seg9,arm9,shld,metal,dome,skin9,top9,hips9,panel,brush9,legs9,sock,shorts,rib,scarf9,folds9,kilt9,bust,pon9,roll,choker,loose,fur,root9,fr9,toL,toW,nk,sway,mix,hoodDown,cowl9,wraps,pouch,SK,BN}=SC5.F.kit,add=SC5.F.add;
-const b9=()=>S.p.b;const fluff=(g,c9,w,y,r)=>{// soft tufts lying one over the next, all combed down and out from her neck
- const [nx,ny]=nk(),t=S.p.b.clock;g.save();g.rotate(.1);g.lineJoin='round';const rows=[[1,1,lo(c9,.34)],[.92,.82,lo(c9,.12)],[.78,.56,c9],[.6,.26,hi(c9,.55)]];
+// on a menu there's no world, only her
+const b9=()=>S&&S.p?S.p.b:SC5.kit.b;const fluff=(g,c9,w,y,r)=>{// soft tufts lying one over the next, all combed down and out from her neck
+ const [nx,ny]=nk(),t=b9().clock;g.save();g.rotate(.1);g.lineJoin='round';const rows=[[1,1,lo(c9,.34)],[.92,.82,lo(c9,.12)],[.78,.56,c9],[.6,.26,hi(c9,.55)]];
  rows.forEach(([kw,ky,k],j)=>{const N=[15,14,12,9][j];for(let i=0;i<N;i++){const u=i/(N-1)*2-1,h9=Math.abs(Math.sin(i*12.9+j*4.1)),x0=u*w*kw*.72,y0=y-r*.9+ky*r*.9+(1-Math.sqrt(1-u*u*.9))*r*.5,l=r*(.82+.4*h9)*(j===3?.8:1),dx=u*r*.72+nx*.22*(1-u*u*.5)+Math.sin(t*.05+i*1.1)*.18,dy=l*(1-.34*u*u)+ny*.3,b9=r*(.42+.12*h9);g.fillStyle=k;g.beginPath();g.moveTo(x0-b9,y0);g.quadraticCurveTo(x0-b9*.9+dx*.3,y0+dy*.7,x0+dx-.2,y0+dy);g.quadraticCurveTo(x0+b9*1.1+dx*.4,y0+dy*.55,x0+b9,y0);g.quadraticCurveTo(x0,y0-b9*.9,x0-b9,y0);g.fill()}});g.restore()};
 const hat=fn=>(g,H9)=>{g.save();g.scale(H9/11.4,H9/11.4);fn(g);g.restore()},ln=(g,c,w,...Q)=>L(g,c,w,...Q);
 // ---- the flyer
