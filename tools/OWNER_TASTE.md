@@ -198,3 +198,4 @@ Dislikes
 - A death always plays to the end. Pressing buttons as you die must not cut it short.
 - After a load, a death or a journey the screen stays black until everything is there. Nothing appears while you're watching.
 - A hole has to lead somewhere. A room you can't get into must not show through the rock.
+- The fighting mode: floating stages with no floor, walls to jump off, big knockback, and you lose a life by being knocked out of the arena. It keeps Stick Story's own movement and moves.

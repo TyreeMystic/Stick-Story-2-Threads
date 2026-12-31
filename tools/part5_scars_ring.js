@@ -2,7 +2,7 @@
 {
 const A9=SC5.ARM,MV=V5.MV,{strike,foesOf,send,own,pos,body,ax,ay,col}=V5._,K9=()=>G.save.scars9&&G.save.scars9.k9,te=()=>(K9()||{}).te||0,BETS=[0,10,25,60];
 const WN={knife:['The knife','Fast, and close'],chain:['The chain','The longest reach'],bow:['The bow','From over there'],daggers:['Twin daggers','Lots of little cuts'],scythe:['The scythe','Wide, and it pulls them in'],sword:['The big sword','Slow. One hit is plenty'],bnc:['The triangle','Quick, and even']};
-V5.MAPS.push({id:'pit9',n:'The Fight Ring',s:'Sand on the floor. It isn’t sand',r:10,rock:[[0,18,44,6],[0,6,3,12],[41,6,3,12]],pl:[[9,14,6],[29,14,6],[18,10,8]],rg:[],sp:[[11,18],[32,18],[11,14],[31,14]],it:[[22,18],[22,10],[11,14],[32,14]]});
+V5.MAPS.push({id:'pit9',box:1,n:'The Fight Ring',s:'Sand on the floor. It isn’t sand',r:10,rock:[[0,18,44,6],[0,6,3,12],[41,6,3,12]],pl:[[9,14,6],[29,14,6],[18,10,8]],rg:[],sp:[[11,18],[32,18],[11,14],[31,14]],it:[[22,18],[22,10],[11,14],[32,14]]});
 // what each swing of each of them does to a person: his numbers, bent by how hers is different
 for(const k of A9.KW)for(const n in SC5.WK.MVK[k]){const m=SC5.WK.MVK[k][n],a=MV[n],o=MOVES[n];if(!a||!o)continue;const re=1+(m.re?m.re.length:0),d=Math.pow(m.d/o.d,.75)*(re>1?.8:1),h=n==='lash4'||n==='airlash'&&k==='sword';MV['k_'+k+'_'+n]={...a,d:+(a.d*d).toFixed(1),b:+(a.b*clamp(Math.pow(d,.3),.72,1.14)).toFixed(1),g:+(a.g*clamp(d,.45,1.35)).toFixed(4),s:Math.round(a.s*(h&&/sword|scythe/.test(k)?1.2:re>1?.6:1)),...(k==='scythe'&&/lash[12]/.test(n)?{b:3.2,g:.01}:{})}}
 // ---- one frame of the hands
