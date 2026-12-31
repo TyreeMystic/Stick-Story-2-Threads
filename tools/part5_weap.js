@@ -19,7 +19,7 @@ const WEP={
  brolly:{n:'Somebody’s Umbrella',by:'Nettle’s. Somebody is getting rained on',d:'The last hit of a combo opens it. Everybody goes back, and so does whatever they were throwing.',b:[3,3,3],ok:s=>s.buy&&s.buy.brolly,sp:1,dm:1,r:1,len:1,kx:1.3,c:'#8fb0ea'},
  hornw:{n:'The Goat’s Other Horn',by:'Nettle’s. The goat has been told',d:'Hold attack, let go, and you’re through all of them before they’ve turned round.',b:[4,3,3],ok:s=>s.buy&&s.buy.hornw,sp:1.04,dm:1.15,r:1.05,len:1,kx:1.4,c:'#e8d0a0'},
  winter:{n:'A Whole Winter',by:'Nettle’s. They had to manage without it',d:'Slow, and enormous. The last hit of a combo sends ice along the ground, and it doesn’t stop for anybody.',b:[5,1,5],ok:s=>s.buy&&s.buy.winter,sp:1.42,dm:2,r:1.25,len:1.2,kx:1.4,c:'#dff4ff'}};
-const WK=Object.keys(WEP),wepOf=()=>S&&S.sv&&WEP[S.sv.wep]&&WEP[S.sv.wep].ok(S.sv)?S.sv.wep:'none',WMC={};
+const WK=Object.keys(WEP),wepOf=()=>S&&S.sv&&WEP[S.sv.wep]&&(V5.on&&!/^kr_/.test(S.sv.wep)||WEP[S.sv.wep].ok(S.sv))?S.sv.wep:'none',WMC={};
 // every move, but the way that thing would do it
 function wmove(n){const k=wepOf(),m=MOVES[n];if(k==='none'||!m)return m;const id=k+n;if(WMC[id])return WMC[id];const w=WEP[k],sp=n==='lashD'||n==='slide'?1:w.sp,q=v=>Math.max(1,Math.round(v*sp));return WMC[id]={...m,wp:k,sp,a:q(m.a),b:q(m.b),n:q(m.n),d:m.d*w.dm,r:m.r*w.r,kx:m.kx*w.kx,ox:m.ox+(m.l?(w.ox||0)*(n==='lashU'||n==='lashD'?.1:1):0),oy:m.oy-(w.ox&&n==='lashU'?34:0),l:m.l&&[q(m.l[0]),q(m.l[1]),m.l[2],m.l[3],m.l[4]*w.len]}}
 function wHit(e,a){const k=a.m.wp,p=S.p;tooth5();if(!k)return;if(k==='icicle')icicle5(e,a);const y=e.y-e.h*.5;
