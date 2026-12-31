@@ -60,6 +60,6 @@ const mixC=f=>f>.8?'#a3142e':RED;
 // ---- pause says which one it is
 {const m0=menus;menus=function(){m0();if(S&&S.mode==='pause'&&SC5.world()&&SC5.sm&&k9())text('Scar mode   ·   '+(k9().smw?'it closed':'one life')+'   ·   '+hmS((k9().tm||0)/60),W-60,H-40,19,'#ff8a9a','right',SF,'600')}}
 SC5.SM={one,rec,beat,q:()=>Q,se:()=>SE,go:f=>{if(SC5.world())leave();SC5.sm=1;SC5.tst=0;SC5.story(f)},
- at:m=>G.save.scars9?2:1,
+ at:m=>0,
  list:m=>[...(G.save.scars9s?[['Carry on',()=>fadeTo(()=>SC5.SM.go(0))],[m.nw?'Lose this run? Press again':'Start again',()=>{if(!m.nw){m.nw=1;return}m.nw=0;fadeTo(()=>SC5.SM.go(1))}]]:[['Begin',()=>fadeTo(()=>SC5.SM.go(1))]]),['Back',()=>{m.sm=0;m.nw=0;m.sel=SC5.SM.at(m)}]]};
 }

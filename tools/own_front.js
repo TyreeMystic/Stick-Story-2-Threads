@@ -51,39 +51,43 @@ const SET5=[['Video',[
   ...(app2&&app2.discord?[{n:'Show on Discord',v:s=>({off:'Off',nojoin:'No Join button'})[s.p5Disc]||'On',go:(s,d)=>{cyc5('p5Disc',['on','nojoin','off'])(s,d);DS5.go&&DS5.go()},d:'Shows what you’re doing on your Discord profile. Friends can press Join.'}]:[]),
   ...(app2?[{n:'Check for updates',v:()=>updWord(),btn:1,go:()=>updGo(),d:'Looks for a new version of the game.'},{n:'Desktop shortcut',v:()=>UPD.sc||'Create',btn:1,go:()=>app2.shortcut().then(ok=>{UPD.sc=ok?'Done':'Couldn’t'}),d:'Puts the game on your desktop.'}]:[])]],
  ['Credits',[]]];
-const s5X=150,s5W=980,s5Y=i=>232+i*44,s5T=i=>s5X+76+i*165;
+// a page is what most people come for. everything else on it is behind the last line
+const MORE5={Video:['Auto-detect settings','Resolution','Frame rate limit','Weather effects'],World:['Puddles and reflections','Shadows','Footprints, snow and damage','Dirt, water and snow on you','Heat haze'],Audio:['Echo and underwater sound','Wind sounds','Quieter music at night'],Gameplay:['Friends’ drawings','Classic options','Show on Discord','Desktop shortcut','Blood']},LMO={n:'More',v:()=>'Open',btn:1,mr:1,d:'The smaller things.'};
+const rows5=o=>{const [n,A]=SET5[o.tb||0],M=MORE5[n];if(!M)return A;return o.mr?A.filter(r=>M.includes(r.n)):[...A.filter(r=>!M.includes(r.n)),LMO]};
+const s5X=150,s5W=980,s5Y=i=>240+i*56,s5T=i=>s5X+76+i*165;
 {const k0=optStep,O5=()=>G.save.set;
 const keys5=(o,ud,lr,cf,bk)=>{// controls: pick one, press the new key or button
  const N=KEY5.length+1,pd=o.kc;if(o.wt){o.wt++;if(o.wt<8){Input.lastTaps={};return}const a=KEY5[o.pi][0],k=Object.keys(Input.lastTaps||{})[0];if(k==='Escape'||o.wt>420){o.wt=0;return}
   if(k&&!pd){for(const [b] of KEY5)if(b!==a)KEYMAP[b]=KEYMAP[b].filter(q=>q!==k);KEYMAP[a]=[k].concat(KEYMAP[a].filter(q=>q!==k)).slice(0,2);binds5();o.wt=0;sfx('bell')}
   else if(pd&&padAny!=null){for(const [b] of KEY5)if(b!==a&&PADMAP[b])PADMAP[b]=PADMAP[b].filter(q=>q!==padAny);PADMAP[a]=[padAny];binds5();o.wt=0;sfx('bell')}return}
- if(bk){o.pg2='';sfx('blip');return}if(ud){o.pi=(o.pi+ud+N)%N;sfx('blip')}if(lr){o.kc=o.kc?0:1;sfx('blip');return}if(cf){sfx('select');if(o.pi===KEY5.length){delete G.save.binds;applyBinds();saveGame()}else o.wt=1}};
+ if(bk){o.pg2='';sfx('back');return}if(ud){o.pi=(o.pi+ud+N)%N;sfx('blip')}if(lr){o.kc=o.kc?0:1;sfx('blip');return}if(cf){sfx('select');if(o.pi===KEY5.length){delete G.save.binds;applyBinds();saveGame()}else o.wt=1}};
 optStep=function(o,ud,lr,cf,bk){
  if(o.pg2==='key'){keys5(o,ud,lr,cf,bk);return false}
- if(o.pg2==='old'){if(bk){o.pg2='';sfx('blip');return false}if(ud){o.oi=((o.oi||0)+ud+OLD5.length)%OLD5.length;sfx('blip')}if(lr||cf){OLD5[o.oi||0][2](O5(),lr||1);saveGame();sfx('select')}return false}
- if(o.tb==null)o.tb=0;const tab=d=>{o.tb=(o.tb+d+SET5.length)%SET5.length;o.osel=o.osel<0||!SET5[o.tb][1].length?-1:0;sfx('blip')};
+ if(o.pg2==='old'){if(bk){o.pg2='';sfx('back');return false}if(ud){o.oi=((o.oi||0)+ud+OLD5.length)%OLD5.length;sfx('blip')}if(lr||cf){OLD5[o.oi||0][2](O5(),lr||1);saveGame();sfx('select')}return false}
+ if(o.tb==null)o.tb=0;const tab=d=>{o.mr=0;o.tb=(o.tb+d+SET5.length)%SET5.length;o.osel=o.osel<0||!SET5[o.tb][1].length?-1:0;sfx('blip')};
  // Physical bumpers navigate tabs even when gameplay actions are rebound.
  if(padAny===4||padAny===5){tab(padAny===4?-1:1);return false}
  // the mouse: point at a line, click to change it
- const M=Input.mouse,ck=takeClick(),q=ck||M;if(q&&(ck||o.mmv!=null&&o.mmv!==M.moved)){const R=SET5[o.tb][1],i=R.findIndex((_,i)=>Math.abs(q.y-s5Y(i))<22&&q.x>s5X-20&&q.x<s5X+s5W+20);if(i>=0){if(i!==o.osel){o.osel=i;sfx('blip')}if(ck){if(R[i].btn)cf=true;else lr=q.x<s5X+s5W-190&&!R[i].bar?1:q.x<s5X+s5W-150?-1:1}}else if(ck){cf=false;const t=SET5.findIndex((_,i)=>Math.abs(q.x-s5T(i))<80&&Math.abs(q.y-166)<24);if(t>=0){o.tb=t;o.osel=SET5[t][1].length?0:-1;sfx('blip');return false}}}if(M)o.mmv=M.moved;
- if(bk)return true;if(pressed('swap')||pressed('dash')&&!cf){tab(1);return false}if(pressed('cycle')||pressed('heal')&&!cf){tab(-1);return false}
- const R=SET5[o.tb][1],n=R.length;if(ud){o.osel=n?((o.osel+1+ud+n+1)%(n+1))-1:-1;sfx('blip')}
+ const M=Input.mouse,ck=takeClick(),q=ck||M;if(q&&(ck||o.mmv!=null&&o.mmv!==M.moved)){const R=rows5(o),i=R.findIndex((_,i)=>Math.abs(q.y-s5Y(i))<27&&q.x>s5X-20&&q.x<s5X+s5W+20);if(i>=0){if(i!==o.osel){o.osel=i;sfx('blip')}if(ck){if(R[i].btn)cf=true;else lr=q.x<s5X+s5W-190&&!R[i].bar?1:q.x<s5X+s5W-150?-1:1}}else if(ck){cf=false;const t=SET5.findIndex((_,i)=>Math.abs(q.x-s5T(i))<80&&Math.abs(q.y-166)<24);if(t>=0){o.tb=t;o.mr=0;o.osel=SET5[t][1].length?0:-1;sfx('blip');return false}}}if(M)o.mmv=M.moved;
+ if(bk){sfx('back');if(o.mr){o.mr=0;o.osel=rows5(o).length-1;return false}return true}if(pressed('swap')||pressed('dash')&&!cf){tab(1);return false}if(pressed('cycle')||pressed('heal')&&!cf){tab(-1);return false}
+ const R=rows5(o),n=R.length;if(ud){o.osel=n?((o.osel+1+ud+n+1)%(n+1))-1:-1;sfx('blip')}
  if(o.osel<0){if(lr)tab(lr);else if(cf&&n){o.osel=0;sfx('blip')}return false}
  const r=R[o.osel];if(!r){o.osel=n?0:-1;return false}
+ if(r.mr){if(cf||lr>0){o.mr=1;o.osel=0;sfx('select')}return false}
  if(r.pg&&(cf||lr>0)){o.pg2=r.pg;o.pi=o.oi=0;o.wt=0;o.kc=pad()?1:0;sfx('select');return false}
  if(r.go&&(r.btn?cf:lr||cf)){sfx('select');r.go(O5(),lr||1);saveGame()}return false};
-const base=(t,sub)=>{ctx.fillStyle='rgba(9,6,13,.93)';ctx.fillRect(0,0,W,H);text(t,s5X-20,92,50,'#fff3dc','left',SF,'700');if(sub)text(sub,s5X-18,140,20,'#c9bfd0','left',SF,'italic 500')},
+const base=(t,sub)=>{ctx.fillStyle='rgba(9,6,13,.88)';ctx.fillRect(0,0,W,H);text(t,s5X-20,92,50,'#fff3dc','left',SF,'700');if(sub)text(sub,s5X-18,140,20,'#c9bfd0','left',SF,'italic 500')},
  arrow=(x,y,d,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x+d*6,y);ctx.lineTo(x-d*4,y-7);ctx.lineTo(x-d*4,y+7);ctx.fill()},
  val=(r,y,on)=>{const v=r.v(O5()),X=s5X+s5W,c=on?'#ffb056':'#b9adbf';if(r.btn){ctx.font=`600 21px ${SF}`;const w=Math.max(110,ctx.measureText(v).width+36);ctx.fillStyle=on?'#8d1626':'rgba(255,255,255,.08)';ctx.beginPath();ctx.roundRect(X-w,y-17,w,34,8);ctx.fill();text(v,X-w/2,y+1,21,on?'#fff':'#cfc4d6','center',SF,'600');return}
   if(r.bar){const k=r.bar(O5()),w=220,x=X-w-84;ctx.fillStyle='rgba(255,255,255,.14)';ctx.beginPath();ctx.roundRect(x,y-4,w,8,4);ctx.fill();if(k>.01){ctx.fillStyle=on?'#e8293f':'#8a5a66';ctx.beginPath();ctx.roundRect(x,y-4,w*k,8,4);ctx.fill()}ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+w*k,y,8,0,TAU);ctx.fill();text(v,X-14,y+1,22,c,'right',SF,'600');return}
-  ctx.font=`600 22px ${SF}`;text(v,X-130,y+1,Math.min(22,22*206/ctx.measureText(v).width),c,'center',SF,'600');arrow(X-254,y,-1,on?'#e8293f':'rgba(255,255,255,.2)');arrow(X-6,y,1,on?'#e8293f':'rgba(255,255,255,.2)')};
+  ctx.font=`600 22px ${SF}`;text(v,X-130,y+1,Math.min(22,22*206/ctx.measureText(v).width),c,'center',SF,'600');if(on){arrow(X-254,y,-1,'#ff6a7a');arrow(X-6,y,1,'#ff6a7a')}};
 optDraw=function(o){
  if(o.pg2==='key'){const pd=o.kc;base('Key bindings');['Keyboard','Controller'].forEach((n,i)=>{const on=!!pd===!!i,x=742+i*160;if(on){ctx.fillStyle='#8d1626';ctx.beginPath();ctx.roundRect(x-74,72,148,38,9);ctx.fill()}text(n,x,92,21,on?'#fff':'#9d92a6','center',SF,on?'700':'500')});[...KEY5,['','Reset to default']].forEach(([a,n],i)=>{const on=o.pi===i,x=132+(i>8?510:0),y=182+(i%9)*47;text(n,x+(on?8:0),y,24,on?'#fff':'#9d92a6','left',SF,on?'700':'500');
   if(a)text(on&&o.wt?((o.wt>>4)%2?pd?'Press a button':'Press a key':''):pd?(PADMAP[a]||[]).map(b=>BTN_NAMES[b]||b).join(', ')||'None':KEYMAP[a].map(keyLabel).join(', ')||'None',x+440,y,20,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(x,y+18,440)});hint(o.wt?[pd?'press the new button on your controller':'press the new key']:['@up','@down','choose','@confirm','change','@left','@right','keyboard or controller','@back','back'],132,H-46,'left');return}
  if(o.pg2==='old'){base('Classic options','Put any one new thing back to how it used to be.');OLD5.forEach((q,i)=>{const on=(o.oi||0)===i,y=206+i*54;text(q[0],s5X+(on?8:0),y,25,on?'#fff':'#9d92a6','left',SF,on?'700':'500');text(q[1](O5()),s5X+s5W,y,22,on?'#ffb056':'#9d92a6','right',SF,'600');if(on)under(s5X,y+20,s5W)});hint(['@left','@right','change','@back','back'],s5X-18,H-46,'left');return}
- const tb=o.tb||0,R=SET5[tb][1];base('Settings');ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s5X-20,192);ctx.lineTo(s5X+s5W+20,192);ctx.stroke();
- SET5.forEach(([n],i)=>{const on=i===tb,x=s5T(i);if(on){ctx.fillStyle=o.osel<0?'#c4182e':'#8d1626';ctx.beginPath();ctx.roundRect(x-78,146,156,40,9);ctx.fill()}text(n,x,167,23,on?'#fff':'#9d92a6','center',SF,on?'700':'500')});
- R.forEach((r,i)=>{const on=o.osel===i,y=s5Y(i);if(on){ctx.fillStyle='rgba(232,41,63,.13)';ctx.beginPath();ctx.roundRect(s5X-20,y-22,s5W+40,44,9);ctx.fill()}text(r.n,s5X,y+1,25,on?'#fff':'#b9adbf','left',SF,on?'700':'500');val(r,y,on)});
+ const tb=o.tb||0,R=rows5(o);base('Settings');if(o.mr)text('More '+SET5[tb][0].toLowerCase(),s5X+226,97,24,'#ffb98a','left',SF,'italic 600');ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s5X-20,192);ctx.lineTo(s5X+s5W+20,192);ctx.stroke();
+ SET5.forEach(([n],i)=>{const on=i===tb,x=s5T(i);if(on&&ribbon5){ctx.save();ctx.globalAlpha=o.osel<0?1:.8;ribbon5(ctx,x-74,167,128,19,1,G.t);ctx.restore()}text(n,x,167,23,on?'#fff':'#9d92a6','center',SF,on?'700':'500')});
+ R.forEach((r,i)=>{const on=o.osel===i,y=s5Y(i);if(on){const q=ctx.createLinearGradient(s5X-20,0,s5X+s5W+20,0);q.addColorStop(0,'rgba(232,41,63,.42)');q.addColorStop(1,'rgba(232,41,63,.08)');ctx.fillStyle=q;ctx.beginPath();ctx.roundRect(s5X-20,y-25,s5W+40,50,6);ctx.fill();ctx.strokeStyle='rgba(255,214,206,.5)';ctx.lineWidth=1.6;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(s5X-12,y+20);ctx.lineTo(s5X+s5W+12,y+20);ctx.stroke();ctx.setLineDash([])}text(r.n,s5X,y+1,26,on?'#fff':'#b9adbf','left',SF,on?'700':'500');val(r,y,on)});
  const r=R[o.osel],d=r&&(typeof r.d==='function'?r.d():r.d);if(d)text(d,s5X,H-92,20,'#d9cfe0','left',SF,'italic 500');
  if(!R.length)['Stick Story 2: Threads','A game by TyreeMystic','','','Sounds','“Oculus Audio Pack 01” by Oculus VR, LLC (CC BY 4.0, edited)','Kenney, Ben Burnes, garsipal and the OpenGameArt CC0 packs','','Music','cynicmusic (The Cynic Project), RandomMind, Komiku, Emma_MA, Aureolus_Omicron','VSCO 2 orchestra, Sonatina choir (M. Westlund, CC Sampling Plus)','Karoryfer guitar and drums'].forEach((l,i)=>l&&text(l,s5X,232+i*33,i%4?20:25,i%4?'#c9bfd0':'#ffb056','left',SF,i%4?'500':'700'));
  hint(R.length?['@up','@down','choose',...(r&&r.btn?['@confirm','select']:['@left','@right','change']),'@back','back']:['@left','@right','next page','@back','back'],s5X-18,H-46,'left')}}

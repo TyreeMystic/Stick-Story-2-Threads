@@ -198,3 +198,7 @@ Dislikes
 - A death always plays to the end. Pressing buttons as you die must not cut it short.
 - After a load, a death or a journey the screen stays black until everything is there. Nothing appears while you're watching.
 - A hole has to lead somewhere. A room you can't get into must not show through the rock.
+- Menus: a few big lines, not a long list. Things that belong together go behind one line. Pictures instead of plain lists. Yellow's pause and Kira's pause look different from each other.
+- Menu sounds should be soft and nice, not a click.
+- Never lose somebody's place or save without saying so. Playing a chapter again keeps where they were.
+- The fight ring: in the story you bet on yourself against whoever comes out. Online it's one against one.

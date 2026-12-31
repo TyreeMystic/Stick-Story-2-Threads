@@ -185,7 +185,7 @@ function gdTick(){const sv=S.sv;if(!sv.ms||V5.on||RU5)return;const V=GDV,d=gd5()
  if(V.gp>0)V.gp--; // somebody who had already done it all gets them one at a time, with a bit of walking about in between
  if(!V.gp&&calm&&!S.note&&!S.gdS&&!S.title&&S.t%120===60&&!gdOwed())for(let i=0;i<12;i++)if(!d.f[i]&&gdDone(i)){gdStart(i);break}}
 {const s0=supTick;supTick=function(){s0();if(S&&!S.seq)gdTick()};
- const d0=goalDraw;goalDraw=function(sx,sy){d0(sx,sy);if(V5.on||RU5||!S.sv.ms)return;const q=S.gl,y=S.sv.gad.length?186:134,V=GDV;
+ const d0=goalDraw;goalDraw=function(sx,sy){d0(sx,sy);if(V5.on||RU5||!S.sv.ms)return;const q=S.gl,y=goalY5(),V=GDV;
   if(q&&q.t>0&&(q.rm||S.sv.gd&&S.sv.gd.q<GDQ)&&!gdOff()&&gdFree()&&!S.lair&&!S.ar&&!S.pan&&!(S.bs&&S.bs.on)){const g=goal();if(g&&g[0]){ctx.save();ctx.globalAlpha=.8*clamp(Math.min(q.t/26,(520-q.t)/50),0,1);hint(['@quest','shows you this'],74,y+(g[1]?49:28),'left','#d8cbb8',14);ctx.restore()}}
   if(V.h>.02&&!q&&gdFree()){ctx.save();ctx.globalAlpha=V.h*.72;ctx.shadowColor='#000';ctx.shadowBlur=8;hint(['@quest','where to go next'],36,y,'left','#e9dcc4',15);ctx.restore()}
   gdStampDraw()}}
