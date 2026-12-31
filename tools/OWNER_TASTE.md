@@ -199,3 +199,7 @@ Dislikes
 - After a load, a death or a journey the screen stays black until everything is there. Nothing appears while you're watching.
 - A hole has to lead somewhere. A room you can't get into must not show through the rock.
 - The fighting mode: floating stages with no floor, walls to jump off, big knockback, and you lose a life by being knocked out of the arena. It keeps Stick Story's own movement and moves.
+- Menus: a few big lines, not a long list. Things that belong together go behind one line. Pictures instead of plain lists. Yellow's pause and Kira's pause look different from each other.
+- Menu sounds should be soft and nice, not a click.
+- Never lose somebody's place or save without saying so. Playing a chapter again keeps where they were.
+- The fight ring: in the story you bet on yourself against whoever comes out. Online it's one against one.

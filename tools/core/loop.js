@@ -15,10 +15,12 @@ function step(){if(V5.on){V5.step();return}if(ld7())return;S.t++;const p=S.p;mus
   const h=Input.held,pv=Input.prev;Input.held={};Input.prev={};if(S.mvx==null)S.mvx=0;try{live(p,false)}finally{Input.held=h;Input.prev=pv;S&&(S.mvx=null)}if(S&&S.mode&&(S.dead||S.seq)){S.mode='';S.from='';S.rest=null}return}
  live(p,mk)}
 function camGo5(p){
+ // a camera that isn't a number stays that way for good, so it's never let near one
+ if(!Number.isFinite(S.op))S.op=S.room||0;{const c=S.cam;if(!Number.isFinite(c.x+c.y+c.z)){c.x=p.x;c.y=p.y-92;c.z=1.6}if(!Number.isFinite(c.kx+c.ky))c.kx=c.ky=0}
  const c=S.cam;let tx=p.x+p.f*62+p.vx*11,ty=p.y-92-S.op*56+clamp(p.vy,-4,16)*(7+S.op*5),tz=1.78-S.op*.66;const ls=stick(2);if(!p.th&&Math.hypot(...ls)>.5&&!p.atk){tx+=ls[0]*150;ty+=ls[1]*110}const fs=S.en.filter(e=>e.on&&e.hp>0&&Math.abs(e.x-p.x)<420&&Math.abs(e.y-p.y)<200);if(fs.length){const m=fs.reduce((a,e)=>a+e.x,0)/fs.length;tx=lerpn(tx,m,.22);tz=Math.max(1.34,tz)}if(p.th&&p.th.st==='on'){tx=lerpn(tx,p.th.x,.32);ty=lerpn(ty,p.th.y,.28);tz=Math.min(1.52,Math.max(1.2,tz))}if(S.talk){tz=1.95}if(S.lair){const A5=S.lair.A,e=S.en.find(e=>e.mb);ty=A5.f-168;tz=S.talk?1.7:1.28;if(e&&!e.gon)tx=lerpn(p.x,e.x,.4);if(S.lair.id==='nettle'){const q=nwCam();if(q){tx=q[0];ty=q[1];tz=q[2]}}if(S.lair.id==='dad'){tz=S.talk?1.3:.9;ty=A5.f-(S.talk?190:262);tx=lerpn(p.x,S.lair.top?p.x:S.lair.hd.x,.3)}const wp5=S.lair.id==='dad'||S.lair.id==='nettle'?-14:60;tx=clamp(tx,A5.x0+W/2/tz-wp5,A5.x1-W/2/tz+wp5)}if(S.cl7){tz=1.12;ty=p.y-120}if(S.pan){const o=p.g?0:1;tz=o?.6-S.pan.big*.1:.74;tx=p.x+(o?p.vx*16+140*p.f:160*p.f);ty=p.y-(o?40:150);if(p.th&&p.th.st==='on')ty=lerpn(ty,p.th.t.y+90,.4);if(S.pan.V.up&&S.pan.safe<3)tx=lerpn(tx,pnX(33),.7);tx=clamp(tx,124*T+W/2/tz,325*T-W/2/tz)}
  [tx,ty,tz]=huCam(tx,ty,tz);if(!S.seq){c.x+=(tx-c.x)*.085;c.y+=(ty-c.y)*.085;c.z+=(tz-c.z)*.05;c.x=clamp(c.x,(W5.X0+12)*T,(W5.X0+W5.GW-12)*T)}}
 function live(p,mk){
- if(S.in&&pressed('pause')){skipIntro();if(!S)return}if(S.in&&mk)return;if(!S.seq&&!S.in&&pressed('pause')){S.mode='pause';S.sel=0;sfx('select');return}if(!S.seq&&mk){S.mode='map';S.rest=null;snd('paper',{v:1,r:.85});return}
+ if(S.in&&pressed('pause')){skipIntro();if(!S)return}if(S.in&&mk)return;if(!S.seq&&!S.in&&pressed('pause')){S.mode='pause';S.sel=0;sfx('open');return}if(!S.seq&&mk){S.mode='map';S.rest=null;snd('paper',{v:1,r:.85});return}
  // a press during the freeze still counts when it ends
  if(S.stop>0){S.stop--;for(const a of ['jump','dash','attack','tool','heal'])if(pressed(a))(S.late||(S.late={}))[a]=1;return}
  if(S.late){Input.held={...Input.held};Input.prev={...Input.prev};for(const a in S.late){Input.held[a]=true;Input.prev[a]=false}S.late=null}
@@ -33,6 +35,9 @@ function live(p,mk){
 // online everybody can wear anything he can. only what somebody hid stays hidden
 const fitL=()=>{const L=Object.keys(P5Rig.FITS);if(!N5.on)return L;const o=C5CH[crew5Mine().c].fit;return L.includes(o)?L:[o,...L]},fitOwn=k=>S.sv.fits.includes(k)||!!N5.on&&(k===C5CH[crew5Mine().c].fit||c5own().has(k));
 const HALF=['Resume','Map','Journal','Outfits','What you carry','Return to last branch','Options','Main menu'];
+// not all of it at once. what's his is one line, and that opens. S.sel is where it is in HALF, -1 is that line and -2 is the way back out
+const PGP=['Journal','What you carry','Outfits','Achievements','Photo mode'],inP5=()=>S.sel===-2||PGP.includes(HALF[S.sel])&&pv5g().length>2&&HALF.length>6,pv5g=()=>PGP.filter(l=>HALF.includes(l)),
+pv5=()=>{const g=pv5g(),at=l=>({l,i:HALF.indexOf(l)});if(g.length<3||HALF.length<7)return HALF.map(at);if(inP5())return [...g.map(at),{l:'Back',i:-2}];const L=HALF.filter(l=>!g.includes(l)).map(at),k=L.findIndex(q=>q.l==='Map');L.splice(k<0?1:k+1,0,{l:'Your things',i:-1});return L};
 function menu(mk){let cf=pressed('confirm')||pressed('jump'),bk=pressed('back')||pressed('pause'),lr=(pressed('right')?1:0)-(pressed('left')?1:0),ud=(pressed('down')?1:0)-(pressed('up')?1:0);S.p.b.update(S.p.x,S.p.y,S.p.f,{air:!S.p.g,floor:S.p.g?S.p.y:1e6,wind:S.wind*.4});
  if(S.mode==='ask'){askStep(ud,cf,bk);return}
  if(S.mode==='rest'){restStep(ud,cf,bk);return}if(S.mode==='tree'){treeStep(cf,bk);return}if(S.mode==='wep'){wepStep(ud,cf,bk);return}
@@ -41,6 +46,6 @@ function menu(mk){let cf=pressed('confirm')||pressed('jump'),bk=pressed('back')|
  if(S.mode==='opt'){if(optStep(S,ud,lr,cf,bk))S.mode='pause';return}
  if(S.mode==='shop'){shopStep(ud,cf,bk);return}if(S.mode==='board'){if(bk||cf)S.mode='';return}if(S.mode==='jour'){if(bk||cf)S.mode='pause';return}
  if(S.mode==='bag'){const n=S.sv.ch.length;if(ud&&n){S.bi=((S.bi||0)+ud+n)%n;sfx('blip')}if(cf&&n){const c=S.sv.ch[S.bi||0],q=S.sv.eq,i=q.indexOf(c);if(i>=0){q.splice(i,1);sfx('select')}else if(q.length<S.sv.slots){q.push(c);sfx('bell')}else sfx('clang');saveGame()}if(bk)S.mode='pause';return}
- if(ud){S.sel=(S.sel+ud+HALF.length)%HALF.length;sfx('blip')}if(bk){S.mode='';return}if(cf){sfx('select');const i=S.sel;const l=HALF[i];if(l==='Resume')S.mode='';else if(l==='Map'){S.mode='map';S.from='pause'}else if(l==='Journal')S.mode='jour';else if(l==='Outfits'){S.mode='fit';S.pick=Math.max(0,fitL().indexOf(N5.on?crew5Mine().fit:S.sv.fit)),S.pbk=N5.on?'':S.pbk}else if(l==='What you carry')S.mode='bag';else if(l==='Options'){S.mode='opt';S.osel=0;S.pg2=''}else if(l==='Return to last branch'||l===AGAIN5){start(null,S.sv.rest?{}:{x:230,y:600})}else leave()}}
+ if(ud){const L=pv5(),k=Math.max(0,L.findIndex(q=>q.i===S.sel));S.sel=L[(k+ud+L.length)%L.length].i;sfx('blip')}if(bk){sfx('back');if(inP5()&&!pressed('pause')){S.sel=-1;return}S.mode='';return}if(cf&&S.sel<0){if(S.sel===-1){S.sel=HALF.indexOf(pv5g()[0]);sfx('select')}else{S.sel=-1;sfx('back')}return}if(cf){sfx('select');const i=S.sel;const l=HALF[i];if(l==='Resume')S.mode='';else if(l==='Map'){S.mode='map';S.from='pause'}else if(l==='Journal')S.mode='jour';else if(l==='Outfits'){S.mode='fit';S.pick=Math.max(0,fitL().indexOf(N5.on?crew5Mine().fit:S.sv.fit)),S.pbk=N5.on?'':S.pbk}else if(l==='What you carry')S.mode='bag';else if(l==='Options'){S.mode='opt';S.osel=0;S.pg2=''}else if(l==='Return to last branch'||l===AGAIN5){start(null,S.sv.rest?{}:{x:230,y:600})}else leave()}}
 function leave(){hush();if(S.fog)S.sv.seen=Array.from(S.fog).join('');saveGame();S=null;menuOpen(null,true)}
 
