@@ -27,7 +27,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 
 ## Looks
 - [x] Redraw every plain mini boss as grand as the main ones
-- [ ] Chests, rocks and props that match the backgrounds. Backgrounds up to Threads
+- [x] Chests, rocks and props that match the backgrounds. Backgrounds up to Threads
 - [x] Smoother run and turns, hair and clothes react more, better hurt and tired poses
 - [x] Menus: dark and clean with big art of Kira, red light and triangles. Look at how similar games do it first
 
@@ -45,7 +45,7 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] Rebuilt as jobs get done: market with the new shops, a graveyard. Her house stays gone
 - [x] Four shopkeepers, anime, no horns, each knows a little of something bigger: sleepy girl in a huge coat (charms), quiet boy in a fox mask (weapon looks), loud one-armed woman with a red braid (upgrades), polite man with his eyes shut (secrets and maps)
 - [x] Charms: one worn at a time. Change a move, big risk for big reward, weird ones, exploring ones
-- [ ] The Eyes: casino (roulette, cards, betting on prisoners running for their freedom), fight club, masked ball, robbing mansions. Kill everyone if you like, but the next one is guarded harder, and dying on a job loses that loot for good **(done: roulette, the Run, cards, the Pit. Three houses to rob, more and tougher guards each time, a safe, an alarm. masked ball: `part5_scars_ball.js`)**
+- [x] The Eyes: casino (roulette, cards, betting on prisoners running for their freedom), fight club, masked ball, robbing mansions. Kill everyone if you like, but the next one is guarded harder, and dying on a job loses that loot for good **(done: roulette, the Run, cards, the Pit. Three houses to rob, more and tougher guards each time, a safe, an alarm. masked ball: `part5_scars_ball.js`)**
 - [ ] Teeth harder to come by, or prices up
 - [x] Sad people: waiting for somebody dead, freezing or ill, sorry for something, forgotten
 - [x] Hints about how the giant fell: people disagree, very rare paintings by mad people, bits of body you notice
@@ -125,3 +125,9 @@ One huge release at the end. Nothing goes to main until the owner says yes. Read
 - [x] The nine same-looking domes under six places are winding caves now, with shut rooms to find (`part5_scars_deep.js`)
 - [x] Big empty insides closed in, the smelters split in two, little pointless holes filled (`part5_scars_warren.js`). Outsides left open
 - [ ] A person playing it by hand: how each part feels, and the swing
+
+## Menu, book and last polish (1.39.0)
+- [x] Main menu redone: six big lines, pages inside pages, a picture for each. Scars shows for everybody, locked till the story's finished
+- [x] "The story so far" repainted: all 18 pages in the new engine style (`part5_sofar.js`)
+- [x] Kira and the words don't vanish and flash on the Scars menu in some outfits
+- [x] No blank ground when she outruns the painter
