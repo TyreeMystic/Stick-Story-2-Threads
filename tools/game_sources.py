@@ -60,7 +60,7 @@ INSERTS = {
     "CORE5": CORE,
     "NET5": [
         "part5_net.js",
-        "part5_crew.js",
+        "part5_crew.js", "part5_crew2.js",
         "part5_vs.js",
         "part5_friends.js",
         "part5_emote.js",

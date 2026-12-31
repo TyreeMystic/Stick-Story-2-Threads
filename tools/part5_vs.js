@@ -72,10 +72,13 @@ function unbuild(){if(!old)return;let n=0;for(let y=SY5;y<SY5+SH5;y++)for(let x=
 
 // ---- who
 // run, jump, speed and reach are already in how they move (part5_crew.js). what is left is how hard, how heavy and how tough
-const K1=l=>{const q=crew5Stats(l);return {spd:1,jmp:1,rng:1,pow:q.dmg||1,wt:q.weight||1,tgh:Math.sqrt((q.hp||6)/6)}};
+// a hair either way, from a lot of fights between computers
+const EVEN={roe:1.14,perrin:1.05,finch:1.06,ida:.97,tully:.94,ansel:1.08,marlo:1.04};
+const K1=l=>{const q=crew5Stats(l);return {spd:1,jmp:1,rng:1,pow:Math.pow(q.dmg||1,.55)*(EVEN[l.c]||1),wt:Math.pow(q.weight||1,.6),tgh:Math.pow((q.hp||6)/6,.35)}};
 // whatever is only true of the one who is moving now: who they are, and how long until their special is back
 const c5in=f=>{const o=[c5me,c5cd,c5cm,c5hot,c5air,c5won],q=f.c5;c5me=f.look;[c5cd,c5cm,c5hot,c5air,c5won]=q;if(S&&S.sv)S.sv.wep=f.w?'kr_'+f.w:f.tw||'none';return o},c5out=(f,o)=>{f.c5=[c5cd,c5cm,c5hot,c5air,c5won];if(o)[c5me,c5cd,c5cm,c5hot,c5air,c5won]=o};
 for(const k in C5SP){const m=k==='perrin'?{d:2.8,kx:10,ku:6}:C5SP[k].m,pw=Math.hypot(m.kx,m.ku);MV['c5_'+k]=k==='morrow'?{d:8,b:0,g:0,a:0,s:7,h:20,pull:1}:{d:+(m.d*5.2).toFixed(1),b:k==='roe'?3.6:Math.min(9.4,4+pw*.42),g:k==='roe'?.03:k==='finch'?.05:.05+m.d*.013,a:Math.atan2(m.ku,Math.abs(m.kx)||.1)*57.3,s:k==='roe'?3:Math.round(5+m.d*2),h:11}}
+MV.c5_otto={d:2.1,b:5.4,g:.034,a:13,s:3,h:10};
 MV.hook.pull=1;for(const k in MV)if(!/ink|slap|fire|burst/.test(k)){MV[k].d=+(MV[k].d*1.5).toFixed(1);MV[k].g*=1.4}const safe5=f=>{const p=f.p,a=p.atk;return f.inv5>0||p.dash>2||!!(a&&a.c==='ansel'&&a.t>5&&a.t<15)};
 const newP=(x,y,b)=>({x,y,vx:0,vy:0,f:1,g:false,hp:6,b,inv:0,dash:0,dcd:0,coy:0,buf:0,ab:0,dj:true,atk:null,combo:0,cw:0,th:null,zip:null,guard:0,stun:0,mend:0,safe:[x,y],fall:0,ph:0,glide:0,cling:0,swing:0,gm:1});
 const newB=l=>{const b=new Body(1);b.scarf='red';try{crew5Apply(b,l)}catch(e){b.dress(l&&l.fit||'wanderer')}return b};
@@ -272,7 +275,7 @@ function brain(f){const p=f.p,B=f.ai,L=LV[f.bot]||LV[2],h={},rn=Math.random,done
  else{const un=under5(p.x,p.y-10),bad=un<0||spans[un].y>I;let R0=N;
   if(bad){if(B.pl==null||B.t-B.pt>=[0,15,7,2][f.bot]||B.pl.k&&B.pl.k!=='j'&&p.dash){B.pl=wayBack(f,N,I);B.pt=B.t}const w=B.pl,s=w&&w.s;
    if(s){const q=clamp(p.x,s.x0+16,s.x1-16)-p.x;mv=Math.abs(q)>7?sg(q):0;const k=w.k&&w.k[0];if(p.cling){mv=p.cling;if(p.vy>.4)tap('jump')}else if(k==='j'&&p.dj){tap('jump');B.pl=null}else if(k==='a'&&!p.dcd){dir(sg(q)||p.f);tap('dash');B.pl=null}
-    else if(w.lost){if(p.dj&&p.vy>1)tap('jump');else if(!p.dcd&&!(p.ad>0)&&Math.abs(q)>30){dir(sg(q));tap('dash')}else if(!p.th&&S.ringL.length&&B.t%14===0){h.up=true;h.tool=true}else if(f.bot>1&&f.c5[0]<=0&&!p.atk&&/finch|ansel/.test(f.look.c)){h.up=true;tap('swap')}}}}
+    else if(w.lost){if(p.dj&&p.vy>1)tap('jump');else if(!p.dcd&&!(p.ad>0)&&Math.abs(q)>30){dir(sg(q));tap('dash')}else if(!p.th&&S.ringL.length&&B.t%14===0){h.up=true;h.tool=true}else if(f.bot>1&&f.c5[0]<=0&&!p.atk&&/finch|ansel|otto/.test(f.look.c)){h[f.look.c==='otto'?'down':'up']=true;tap('swap')}}}}
   else{B.pl=null;if(R0&&p.vy>1&&p.dj&&p.y>R0.y-20&&R0.y<(Cu?Cu.y:1e9)-10)tap('jump')}
   if(p.vy<0&&f.in.h.jump)h.jump=true;if(p.th&&p.th.st==='on'){h.tool=true;if(p.vy<-1&&Math.abs(p.vx)>4||p.th.n>70)tap('jump')}
   if(bad&&!p.stun){const [q,z]=o?[Math.abs(dx),Math.abs(dy)]:[999,999];if(B.eg>0&&q<100&&z<64&&!p.atk&&!B.cd){tap('attack');B.cd=22}B.eg=Math.max(0,(B.eg||0)-1);if(mv&&!h.left&&!h.right)dir(mv);done();return}}
@@ -292,7 +295,7 @@ function brain(f){const p=f.p,B=f.ai,L=LV[f.bot]||LV[2],h={},rn=Math.random,done
    else if(f.bot>2&&p.g&&sw&&ob.t>12&&ad>100&&ad<250&&Math.abs(dy)<50&&!p.dcd&&rn()<.3){mv=sg(dx);dir(mv);tap('dash');B.sl=8}
    else if(p.g&&ad>120&&ad<240&&rn()<(hurtO?.05:f.tw&&f.tw!=='none'&&f.tw!=='fist'?.014:0)*f.bot){h.attack=true;B.hold=36}
    if(B.sl>0&&--B.sl<4)tap('attack')}
-  if(f.item?ad<360&&ad>90&&Math.abs(dy)<150&&rn()<.05:f.c5[0]<=0&&!p.atk&&!h.parry&&(f.look.c==='perrin'?sw&&ad<150:ad<(f.look.c==='morrow'?230:/tully|ansel/.test(f.look.c)?210:105))&&Math.abs(dy)<70&&rn()<.012*f.bot+(f.look.c==='perrin'?.05:0)){dir(dx);tap('swap')}
+  if(f.item?ad<360&&ad>90&&Math.abs(dy)<150&&rn()<.05:f.c5[0]<=0&&!p.atk&&!h.parry&&(f.look.c==='perrin'?sw&&ad<150:ad<(f.look.c==='morrow'?230:/tully|ansel|otto/.test(f.look.c)?210:105))&&Math.abs(dy)<70&&rn()<.012*f.bot+(f.look.c==='perrin'?.05:0)){dir(dx);tap('swap')}
   if(p.mend>=FULL-.01&&f.fr>45&&p.g&&ad>300&&f.bot>1&&rn()<.06)tap('heal');
   if(near&&ad<60&&p.g&&!p.atk)mv=0}
  if(mv&&!h.left&&!h.right)dir(mv);if(p.g&&mv&&Math.abs(ex)>420&&f.bot>1&&!p.dcd&&rn()<.05)tap('dash');done()}

@@ -3,7 +3,7 @@
 const V=V5._,{hurt5,send,pos,body,live5,by,ref,ax,ay,boom}=V,MV=V5.MV;
 // damage, push. the speed and the reach come with the thing itself
 const T5={spade:[1.35,1.2],shears:[.7,.8],bell:[.95,1],needle:[.88,.95],mirror:[.8,.95],tooth:[1.3,1.35],moths:[.72,.85],firework:[.9,.95],key:[.95,1],camera:[.85,.9],anchor:[1.2,1.1],clock:[.5,.3],moon:[1.02,1],icicle:[.88,.85],brolly:[.9,1.3],hornw:[1.05,1.15],winter:[1.3,1.25],fist:[.72,.88]};
-const ARM=Object.keys(T5).filter(k=>k!=='fist'),HM={yellow:'none',ida:'bell',finch:'brolly',morrow:'anchor',perrin:'clock',tully:'hornw',roe:'moon',ansel:'firework',kira:'none'};
+const ARM=Object.keys(T5).filter(k=>k!=='fist'),HM={yellow:'none',ida:'bell',finch:'brolly',morrow:'anchor',perrin:'clock',tully:'hornw',roe:'moon',ansel:'firework',june:'spade',otto:'key',marlo:'needle',kira:'none'};
 const FIN=/^(lash4|beat|crack)$/;
 for(const k in T5)for(const n of ['lash1','lash2','lash3','lash4','beat','airlash','top','lashU','lashD','slide','crack']){const m=MV[n],[d,q]=T5[k],w=k==='clock'&&FIN.test(n)?1:q;MV['w_'+k+'_'+n]={...m,d:+(m.d*d).toFixed(1),b:m.b*w,g:m.g*w,wc:k==='fist'?'#fff3dc':WEP[k].c}}
 Object.assign(MV,{w_shock:{d:11,b:8,g:.07,a:74,s:6,h:12},w_moonb:{d:7,b:5,g:.045,a:62,s:4,h:9},w_door:{d:12,b:9,g:.08,a:84,s:7,h:12},w_gust:{d:6,b:10.5,g:.07,a:36,s:5,h:12},w_echo:{d:5,b:4.6,g:.04,a:48,s:3,h:9},w_flash:{d:4,b:3,g:.01,a:60,s:5,h:26},w_throw:{d:13,b:7.4,g:.075,a:40,s:7,h:13}});
@@ -62,3 +62,4 @@ V5.fell=(i,L,sx,sy,z)=>{const k=i.k.slice(2),g=ctx,u=clamp(i.t/48,0,1),y=i.y-34-
   else if(/^(spade|winter|tooth)$/.test(q.w)){const h=q.w==='tooth'?70:54;g.fillStyle='#0b0810';g.beginPath();g.moveTo(q.x-24,q.y+3);g.lineTo(q.x+q.f*8,q.y-h);g.lineTo(q.x+24,q.y+3);g.fill();g.fillStyle=WEP[q.w].c;g.beginPath();g.moveTo(q.x-18,q.y+3);g.lineTo(q.x+q.f*7,q.y-h+9);g.lineTo(q.x+18,q.y+3);g.fill()}}
  for(const q of TH)wput(g,q.k,q.x,q.y,q.a*3,.6)}}
 }
+more5v();
