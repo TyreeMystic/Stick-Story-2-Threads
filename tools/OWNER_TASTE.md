@@ -192,3 +192,6 @@ Dislikes
 - In Scars fights, everybody is their own online person holding her weapons.
 - In the Scars story together, only the host is Kira. The others are their own person.
 - A freeze or a crash comes before any new thing.
+- Menus: a few big lines, with tabs inside tabs. Not cluttered, not squished, not boring.
+- The names are "Stick Story 2: Threads" and "Stick Story 2: Scars". Both menus show "Stick Story 2" over the big word.
+- The pages in "The story so far" have to be in the new engine style. The old stick drawings are hated.
